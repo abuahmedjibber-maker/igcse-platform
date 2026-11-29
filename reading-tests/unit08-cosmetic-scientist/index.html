@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGCSE ESL Reading – Unit 8: Cosmetic Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#00838F;--teal-d:#006064;--teal-l:#E0F2F1;--red:#C62828;--ok:#2E7D32;--ok-l:#E8F5E9;--bad:#C62828;--bad-l:#FFEBEE;--part:#EF6C00;--part-l:#FFF3E0;--ink:#1d2b2f;--mut:#5f6f73;--line:#d6e2e3;--bg:#F4F8F8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16.5px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;padding:28px 16px 34px}
+.hero .wrap{padding-bottom:0}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;opacity:.85}
+.hero h1{font-family:Merriweather,serif;font-size:clamp(24px,4.5vw,34px);margin:6px 0 6px;line-height:1.2}
+.hero p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.start{margin-top:-18px;position:relative}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input[type=text],textarea,select{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,131,143,.15)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{background:var(--teal-l);color:var(--teal-d);font-weight:700;font-size:13.5px;padding:5px 11px;border-radius:999px}
+ul.ins{margin:10px 0 0;padding-left:20px;color:var(--mut)} ul.ins li{margin:3px 0}
+.btn{font:inherit;font-weight:800;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:var(--teal);color:#fff;transition:.15s}
+.btn:hover{background:var(--teal-d)} .btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)} .btn.ghost:hover{background:var(--teal-l)}
+.btn.red{background:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:20px;margin-top:8px}
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.who{font-weight:800;font-size:14px;color:var(--teal-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.prog{flex:1;min-width:120px;height:9px;background:var(--teal-l);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.ptxt,.timer{font-size:13.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+.timer.low{color:var(--red)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;max-width:860px;margin:0 auto;scrollbar-width:none}
+.tab{flex:0 0 auto;font:inherit;font-size:13.5px;font-weight:800;border:1.5px solid var(--line);background:#fff;color:var(--mut);padding:6px 12px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tab .d{font-weight:700;opacity:.8;margin-left:4px}
+/* sections */
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--teal);color:#fff;border-radius:12px;padding:12px 16px;margin-top:22px}
+.sec-h h2{margin:0;font-size:19px} .sec-h .mk{font-weight:800;font-size:14px;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.sec-i{color:var(--mut);font-style:italic;margin:10px 2px 4px}
+.keybox{display:flex;flex-wrap:wrap;gap:6px 14px;background:var(--teal-l);border:1.5px solid var(--teal);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:700;color:var(--teal-d);font-size:14.5px}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;transition:border-color .2s}
+.q.done{border-left:4px solid var(--teal)}
+.q.ok{border-color:var(--ok);background:linear-gradient(0deg,#fff,#fff) padding-box}
+.q.ok{border-left:5px solid var(--ok)} .q.bad{border-left:5px solid var(--bad)} .q.part{border-left:5px solid var(--part)}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--teal-l);color:var(--teal-d);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.qt{flex:1;font-weight:600} .qm{font-size:13px;font-weight:800;color:var(--mut);white-space:nowrap}
+.where{color:var(--mut);font-weight:600;font-size:14px}
+.body{margin:12px 0 0 44px}
+@media(max-width:600px){.body{margin-left:0}}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;width:100%}
+.opt:hover{border-color:var(--teal)}
+.opt .L{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--teal);color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13.5px}
+.opt.sel{border-color:var(--teal);background:var(--teal-l)} .opt.sel .L{background:var(--teal);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-l)} .opt.right .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-l)} .opt.wrong .L{background:var(--bad);border-color:var(--bad);color:#fff}
+.tfrow{display:flex;gap:8px;flex-wrap:wrap}
+.tf{font:inherit;font-weight:800;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;cursor:pointer;color:var(--ink);min-width:96px}
+.tf:hover{border-color:var(--teal)} .tf.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.tf.right{background:var(--ok);border-color:var(--ok);color:#fff} .tf.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+button:disabled,.opt:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)} .fb.part{color:var(--part)}
+.ans{margin-top:8px;background:var(--ok-l);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:14.5px}
+.ans b{color:var(--ok)} .ans .n{color:var(--mut);font-style:italic;display:block;margin-top:2px}
+.wc{font-size:12.5px;color:var(--mut);text-align:right;margin-top:4px;font-weight:700} .wc.over{color:var(--red)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+/* results */
+.res-top{text-align:center;padding:28px 20px}
+.ring{width:170px;height:170px;margin:6px auto 10px;position:relative}
+.ring svg{transform:rotate(-90deg)} .ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .big{font-size:40px;font-weight:800;color:var(--teal-d);line-height:1} .ring .sm{color:var(--mut);font-weight:800}
+.grade{display:inline-block;font-weight:800;background:var(--teal);color:#fff;border-radius:999px;padding:5px 16px;margin-top:4px}
+.msg{margin:10px auto 0;max-width:520px;color:var(--mut)}
+.brk{display:grid;gap:10px;margin-top:6px}
+.br{display:grid;grid-template-columns:minmax(150px,1.3fr) 3fr 60px;gap:12px;align-items:center;font-weight:700;font-size:14.5px}
+.br .t{height:12px;background:var(--teal-l);border-radius:9px;overflow:hidden} .br .t i{display:block;height:100%;background:var(--teal);border-radius:9px}
+.br .s{text-align:right;color:var(--teal-d)}
+@media(max-width:600px){.br{grid-template-columns:1fr 60px}.br .t{grid-column:1/3;grid-row:2}}
+.note{font-size:13.5px;color:var(--mut);margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(10,30,32,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:22px}
+.modal h3{margin:0 0 8px;font-size:20px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:40px}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Cambridge IGCSE™ English as a Second Language (0510/0511)</div>
+  <h1>Reading Comprehension: Becoming a Cosmetic Scientist</h1>
+  <p>Unit 8: Work · Text 8.2 “Seven steps to becoming a cosmetic scientist”</p>
+</div></header>
+
+<!-- START SCREEN -->
+<div class="wrap" id="startScreen">
+  <div class="card start">
+    <h2 style="margin:0 0 4px">Before you begin</h2>
+    <div class="facts"><span class="chip">40 questions</span><span class="chip">45 marks</span><span class="chip">⏱ 40 minutes</span><span class="chip">5 question types</span><span class="chip">+ summary task</span></div>
+    <ul class="ins">
+      <li>Read <b>Text 8.2</b> in your Coursebook (page 113) carefully first. Keep it open while you answer.</li>
+      <li>Answer <b>all</b> questions. Use information from the text only.</li>
+      <li>Spelling counts in the vocabulary section. Keep short answers brief.</li>
+      <li>Your answers are saved on this device while you work. Press <b>Submit</b> when you finish to see your score.</li>
+    </ul>
+    <div class="grid2" style="margin-top:18px">
+      <div><label class="f" for="nm">Full name</label><input type="text" id="nm" autocomplete="name" placeholder="e.g. Ahmed Ali"></div>
+      <div><label class="f" for="cl">Class / Grade</label><input type="text" id="cl" placeholder="e.g. Grade 9A"></div>
+    </div>
+    <div class="err" id="startErr"></div>
+    <div class="row" style="margin-top:6px"><button class="btn" id="startBtn">Start the test →</button><span id="resumeNote" class="note"></span></div>
+  </div>
+</div>
+
+<!-- TEST -->
+<div id="testScreen" class="hidden">
+  <div class="bar">
+    <div class="wrap"><span class="who" id="who"></span><div class="prog"><i id="progI"></i></div><span class="ptxt" id="ptxt">0/40</span><span class="timer" id="timer">40:00</span></div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="wrap" id="qArea"></div>
+</div>
+
+<!-- RESULTS -->
+<div class="wrap hidden" id="resScreen">
+  <div class="card res-top">
+    <div class="kicker" style="color:var(--teal)">Your result</div>
+    <h2 style="margin:4px 0 0" id="resName"></h2>
+    <div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="74" stroke="#E0F2F1" stroke-width="14" fill="none"/><circle id="ringC" cx="85" cy="85" r="74" stroke="#00838F" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465" style="transition:stroke-dashoffset 1s"/></svg>
+      <div class="c"><span class="big" id="resScore">0</span><span class="sm">out of 45</span></div></div>
+    <span class="grade" id="resGrade"></span>
+    <p class="msg" id="resMsg"></p>
+  </div>
+  <div class="card"><h3 style="margin:0 0 12px">Score by section</h3><div class="brk" id="brk"></div>
+    <p class="note">Short answers and notes are checked automatically for key words. Your teacher may adjust these marks after reading your answers.</p></div>
+  <div class="card">
+    <h3 style="margin:0 0 6px">Send your result to your teacher</h3>
+    <p class="note" style="margin-top:0">Press <b>Copy my result</b>, then paste it into a message to your teacher (WhatsApp, email or Teams).</p>
+    <div class="row"><button class="btn" id="copyBtn">📋 Copy my result</button><button class="btn ghost" id="reviewBtn">Review my answers</button><button class="btn ghost" id="retryBtn">Try again</button></div>
+    <textarea id="copyArea" readonly rows="6" style="margin-top:12px;font-size:13px" class="hidden"></textarea>
+  </div>
+  <div class="card"><div class="row" style="justify-content:space-between"><span class="note" style="margin:0">Teacher only</span><button class="btn ghost" id="teachBtn" style="padding:8px 14px;font-size:14px">🔒 Show model answers</button></div></div>
+</div>
+
+<div class="modal" id="modal"><div class="box"><h3 id="mT"></h3><p id="mB" style="color:var(--mut);margin:0 0 14px"></p><input type="text" id="mIn" class="hidden" placeholder="Teacher code" style="margin-bottom:12px"><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo">Cancel</button><button class="btn" id="mYes">OK</button></div></div></div>
+<div class="toast" id="toast"></div>
+<footer class="wrap">London International Schools – IGCSE Section · Prepared by Mr. Jibber Ahmed Mohammed, English Language Trainer &amp; Instructor</footer>
+
+<script>
+const DATA = JSON.parse(decodeURIComponent(escape(atob("W3siaWQiOiAiQSIsICJ0aXRsZSI6ICJIZWFkaW5ncyBtYXRjaGluZyIsICJpY29uIjogIvCfp6kiLCAic2tpbGwiOiAiU2tpbW1pbmcgZm9yIGdpc3QiLCAiaW5zdHIiOiAiTWF0Y2ggZWFjaCBwYXJhZ3JhcGggKDHigJM3KSB3aXRoIHRoZSBjb3JyZWN0IGhlYWRpbmcgKGHigJNnKSBmcm9tIEFjdGl2aXR5IEQzLiBFYWNoIGhlYWRpbmcgaXMgdXNlZCBvbmNlLiIsICJrZXkiOiBbImEg4oCTIEEgdGVtcG9yYXJ5IGFzc2lnbm1lbnQiLCAiYiDigJMgRmluZCBlbXBsb3ltZW50IiwgImMg4oCTIEdldCB5b3VyIHNjaWVuY2UgZGVncmVlIiwgImQg4oCTIENvbnNpZGVyIGFuIGFkdmFuY2VkIGRlZ3JlZSIsICJlIOKAkyBOZXR3b3JrIHdpdGggb3RoZXIgY29zbWV0aWNzIGNoZW1pc3RzIiwgImYg4oCTIFBpY2sgYSBqb2IiLCAiZyDigJMgUmVzZWFyY2ggY29zbWV0aWNzIGNvbXBhbmllcyJdLCAicXMiOiBbeyJ0IjogIm1hdGNoIiwgInEiOiAiUGFyYWdyYXBoIDEgKOKAnFlvdSBjb3VsZCBzdGFydCB5b3VyIG93biBjb21wYW554oCm4oCdKSIsICJhIjogImMiLCAibiI6ICJBIGZvdXIteWVhciBkZWdyZWUgaW4gQ2hlbWlzdHJ5LCBCaW9sb2d5LCBldGMuIn0sIHsidCI6ICJtYXRjaCIsICJxIjogIlBhcmFncmFwaCAyICjigJxXaGlsZSBhIGZvdXIteWVhciBkZWdyZWUgaXMgYWxsIHlvdSBuZWVk4oCm4oCdKSIsICJhIjogImQiLCAibiI6ICJNYXN0ZXLigJlzIG9yIFBoRCBkZWdyZWVzLiJ9LCB7InQiOiAibWF0Y2giLCAicSI6ICJQYXJhZ3JhcGggMyAo4oCcVGhlcmUgYXJlIGxpdGVyYWxseSB0aG91c2FuZHMgb2Ygc2NpZW50aXN0c+KApuKAnSkiLCAiYSI6ICJnIiwgIm4iOiAiVHlwZXMgb2YgY29tcGFuaWVzOyBvbmxpbmUgdHJhZGUgbWFnYXppbmVzLiJ9LCB7InQiOiAibWF0Y2giLCAicSI6ICJQYXJhZ3JhcGggNCAo4oCcSW4gY29sbGVnZSwgeW91IGFyZSByYXJlbHkgdG9sZOKApuKAnSkiLCAiYSI6ICJmIiwgIm4iOiAiRm9ybXVsYXRvciBvciBzeW50aGVzaXMgY2hlbWlzdC4ifSwgeyJ0IjogIm1hdGNoIiwgInEiOiAiUGFyYWdyYXBoIDUgKOKAnFRvIGFjdHVhbGx5IGdldCBhIGpvYuKApuKAnSkiLCAiYSI6ICJiIiwgIm4iOiAiQ1YsIEhSIGRlcGFydG1lbnRzLCBhZHZlcnRzIGFuZCB3ZWJzaXRlcy4ifSwgeyJ0IjogIm1hdGNoIiwgInEiOiAiUGFyYWdyYXBoIDYgKOKAnFNvbWV0aW1lcyB5b3Ugd2lsbCBub3QgYmUgYWJsZSB0byBmaW5kIHlvdXIgcGVyZmVjdCBqb2LigKbigJ0pIiwgImEiOiAiYSIsICJuIjogIlRlbXBvcmFyeSB3b3JrZXJzIGFuZCB0ZW1wIGFnZW5jaWVzLiJ9LCB7InQiOiAibWF0Y2giLCAicSI6ICJQYXJhZ3JhcGggNyAo4oCcUGVyaGFwcyB0aGUgbW9zdCBwb3dlcmZ1bCB3YXnigKbigJ0pIiwgImEiOiAiZSIsICJuIjogIkxpbmtlZEluIGFuZCBGYWNlYm9vay4ifV19LCB7ImlkIjogIkIiLCAidGl0bGUiOiAiVHJ1ZSwgRmFsc2Ugb3IgTm90IEdpdmVuIiwgImljb24iOiAi4pqW77iPIiwgInNraWxsIjogIlVuZGVyc3RhbmRpbmcgZGV0YWlsIiwgImluc3RyIjogIkNob29zZSBUUlVFIGlmIHRoZSBzdGF0ZW1lbnQgYWdyZWVzIHdpdGggdGhlIHRleHQsIEZBTFNFIGlmIGl0IGNvbnRyYWRpY3RzIHRoZSB0ZXh0LCBvciBOT1QgR0lWRU4gaWYgdGhlcmUgaXMgbm8gaW5mb3JtYXRpb24gYWJvdXQgaXQuIiwgInFzIjogW3sidCI6ICJ0ZiIsICJxIjogIkNvc21ldGljIHNjaWVudGlzdHMgdXN1YWxseSBuZWVkIGEgZm91ci15ZWFyIGRlZ3JlZSBpbiBhIHR5cGUgb2YgY2hlbWlzdHJ5IG9yIGJpb2xvZ3kuIiwgImEiOiAiVCIsICJuIjogIlBhcmFncmFwaCAxIOKAkyB0aGUgbW9zdCBjb21tb24gZGVncmVlcyBhcmUgQ2hlbWlzdHJ5LCBDaGVtaWNhbCBFbmdpbmVlcmluZywgQmlvbG9neSBvciBNaWNyb2Jpb2xvZ3kuIn0sIHsidCI6ICJ0ZiIsICJxIjogIkl0IGlzIGVzc2VudGlhbCB0byBoYXZlIGEgTWFzdGVy4oCZcyBkZWdyZWUgb3IgYSBQaEQuIiwgImEiOiAiRiIsICJuIjogIuKAnOKApmEgZm91ci15ZWFyIGRlZ3JlZSBpcyBhbGwgeW91IG5lZWTigKbigJ0g4oCTIGxhcmdlciBjb21wYW5pZXMgb25seSB0ZW5kIHRvIGZhdm91ciB0aGVtLiJ9LCB7InQiOiAidGYiLCAicSI6ICJUaGVyZSBhcmUgbm90IG1hbnkgd29yayBvcHBvcnR1bml0aWVzIGZvciBjb3NtZXRpYyBzY2llbnRpc3RzLiIsICJhIjogIkYiLCAibiI6ICLigJzigKZsaXRlcmFsbHkgdGhvdXNhbmRzIG9mIHNjaWVudGlzdHMgYW5kIGNoZW1pc3Rz4oCmIHRoZSBudW1iZXIgb2Ygam9icyBjb250aW51ZXMgdG8gZ3Jvdy7igJ0ifSwgeyJ0IjogInRmIiwgInEiOiAi4oCYRm9ybXVsYXRvcnPigJkgaW52ZW50IGFuZCBjcmVhdGUgbmV3IGNvc21ldGljcy4iLCAiYSI6ICJUIiwgIm4iOiAiUGFyYWdyYXBoIDQuIn0sIHsidCI6ICJ0ZiIsICJxIjogIkEgQ1YgaXMgdmVyeSBpbXBvcnRhbnQgd2hlbiB5b3Ugc3RhcnQgbG9va2luZyBmb3IgYSBqb2IgaW4gdGhlIGluZHVzdHJ5LiIsICJhIjogIlQiLCAibiI6ICLigJzigKZ0aGUgZmlyc3QgdGhpbmcgeW91IGFyZSBnb2luZyB0byB3YW50IHRvIGRvIGlzIHB1dCB0b2dldGhlciB5b3VyIENWLuKAnSJ9LCB7InQiOiAidGYiLCAicSI6ICJTb2NpYWwgbmV0d29ya2luZyBzaXRlcyBkbyBub3QgcmVhbGx5IGhlbHAgeW91IGZpbmQgYSBqb2IuIiwgImEiOiAiRiIsICJuIjogIuKAnFBlcmhhcHMgdGhlIG1vc3QgcG93ZXJmdWwgd2F5IHRvIGdldCBhIGpvYuKApiBpcyB0byBnZXQgaW52b2x2ZWQgd2l0aCBzb2NpYWwgbmV0d29ya2luZyBzaXRlcy7igJ0ifSwgeyJ0IjogInRmIiwgInEiOiAiTW9zdCBwZW9wbGUgZ2V0IGludG8gdGhlIGNvc21ldGljIHNjaWVuY2UgaW5kdXN0cnkgYnkgc3RhcnRpbmcgdGhlaXIgb3duIGNvbXBhbnkuIiwgImEiOiAiRiIsICJuIjogIuKAnOKApnRoaXMgaXMgbm90IGhvdyBtb3N0IHBlb3BsZSBnZXQgaW50byB0aGUgY29zbWV0aWMgc2NpZW5jZSBpbmR1c3RyeS7igJ0ifSwgeyJ0IjogInRmIiwgInEiOiAiQ29zbWV0aWMgc2NpZW50aXN0cyB1c3VhbGx5IGVhcm4gaGlnaCBzYWxhcmllcy4iLCAiYSI6ICJORyIsICJuIjogIlNhbGFyaWVzIGFyZSBub3QgbWVudGlvbmVkLiJ9XX0sIHsiaWQiOiAiQyIsICJ0aXRsZSI6ICJTaG9ydC1hbnN3ZXIgcXVlc3Rpb25zIiwgImljb24iOiAi4pyN77iPIiwgInNraWxsIjogIkxvY2F0aW5nIHNwZWNpZmljIGRldGFpbHMiLCAiaW5zdHIiOiAiQW5zd2VyIGVhY2ggcXVlc3Rpb24gYnJpZWZseSwgdXNpbmcgaW5mb3JtYXRpb24gZnJvbSB0aGUgdGV4dCAocXVlc3Rpb25zIDHigJM4IGFyZSBmcm9tIEFjdGl2aXR5IEQ2KS4iLCAicXMiOiBbeyJ0IjogInNob3J0IiwgInEiOiAiV2hhdCBtaWdodCBhIGxhcmdlIGNvbXBhbnkgcmVxdWlyZSBmcm9tIGEgc3R1ZGVudD8iLCAibSI6IDEsICJwdHMiOiBbIm1hc3RlcnxwaFxcLj9cXHM/ZHxkb2N0b3J8YWR2YW5jZWR8cG9zdGdyYWR1YXRlIl0sICJhIjogIkEgTWFzdGVy4oCZcyBvciBQaEQgZGVncmVlIGluIENvc21ldGljIFNjaWVuY2UuIiwgIm4iOiAiIiwgInJlamVjdCI6ICJmb3VyfDQteWVhcnxiYWNoZWxvciJ9LCB7InQiOiAic2hvcnQiLCAicSI6ICJXaGF0IGlzIGEgZGlzYWR2YW50YWdlIG9mIHRoZXNlIGRlZ3JlZXM/IiwgIm0iOiAxLCAicHRzIjogWyIobm90fG4ndHxkb24ndHxkbyBub3R8bmV2ZXJ8cmFyZWx5KS57MCw0MH0oYmV0dGVyfGhlbHB8bWFrZSl8b25bLSBddGhlWy0gXWpvYnx0cmFpbmluZy57MCw0MH12YWx1YWJsZSJdLCAiYSI6ICJNb3N0IG9mIHRoZW0gZG8gbm90IGhlbHAgbWFrZSB5b3UgYSBiZXR0ZXIgY29zbWV0aWMgc2NpZW50aXN0IOKAkyB0cmFpbmluZyBvbiB0aGUgam9iIGlzIG11Y2ggbW9yZSB2YWx1YWJsZS4iLCAibiI6ICIiLCAicmVqZWN0IjogImV4cGVuc2l2ZXxjb3N0fGxvbmcgdGltZSJ9LCB7InQiOiAic2hvcnQiLCAicSI6ICJXaHkgaXMgdGhlIGNvc21ldGljcyBpbmR1c3RyeSBjb250aW51aW5nIHRvIGdyb3c/IEdpdmUgVFdPIGRldGFpbHMuIiwgIm0iOiAyLCAicHRzIjogWyJ1bmNlcnRhaW58ZWNvbm9taWN8cmVjZXNzaW9ufGhhcmQgdGltZXN8ZGlmZmljdWx0IHRpbWVzfChzZWxsfHNlbGxzfHNlbGxpbmd8c29sZCkuezAsNDB9cHJvZHVjdCIsICJsb29rIChnb29kfG5pY2V8YmVhdXRpZnVsfGF0dHJhY3RpdmUpfGFwcGVhcmFuY2V8bm8gbWF0dGVyIGhvdyBtdWNoIG1vbmV5Il0sICJhIjogIkl0IGNvbnRpbnVlcyB0byBzZWxsIGl0cyBwcm9kdWN0cyBldmVuIGluIHVuY2VydGFpbiBlY29ub21pYyB0aW1lcyAoMSksIGJlY2F1c2UgZXZlcnlvbmUgd2FudHMgdG8gbG9vayBnb29kLCBubyBtYXR0ZXIgaG93IG11Y2ggbW9uZXkgdGhleSBhcmUgbWFraW5nICgxKS4iLCAibiI6ICIxIG1hcmsgZm9yIGVhY2guIn0sIHsidCI6ICJzaG9ydCIsICJxIjogIldoZXJlIGNhbiBzdHVkZW50cyBmaW5kIG91dCBhYm91dCBwb3NzaWJsZSBlbXBsb3ltZW50PyBHaXZlIFRXTyBwbGFjZXMuIiwgIm0iOiAyLCAicHRzIjogWyJtYWdhemluZXxqb3VybmFsIiwgImNhcmVlcnM/XFxzP29mZmljZSIsICJ3ZWJzaXRlfGludGVybmV0fG9ubGluZSBqb2J8am9iIHNpdGVzP3xjb21wYW55IHNpdGVzPyJdLCAiYSI6ICJBbnkgVFdPIG9mOiAob25saW5lIHRyYWRlIC8gaW5kdXN0cnkpIG1hZ2F6aW5lcyBhbmQgam91cm5hbHM7IHVuaXZlcnNpdHkgY2FyZWVycyBvZmZpY2VzOyBqb2Igb3IgY29tcGFueSB3ZWJzaXRlcyBvbiB0aGUgaW50ZXJuZXQuIiwgIm4iOiAiMSBtYXJrIGZvciBlYWNoIHBsYWNlLiJ9LCB7InQiOiAic2hvcnQiLCAicSI6ICJJZiB5b3UgZW5qb3kgb3JnYW5pYyBjaGVtaXN0cnksIHdoaWNoIGpvYiBtaWdodCBiZSBzdWl0YWJsZSBmb3IgeW91PyIsICJtIjogMSwgInB0cyI6IFsic3ludGhlc2lzIl0sICJhIjogIkEgc3ludGhlc2lzIGNoZW1pc3QuIiwgIm4iOiAiIiwgInJlamVjdCI6ICJmb3JtdWxhdG9yIn0sIHsidCI6ICJzaG9ydCIsICJxIjogIldoeSBpcyBpdCBzbyBpbXBvcnRhbnQgdG8gaGF2ZSBhIENWPyIsICJtIjogMSwgInB0cyI6IFsiXFxiaHJcXGJ8aHVtYW4gcmVzb3VyY2VzfGZpcnN0ICh0aGluZ3xzdGVwKXwoZ2V0fGdldHRpbmd8ZmluZHxmaW5kaW5nKSBhIGpvYnxhcHBseXxhcHBsaWNhdGlvbnM/fHNlbmQiXSwgImEiOiAiSXQgaXMgdGhlIGZpcnN0IHN0ZXAgdG8gYWN0dWFsbHkgZ2V0dGluZyBhIGpvYiDigJMgdGhlIHNvb25lciB5b3UgaGF2ZSBvbmUsIHRoZSBzb29uZXIgeW91IGNhbiBzdGFydCBzZW5kaW5nIGl0IHRvIEhSIGRlcGFydG1lbnRzLiIsICJuIjogIiIsICJyZWplY3QiOiAiaG9iYiJ9LCB7InQiOiAic2hvcnQiLCAicSI6ICJXaGF0IGlzIHRoZSBiZW5lZml0IG9mIHdvcmtpbmcgb24gYSB0ZW1wb3JhcnkgYmFzaXMgd2hpbGUgc3R1ZHlpbmc/IiwgIm0iOiAxLCAicHRzIjogWyIoYWNjZXB0fGhpcmV8ZW1wbG95fHRha2V8b2ZmZXJ8Z2l2ZSkuezAsNjB9KGpvYnx3b3JrfHBvc2l0aW9ufHBlb3BsZXx5b3V8dGhlbXxsYXRlcil8cGVybWFuZW50fHdheSBpbnwoZ2V0fGdldHRpbmd8ZmluZCkgYSBqb2J8Zm9vdCBpbiB0aGUgZG9vciJdLCAiYSI6ICJMYXJnZSBjb21wYW5pZXMgb2Z0ZW4gYWNjZXB0IHBlb3BsZSB3aG8gd29ya2VkIGZvciB0aGVtIGZpcnN0IGFzIHRlbXBvcmFyeSB3b3JrZXJzIGR1cmluZyB0aGVpciBzY2hvb2wgeWVhcnMuIiwgIm4iOiAiIiwgInJlamVjdCI6ICJtb25leXxzYWxhcnl8cGF5In0sIHsidCI6ICJzaG9ydCIsICJxIjogIldoeSBhcmUgc29jaWFsIG5ldHdvcmtpbmcgc2l0ZXMgc28gaW1wb3J0YW50PyBHaXZlIFRXTyBleGFtcGxlcy4iLCAibSI6IDMsICJwdHMiOiBbInBvd2VyZnVsfHJlbGF0aW9uc2hpcHxjb250YWN0fGNvbm5lY3R8cHJvZmVzc2lvbmFsfG5ldHdvcmt8KHNlZXxmaW5kfGtub3d8bGVhcm4pLnswLDQwfShjb21wYW58am9icykiLCAibGlua2VkXFxzP2luIiwgImZhY2VcXHM/Ym9vayJdLCAiYSI6ICJUaGV5IGFyZSBwZXJoYXBzIHRoZSBtb3N0IHBvd2VyZnVsIHdheSB0byBnZXQgYSBqb2Ig4oCTIHlvdSBjYW4gc3RyaWtlIHVwIHJlbGF0aW9uc2hpcHMgd2l0aCBwZW9wbGUgYWxsIG92ZXIgdGhlIGluZHVzdHJ5ICgxKS4gRXhhbXBsZXM6IExpbmtlZEluICgxKSBhbmQgRmFjZWJvb2sgKDEpLiIsICJuIjogIjEgbWFyayBmb3IgdGhlIHJlYXNvbiwgMSBtYXJrIGZvciBlYWNoIGV4YW1wbGUuIn0sIHsidCI6ICJzaG9ydCIsICJxIjogIk5hbWUgVFdPIG9mIHRoZSBtb3N0IGNvbW1vbiBkZWdyZWVzIHRoYXQgY29zbWV0aWMgc2NpZW50aXN0cyBnZXQuIiwgIm0iOiAyLCAicHRzIjogWyJjaGVtaXN0cnkiLCAiY2hlbWljYWwgZW5naW5lZXJpbmciLCAiKF58W15vXSliaW9sb2d5IiwgIm1pY3JvYmlvbG9neSJdLCAiYSI6ICJBbnkgVFdPIG9mOiBDaGVtaXN0cnksIENoZW1pY2FsIEVuZ2luZWVyaW5nLCBCaW9sb2d5LCBNaWNyb2Jpb2xvZ3kuIiwgIm4iOiAiUGh5c2ljcyBpcyBtZW50aW9uZWQgYXMgbGVzcyBjb21tb24uIiwgInJlamVjdCI6ICJeXFxXKnBoeXNpY3NcXFcqJCJ9LCB7InQiOiAic2hvcnQiLCAicSI6ICJXaGVuIHNob3VsZCB5b3UgYmUgd29ya2luZyBvbiB5b3VyIENWPyIsICJtIjogMSwgInB0cyI6IFsiZmluYWwgeWVhcnxsYXN0IHllYXIiXSwgImEiOiAiSW4gdGhlIGVhcmx5IHBhcnQgb2YgeW91ciBmaW5hbCB5ZWFyIGF0IHVuaXZlcnNpdHkuIiwgIm4iOiAiTm90IOKAnHdoaWxlIGF0IHNjaG9vbOKAnS4ifV19LCB7ImlkIjogIkQiLCAidGl0bGUiOiAiTXVsdGlwbGUtY2hvaWNlIHF1ZXN0aW9ucyIsICJpY29uIjogIvCflJgiLCAic2tpbGwiOiAiR2lzdCwgaW5mZXJlbmNlICYgbWVhbmluZyIsICJpbnN0ciI6ICJDaG9vc2UgdGhlIGNvcnJlY3QgYW5zd2VyOiBBLCBCLCBDIG9yIEQuIiwgInFzIjogW3sidCI6ICJtY3EiLCAicSI6ICLigJxMYXJnZSBjb21wYW5pZXMgb2Z0ZW4gYWNjZXB0IHBlb3BsZSB3aG8gd29ya2VkIGZvciB0aGVtIGZpcnN04oCm4oCdIChwYXJhZ3JhcGggNikuIEhlcmUsIGFjY2VwdCBtZWFuc+KApiIsICJvIjogWyJub3QgaW5jbHVkaW5nOyBhcGFydCBmcm9tIiwgInRvIGFkbWl0IHRoYXQgc29tZXRoaW5nIHVucGxlYXNhbnQgaXMgdHJ1ZSIsICJ0byBhbGxvdyBzb21lb25lIHRvIGpvaW4gYW4gb3JnYW5pc2F0aW9uIiwgInRvIGFncmVlIHRvIGEgZ2lmdCB0aGF0IGlzIG9mZmVyZWQiXSwgImEiOiAyLCAibiI6ICJMYW5ndWFnZSB0aXA6IGFjY2VwdCAodmVyYikg4oCTIHRvIGFsbG93IHNvbWVvbmUgdG8gam9pbiBhbiBvcmdhbmlzYXRpb24gb3IgYmVjb21lIHBhcnQgb2YgYSBncm91cC4gRXhjZXB0IGlzIGEgcHJlcG9zaXRpb24vY29uanVuY3Rpb24gbWVhbmluZyDigJhhcGFydCBmcm9t4oCZLiJ9LCB7InQiOiAibWNxIiwgInEiOiAiV2hhdCBpcyB0aGUgbWFpbiBwdXJwb3NlIG9mIHRoZSBhcnRpY2xlPyIsICJvIjogWyJUbyBhZHZlcnRpc2Ugb25lIGNvc21ldGljcyBjb21wYW55IiwgIlRvIGdpdmUgc3RlcC1ieS1zdGVwIGFkdmljZSB0byBwZW9wbGUgd2hvIHdhbnQgdG8gYmVjb21lIGNvc21ldGljIHNjaWVudGlzdHMiLCAiVG8gY29tcGFyZSBjb3NtZXRpYyBzY2llbmNlIHdpdGggcGh5c2ljcyIsICJUbyB3YXJuIHN0dWRlbnRzIG5vdCB0byBzdHVkeSBjaGVtaXN0cnkiXSwgImEiOiAxLCAibiI6ICIifSwgeyJ0IjogIm1jcSIsICJxIjogIkFjY29yZGluZyB0byBwYXJhZ3JhcGggMiwgd2hhdCBpcyBtdWNoIG1vcmUgdmFsdWFibGUgdGhhbiBtb3N0IGFkdmFuY2VkIGRlZ3JlZXM/IiwgIm8iOiBbIkEgZmFtaWx5IGNvbXBhbnkiLCAiQSBMaW5rZWRJbiBwYWdlIiwgIlRoZSB0cmFpbmluZyB5b3UgcmVjZWl2ZSBvbiB0aGUgam9iIiwgIlJlYWRpbmcgdHJhZGUgbWFnYXppbmVzIl0sICJhIjogMiwgIm4iOiAi4oCmZXhjZXB0IGZvciB0aGUgZmV3IGNvc21ldGljLXNjaWVuY2UgZm9jdXNlZCB1bml2ZXJzaXR5IHByb2dyYW1tZXMuIn0sIHsidCI6ICJtY3EiLCAicSI6ICJUaGUgd3JpdGVyIHNheXMg4oCcRXZlcnlvbmUgd2FudHMgdG8gbG9vayBnb29kLCBubyBtYXR0ZXIgaG93IG11Y2ggbW9uZXkgdGhleSBhcmUgbWFraW5n4oCdIHRvIGV4cGxhaW4gd2h54oCmIiwgIm8iOiBbImNvc21ldGljcyBhcmUgZXhwZW5zaXZlLiIsICJ0aGUgaW5kdXN0cnkga2VlcHMgc2VsbGluZyBpdHMgcHJvZHVjdHMgZXZlbiBpbiB1bmNlcnRhaW4gZWNvbm9taWMgdGltZXMuIiwgInNjaWVudGlzdHMgbmVlZCBhIFBoRC4iLCAibW9zdCBwZW9wbGUgc3RhcnQgdGhlaXIgb3duIGNvbXBhbnkuIl0sICJhIjogMSwgIm4iOiAiIn0sIHsidCI6ICJtY3EiLCAicSI6ICJXaGF0IGRvZXMgdGhlIHdyaXRlciBzYXkgYWJvdXQgY29sbGVnZSBpbiBwYXJhZ3JhcGggND8iLCAibyI6IFsiU3R1ZGVudHMgYXJlIHJhcmVseSB0b2xkIHdoYXQga2luZCBvZiBqb2IgdGhleSBtaWdodCBnZXQuIiwgIlN0dWRlbnRzIG11c3QgY2hvb3NlIGEgam9iIGluIHRoZWlyIGZpcnN0IHllYXIuIiwgIkV2ZXJ5IHN0dWRlbnQgc3R1ZGllcyBvcmdhbmljIGNoZW1pc3RyeS4iLCAiQ2FyZWVycyBvZmZpY2VzIGZpbmQgam9icyBmb3IgYWxsIHN0dWRlbnRzLiJdLCAiYSI6IDAsICJuIjogIiJ9LCB7InQiOiAibWNxIiwgInEiOiAiV2hpY2ggb2YgdGhlc2Ugd291bGQgYmUgdGhlIGJlc3QgYWx0ZXJuYXRpdmUgdGl0bGUgZm9yIHRoZSBhcnRpY2xlPyIsICJvIjogWyJBIGNhcmVlciBndWlkZSB0byBjb3NtZXRpYyBzY2llbmNlIiwgIlRoZSBoaXN0b3J5IG9mIG1ha2UtdXAiLCAiSG93IHRvIHN0YXJ0IGEgZmFtaWx5IGJ1c2luZXNzIiwgIldoeSBjaGVtaXN0cnkgaXMgZGlmZmljdWx0Il0sICJhIjogMCwgIm4iOiAiIn1dfSwgeyJpZCI6ICJFIiwgInRpdGxlIjogIlBocmFzZXMgJiB2b2NhYnVsYXJ5IiwgImljb24iOiAi8J+UpCIsICJza2lsbCI6ICJNZWFuaW5nIG9mIHBocmFzZXMgaW4gY29udGV4dCIsICJpbnN0ciI6ICJDaG9vc2UgdGhlIGJlc3QgbWVhbmluZyBvZiBlYWNoIHVuZGVybGluZWQgcGhyYXNlIGZyb20gdGhlIHRleHQgKEFjdGl2aXR5IEQ1KS4iLCAicXMiOiBbeyJ0IjogIm1jcSIsICJxIjogIuKAnElmIHlvdSBhcmUgZm9sbG93aW5nIHRoZSB0cmFkaXRpb25hbCBwYXRo4oCm4oCdIChwYXJhZ3JhcGggMSkiLCAibyI6IFsidGhlIHVzdWFsIHdheSB0aGF0IG1vc3QgcGVvcGxlIGZvbGxvdyIsICJhIHJvYWQgdG8gdGhlIHVuaXZlcnNpdHkiLCAiYSBuZXcgYW5kIHVudXN1YWwgaWRlYSIsICJhIHNob3J0Y3V0IHRvIGEgam9iIl0sICJhIjogMCwgIm4iOiAiIn0sIHsidCI6ICJtY3EiLCAicSI6ICLigJzigKZsYXJnZXIgY29tcGFuaWVzIHRlbmQgdG8gZmF2b3VyIHN0dWRlbnRzIHdobyBoYXZlIE1hc3RlcuKAmXMgb3IgUGhEIGRlZ3JlZXPigKbigJ0gKHBhcmFncmFwaCAyKSIsICJvIjogWyJyZWZ1c2UgdG8gZW1wbG95IiwgInVzdWFsbHkgcHJlZmVyIiwgInBheSBmb3IgdGhlIHN0dWRpZXMgb2YiLCAiYXJlIGtpbmQgdG8iXSwgImEiOiAxLCAibiI6ICIifSwgeyJ0IjogIm1jcSIsICJxIjogIuKAnFlvdSBjYW4gZ28gdGhlIG9sZC1mYXNoaW9uZWQgcm91dGUgb2YgbG9va2luZyB0aHJvdWdoIGFkdmVydGlzZW1lbnRz4oCm4oCdIChwYXJhZ3JhcGggNSkiLCAibyI6IFsiYW4gb25saW5lIGpvYiB3ZWJzaXRlIiwgImEgdmVyeSBzbG93IHRyYWluIGpvdXJuZXkiLCAidGhlIHRyYWRpdGlvbmFsLCBvbGRlciBtZXRob2QiLCAiYSByb3V0ZSB0aGF0IG5vIGxvbmdlciB3b3JrcyJdLCAiYSI6IDIsICJuIjogIlByaW50ZWQgYWR2ZXJ0cyBpbiBtYWdhemluZXMvam91cm5hbHMgYW5kIHVuaXZlcnNpdHkgY2FyZWVycyBvZmZpY2VzLCByYXRoZXIgdGhhbiB0aGUgaW50ZXJuZXQuIn0sIHsidCI6ICJtY3EiLCAicSI6ICLigJzigKZzZWUgaWYgeW91IGNhbiBsYW5kIHlvdXIgZmlyc3QgYXNzaWdubWVudC7igJ0gKHBhcmFncmFwaCA2KSIsICJvIjogWyJmaW5pc2ggeW91ciBmaXJzdCBwaWVjZSBvZiBob21ld29yayIsICJzdWNjZWVkIGluIGdldHRpbmcgeW91ciBmaXJzdCAodGVtcG9yYXJ5KSBqb2IiLCAiZmx5IHRvIHlvdXIgZmlyc3Qgd29ya3BsYWNlIiwgIndyaXRlIHlvdXIgZmlyc3QgQ1YiXSwgImEiOiAxLCAibiI6ICIifSwgeyJ0IjogIm1jcSIsICJxIjogIuKAnOKApnlvdSBjYW4gc3RyaWtlIHVwIHJlbGF0aW9uc2hpcHMgd2l0aCBwZW9wbGUgYWxsIG92ZXIgdGhlIGluZHVzdHJ54oCm4oCdIChwYXJhZ3JhcGggNykiLCAibyI6IFsiZW5kIGZyaWVuZHNoaXBzIiwgImFyZ3VlIHdpdGgiLCAic3RhcnQgZnJpZW5kc2hpcHMgb3IgcHJvZmVzc2lvbmFsIGNvbm5lY3Rpb25zIiwgImNvbXBldGUgYWdhaW5zdCJdLCAiYSI6IDIsICJuIjogIiJ9XX0sIHsiaWQiOiAiRiIsICJ0aXRsZSI6ICJOb3RlLW1ha2luZyIsICJpY29uIjogIvCfk50iLCAic2tpbGwiOiAiU2VsZWN0aW5nIGtleSBwb2ludHMiLCAiaW5zdHIiOiAiWW91IGFyZSBnb2luZyB0byBnaXZlIGEgdGFsayBhYm91dCBiZWNvbWluZyBhIGNvc21ldGljIHNjaWVudGlzdC4gQ29tcGxldGUgZWFjaCBub3RlIHVzaW5nIGluZm9ybWF0aW9uIGZyb20gdGhlIHRleHQuIFdyaXRlIG5vIG1vcmUgdGhhbiBTSVggd29yZHMuIiwgInFzIjogW3sidCI6ICJub3RlcyIsICJxIjogIkpvYnMgaW4gdGhlIGNvc21ldGljcyBpbmR1c3RyeSDigJMgdGhlIGpvYiBvZiBzb21lb25lIHdobyBpbnZlbnRzIGFuZCBjcmVhdGVzIGNvc21ldGljczoiLCAicHRzIjogWyJmb3JtdWxhdG9yIl0sICJhIjogImZvcm11bGF0b3IiLCAibiI6ICIifSwgeyJ0IjogIm5vdGVzIiwgInEiOiAiSm9icyBpbiB0aGUgY29zbWV0aWNzIGluZHVzdHJ5IOKAkyBhIGdyZWF0IHBsYWNlIHRvIGZpbmQgcG90ZW50aWFsIGVtcGxveWVyczoiLCAicHRzIjogWyJ0cmFkZSBtYWdhemluZXxtYWdhemluZSJdLCAiYSI6ICJvbmxpbmUgdHJhZGUgbWFnYXppbmVzIiwgIm4iOiAiIn0sIHsidCI6ICJub3RlcyIsICJxIjogIkVkdWNhdGlvbiBhbmQgcXVhbGlmaWNhdGlvbnMgcmVxdWlyZWQg4oCTIGxlbmd0aCBvZiBkZWdyZWUgb24gdGhlIHRyYWRpdGlvbmFsIHBhdGg6IiwgInB0cyI6IFsiZm91cnxcXGI0XFxiIl0sICJhIjogImZvdXIteWVhciBjb2xsZWdlIG9yIHVuaXZlcnNpdHkgZGVncmVlIiwgIm4iOiAiIn0sIHsidCI6ICJub3RlcyIsICJxIjogIldoZXJlIHRvIHNlbmQgeW91ciBDViBmb3IgYSB0ZW1wb3JhcnkgYXNzaWdubWVudDoiLCAicHRzIjogWyJ0ZW1wfGFnZW5jeSJdLCAiYSI6ICJhIHNjaWVudGlzdC1mb2N1c2VkIHRlbXAgYWdlbmN5IiwgIm4iOiAiIn1dfV0="))));
+const TEACHER_HASH = "3c701e64a26adab33442218fa8875a59ef40519c41cddcef7b8151efec9db91a";
+const TOTAL = 45, NQ = 40, TIME = 40*60, KEY = 'igcse-u08-cosmetic-v1';
+const $ = s => document.querySelector(s);
+let st = {name:'',cls:'',ans:{},summary:'',start:0,submitted:false,res:null,cur:0};
+let showModel = false, tick = null;
+const norm = s => (s||'').toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim();
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ans)return s}catch(e){}return null}
+
+// flatten questions
+const Q=[];DATA.forEach((s,si)=>s.qs.forEach(q=>{q.sec=si;q.note=q.n;q.n=Q.length+1;q.max=q.m||1;Q.push(q)}));
+const secMax=DATA.map(s=>s.qs.reduce((a,q)=>a+(q.m||1),0));
+const GRP={};Q.forEach(q=>{if((q.t==='notes'||q.t==='short')&&(q.m||1)===1&&q.pts&&q.pts.length){const k=q.sec+'|'+JSON.stringify(q.pts);(GRP[k]=GRP[k]||[]).push(q);q.gk=k}});
+const cw=s=>norm(s).split(/[^a-z0-9$]+/).filter(w=>w.length>3||/\d/.test(w));
+function grpMark(q){const used=new Set(),got=[];for(const o of GRP[q.gk]){const ov=norm(st.ans[o.n]||'');let hit=-1;if(ov&&!(o.reject&&new RegExp(o.reject,'i').test(ov)))hit=o.pts.findIndex((r,i)=>!(o.pts.length>1&&used.has(i))&&new RegExp(r,'i').test(ov));if(hit>=0){const w=cw(ov);if(got.some(g=>{const sh=w.filter(x=>g.includes(x)).length;return sh>0&&sh>=Math.min(w.length,g.length)*0.5}))hit=-1;else{got.push(w);used.add(hit)}}if(o===q)return hit>=0?1:0}return 0}
+
+function mark(q){
+  const v=st.ans[q.n];
+  if(v===undefined||v===''||v===null)return 0;
+  if(q.t==='tf'||q.t==='match')return v===q.a?1:0;
+  if(q.t==='mcq')return v===q.a?1:0;
+  const x=norm(v);
+  if(q.t==='vocab'){const w=x.replace(/[^a-z]/g,'');return [q.a,...(q.alt||[])].includes(w)?1:0}
+  if(q.gk&&GRP[q.gk].length>1)return grpMark(q);
+  if(q.reject&&new RegExp(q.reject,'i').test(x))return 0;
+  let p=0;q.pts.forEach(r=>{if(new RegExp(r,'i').test(x))p++});
+  return Math.min(p,q.max);
+}
+function answered(q){const v=st.ans[q.n];return v!==undefined&&v!==null&&String(v).trim()!==''}
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+function modal(title,body,{input=false,ok='OK',cancel=true}={}){return new Promise(res=>{
+  $('#mT').textContent=title;$('#mB').innerHTML=body;$('#mIn').value='';$('#mIn').classList.toggle('hidden',!input);
+  $('#mYes').textContent=ok;$('#mNo').classList.toggle('hidden',!cancel);$('#modal').classList.add('on');if(input)setTimeout(()=>$('#mIn').focus(),50);
+  const done=r=>{$('#modal').classList.remove('on');$('#mYes').onclick=$('#mNo').onclick=null;res(r)};
+  $('#mYes').onclick=()=>done(input?$('#mIn').value:true);$('#mNo').onclick=()=>done(false);})}
+
+// ---------- start ----------
+const prev=load();
+if(prev&&prev.name){st=prev;$('#nm').value=st.name;$('#cl').value=st.cls;
+  $('#resumeNote').textContent=st.submitted?'You have already submitted – press Start to see your result.':'Your saved answers will be restored.';}
+$('#startBtn').onclick=()=>{
+  const n=$('#nm').value.trim(),c=$('#cl').value.trim();
+  if(n.length<3){$('#startErr').textContent='Please write your full name.';return}
+  if(!c){$('#startErr').textContent='Please write your class or grade.';return}
+  if(st.name&&st.name!==n){st={name:'',cls:'',ans:{},summary:'',start:0,submitted:false,res:null,cur:0}}
+  st.name=n;st.cls=c;if(!st.start)st.start=Date.now();save();
+  $('#startScreen').classList.add('hidden');
+  if(st.submitted){showResults();return}
+  openTest();
+};
+
+function openTest(){
+  $('#testScreen').classList.remove('hidden');$('#resScreen').classList.add('hidden');
+  $('#who').textContent='👤 '+st.name+' · '+st.cls;
+  renderTabs();renderSection(st.cur||0);startTimer();
+}
+function startTimer(){
+  clearInterval(tick);
+  const upd=()=>{
+    if(st.submitted){$('#timer').textContent='Submitted';return}
+    const left=TIME-Math.floor((Date.now()-st.start)/1000);
+    if(left<=0){$('#timer').textContent='00:00';clearInterval(tick);toast('Time is up – your answers have been submitted.');submit(true);return}
+    const m=Math.floor(left/60),s=left%60;$('#timer').textContent='⏱ '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    $('#timer').classList.toggle('low',left<300);
+  };upd();tick=setInterval(upd,1000);
+}
+function renderTabs(){
+  const sections=[...DATA.map(s=>s.id+'. '+s.title),'G. Summary'];
+  $('#tabs').innerHTML=sections.map((t,i)=>{
+    let d='';if(i<DATA.length){const qs=DATA[i].qs;const a=qs.filter(q=>answered(q)).length;d=`<span class="d">${a}/${qs.length}</span>`}
+    else d=st.summary.trim()?'<span class="d">✓</span>':'';
+    return `<button class="tab ${i===st.cur?'on':''}" data-i="${i}">${esc(t)}${d}</button>`}).join('');
+  $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>renderSection(+b.dataset.i));
+  const a=Q.filter(answered).length;$('#ptxt').textContent=a+'/'+NQ+' answered';$('#progI').style.width=(a/NQ*100)+'%';
+}
+function qHTML(q){
+  const v=st.ans[q.n],rev=st.submitted,dis=rev?'disabled':'';
+  let body='';
+  if(q.t==='mcq'){body='<div class="opts">'+q.o.map((o,i)=>{let c='';if(rev){if(i===q.a&&showModel)c='right';if(v===i)c=(i===q.a?'right':'wrong')}else if(v===i)c='sel';
+    return `<button class="opt ${c}" data-v="${i}" ${dis}><span class="L">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`}).join('')+'</div>'}
+  else if(q.t==='tf'){body='<div class="tfrow">'+[['T','TRUE'],['F','FALSE'],['NG','NOT GIVEN']].map(([k,l])=>{let c='';if(rev){if(v===k)c=(k===q.a?'right':'wrong');else if(showModel&&k===q.a)c='right'}else if(v===k)c='sel';
+    return `<button class="tf ${c}" data-v="${k}" ${dis}>${l}</button>`}).join('')+'</div>'}
+  else if(q.t==='match'){body=`<select data-in ${dis} style="max-width:320px"><option value="">— choose a letter —</option>${DATA[q.sec].key.map(k=>`<option value="${k[0]}" ${v===k[0]?'selected':''}>${esc(k)}</option>`).join('')}</select>`}
+  else if(q.t==='vocab'){body=`<input type="text" data-in ${dis} value="${esc(v||'')}" placeholder="One word from the text" style="max-width:320px" autocomplete="off" autocapitalize="off" spellcheck="false">`}
+  else if(q.t==='notes'){body=`<input type="text" data-in ${dis} value="${esc(v||'')}" placeholder="Maximum six words" autocomplete="off"><div class="wc" data-wc></div>`}
+  else{body=`<textarea data-in ${dis} rows="${q.m>=3?3:2}" placeholder="Write your answer here">${esc(v||'')}</textarea>`}
+  let fb='';
+  if(rev){const g=mark(q);const cls=g===q.max?'ok':g>0?'part':'bad';
+    fb=`<div class="fb ${cls}">${cls==='ok'?'✔ Correct':cls==='part'?'◐ Partly correct':'✘ '+(answered(q)?'Incorrect':'Not answered')} · ${g}/${q.max} mark${q.max>1?'s':''}</div>`;
+    if(showModel){const a=q.t==='mcq'?'ABCD'[q.a]+' – '+q.o[q.a]:q.t==='tf'?({T:'TRUE',F:'FALSE',NG:'NOT GIVEN'})[q.a]:q.a;
+      fb+=`<div class="ans"><b>Model answer:</b> ${esc(a)}${q.note?`<span class="n">${esc(q.note)}</span>`:''}</div>`}}
+  const qtext=q.t==='vocab'?`Find a word that means <b>“${esc(q.q)}”</b> <span class="where">(${esc(q.where)})</span>`:esc(q.q);
+  const st_=rev?(mark(q)===q.max?'ok':mark(q)>0?'part':'bad'):(answered(q)?'done':'');
+  return `<div class="q ${st_}" data-n="${q.n}"><div class="qh"><span class="num">${q.n}</span><span class="qt">${qtext}</span><span class="qm">[${q.max}]</span></div><div class="body">${body}${fb}</div></div>`;
+}
+function renderSection(i){
+  st.cur=i;save();renderTabs();
+  const A=$('#qArea');let h='';
+  if(i<DATA.length){const s=DATA[i];
+    h+=`<div class="sec-h"><h2>${s.icon} Section ${s.id} – ${esc(s.title)}</h2><span class="mk">${secMax[i]} marks</span></div><p class="sec-i">${esc(s.instr)}</p>`;
+    if(s.key)h+=`<div class="keybox">${s.key.map(esc).join('<span style="opacity:.4">|</span>')}</div>`;
+    h+=s.qs.map(qHTML).join('');
+  } else {
+    h+=`<div class="sec-h"><h2>📄 Section G – Summary (extension)</h2><span class="mk">teacher-marked</span></div>
+    <p class="sec-i">Summarise the steps to becoming a cosmetic scientist. Write about 60–80 words, using your own words as far as possible.</p>
+    <div class="q"><textarea id="sumIn" rows="9" ${st.submitted?'disabled':''} placeholder="Start your summary here…">${esc(st.summary)}</textarea><div class="wc" id="sumWc"></div>
+    ${st.submitted&&showModel?`<div class="ans"><b>Model answer:</b> First, you should get a four-year science degree, such as Chemistry or Biology, and consider a Master’s or PhD, which larger companies often prefer. Next, research the companies that employ cosmetic scientists and decide what kind of job you want, for example formulator. Then prepare your CV early in your final year and start applying. A temporary assignment can help you get started, and finally you should network with people in the industry on LinkedIn and Facebook.<span class="n">Content: up to 4 marks (1 per relevant step – science degree; advanced degree; research companies / pick a job; CV and applying; temporary assignment; networking). Language: up to 2 marks (sequencing words, own words, accurate sentences).</span></div>`:''}</div>`;
+  }
+  const last=i===DATA.length;
+  h+=`<div class="nav"><button class="btn ghost" id="prevB" ${i===0?'style="visibility:hidden"':''}>← Previous</button>${
+    st.submitted?`<button class="btn" id="toRes">Back to my result</button>`:''}${
+    last?(st.submitted?'':`<button class="btn red" id="subB">Submit my answers ✓</button>`):`<button class="btn" id="nextB">Next section →</button>`}</div>`;
+  A.innerHTML=h;
+  A.querySelectorAll('.q[data-n]').forEach(el=>{
+    const n=+el.dataset.n;
+    el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st.ans[n]=+b.dataset.v;save();refreshQ(n)});
+    el.querySelectorAll('.tf').forEach(b=>b.onclick=()=>{st.ans[n]=b.dataset.v;save();refreshQ(n)});
+    const inp=el.querySelector('[data-in]');
+    if(inp){const wc=el.querySelector('[data-wc]');
+      const wcu=()=>{if(!wc)return;const w=inp.value.trim()?inp.value.trim().split(/\s+/).length:0;wc.textContent=w+' / 6 words';wc.classList.toggle('over',w>6)};wcu();
+      inp.addEventListener(inp.tagName==='SELECT'?'change':'input',()=>{st.ans[n]=inp.value;save();wcu();el.classList.toggle('done',answered(Q[n-1]));renderTabsLite()})}
+  });
+  const si=$('#sumIn');if(si){const u=()=>{const w=si.value.trim()?si.value.trim().split(/\s+/).length:0;$('#sumWc').textContent=w+' words (aim for 60–80)';$('#sumWc').classList.toggle('over',w>80)};u();
+    si.oninput=()=>{st.summary=si.value;save();u();renderTabsLite()}}
+  if($('#prevB'))$('#prevB').onclick=()=>{renderSection(i-1);scrollTo({top:0,behavior:'smooth'})};
+  if($('#nextB'))$('#nextB').onclick=()=>{renderSection(i+1);scrollTo({top:0,behavior:'smooth'})};
+  if($('#subB'))$('#subB').onclick=()=>submit(false);
+  if($('#toRes'))$('#toRes').onclick=showResults;
+}
+function renderTabsLite(){const a=Q.filter(answered).length;$('#ptxt').textContent=a+'/'+NQ+' answered';$('#progI').style.width=(a/NQ*100)+'%';
+  $('#tabs').querySelectorAll('.tab').forEach((b,i)=>{const d=b.querySelector('.d');if(i<DATA.length){const qs=DATA[i].qs;const t=qs.filter(answered).length+'/'+qs.length;if(d)d.textContent=t}})}
+function refreshQ(n){const el=document.querySelector(`.q[data-n="${n}"]`);const tmp=document.createElement('div');tmp.innerHTML=qHTML(Q[n-1]);el.replaceWith(tmp.firstElementChild);
+  const ne=document.querySelector(`.q[data-n="${n}"]`);ne.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st.ans[n]=+b.dataset.v;save();refreshQ(n)});
+  ne.querySelectorAll('.tf').forEach(b=>b.onclick=()=>{st.ans[n]=b.dataset.v;save();refreshQ(n)});renderTabsLite()}
+
+async function submit(auto){
+  if(!auto){const left=NQ-Q.filter(answered).length;
+    const ok=await modal('Submit your answers?',left?`You have <b>${left}</b> unanswered question${left>1?'s':''}. You cannot change your answers after you submit.`:'You have answered every question. You cannot change your answers after you submit.',{ok:'Yes, submit'});
+    if(!ok)return}
+  st.submitted=true;
+  const secs=DATA.map((s,i)=>s.qs.reduce((a,q)=>a+mark(q),0));
+  st.res={total:secs.reduce((a,b)=>a+b,0),secs,time:Math.min(TIME,Math.floor((Date.now()-st.start)/1000)),at:new Date().toLocaleString()};
+  save();clearInterval(tick);showResults();
+}
+function grade(p){return p>=90?['A*','Outstanding work! You read the text with great accuracy.']:p>=80?['A','Excellent – a very strong performance.']:p>=70?['B','Very good. Review the questions you missed to reach the top grade.']:p>=60?['C','Good effort. Check details carefully and read each question twice.']:p>=50?['D','Fair. Go back to the text and review your incorrect answers.']:p>=40?['E','Keep practising – focus on finding exact details in the text.']:['U','Don’t give up! Re-read the text with your teacher’s help and try again.']}
+function showResults(){
+  $('#testScreen').classList.add('hidden');$('#resScreen').classList.remove('hidden');$('#startScreen').classList.add('hidden');
+  const r=st.res,p=Math.round(r.total/TOTAL*100),[g,m]=grade(p);
+  $('#resName').textContent=st.name+' · '+st.cls;$('#resScore').textContent=r.total;$('#resGrade').textContent=p+'%  ·  Indicative grade '+g;$('#resMsg').textContent=m;
+  setTimeout(()=>$('#ringC').style.strokeDashoffset=465-465*r.total/TOTAL,60);
+  $('#brk').innerHTML=DATA.map((s,i)=>`<div class="br"><span>${s.id}. ${esc(s.title)}</span><span class="t"><i style="width:${r.secs[i]/secMax[i]*100}%"></i></span><span class="s">${r.secs[i]}/${secMax[i]}</span></div>`).join('');
+  scrollTo({top:0});
+}
+function resultText(){
+  const r=st.res,mm=Math.floor(r.time/60);
+  const line=Q.map(q=>{const g=mark(q);return q.n+(g===q.max?'✓':g>0?'½':'✗')}).join(' ');
+  return `IGCSE ESL Reading – Unit 8 (cosmetic scientist)\nName: ${st.name}\nClass: ${st.cls}\nScore: ${r.total}/45 (${Math.round(r.total/TOTAL*100)}%)\n`+
+  DATA.map((s,i)=>`Section ${s.id} ${s.title}: ${r.secs[i]}/${secMax[i]}`).join('\n')+
+  `\nTime taken: ${mm} min · Submitted: ${r.at}\n\nQuestion by question:\n${line}\n\nShort answers:\n`+
+  Q.filter(q=>['short','notes','vocab'].includes(q.t)).map(q=>`${q.n}. ${(st.ans[q.n]||'—').toString().trim()}`).join('\n')+
+  `\n\nSummary (${st.summary.trim()?st.summary.trim().split(/\s+/).length:0} words):\n${st.summary.trim()||'—'}`;
+}
+$('#copyBtn').onclick=async()=>{const t=resultText();const ta=$('#copyArea');ta.value=t;ta.classList.remove('hidden');
+  try{await navigator.clipboard.writeText(t);toast('Result copied – paste it into a message to your teacher.')}catch(e){ta.select();toast('Select the text below and copy it.')}};
+$('#reviewBtn').onclick=()=>{openTest();renderSection(0);scrollTo({top:0})};
+$('#retryBtn').onclick=async()=>{if(!await modal('Start again?','All your answers will be cleared and the timer will restart.',{ok:'Yes, start again'}))return;
+  const n=st.name,c=st.cls;st={name:n,cls:c,ans:{},summary:'',start:Date.now(),submitted:false,res:null,cur:0};showModel=false;save();openTest();scrollTo({top:0})};
+async function h(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.trim().toLowerCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('#teachBtn').onclick=async()=>{const c=await modal('Teacher access','Enter the teacher code to show the model answers.',{input:true,ok:'Unlock'});if(!c)return;
+  let ok=false;try{ok=(await h(c))===TEACHER_HASH}catch(e){}
+  if(!ok){toast('Incorrect code.');return}showModel=true;toast('Model answers unlocked.');openTest();renderSection(0)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
+</script>
+</body>
+</html>

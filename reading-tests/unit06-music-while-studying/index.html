@@ -177,6 +177,9 @@ function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ans)re
 // flatten questions
 const Q=[];DATA.forEach((s,si)=>s.qs.forEach(q=>{q.sec=si;q.note=q.n;q.n=Q.length+1;q.max=q.m||1;Q.push(q)}));
 const secMax=DATA.map(s=>s.qs.reduce((a,q)=>a+(q.m||1),0));
+const GRP={};Q.forEach(q=>{if((q.t==='notes'||q.t==='short')&&(q.m||1)===1&&q.pts&&q.pts.length){const k=q.sec+'|'+JSON.stringify(q.pts);(GRP[k]=GRP[k]||[]).push(q);q.gk=k}});
+const cw=s=>norm(s).split(/[^a-z0-9$]+/).filter(w=>w.length>3||/\d/.test(w));
+function grpMark(q){const used=new Set(),got=[];for(const o of GRP[q.gk]){const ov=norm(st.ans[o.n]||'');let hit=-1;if(ov&&!(o.reject&&new RegExp(o.reject,'i').test(ov)))hit=o.pts.findIndex((r,i)=>!(o.pts.length>1&&used.has(i))&&new RegExp(r,'i').test(ov));if(hit>=0){const w=cw(ov);if(got.some(g=>{const sh=w.filter(x=>g.includes(x)).length;return sh>0&&sh>=Math.min(w.length,g.length)*0.5}))hit=-1;else{got.push(w);used.add(hit)}}if(o===q)return hit>=0?1:0}return 0}
 
 function mark(q){
   const v=st.ans[q.n];
@@ -185,6 +188,7 @@ function mark(q){
   if(q.t==='mcq')return v===q.a?1:0;
   const x=norm(v);
   if(q.t==='vocab'){const w=x.replace(/[^a-z]/g,'');return [q.a,...(q.alt||[])].includes(w)?1:0}
+  if(q.gk&&GRP[q.gk].length>1)return grpMark(q);
   if(q.reject&&new RegExp(q.reject,'i').test(x))return 0;
   let p=0;q.pts.forEach(r=>{if(new RegExp(r,'i').test(x))p++});
   return Math.min(p,q.max);
