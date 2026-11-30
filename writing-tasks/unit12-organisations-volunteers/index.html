@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGCSE ESL Writing Studio – Unit 12: Organisations and volunteers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#00838F;--teal-d:#006064;--teal-l:#E0F2F1;--red:#C62828;--ok:#2E7D32;--ok-l:#E8F5E9;--bad:#C62828;--bad-l:#FFEBEE;--part:#EF6C00;--part-l:#FFF3E0;--ink:#1d2b2f;--mut:#5f6f73;--line:#d6e2e3;--bg:#F4F8F8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16.5px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;padding:28px 16px 34px}
+.hero .wrap{padding-bottom:0}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;opacity:.85}
+.hero h1{font-family:Merriweather,serif;font-size:clamp(24px,4.5vw,34px);margin:6px 0 6px;line-height:1.2}
+.hero p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.start{margin-top:-18px;position:relative}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input[type=text],textarea,select{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,131,143,.15)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{background:var(--teal-l);color:var(--teal-d);font-weight:700;font-size:13.5px;padding:5px 11px;border-radius:999px}
+ul.ins{margin:10px 0 0;padding-left:20px;color:var(--mut)} ul.ins li{margin:3px 0}
+.btn{font:inherit;font-weight:800;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:var(--teal);color:#fff;transition:.15s}
+.btn:hover{background:var(--teal-d)} .btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)} .btn.ghost:hover{background:var(--teal-l)}
+.btn.red{background:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:20px;margin-top:8px}
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.who{font-weight:800;font-size:14px;color:var(--teal-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.prog{flex:1;min-width:120px;height:9px;background:var(--teal-l);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.ptxt,.timer{font-size:13.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+.timer.low{color:var(--red)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;max-width:860px;margin:0 auto;scrollbar-width:none}
+.tab{flex:0 0 auto;font:inherit;font-size:13.5px;font-weight:800;border:1.5px solid var(--line);background:#fff;color:var(--mut);padding:6px 12px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tab .d{font-weight:700;opacity:.8;margin-left:4px}
+/* sections */
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--teal);color:#fff;border-radius:12px;padding:12px 16px;margin-top:22px}
+.sec-h h2{margin:0;font-size:19px} .sec-h .mk{font-weight:800;font-size:14px;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.sec-i{color:var(--mut);font-style:italic;margin:10px 2px 4px}
+.keybox{display:flex;flex-wrap:wrap;gap:6px 14px;background:var(--teal-l);border:1.5px solid var(--teal);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:700;color:var(--teal-d);font-size:14.5px}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;transition:border-color .2s}
+.q.done{border-left:4px solid var(--teal)}
+.q.ok{border-color:var(--ok);background:linear-gradient(0deg,#fff,#fff) padding-box}
+.q.ok{border-left:5px solid var(--ok)} .q.bad{border-left:5px solid var(--bad)} .q.part{border-left:5px solid var(--part)}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--teal-l);color:var(--teal-d);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.qt{flex:1;font-weight:600} .qm{font-size:13px;font-weight:800;color:var(--mut);white-space:nowrap}
+.where{color:var(--mut);font-weight:600;font-size:14px}
+.body{margin:12px 0 0 44px}
+@media(max-width:600px){.body{margin-left:0}}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;width:100%}
+.opt:hover{border-color:var(--teal)}
+.opt .L{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--teal);color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13.5px}
+.opt.sel{border-color:var(--teal);background:var(--teal-l)} .opt.sel .L{background:var(--teal);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-l)} .opt.right .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-l)} .opt.wrong .L{background:var(--bad);border-color:var(--bad);color:#fff}
+.tfrow{display:flex;gap:8px;flex-wrap:wrap}
+.tf{font:inherit;font-weight:800;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;cursor:pointer;color:var(--ink);min-width:96px}
+.tf:hover{border-color:var(--teal)} .tf.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.tf.right{background:var(--ok);border-color:var(--ok);color:#fff} .tf.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+button:disabled,.opt:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)} .fb.part{color:var(--part)}
+.ans{margin-top:8px;background:var(--ok-l);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:14.5px}
+.ans b{color:var(--ok)} .ans .n{color:var(--mut);font-style:italic;display:block;margin-top:2px}
+.wc{font-size:12.5px;color:var(--mut);text-align:right;margin-top:4px;font-weight:700} .wc.over{color:var(--red)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+/* results */
+.res-top{text-align:center;padding:28px 20px}
+.ring{width:170px;height:170px;margin:6px auto 10px;position:relative}
+.ring svg{transform:rotate(-90deg)} .ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .big{font-size:40px;font-weight:800;color:var(--teal-d);line-height:1} .ring .sm{color:var(--mut);font-weight:800}
+.grade{display:inline-block;font-weight:800;background:var(--teal);color:#fff;border-radius:999px;padding:5px 16px;margin-top:4px}
+.msg{margin:10px auto 0;max-width:520px;color:var(--mut)}
+.brk{display:grid;gap:10px;margin-top:6px}
+.br{display:grid;grid-template-columns:minmax(150px,1.3fr) 3fr 60px;gap:12px;align-items:center;font-weight:700;font-size:14.5px}
+.br .t{height:12px;background:var(--teal-l);border-radius:9px;overflow:hidden} .br .t i{display:block;height:100%;background:var(--teal);border-radius:9px}
+.br .s{text-align:right;color:var(--teal-d)}
+@media(max-width:600px){.br{grid-template-columns:1fr 60px}.br .t{grid-column:1/3;grid-row:2}}
+.note{font-size:13.5px;color:var(--mut);margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(10,30,32,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:22px}
+.modal h3{margin:0 0 8px;font-size:20px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:40px}
+.chk{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.chk li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+.chk li .ic{flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:var(--bad)}
+.chk li.y{border-color:var(--ok);background:var(--ok-l)} .chk li.y .ic{background:var(--ok)}
+.chk li.p{border-color:var(--part);background:var(--part-l)} .chk li.p .ic{background:var(--part)}
+.chk li .pt{margin-left:auto;font-weight:800;color:var(--mut);white-space:nowrap}
+.livehd{margin-top:14px;font-weight:800;color:var(--teal-d);font-size:14.5px}
+.warn{margin-top:10px;background:var(--part-l);border-left:4px solid var(--part);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600}
+.wchip{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:800;background:#fff;color:var(--mut);margin-left:4px}
+.wchip.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.rub{display:grid;gap:6px;margin-top:10px} .rb{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.rb input{margin-top:3px;width:18px;height:18px;accent-color:var(--teal)}
+.q .num{flex:0 0 32px}
+textarea{resize:vertical;line-height:1.55}
+.q > .keybox{margin-top:0}
+@media(max-width:600px){.q .row div[style*="grid-template-columns"]{grid-template-columns:1fr!important}}
+@media(max-width:600px){.q div[style*="repeat(5,1fr)"]{grid-template-columns:1fr 1fr!important}.q div[style*="grid-template-columns:1fr 1fr;gap:8px"]{grid-template-columns:1fr!important}}
+.cvbox{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.cvh{background:var(--teal-d);color:#fff;font-weight:800;border-radius:8px;padding:7px 12px;margin-top:14px;font-size:15px}
+.cvh:first-child{margin-top:0}
+.cvrow{display:grid;grid-template-columns:170px 1fr;gap:8px}
+.cvrow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:600px){.cvrow,.cvrow3{grid-template-columns:1fr}}
+.advert{margin-top:18px}
+.slide{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#006064,#00838F);color:#fff;padding:14px 16px;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:13.5px;overflow:hidden}
+.slide .sl-h{font-family:Merriweather,serif;font-size:16px;border-bottom:2px solid rgba(255,255,255,.4);padding-bottom:6px;margin-bottom:6px}
+.slide ul{margin:0;padding-left:18px;flex:1} .slide li{margin:3px 0}
+.slide .sl-f{font-size:11px;opacity:.75;text-align:right}
+.slide.ttl{justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#00838F,#26A69A)}
+.slide .sl-t{font-family:Merriweather,serif;font-size:19px;line-height:1.25} .slide .sl-s{margin-top:8px;opacity:.9}
+details.q summary::-webkit-details-marker{color:var(--teal)}
+</style>
+
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Cambridge IGCSE™ English as a Second Language (0510/0511)</div>
+  <h1>Writing Studio: Organisations and volunteers</h1>
+  <p>Unit 12 · Grade 9 · Interactive writing tasks</p>
+</div></header>
+
+<!-- START SCREEN -->
+<div class="wrap" id="startScreen">
+  <div class="card start">
+    <h2 style="margin:0 0 4px">Before you begin</h2>
+    <div class="facts"><span class="chip">6 writing tasks</span><span class="chip">100 checklist marks</span><span class="chip">✍ live feedback</span><span class="chip">+ self-assessment</span></div>
+    <ul class="ins">
+      <li>Complete the tasks in order. Each one practises a skill from <b>Unit 12</b> of your Coursebook (pages 164–179).</li>
+      <li>As you type, the <b>live checklist</b> under each task turns green when you include what is needed. Use it to improve your writing.</li>
+      <li>Your writing is saved on this device while you work. Press <b>Submit</b> when you finish.</li>
+      <li>The checklist score is a guide only – your teacher will read your work and give the final mark.</li>
+    </ul>
+    <div class="grid2" style="margin-top:18px">
+      <div><label class="f" for="nm">Full name</label><input type="text" id="nm" autocomplete="name" placeholder="e.g. Ahmed Ali"></div>
+      <div><label class="f" for="cl">Class / Grade</label><input type="text" id="cl" placeholder="e.g. Grade 9A"></div>
+    </div>
+    <div class="err" id="startErr"></div>
+    <div class="row" style="margin-top:6px"><button class="btn" id="startBtn">Start writing →</button><span id="resumeNote" class="note"></span></div>
+  </div>
+</div>
+
+<!-- TASKS -->
+<div id="testScreen" class="hidden">
+  <div class="bar">
+    <div class="wrap"><span class="who" id="who"></span><div class="prog"><i id="progI"></i></div><span class="ptxt" id="ptxt">0/6 tasks</span><span class="timer" id="wtot">✍ 0 words</span></div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="wrap" id="qArea"></div>
+</div>
+
+<!-- RESULTS -->
+<div class="wrap hidden" id="resScreen">
+  <div class="card res-top">
+    <div class="kicker" style="color:var(--teal)">Your writing checklist score</div>
+    <h2 style="margin:4px 0 0" id="resName"></h2>
+    <div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="74" stroke="#E0F2F1" stroke-width="14" fill="none"/><circle id="ringC" cx="85" cy="85" r="74" stroke="#00838F" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465" style="transition:stroke-dashoffset 1s"/></svg>
+      <div class="c"><span class="big" id="resScore">0</span><span class="sm" id="resOut">out of 100</span></div></div>
+    <span class="grade" id="resGrade"></span>
+    <p class="msg" id="resMsg"></p>
+  </div>
+  <div class="card"><h3 style="margin:0 0 12px">Score by task</h3><div class="brk" id="brk"></div>
+    <div id="wcSum" class="note"></div>
+    <div id="selfBox" class="note"></div>
+    <p class="note">The checklist score shows how many of the required features your writing includes. <b>Your teacher will read your work and give the final mark.</b></p></div>
+  <div class="card">
+    <h3 style="margin:0 0 6px">Send your work to your teacher</h3>
+    <p class="note" style="margin-top:0">Press <b>Copy my result</b>, then paste it into a message to your teacher (WhatsApp, email or Teams). All your writing is included.</p>
+    <div class="row"><button class="btn" id="copyBtn">📋 Copy my result</button><button class="btn ghost" id="reviewBtn">Review my answers</button><button class="btn ghost" id="retryBtn">Try again</button></div>
+    <textarea id="copyArea" readonly rows="8" style="margin-top:12px;font-size:13px" class="hidden"></textarea>
+  </div>
+  <div class="card"><div class="row" style="justify-content:space-between"><span class="note" style="margin:0">Teacher only</span><button class="btn ghost" id="teachBtn" style="padding:8px 14px;font-size:14px">🔒 Show model answers</button></div></div>
+</div>
+
+<div class="modal" id="modal"><div class="box"><h3 id="mT"></h3><p id="mB" style="color:var(--mut);margin:0 0 14px"></p><input type="text" id="mIn" class="hidden" placeholder="Teacher code" style="margin-bottom:12px"><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo">Cancel</button><button class="btn" id="mYes">OK</button></div></div></div>
+<div class="toast" id="toast"></div>
+<footer class="wrap">London International Schools – IGCSE Section · Prepared by Mr. Jibber Ahmed Mohammed, English Language Trainer &amp; Instructor</footer>
+
+<script>
+const TEACHER_HASH = "3c701e64a26adab33442218fa8875a59ef40519c41cddcef7b8151efec9db91a";
+const KEY = 'igcse-u12-writing-v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => (s||'').replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-');
+const wc = s => { s=(s||'').trim(); return s ? s.split(/\s+/).length : 0; };
+let st = {name:'',cls:'',a:{},start:0,submitted:false,res:null,cur:0};
+let showModel = false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.a)return s}catch(e){}return null}
+const A = k => st.a[k] || '';
+const got = it => it[1]?it[2]:(typeof it[3]==='number'?it[3]:(it[3]&&it[2]>1?1:0));
+const sum = items => items.reduce((s,it)=>s+got(it),0);
+const R = (a,b) => [...Array(b-a).keys()].map(x=>x+a);
+
+
+/* ---------- shared word lists ---------- */
+const LK={
+ 'Sequence':['first of all','to begin with','firstly','secondly','thirdly','after that','afterwards','in addition','moreover','furthermore','besides','finally','lastly','to sum up','in conclusion','as well as','also','then','next','first'],
+ 'Contrast / comparison':['on the other hand','in spite of','in contrast','even though','compared with','compared to','nevertheless','nonetheless','however','although','whereas','despite','similarly','likewise','unlike','though','while','but','yet'],
+ 'Cause / effect':['as a result','for this reason','because of','that is why','due to','consequently','therefore','because','since','thus','so','as']};
+const LCAT=Object.keys(LK);
+function links(t){
+  const out={};let s=' '+t+' ';
+  LCAT.forEach(c=>out[c]=new Set());
+  const all=[];LCAT.forEach(c=>LK[c].forEach(w=>all.push([w,c])));all.sort((a,b)=>b[0].length-a[0].length);
+  all.forEach(([w,c])=>{const re=new RegExp('\\b'+w.replace(/ /g,'\\s+')+'\\b','g');if(re.test(s)){out[c].add(w);s=s.replace(re,' ## ')}});
+  return out;
+}
+const linkCount = L => LCAT.reduce((n,c)=>n+L[c].size,0);
+const REG_BAD=/\b(lol|omg|u|ur|gonna|wanna|gotta|kinda|dunno|ya|cuz|coz|stupid|rubbish|sucks)\b|!!|\?\?/;
+const paras = raw => (raw||'').split(/\n\s*\n|\n/).map(x=>x.trim()).filter(x=>wc(x)>=5);
+const sents = raw => norm(raw).split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+/* ---------- unit word lists ---------- */
+const REASON=/\b(because|as|since|so|that's\s+why|the\s+reason|this\s+(helps|means|makes)|which\s+(helps|means|makes)|it\s+helps|helps\s+me)\b/;
+const lc_ = s => norm(s).toLowerCase();
+const nrm = s => norm(s).toLowerCase().replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
+const E0 = {ok:false,empty:true,msg:''};
+const capOk = raw => /^[A-Z"]/.test(raw)&&/[.!?]$/.test(raw);
+const IRR='been|done|gone|seen|made|found|had|known|taken|given|written|chosen|become|begun|brought|thought|taught|bought|grown|shown|spoken|told|felt|kept|left|met|read|won|lost|heard|built|driven|eaten|flown|run|come|put|set|got|gotten|understood|learnt|sent|spent|said|sold|paid|worn|broken|forgotten|fallen|held|stood|led|meant|cut|let|thrown|drawn|caught|woken|born|hidden|stolen|hung|lit|rung|shut|studied|tried|failed|passed';
+const CONTR=/\b(\w+n't|i'm|you're|we're|they're|i've|we've|you've|they've|i'll|we'll|you'll|they'll|it'll|i'd|we'd|you'd|they'd|it's|that's|there's|what's|let's|he's|she's|who's|here's|gonna|wanna)\b/;
+const EMOJI=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]|:\)|:\(|:D/u;
+const FLINK=/\b(moreover|furthermore|however|on\s+the\s+other\s+hand|in\s+addition|nevertheless|therefore|as\s+a\s+result|consequently|overall|in\s+conclusion|although|whereas|to\s+sum\s+up|additionally|firstly|secondly|finally|for\s+example|for\s+instance)\b/g;
+const flinks = t => new Set((lc_(t).match(FLINK)||[]).map(x=>x.replace(/\s+/g,' '))).size;
+const distinct = (t,re) => new Set((lc_(t).match(new RegExp(re.source,'g'))||[]).map(x=>x.replace(/\s+/g,' ').replace(/s$/,''))).size;
+const OPIN=/\b(i\s+(really\s+|strongly\s+|honestly\s+|also\s+|do\s+)?(think|believe|feel|reckon|guess|suppose)|in\s+my\s+(opinion|view)|personally|as\s+far\s+as\s+i'm\s+concerned|it\s+seems\s+to\s+me|from\s+my\s+point\s+of\s+view|for\s+me)\b/;
+const CONTRL=/\b(however|on\s+the\s+other\s+hand|whereas|although|even\s+though|while|nevertheless|in\s+contrast|but)\b/;
+/* ---------- unit word lists & analysers ---------- */
+const PASTW=new Set(('was were had did didn\'t could couldn\'t went came saw knew got made took spoke wrote won lost left met became began bought brought thought taught found gave spent sent felt kept chose grew ran sat stood understood told said paid ate drove flew wore fell forgot heard held built caught drew threw woke rode sang swam broke led meant sold slept lent fought drank sank froze rose beat overcame set put hit hurt struck spun dug shot stole wasn\'t weren\'t').split(' '));
+const EDX=/^(need|feed|speed|succeed|proceed|exceed|bleed|seed|indeed|bed|red|shed|breed|weed|reed|embed|hundred|sacred|wicked|naked|ted|wed|led|fled|bred|sled|shred|biped|interested|excited|tired|bored|talented|skilled|educated|advanced|crowded|detailed|complicated|limited|based|related|connected|concerned|determined|dedicated|committed|motivated|qualified|experienced|ashamed|amazed|surprised|scared|worried|pleased|frightened|relaxed|confused|disappointed|stressed|embarrassed|varied|united|isolated|disadvantaged|underprivileged|involved|prepared|used|supposed|organised)$/;
+function pastSet(t){const s=new Set();(lc_(t).match(/[a-z']+/g)||[]).forEach(w=>{if(PASTW.has(w)||(/^[a-z]{3,}ed$/.test(w)&&!EDX.test(w)))s.add(w)});return s}
+const NDR=/,\s*(who|which|whose|whom|where|all\s+of\s+whom|most\s+of\s+whom|some\s+of\s+whom|all\s+of\s+which|some\s+of\s+which|most\s+of\s+which)\b/;
+const NDR_THAT=/,\s*that\s+(is|was|are|were|has|have|had|can|will|would|helps?|helped|gives?|gave|makes?|made|works?|worked|takes?|took|runs?|ran|includes?|included|offers?|offered|raises?|raised)\b/;
+const VOLV=/\b(volunteer\w*|voluntary|charit(y|ies|able)|organisations?|communit(y|ies)|donat\w*|fundrais\w*|unpaid|free\s+of\s+charge|without\s+pay\w*|help(ed|ing|s)?\s+(others|people|the\s+community)|elderly|environment\w*|neighbour\w*|mosque|hospital|orphan\w*|clean-?up|good\s+cause)\b/;
+const CONCL=/\b(in\s+conclusion|to\s+sum\s+up|in\s+summary|to\s+conclude|overall|all\s+in\s+all|in\s+short|on\s+balance|for\s+all\s+these\s+reasons|that\s+is\s+why|finally)\b/;
+const OTHERS=/\b((many|some|most|other)\s+people\s+(argue|believe|think|say|maintain|claim|feel|suggest)|people\s+often\s+(maintain|say|argue|claim|think|believe)|it\s+is\s+(generally|often|widely|commonly)\s+(believed|said|argued|thought|claimed)|another\s+argument\s+is|(we|you)\s+(often\s+)?hear\s+that|critics|supporters|according\s+to\s+(some|many|others)|others\s+(argue|believe|think|say|feel))\b/;
+const F5L=/\b(as\s+a\s+result|furthermore|however|i\s+am\s+against\s+the\s+idea|i\s+believe|in\s+conclusion|many\s+people\s+argue|nevertheless|nowadays|these\s+days|on\s+the\s+one\s+hand|on\s+the\s+other\s+hand|people\s+often\s+maintain|personally|two\s+points\s+of\s+view|what\s+matters\s+most|while|whereas|moreover|in\s+addition|therefore|consequently|firstly|secondly|finally|to\s+sum\s+up|although|even\s+so|for\s+this\s+reason|in\s+my\s+view|in\s+my\s+opinion|to\s+begin\s+with|what\s+is\s+more)\b/g;
+const f5n = t => new Set((lc_(t).match(F5L)||[]).map(x=>x.replace(/\s+/g,' '))).size;
+function art(raw0){const r=norm(raw0||''),lines=r.split('\n').map(x=>x.trim()).filter(Boolean),t=r.toLowerCase();
+  const title=lines.length>1&&wc(lines[0])>=2&&wc(lines[0])<=12&&!/[.,]$/.test(lines[0]);
+  const bodyL=lines.slice(title?1:0),PL=bodyL.filter(l=>wc(l)>=12),P=PL.length;
+  return {r,t,title,P,PL,W:wc(r),bodyL}}
+function passives(raw){const t=lc_(raw),out=[];const re=/\b(is|are|was|were|be|been|being)\s+(?:not\s+|also\s+|often\s+|usually\s+|always\s+|easily\s+|then\s+)?([a-z]+)\b/g;let m;
+  const PP=/^(raised|given|sold|held|made|done|spent|sent|paid|run|bought|chosen|organised|organized|donated|used|built|taken|grown|kept|known|shown|told|taught|brought|found|seen|written|eaten|worn|left|put|set|cut|met|read|won)$/;
+  while((m=re.exec(t))){const w=m[2];if(PP.test(w)||(/^[a-z]{3,}ed$/.test(w)&&!EDX.test(w)))out.push(m[1]+' '+w)}return out}
+const COND=/\bif\b[^.!?]*\b(will|would|could|might|can|'d|'ll)\b|\b(would|could|might)\b[^.!?]*\bif\b/;
+const FORMAL_ERR = raw => {const t=lc_(raw),e=[];if(CONTR.test(t))e.push('Formal register: avoid contractions – write do not / it is / I am in full.');if(REG_BAD.test(t)||EMOJI.test(raw))e.push('Formal register: no slang, text-speak, emojis or !!');if(NDR_THAT.test(t))e.push('Non-defining relative clauses never use that – write , which … or , who …');return e};
+const formalOk = raw => wc(raw)>0&&!CONTR.test(lc_(raw))&&!REG_BAD.test(lc_(raw))&&!EMOJI.test(raw);
+
+/* ---------- Task 1: organisations and volunteering (B1–B3) ---------- */
+const B1BOX=['person','group','helping','willingly','purpose','members'];
+const B1K=[['group','a (a) ____ whose members …','A noun for several people or things together.'],['members','whose (b) ____ work together','The people who belong to an organisation (plural noun).'],['purpose','for a shared (c) ____','The reason or aim for doing something.'],['person','a (d) ____ who does something','One human being (singular noun).'],['helping','especially (e) ____ other people','A verb in the -ing form after especially.'],['willingly','(f) ____ and without being forced','An adverb: happily, because you want to.']];
+function b1g(k){const v=nrm(A('t1b'+k));if(!v)return E0;const x=B1K[k];if(v===x[0])return {ok:true,msg:'Correct.'};
+  if(B1BOX.includes(v))return {ok:false,msg:'This word is in the box, but it does not fit here. '+x[2]};
+  return {ok:false,msg:'Choose a word from the box. '+x[2]}}
+const DEFX=[/whose\s+members\s+work\s+together\s+for\s+a\s+shared\s+purpose/,/without\s+being\s+forced\s+or\s+paid/];
+const DEFR=[[/\b(group|team|body|association|club|people|institution|society|company|charity)\b/,/\b(aims?|goals?|purposes?|objectives?|together|causes?|missions?|same|common|shared|organised|organized)\b/,'Explain: a group of people who work together for the same aim.'],
+ [/\b(free|without\s+(any\s+)?(pay|payment|money|salary)|unpaid|no\s+(pay|money|salary)|not\s+paid|for\s+nothing|doesn't\s+get\s+paid|does\s+not\s+get\s+paid|without\s+being\s+paid|without\s+(receiving|getting|earning|being\s+given)\s+(any\s+)?(money|pay|payment|salary|reward)|for\s+free|no\s+money)\b/,/\b(helps?|helping|chooses?|wants?|offers?|willing\w*|gives?|decides?|agrees?|happy|own\s+free\s+will)\b/,'Explain: someone who chooses to help others and is not paid.']];
+function d1(k){const raw=norm(A('t1d'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(DEFX[k].test(t))return {ok:false,msg:'That is the book’s definition – use different words.'};
+  if(wc(raw)<8)return {ok:false,msg:'Write a full definition (8+ words): '+(k?'A volunteer is someone who …':'An organisation is a … of people who …')};
+  if(!DEFR[k][0].test(t)||!DEFR[k][1].test(t))return {ok:false,msg:DEFR[k][2]};
+  return {ok:true,msg:'Clear definition in your own words.'}}
+const PIC=[['1','a young woman with a class of schoolchildren in front of a blackboard',/\b(teach\w*|class|lessons?|school\w*|children|pupils|students|educat\w*)\b/,'What is she doing with the children? (teaching …)'],
+ ['2','a young woman on a beach with a plastic bag',/\b(litter|rubbish|plastic|beach|clean\w*|pick\w*|collect\w*|trash|waste)\b/,'What is she collecting on the beach?'],
+ ['3','volunteers in aprons in a community dining hall',/\b(serv\w*|food|meals?|lunch|dinner|plates?|feed\w*|cook\w*|older|elderly|old\s+people|homeless)\b/,'What are they giving the older people?'],
+ ['4','a young woman with a large sea turtle in a tank',/\b(turtles?|clean\w*|scrub\w*|wash\w*|animals?|rescue\w*|look\w*\s+after|car(e|ing)\s+for)\b/,'What is she doing to the turtle?']];
+const PCONT=/\b(is|are|'s|'re)\s+(?:\w+ly\s+|also\s+|carefully\s+)?[a-z]+ing\b/;
+function p2(k){const raw=norm(A('t1p'+k)).trim(),t=raw.toLowerCase(),x=PIC[k];if(!raw)return E0;
+  if(wc(raw)<6)return {ok:false,msg:'Write a full sentence (6+ words).'};
+  if(!x[2].test(t))return {ok:false,msg:x[3]};
+  if(!PCONT.test(t))return {ok:false,msg:'Describe the picture with the present continuous: She is …ing / They are …ing.'};
+  if(!capOk(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Clear description (present continuous).'}}
+const LOGO=[['5','WWOOF – World Wide Opportunities on Organic Farms',/\b(farms?|farming|farmers?|organic|agricultur\w*|food\s+and\s+(accommodation|a\s+place)|grow\w*|crops?|plants?)\b/,'Think about organic farms: what do volunteers do there?'],
+ ['6','World Association of Girl Guides and Girl Scouts',/\b(girls?|young\s+women|women|leadership|leaders|skills|guides|scouts|confiden\w*)\b/,'Who is this organisation for, and what does it help them to develop?'],
+ ['7','WWF – World Wide Fund for Nature',/\b(wildlife|animals?|nature|environment\w*|habitats?|endangered|pandas?|species|forests?|planet|conserv\w*)\b/,'What does WWF protect?'],
+ ['8','Médecins Sans Frontières (Doctors Without Borders)',/\b(medical|medicine|doctors?|nurses?|health\w*|patients?|wars?|disasters?|emergenc\w*|sick|ill|injured|epidemics?|treat\w*|hospitals?)\b/,'What kind of help do these doctors give, and where?']];
+const TRYV=/\b(tries|try|trying|aims?|helps?|protects?|works?|provides?|gives?|supports?|connects?|links?|sends?|trains?|teaches?|encourages?|offers?|saves?|treats?|cares?|looks?\s+after|wants?)\b/;
+function l2(k){const raw=norm(A('t1l'+k)).trim(),t=raw.toLowerCase(),x=LOGO[k];if(!raw)return E0;
+  if(wc(raw)<6)return {ok:false,msg:'Write a full sentence (6+ words).'};
+  if(!x[2].test(t))return {ok:false,msg:x[3]};
+  if(!TRYV.test(t))return {ok:false,msg:'Say what the organisation tries to do: It tries to … / It helps … / It protects …'};
+  if(!capOk(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Clear explanation of the organisation’s aim.'}}
+function chk1(){
+  const nb=R(0,6).filter(k=>b1g(k).ok).length,nd=R(0,2).filter(k=>d1(k).ok).length,np=R(0,4).filter(k=>p2(k).ok).length,nl=R(0,4).filter(k=>l2(k).ok).length;
+  const raw=A('t1txt'),t=lc_(raw),w=wc(raw),ps=pastSet(raw).size,never=/\b(never|not\s+yet|haven't|have\s+not)\b/.test(t),vv=distinct(t,VOLV),lk=linkCount(links(t));
+  const items=[[`B1: the two definitions – words from the box (${nb}/6)`,nb===6,3,Math.floor(nb/2)],
+   [`Your own definitions of organisation and volunteer (${nd}/2)`,nd===2,2,nd],
+   [`B2a: what the people in pictures 1–4 are doing (${np}/4)`,np===4,2,Math.floor(np/2)],
+   [`B2b: what the organisations in pictures 5–8 try to do (${nl}/4)`,nl===4,2,Math.floor(nl/2)],
+   [`Paragraph: 60–80 words (${w})`,w>=60&&w<=80,1],
+   ['B3a: whether you have volunteered and what exactly you did (or why not)',/\bvolunteer\w*\b/.test(t)&&(ps>=2||never),1],
+   ['B3a: why you did it / why you have not (because, as, so …)',REASON.test(t),1],
+   [`Correct tenses: past simple for what you did – 3+ past verbs (${ps}) – or I have never …`,ps>=3||/\b(have|has)\s+never\b|\bhaven't\s+ever\b/.test(t),1],
+   [`Topic vocabulary – 3+ (${vv}): volunteer, charity, community, organisation, unpaid …`,vv>=3,1],
+   [`Linking devices – 2+ (${lk}): because, however, as a result, also …`,lk>=2,1]];
+  return {items,score:sum(items)};
+}
+
+/* ---------- Task 2: volunteer destinations (C1–C3, C7c) ---------- */
+const CONTS=['Africa','Antarctica','Asia','Australia / Oceania','Europe','North America','South America'];
+const C2B=[['Vietnam','Asia'],['Jordan','Asia'],['Italy','Europe'],['Brazil','South America']];
+function c2b(k){const v=A('t2k'+k);if(!v)return E0;return v===C2B[k][1]?{ok:true,msg:'Correct.'+(k===1?' (Jordan is in the Middle East, in western Asia.)':'')}:{ok:false,msg:'Look at a map: where is '+C2B[k][0]+'?'}}
+const C3W=['currently','outreach','throughout','boost','confidence','craft','agriculture','caring for','nurseries','based','range','unique'];
+const C3D=['a set of things of similar type','at the present time','certainty about your ability to do something','medical or other services that are brought to people at home or to where they spend time','farming','to improve or increase something','to be focused on or in a particular place','places where plants and trees are grown','protecting or looking after something or someone','an activity where something is made by hand','the only one of its kind','during the whole time'];
+const C3K=['b','d','l','f','c','j','e','i','h','g','a','k'];
+const C3O=C3D.map((d,i)=>'abcdefghijkl'[i]+' – '+d);
+function c3(k){const v=A('t2v'+k);if(!v)return E0;return v[0]===C3K[k]?{ok:true,msg:'Correct.'}:{ok:false,msg:'Not quite – check the word in your text (Student '+'ABCD'[k/3|0]+').'}}
+const FF=[['Location','where it is in the world'],['Size','e.g. long and narrow / about … km²'],['Population','about … million people'],['Climate','e.g. hot, dry summers'],['Geography','mountains, rivers, desert, coast …'],['Wildlife','animals and plants']];
+const LOCR={Vietnam:/\b(asia|south-?east)\b/,Jordan:/\b(middle\s+east|asia|western\s+asia|arab\w*)\b/,Italy:/\b(europe|mediterranean)\b/,Brazil:/\bsouth\s+america\b/};
+function ff(k){const raw=norm(A('t2f'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(wc(raw)<2)return {ok:false,msg:'Write a short note (2+ words).'};
+  if(k===2&&!/\d|million|billion|thousand/.test(t))return {ok:false,msg:'Give a number: about … million people.'};
+  if(k===0){const d=A('t2dest');if(!d)return {ok:false,msg:'Choose your destination first.'};if(!LOCR[d].test(t))return {ok:false,msg:'Which continent / region is '+d+' in?'}}
+  return {ok:true,msg:'Noted.'}}
+const C3R=/\b(currently|outreach|throughout|boost\w*|confiden\w*|crafts?|craft-making|agricultur\w*|caring\s+for|nurser(y|ies)|based|range|unique)\b/g;
+const c3n = t => new Set((lc_(t).match(C3R)||[]).map(x=>x.replace(/\s+/g,' ').replace(/^(boost)\w*/,'boost').replace(/^confiden\w*/,'confidence').replace(/^crafts?$|^craft-making$/,'craft').replace(/^agricultur\w*/,'agriculture').replace(/^nurser\w*/,'nurseries'))).size;
+function chk2(){
+  const nk=R(0,4).filter(k=>c2b(k).ok).length,nv=R(0,12).filter(k=>c3(k).ok).length,nf=R(0,6).filter(k=>ff(k).ok).length;
+  const raw=A('t2ad'),t=lc_(raw),w=wc(raw),n3=c3n(raw),hd=norm(A('t2h')).trim();
+  const items=[[`C2b: the continent of each destination (${nk}/4)`,nk===4,2,Math.floor(nk/2)],
+   [`C3: the twelve words matched to their definitions (${nv}/12)`,nv===12,4,Math.floor(nv/3)],
+   [`C1: fact file – six notes (${nf}/6)`,nf===6,3,Math.floor(nf/2)],
+   ['C1: the location is correct for your destination',!!ff(0).ok,1],
+   ['Advertisement: a headline',wc(hd)>=2,1],
+   [`Advertisement: 70–90 words (${w})`,w>=70&&w<=90,1],
+   [`C3 words – 5+ different (${n3}): currently, outreach, boost, unique …`,n3>=5,2,n3>=3?1:0],
+   ['Where the project is (in + a place name)',/\b(in|to|near|around)\s+[A-Z][a-z]+/.test(norm(raw)),1],
+   ['The project AND what volunteers will do (you will / volunteers can …)',/\b(projects?|programmes?|programs?)\b/.test(t)&&/\b(you\s+(will|can|could|would)|volunteers\s+(will|can|could|would))\b/.test(t),1],
+   ['Persuade the reader: Why not …? / Join us … / Apply now …',/\b(why\s+not|join|apply|sign\s+up|don't\s+miss|do\s+not\s+miss|come\s+and|contact\s+us|book\s+now)\b/.test(t),1]];
+  return {items,score:sum(items)};
+}
+
+/* ---------- Task 3: the World Scout Jamboree (D2–D3, D9b) ---------- */
+const D2W=['duration','participants','mutual','leadership','embraces','specifically'];
+const D2D=['a (adjective) shared, in common','b (adverb) for a particular reason or purpose','c (noun) a position of responsibility','d (noun) people who take part in an activity','e (noun) the length of time that something lasts','f (verb) accepts enthusiastically'];
+const D2K=['e','d','a','c','f','b'];
+function d2(k){const v=A('t3m'+k);if(!v)return E0;return v[0]===D2K[k]?{ok:true,msg:'Correct.'}:{ok:false,msg:'Check the word class: is '+D2W[k]+' a noun, a verb, an adjective or an adverb?'}}
+const D3=[['However, Scouts can expect to be fully occupied for the','of the Jamboree.','duration'],['The event is','designed for young people aged 14 to 17 years old from national Scout organisations.','specifically'],['That’s a great question, but let’s be clear on one thing: the Scout movement','technology!','embraces'],['These national organisations send groups of youth',', adult volunteer leaders and adult International Service Team members, who are the staff for the Jamboree.','participants'],['We want to promote peace and','understanding, …','mutual'],['… and to develop','and life skills.','leadership']];
+const D3F={duration:/^durations?$/,specifically:/^specific(al)?$/,embraces:/^embrac(e|ed|ing)$/,participants:/^participants?$|^participate\w*$/,mutual:/^mutual\w+$/,leadership:/^leaders?$/};
+function d3(k){const v=nrm(A('t3g'+k)).replace(/\s*!$/,'');if(!v)return E0;const x=D3[k];if(v===x[2])return {ok:true,msg:'Correct.'};
+  if(D3F[x[2]].test(v))return {ok:false,msg:'Right word – check the form: '+(x[2]==='embraces'?'the Scout movement = it → embraces.':x[2]==='participants'?'groups of … → plural noun.':x[2]==='specifically'?'an adverb is needed (-ly).':'look at the word in D2.')};
+  if(D2W.includes(v))return {ok:false,msg:'This D2 word does not fit here – read the whole phrase again.'};
+  return {ok:false,msg:'Use one of the six words from D2.'}}
+const D2R=[['duration',/\bdurations?\b/],['participant',/\bparticipants?\b/],['mutual',/\bmutual(ly)?\b/],['leadership',/\bleadership\b/],['embrace',/\bembrac(e|es|ed|ing)\b/],['specifically',/\bspecifically\b/]];
+const D2COPY=/duration\s+of\s+the\s+online\s+event|fully\s+occupied\s+for\s+the\s+duration|specifically\s+designed\s+for\s+young\s+people\s+aged|scout\s+movement\s+embraces\s+technology|groups\s+of\s+youth\s+participants|promote\s+peace\s+and\s+mutual|mutual\s+understanding\s+among\s+the\s+organisation|take\s+on\s+leadership\s+roles\s+with|embraces\s+global\s+cultures|works\s+specifically\s+towards\s+peace/;
+const d2w = raw => {const t=lc_(raw);const f=D2R.find(x=>x[1].test(t));return f?f[0]:''};
+function s5(k){const raw=norm(A('t3s'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(wc(raw)<7)return {ok:false,msg:'Write a full sentence of your own (7+ words).'};
+  const w=d2w(raw);if(!w)return {ok:false,msg:'Use one of the D2 words: duration, participants, mutual, leadership, embraces, specifically.'};
+  if(D2COPY.test(t))return {ok:false,msg:'Do not copy from D2 or D3 – write your own sentence.'};
+  if(/\bmutual\s+(is|was|are)\b|\ba\s+leadership\b|\bembraces?\s+(to|that)\b|\bthe\s+specifically\b/.test(t))return {ok:false,msg:'Check how the D2 word is used: mutual + noun · leadership (no a) · embrace + noun · specifically + verb/adjective.'};
+  if(R(0,k).some(j=>s5ok(j)&&d2w(A('t3s'+j))===w))return {ok:false,msg:'You have already used “'+w+'” – choose a different D2 word.'};
+  if(!capOk(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Good sentence with “'+w+'”.'}}
+function s5ok(j){const raw=norm(A('t3s'+j)).trim();return raw&&wc(raw)>=7&&d2w(raw)&&!D2COPY.test(raw.toLowerCase())&&capOk(raw)}
+const CULT=[/\btraditions?|traditional|customs?\b/,/\bfestivals?|eid|ramadan|national\s+day|founding\s+day|celebrat\w*|weddings?\b/,/\bfood|dish(es)?|kabsa|mandi|dates|coffee|qahwa|cuisine|meals?|cook\w*\b/,/\bcloth\w*|dress\w*|thobe|thawb|abaya|shemagh|ghutra|jalabiya|toub\b/,/\bmusic|songs?|dances?|ardah|poetry|poems?\b/,/\blanguage|arabic|calligraphy\b/,/\bhospitality|generous|generosity|welcom\w*|guests?\b/,/\bhistory|heritage|mosques?|architecture|museums?|old\s+town|historic\w*\b/,/\bsports?|camels?|falcon\w*|horse\w*|desert\s+camping\b/];
+const cultN = t => CULT.filter(r=>r.test(t)).length;
+function chk3(){
+  const nm=R(0,6).filter(k=>d2(k).ok).length,ng=R(0,6).filter(k=>d3(k).ok).length,ns=R(0,5).filter(k=>s5(k).ok).length;
+  const raw=A('t3txt'),t=lc_(raw),w=wc(raw),cn=cultN(t),lk=linkCount(links(t));
+  const items=[[`D2: the words in bold matched to definitions (${nm}/6)`,nm===6,3,Math.floor(nm/2)],
+   [`D3: the phrases from the interview completed (${ng}/6)`,ng===6,3,Math.floor(ng/2)],
+   [`Five sentences with five different D2 words (${ns}/5)`,ns===5,3,Math.floor(ns*3/5)],
+   [`D9b paragraph: 80–100 words (${w})`,w>=80&&w<=100,1],
+   [`Insights about your culture – 2+ areas (${cn}): traditions, festivals, food, clothes, hospitality …`,cn>=2,2,cn>=1?1:0],
+   ['Your own country or city named',/\b(saudi(\s+arabia)?|arabia|madinah|medina|makkah|mecca|riyadh|jeddah|sudan|khartoum|egypt|my\s+country|our\s+country|the\s+kingdom)\b/.test(t),1],
+   ['If I attended a jamboree, I would … (conditional)',COND.test(t),1],
+   ['Why these insights matter / what other Scouts would learn (because, so that, to show …)',/\b(because|so\s+that|in\s+order\s+to|to\s+show|to\s+help|so\s+they|this\s+would|which\s+would|as\s+it)\b/.test(t),1],
+   [`Linking devices – 2+ (${lk})`,lk>=2,1]];
+  return {items,score:sum(items)};
+}
+
+/* ---------- Task 4: Soma Akriton & non-defining relative clauses (E5, E7–E8, Language focus) ---------- */
+const E5=[['The group’s aims',(t)=>[/\bknowledge|new\s+ideas\b/,/\bcitizen\w*\b/,/\benvironment\w*|awareness\b/].filter(r=>r.test(t)).length>=2,'Paragraph 2: the three main aims – knowledge and new ideas, good citizenship, environmental awareness (give 2+).'],
+ ['How the members are grouped',(t)=>/\bage\b|\bages\b/.test(t)&&/\b6\b|\b11\b|\b12\b|\b15\b|\b16\b|\b18\b/.test(t),'Paragraph 3: the groups are divided by … (give the age groups).'],
+ ['Who the group’s leaders are',(t)=>[/\bleaders?\b/,/\bassistants?\b/,/\bgraduates?|universit\w*|college\b/,/\bexperience\w*\b/,/\bvolunteer\w*|give\s+something\s+back|high\s+ideals\b/].filter(r=>r.test(t)).length>=2,'Paragraph 3: a leader and two or three assistants – what are they like? (give 2+ facts)']];
+function e5(k){const t=lc_(A('t4e'+k)).trim();if(!t)return E0;if(wc(t)<3)return {ok:false,msg:'Write a fuller note (3+ words).'};return E5[k][1](t)?{ok:true,msg:'Accurate note.'}:{ok:false,msg:E5[k][2]}}
+const LF1=[['If you remove the non-defining relative clause, the sentence will still make sense.','True',''],['Always use a comma before a non-defining relative clause.','True',''],['Relative pronouns such as which, who, whose, when, whom and where are used at the start of non-defining relative clauses.','True',''],['The relative pronoun can be omitted in non-defining relative clauses.','False','In a non-defining clause you can never leave out the pronoun.'],['A non-defining relative clause always comes at the end of a sentence.','False','Look at example e in Activity 2 – the clause can come in the middle, between two commas.']];
+function lf1(k){const v=A('t4t'+k);if(!v)return E0;return v===LF1[k][1]?{ok:true,msg:'Correct.'+(LF1[k][2]?' '+LF1[k][2]:'')}:{ok:false,msg:'Look again at the example sentence and at Activity 2.'}}
+const LF2=[['Today I am very happy to welcome to our Kampala studio Namono Alupo, who works for the Scout organisation.','who works for the scout organisation'],['I’ve heard about something called the World Scout Jamboree, which takes place every year.','which takes place every year'],['There is a programme of events from September to June, when members meet every Saturday afternoon.','when members meet every saturday afternoon'],['Each group is directed by a leader and two or three assistants, all of whom have considerable experience in working with children of all ages.','all of whom have considerable experience in working with children of all ages'],['The exploration of Cypriot civilisation, which includes regular visits to archaeological sites, traditional villages and museums, is the focus of ‘quality of life’.','which includes regular visits to archaeological sites traditional villages and museums']];
+const cl0 = s => lc_(s).replace(/[,.;:!?‘’'"]/g,' ').replace(/\s+/g,' ').trim();
+function lf2(k){const v=cl0(A('t4c'+k));if(!v)return E0;const key=LF2[k][1];if(v===key)return {ok:true,msg:'Correct – this is the non-defining clause.'};
+  if(v.includes(key))return {ok:false,msg:'Copy only the clause – start at the relative pronoun and stop where the clause ends.'};
+  if(key.startsWith(v))return {ok:false,msg:'The clause continues – copy it to the end.'};
+  return {ok:false,msg:'Find the part between the commas (or after the comma) that starts with who / which / when / all of whom.'}}
+const PRON=['who','which','that','whose','where','when'];
+const LF3=[['Soma Akriton, ____ was set up in 1998, has more than 200 members.','which','A thing (an organisation) → which.'],['The leaders, ____ are all university or college graduates, work as volunteers.','who','People → who.'],['Nicosia, ____ Soma Akriton was established in 1998, is the capital of Cyprus.','where','A place + something happened there → where.'],['Namono Alupo, ____ works for the Scout organisation, was interviewed in a studio in Kampala.','who','A person → who.'],['Cyprus, ____ capital is Nicosia, is an island in the Mediterranean.','whose','Possession (its capital) → whose.'],['There is a programme of events from September to June, ____ members meet every Saturday afternoon.','when','A time → when.']];
+function lf3(k){const v=A('t4r'+k);if(!v)return E0;if(v===LF3[k][1])return {ok:true,msg:'Correct.'};if(v==='that')return {ok:false,msg:'Never use that in a non-defining relative clause (after a comma).'};return {ok:false,msg:LF3[k][2].replace(/→.*/,'→ ?')}}
+const COR=[['Soma Akriton that was established in 1998 is an independent youth group.','soma akriton',' which',' was established in 1998','is an independent youth group'],['Thank you for your email I have just received.','thank you for your email',' which',' i have just received',''],['Param Jaggi which invented a device to reduce car pollution is a role model for many young people.','param jaggi',' who',' invented a device to reduce car pollution','is a role model for many young people'],['The World Scout Jamboree, that is held every four years is for young people aged 14 to 17.','the world scout jamboree',' which',' is held every four years','is for young people aged 14 to 17']];
+const cn0 = s => lc_(s).replace(/\s+,/g,',').replace(/,(?=\S)/g,', ').replace(/\s+/g,' ').replace(/[.!]+$/,'').trim();
+function cor(k){const raw=norm(A('t4x'+k)).trim(),t=cn0(raw),x=COR[k];if(!raw)return E0;
+  if(t===cn0(x[0]))return {ok:false,msg:'Correct the mistake in the sentence.'};
+  if(/\bthat\b/.test(t))return {ok:false,msg:'Do not use that in a non-defining relative clause – use'+x[2]+'.'};
+  if(!t.includes(x[2].trim()+x[3]))return {ok:false,msg:'Use the right pronoun: '+(x[2].trim()==='who'?'a person → who.':'a thing → which.')};
+  if(!t.includes(x[1]+','+x[2]))return {ok:false,msg:'Put a comma before the relative pronoun.'};
+  if(x[4]&&!t.includes(x[3]+', '+x[4]))return {ok:false,msg:'The clause is in the middle of the sentence – close it with a second comma.'};
+  if(t!==[x[1]+','+x[2]+x[3],x[4]].filter(Boolean).join(', '))return {ok:false,msg:'Check the rest of the sentence – keep the original words.'};
+  if(!capOk(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Correct – comma + '+x[2].trim()+(x[4]?' … comma.':'.')}}
+const TOP=[['a','tandem bicycle sprint',/\btandem\b/,0],['b','Param Jaggi',/\b(param|jaggi)\b/,1],['c','Iceland',/\biceland\b/,0],['d','Jim Douglas',/\b(jim|douglas)\b/,1],['e','New Cairo',/\bnew\s+cairo\b/,0],['f','role models',/\brole\s+models?\b/,1],['g','the World Scout Jamboree',/\bjamboree\b/,0],['h','Cyprus',/\bcyprus\b/,0],['i','volunteering',/\bvolunteer\w*\b/,0],['j','fundraising',/\bfund-?rais\w*\b/,0]];
+const VERBISH=/\b(is|are|was|were|has|have|had|will|can|could|would|should|must|did|does|do|became|gives?|gave|helps?|helped|made|makes|won|took|takes|swam|saved|invented|opened|meets?|met|said|says|think|believe|like|love|visited|went|enjoy\w*|wants?|need\w*|started|showed|shows)\b/;
+function ten(k){const raw=norm(A('t4s'+k)).trim(),t=raw.toLowerCase(),x=TOP[k];if(!raw)return E0;
+  if(wc(raw)<8)return {ok:false,msg:'Write a longer sentence (8+ words).'};
+  if(!x[2].test(t))return {ok:false,msg:'Write about topic '+x[0]+': '+x[1]+'.'};
+  if(NDR_THAT.test(t)||/,\s*that\b/.test(t))return {ok:false,msg:'Never use that in a non-defining clause – use , which … or , who …'};
+  const m=t.match(NDR);if(!m)return {ok:false,msg:'Add a non-defining relative clause: comma + who / which / whose / where / when.'};
+  const pre=t.slice(0,m.index),atTop=new RegExp('('+x[2].source+')\\s*$').test(pre);
+  if(atTop&&x[3]===1&&m[1]==='which')return {ok:false,msg:x[1]+' – people → , who …'};
+  if(atTop&&x[3]===0&&m[1]==='who')return {ok:false,msg:x[1]+' is not a person → , which … (or , where … for a place).'};
+if(wc(pre)<=5&&!VERBISH.test(pre)){const rest=t.slice(m.index+m[0].length);if(!/,/.test(rest))return {ok:false,msg:'The clause is in the middle of the sentence – close it with a second comma before the main verb.'}}
+  if(R(0,k).some(j=>nrm(A('t4s'+j))===nrm(raw)))return {ok:false,msg:'Write a different sentence.'};
+  if(!capOk(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Correct non-defining clause: '+m[0].replace(/^,\s*/,', ')+' …'}}
+const AREAS=/\b(nature\s+exploration|exploring\s+nature|protection\s+of\s+the\s+environment|protecting\s+the\s+environment|environment\w*|civil\s+defence|first\s+aid|emergenc\w*|quality\s+of\s+life|general\s+knowledge)\b/;
+function chk4(){
+  const ne=R(0,3).filter(k=>e5(k).ok).length,n1=R(0,5).filter(k=>lf1(k).ok).length,n2=R(0,5).filter(k=>lf2(k).ok).length,n3=R(0,6).filter(k=>lf3(k).ok).length,nc=R(0,4).filter(k=>cor(k).ok).length,nt=R(0,10).filter(k=>ten(k).ok).length;
+  const raw=A('t4txt'),t=lc_(raw),w=wc(raw);
+  const items=[[`E5: notes on aims, groups and leaders (${ne}/3)`,ne===3,2,ne>=2?1:0],
+   [`Activity 1: true or false (${n1}/5)`,n1===5,2,Math.floor(n1*2/5)],
+   [`Activity 2: the non-defining clause in each sentence (${n2}/5)`,n2===5,2,Math.floor(n2*2/5)],
+   [`Choose the pronoun – who / which / whose / where / when, never that (${n3}/6)`,n3===6,2,Math.floor(n3/3)],
+   [`Language tip: correct the sentences – comma + which / who (${nc}/4)`,nc===4,2,Math.floor(nc/2)],
+   [`Activity 3: ten sentences with a non-defining relative clause (${nt}/10)`,nt===10,4,Math.floor(nt*4/10)],
+   [`E7–E8 paragraph: 60–80 words (${w})`,w>=60&&w<=80,1],
+   ['E7: the area of interest that appeals to you most, and why',AREAS.test(t)&&REASON.test(t),1],
+   ['E8: how important it is for young people to join organisations like Soma Akriton and the Scouts',/\b(soma\s+akriton|scouts?|youth\s+(organisations?|groups?|clubs?)|organisations?)\b/.test(t)&&/\b(important|essential|necessary|valuable|useful|should|benefit\w*)\b/.test(t),1],
+   ['A non-defining relative clause in your paragraph (comma + which / who …)',NDR.test(t)&&!NDR_THAT.test(t),1],
+   ['Formal, accurate sentences – no contractions or slang',formalOk(raw),1]];
+  const errs=FORMAL_ERR(raw);
+  return {items,score:sum(items),errs};
+}
+
+/* ---------- Task 5: essay (F1–F7) ---------- */
+const F1=[['is / audience / who / the',/^who is the audience$/],['offer a / is / going / balanced argument / my essay / or / to be / persuasive',/^is my essay going to (be persuasive or offer a balanced argument|offer a balanced argument or (to )?be persuasive)$/],['I / the topic / how / introduce / shall',/^how shall i introduce the topic$/],['main paragraphs / what / in the / will / I / include',/^what will i include in the main paragraphs$/],['to be / going / what / my / is / conclusion',/^what is my conclusion going to be$/]];
+function f1(k){const raw=norm(A('t5u'+k)).trim(),v=lc_(raw).replace(/[?.!]+$/,'').replace(/\s+/g,' ').trim();if(!raw)return E0;
+  if(!F1[k][1].test(v))return {ok:false,msg:'Check the word order of the question (question word + auxiliary + subject …).'};
+  if(!/^[A-Z]/.test(raw)||!/\?$/.test(raw))return {ok:false,msg:'Right order – now add a capital letter and a question mark.'};
+  return {ok:true,msg:'Correct question.'}}
+const T5OPT=['Task 1 – Youth organisations','Task 2 – Voluntary work'];
+const T5REL=[/\byouth\s+(organisations?|groups?|clubs?|movements?)\b|\bscouts?\b|\bguides\b/,/\bvolunteer\w*|voluntary\b/];
+const T5COM=[/\b(keep\s+(young\s+people\s+)?fit|fitness|exercise|health\w*|sports?|physical|cultures?|countries|school|entertain\w*|occupied)\b/,/\b(skills?|future|careers?|cv|jobs?|help(ing)?\s+others|selfish|angry|praise|communication|confiden\w*)\b/];
+const T5V=/\b(volunteer\w*|voluntary|charit(y|ies)|organisations?|communit(y|ies)|members?|membership|activit(y|ies)|leadership|skills?|teamwork|scouts?|guides|youth|outdoor|fitness|cultures?|responsib\w*|society|neighbours?|benefit\w*)\b/;
+const PLAN5=[['Introduction','topic + what the essay will do'],['Arguments for','reasons for / first viewpoint'],['Arguments against','reasons against / second viewpoint'],['Conclusion','your opinion']];
+function chk5(){
+  const nf=R(0,5).filter(k=>f1(k).ok).length,np=R(0,4).filter(k=>wc(A('t5p'+k))>=3).length,c=T5OPT.indexOf(A('t5c'));
+  const X=art(A('t5txt')),t=X.t,first=lc_(X.PL[0]||''),last=lc_(X.PL[X.PL.length-1]||''),fl=f5n(t);
+  const both=(/\bon\s+the\s+one\s+hand\b/.test(t)&&/\bon\s+the\s+other\s+hand\b/.test(t))||(OTHERS.test(t)&&CONTRL.test(t))||(/\b(advantages?|benefits?|positive)\b/.test(t)&&/\b(disadvantages?|drawbacks?|negative|problems?)\b/.test(t));
+  const items=[[`F1: the five planning questions (${nf}/5)`,nf===5,3,Math.floor(nf*3/5)],
+   [`Planner: introduction, for, against, conclusion (${np}/4)`,np===4,2,Math.floor(np/2)],
+   ['A title on the first line',X.title,1],
+   [`Length 120–160 words (${X.W})`,X.W>=120&&X.W<=160,1],
+   [`Four paragraphs – introduction, two main paragraphs, conclusion (${X.P})`,X.P>=4,1],
+   ['Introduction: presents the topic of the task you chose',c>=0&&T5REL[c].test(first),1],
+   ['Both sides of the argument (on the one hand … on the other hand / many people argue … however …)',both,1],
+   ['Ideas from the comments AND of your own',c>=0&&T5COM[c].test(t)&&X.W>=100,1],
+   ['Other people’s opinions: many people argue / it is generally believed / people often maintain',OTHERS.test(t),1],
+   ['Conclusion: in conclusion / to sum up + your own opinion',CONCL.test(last)&&OPIN.test(last),1],
+   [`Linking phrases from F5 – 4+ different (${fl})`,fl>=4,1],
+   ['A contrast device: however / nevertheless / while / on the other hand',CONTRL.test(t),1],
+   ['Formal register – no contractions, slang or emojis',formalOk(X.r),1],
+   [`Topic vocabulary – 3+ (${distinct(t,T5V)}): volunteer, organisation, community, skills, teamwork …`,distinct(t,T5V)>=3,1],
+   ['A non-defining relative clause (comma + which / who …)',NDR.test(t)&&!NDR_THAT.test(t),1]];
+  if(c<0)items[5][0]+=' – <i>choose a task first</i>';
+  return {items,score:sum(items),errs:FORMAL_ERR(X.r)};
+}
+const RUB5=[['c1','Content','I answered the task I chose and used ideas from the comments and of my own',2],['c2','Content','I gave arguments for and against (or two reasons) and my own opinion',2],['c3','Content','The register is right for readers of a school magazine (fairly formal)',2],
+ ['l1','Language','Clear structure: title, introduction, main paragraphs, conclusion',2],['l2','Language','A range of linking phrases (F5) and contrast devices',2],['l3','Language','A range of structures, including non-defining relative clauses',2],['l4','Language','A range of topic vocabulary',1],['l5','Language','Accurate spelling, grammar and punctuation; about 120–160 words',2]];
+
+/* ---------- Task 6: exam-style essay – raising money for charity (p. 179) ---------- */
+const WAYS=/\b(sponsored\s+(walk|run|swim|silence|cycle|ride|read)|bake\s+sales?|cake\s+sales?|charity\s+(concert|show|fair|match|run|walk|dinner|market|day)|talent\s+shows?|concerts?|non-uniform\s+days?|car\s+wash(es)?|(second-hand|used|old)\s+(books|uniforms|clothes|toys)|book\s+sales?|jumble\s+sales?|crowdfunding|online\s+(campaigns?|appeals?)|raffles?|competitions?|tournaments?|fun\s+runs?|marathons?|fairs?|auctions?|garage\s+sales?|food\s+stalls?|stalls?|football\s+match(es)?|quiz(zes)?|exhibitions?|markets?|selling\s+[a-z]+)\b/g;
+const waysN = t => new Set((lc_(t).match(WAYS)||[]).map(x=>x.replace(/\s+/g,' ').replace(/s$|es$/,''))).size;
+const CHARW=/\b(children'?s?|hospitals?|orphan\w*|refugees?|homeless|poor|poverty|environment\w*|animals?|wildlife|disasters?|earthquakes?|floods?|elderly|older\s+people|disabled|patients?|schools?|cancer|medical|education|young\s+people|families|hungry|sick)\b/;
+const FUNDV=/\b(donat\w*|sponsor\w*|fundrais\w*|raise\s+(money|funds|awareness)|raising\s+(money|funds|awareness)|worthy\s+causes?|good\s+causes?|beneficiar\w*|volunteer\w*|charit(y|ies|able)|generous|generosity|contribut\w*|donors?|appeals?|campaigns?|support\w*)\b/;
+function chk6(){
+  const X=art(A('t6txt')),t=X.t,wn=waysN(t),pv=passives(X.r),fl=flinks(t),fv=distinct(t,FUNDV);
+  const items=[['A title on the first line',X.title,1],
+   [`Length 120–160 words (${X.W})`,X.W>=120&&X.W<=160,1],
+   [`Clear paragraphs with an introduction and a conclusion – 3+ (${X.P})`,X.P>=3&&CONCL.test(lc_(X.PL[X.PL.length-1]||'')),1],
+   [`Point 1: different ways students could raise money – 2+ (${wn}): a sponsored walk, a bake sale …`,wn>=2,2,wn>=1?1:0],
+   ['Point 2: the kind of charities the money should be for',CHARW.test(t)&&/\b(charit(y|ies)|causes?|organisations?|hospitals?)\b/.test(t),1],
+   ['… and why (because / as / so that …)',REASON.test(t),1],
+   ['You respond to a student comment (something special in return / it should benefit young people)',/\bin\s+return|something\s+special|more\s+willing|benefit\w*\s+(young|children|teenagers|students)|young\s+people\s+(should|must)\s+benefit|raised\s+by\s+young\s+people/.test(t),1],
+   ['Your own opinion (I believe / In my view / Personally …)',OPIN.test(t),1],
+   [`Linking words – 3+ (${fl}): firstly, furthermore, however, as a result, in conclusion …`,fl>=3,1],
+   ['A conditional: If we organised …, people would …',COND.test(t),1],
+   [`A passive: money could be raised … / the event was organised … (${pv.length})`,pv.length>=1,1],
+   ['A non-defining relative clause: a bake sale, which is easy to organise, …',NDR.test(t)&&!NDR_THAT.test(t),1],
+   [`Fundraising vocabulary – 3+ (${fv}): donate, sponsor, worthy cause, raise awareness …`,fv>=3,1],
+   ['Formal register for a school magazine – no contractions, slang or emojis',formalOk(X.r),1]];
+  return {items,score:sum(items),errs:FORMAL_ERR(X.r)};
+}
+const RUB6=[['c1','Content','I suggested several different ways that students could raise money',2],['c2','Content','I explained what kind of charities should benefit, and why',2],['c3','Content','I used the comments and ideas of my own; the register suits a school magazine',2],
+ ['l1','Language','My essay has a title, an introduction, clear paragraphs and a conclusion',2],['l2','Language','I used a range of linking words and phrases',2],['l3','Language','I used a range of structures – conditionals, passives, relative clauses',2],['l4','Language','I used a range of vocabulary (donate, sponsor, a worthy cause …)',1],['l5','Language','My spelling, grammar and punctuation are accurate; about 120–160 words',2]];
+function selfScore(RB,p){let c=0,l=0;RB.forEach(r=>{if(st.a[p+r[0]]){if(r[1]==='Content')c+=r[3];else l+=r[3]}});return [c,l]}
+const RBP={rub5_:RUB5,rub6_:RUB6};
+const WS = keys => keys.reduce((s,k)=>s+wc(A(k)),0);
+
+/* ---------- task definitions ---------- */
+const TASKS=[
+ {id:1,title:'Organisations and volunteering',icon:'🤝',max:15,lesson:'Lesson 12.1 · B1–B3: Speaking and vocabulary, Coursebook pp. 164–165',chk:chk1,
+  done:()=>R(0,6).filter(k=>A('t1b'+k).trim()).length>=4&&wc(A('t1txt'))>=40,
+  words:()=>WS([...R(0,2).map(k=>'t1d'+k),...R(0,4).map(k=>'t1p'+k),...R(0,4).map(k=>'t1l'+k),'t1txt']),
+  model:`<b>B1:</b> (a) group · (b) members · (c) purpose · (d) person · (e) helping · (f) willingly<br><b>Own definitions (examples):</b> An organisation is a group of people who work together in an organised way to achieve the same aim. · A volunteer is someone who chooses to help other people or a good cause without receiving any money for it.<br><b>B2a (examples):</b> 1 A young volunteer is teaching a class of schoolchildren in Africa. · 2 A young woman is collecting plastic litter on a beach and putting it into a bag. · 3 Volunteers are serving hot meals to older people in a community dining hall. · 4 A volunteer is carefully cleaning the shell of a sea turtle at a rescue centre.<br><b>B2b (examples):</b> 5 WWOOF links volunteers with organic farms, where they work in exchange for food and accommodation. · 6 WAGGGS helps girls and young women to develop leadership and life skills. · 7 WWF tries to protect wildlife, such as pandas, and their natural habitats. · 8 Médecins Sans Frontières provides emergency medical care for people in wars, epidemics and disasters.<br><b>Paragraph (example, 72 words):</b> Last Ramadan, I volunteered at a local charity in Madinah. My friends and I packed food boxes for poor families, and we also served iftar meals to visitors near the mosque. I did it because I wanted to help people in my community and to thank Allah for everything I have. It was hard work, but it made me feel proud. As a result, I would like to volunteer again next year.`},
+ {id:2,title:'Volunteer destinations',icon:'🌍',max:17,lesson:'Lessons 12.2–12.3 · C1–C3 & C7c, Coursebook pp. 166–167 (jigsaw texts in Appendix 2)',chk:chk2,
+  done:()=>R(0,12).filter(k=>A('t2v'+k)).length>=8&&wc(A('t2ad'))>=40,
+  words:()=>WS([...R(0,6).map(k=>'t2f'+k),'t2h','t2ad']),
+  model:`<b>C2b:</b> Vietnam – Asia · Jordan – Asia (the Middle East) · Italy – Europe · Brazil – South America<br><b>C3:</b> currently – b · outreach – d · throughout – l · boost – f · confidence – c · craft – j · agriculture – e · caring for – i · nurseries – h · based – g · range – a · unique – k<br><b>C1 fact file (example – Jordan):</b> Location: the Middle East (western Asia) · Size: about 89,000 km², mostly desert · Population: about 11 million people · Climate: hot, dry summers and cool winters · Geography: desert, the Dead Sea, Petra, the Red Sea coast at Aqaba · Wildlife: Arabian oryx, ibex, camels, desert plants<br><b>Advertisement (example, 77 words):</b> <i>Volunteer in Madinah – make a difference!</i><br>Why not join our unique Heritage and Hospitality project with International Volunteer HQ? Volunteers are based in Madinah, and you will help throughout the year at a centre for visitors and local families. You can support our outreach work with older people, help children with art and craft activities, or work in our date-palm nurseries, caring for young trees. We currently welcome a range of volunteers. This project will boost your confidence and your Arabic. Apply now!`},
+ {id:3,title:'The World Scout Jamboree',icon:'⛺',max:16,lesson:'Lessons 12.4–12.5 · D2–D3 & D9b, Coursebook pp. 168–169',chk:chk3,
+  done:()=>R(0,6).filter(k=>A('t3g'+k).trim()).length>=4&&wc(A('t3txt'))>=50,
+  words:()=>WS([...R(0,5).map(k=>'t3s'+k),'t3txt']),
+  model:`<b>D2:</b> duration – e · participants – d · mutual – a · leadership – c · embraces – f · specifically – b<br><b>D3:</b> a duration · b specifically · c embraces · d participants · e mutual, leadership<br><b>Five sentences (examples):</b> The duration of our school trip to AlUla was three days. · More than 200 participants took part in the school’s Quran recitation competition. · My best friend and I have a mutual interest in football. · Our class captain showed excellent leadership during the science project. · Our teacher embraces new ideas and lets us use technology in lessons.<br><b>D9b paragraph (example, 90 words):</b> If I attended a jamboree, I would show other Scouts the traditions of Saudi Arabia. First, I would explain how we welcome guests with Arabic coffee and dates, because hospitality is very important in our culture. I would also describe Eid, when families visit each other and children receive gifts. In addition, I would cook kabsa, our national dish, so that other Scouts could taste it. Finally, I would talk about Madinah and its history. I think this would help them to understand that my country is generous and welcoming.<br><i>D4–D7: the answers come from the recording – check them with the audioscript in Appendix 3 of your Coursebook.</i>`},
+ {id:4,title:'Soma Akriton & non-defining relative clauses',icon:'🏕',max:19,lesson:'Lessons 12.6–12.7 · E5, E7–E8 & Language focus: Non-defining relative clauses (Activities 1–3), Coursebook pp. 171–173 (Text 12.1)',chk:chk4,
+  done:()=>R(0,10).filter(k=>A('t4s'+k).trim()).length>=6&&wc(A('t4txt'))>=40,
+  words:()=>WS([...R(0,3).map(k=>'t4e'+k),...R(0,4).map(k=>'t4x'+k),...R(0,10).map(k=>'t4s'+k),'t4txt']),
+  model:`<b>E5:</b> aims – to offer knowledge and new ideas to the youth of Cyprus; to reinforce the ideals of good citizenship; to raise awareness of environmental issues · groups – divided by age: 6–11, 12–15, 16–18 and over 18; more than 200 members in the Nicosia area; they meet every Saturday afternoon from September to June · leaders – each group has a leader and two or three assistants; all have considerable experience with children; all are university or college graduates who volunteer to give something back to society.<br><b>Activity 1:</b> a True · b True · c True · d False – the pronoun can never be left out · e False – the clause can come in the middle of a sentence, between two commas.<br><b>Activity 2:</b> a who works for the Scout organisation · b which takes place every year · c when members meet every Saturday afternoon · d all of whom have considerable experience in working with children of all ages · e which includes regular visits to archaeological sites, traditional villages and museums<br><b>Choose the pronoun:</b> 1 which · 2 who · 3 where · 4 who · 5 whose · 6 when<br><b>Corrections:</b> 1 Soma Akriton, which was established in 1998, is an independent youth group. · 2 Thank you for your email, which I have just received. · 3 Param Jaggi, who invented a device to reduce car pollution, is a role model for many young people. · 4 The World Scout Jamboree, which is held every four years, is for young people aged 14 to 17.<br><b>Activity 3 (examples):</b> a The tandem bicycle sprint, which first appeared in the Olympics in 1906, was dropped after the 1972 Games. · b Param Jaggi, who invented a device to reduce car pollution as a teenager, is a role model for many young people. · c Iceland, where Guðlaugur Friðþórsson swam for more than five hours, is a very cold island in the North Atlantic. · d Jim Douglas, who is a third-year university student, made four amazing saves in the first half of the match. · e New Cairo, where Maha Fahmy’s company built a new superstore, is near the Egyptian capital. · f Role models, who can be ordinary people as well as famous ones, inspire us to do our best. · g The World Scout Jamboree, which is held every four years, is for young people aged 14 to 17. · h Cyprus, whose capital is Nicosia, is home to the youth group Soma Akriton. · i Volunteering, which can be done at home or abroad, helps young people develop new skills. · j Fundraising, which is a popular school activity, helps charities to continue their work.<br><b>E7–E8 (example, 68 words):</b> Civil defence, which trains members to deal with fires, accidents and earthquakes, appeals to me most. I would like to learn first aid because it could help me to save a life one day. In my opinion, it is very important for young people to join organisations such as Soma Akriton and the Scouts. They learn useful skills, make new friends and become responsible members of their community.`},
+ {id:5,title:'Writing an essay',icon:'📝',max:18,lesson:'Lessons 12.8–12.9 · F1–F7: Writing an essay, Coursebook pp. 174–177',chk:chk5,
+  done:()=>wc(A('t5txt'))>=80,
+  words:()=>WS([...R(0,4).map(k=>'t5p'+k),'t5txt']),
+  model:`<b>F1:</b> a Who is the audience? · b Is my essay going to be persuasive or offer a balanced argument? · c How shall I introduce the topic? · d What will I include in the main paragraphs? · e What is my conclusion going to be?<br><b>Essay (example – Task 2, Structure 1, 150 words):</b><br><i>Volunteering – is it worth it?</i><br>Nowadays, many young people spend their free time on screens, so many people argue that students should do voluntary work instead. There are two points of view that need to be considered.<br>On the one hand, volunteering gives young people plenty of skills for the future. Students who help at a hospital or a charity learn communication and teamwork, which are useful in any job. Furthermore, volunteers feel proud because they are helping their community.<br>On the other hand, some students already have a heavy timetable. While they may not belong to a volunteer organisation, many of them help their families and neighbours every day. It is unfair to believe that they do nothing to help others.<br>In conclusion, I believe that voluntary work benefits students greatly. However, what matters most is that every young person finds their own way to give something back.`},
+ {id:6,title:'Exam-style essay: Raising money for charity',icon:'⭐',max:15,lesson:'Lesson 12.10 (homework) · Exam-style question: Writing, formal writing, Coursebook p. 179',chk:chk6,done:()=>wc(A('t6txt'))>=60,words:()=>WS(['t6p0','t6p1','t6p2','t6txt']),
+  model:`<b>Raising money for a good cause</b><br><br>Our headteacher wants every student to help raise money for charity, and I believe this is an excellent idea. However, we need to decide how to raise the money and who should receive it.<br><br>Firstly, people are more willing to donate if we do something special in return. For example, a sponsored walk, which the whole school could take part in, would attract many sponsors. Furthermore, a talent show or a bake sale could be organised at the end of term, and parents would happily pay to attend.<br><br>As for the charities, some students argue that money raised by young people should benefit young people. I partly agree, as children’s hospitals and schools in poor areas really need help. On the other hand, environmental charities protect the planet for all of us.<br><br>In conclusion, if we choose fun events and worthy causes, our fundraising will be a great success.<br><br><i>(suggested model answer – about 150 words)</i>`}
+];
+
+const TOTAL=TASKS.reduce((s,t)=>s+t.max,0);
+
+
+/* ---------- UI helpers ---------- */
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+function modal(title,body,{input=false,ok='OK',cancel=true}={}){return new Promise(res=>{
+  $('#mT').textContent=title;$('#mB').innerHTML=body;$('#mIn').value='';$('#mIn').classList.toggle('hidden',!input);
+  $('#mYes').textContent=ok;$('#mNo').classList.toggle('hidden',!cancel);$('#modal').classList.add('on');if(input)setTimeout(()=>$('#mIn').focus(),50);
+  const done=r=>{$('#modal').classList.remove('on');$('#mYes').onclick=$('#mNo').onclick=null;res(r)};
+  $('#mYes').onclick=()=>done(input?$('#mIn').value:true);$('#mNo').onclick=()=>done(false);})}
+function checklist(items){return '<ul class="chk">'+items.map(it=>{const part=!it[1]&&(typeof it[3]==='number'?it[3]>0:!!it[3]);const g=got(it);
+  return `<li class="${it[1]?'y':(part?'p':'n')}"><span class="ic">${it[1]?'✔':(part?'◐':'✘')}</span><span>${it[0]}</span>${it[2]?`<span class="pt">${g}/${it[2]}</span>`:''}</li>`}).join('')+'</ul>'}
+function ta(key,rows,ph,extra=''){return `<textarea data-k="${key}" rows="${rows}" placeholder="${esc(ph)}" ${st.submitted?'disabled':''} ${extra}>${esc(A(key))}</textarea>`}
+function inp(key,ph,style=''){return `<input type="text" data-k="${key}" value="${esc(A(key))}" placeholder="${esc(ph)}" ${st.submitted?'disabled':''} style="${style}" autocomplete="off">`}
+function sel(key,opts,ph,style=''){return `<select data-k="${key}" ${st.submitted?'disabled':''} style="${style}"><option value="">${ph}</option>${opts.map(o=>`<option ${A(key)===o?'selected':''}>${o}</option>`).join('')}</select>`}
+
+/* ---------- render ---------- */
+function renderTabs(){
+  $('#tabs').innerHTML=TASKS.map((t,i)=>`<button class="tab ${i===st.cur?'on':''}" data-i="${i}">${t.id}. ${esc(t.title)}<span class="d">${t.done()?'✓':''}</span></button>`).join('');
+  $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{renderTask(+b.dataset.i);scrollTo({top:0,behavior:'smooth'})});
+  updBar();
+}
+function updBar(){const d=TASKS.filter(t=>t.done()).length;$('#ptxt').textContent=d+'/6 tasks';$('#progI').style.width=(d/6*100)+'%';
+  $('#wtot').textContent='✍ '+TASKS.reduce((s,t)=>s+t.words(),0)+' words';
+  $('#tabs').querySelectorAll('.tab').forEach((b,i)=>{const e=b.querySelector('.d');if(e)e.textContent=TASKS[i].done()?'✓':''})}
+function head(t,instr){return `<div class="sec-h"><h2>${t.icon} Task ${t.id} – ${esc(t.title)}</h2><span class="mk">${t.max} marks</span></div><p class="sec-i">${t.lesson}. ${instr}</p>`}
+function modelBox(t){return st.submitted&&showModel?`<div class="ans"><b>Model answer:</b><br>${t.model}</div>`:''}
+const fbDiv=k=>`<div class="fb" data-fb="${k}"></div>`;
+
+
+function pick(key,opts,small=false){return `<div class="tfrow" data-pkw="${key}">${opts.map(o=>`<button type="button" class="tf ${A(key)===o?'sel':''}" data-pk="${key}" data-pv="${esc(o)}" ${st.submitted?'disabled':''} style="${small?'min-width:0;padding:7px 11px;font-size:14px':''}">${esc(o)}</button>`).join('')}</div>`}
+
+
+function tog(key,opts,allowed){const s=(A(key)||'').split('|');return `<div class="tfrow">${opts.map(o=>`<button type="button" class="tf ${s.includes(o)?'sel':''}" data-tg="${key}" data-tv="${esc(o)}" ${st.submitted?'disabled':''} style="min-width:0;padding:7px 11px;font-size:14px">${esc(o)}</button>`).join('')}</div>`}
+const subh = t => `<div class="sec-i" style="margin-top:18px;font-style:normal;font-weight:800;color:var(--teal-d)">${t}</div>`;
+function advert(title,lines,foot,col){return `<div class="q advert" style="border:2px solid ${col};background:${col}0d"><div style="font-weight:800;font-size:18px;color:${col};letter-spacing:.04em">${title}</div>${lines.map(l=>`<p style="margin:6px 0">${l}</p>`).join('')}<p class="where" style="margin:6px 0 0;font-style:italic">${foot}</p></div>`}
+function examBox(title,lines,bubbles,foot){return `<div class="q" style="border:2px solid var(--teal)"><div style="font-weight:800;color:var(--teal-d);letter-spacing:.04em;margin-bottom:6px">${title}</div>${lines.map(l=>`<p style="margin:6px 0">${l}</p>`).join('')}<div class="keybox" style="margin:8px 0">${bubbles.map(b=>`<span>${b}</span>`).join('')}</div><p style="margin:6px 0 0">${foot}</p></div>`}
+function rubBox(RB,p,what){return `<div class="q"><b>Self-assessment</b> <span class="where">– tick what is true about your ${what} (Content /6, Language /9)</span>
+      <div class="rub">${RB.map(r=>`<label class="rb"><input type="checkbox" data-rub="${p+r[0]}" ${st.a[p+r[0]]?'checked':''} ${st.submitted?'disabled':''}><span><b>${r[1]}</b> · ${r[2]} <span class="where">(${r[3]})</span></span></label>`).join('')}</div>
+      <div class="note" data-self="${p}"></div></div>`}
+const qk=(k,inner,extra='')=>`<div class="q" data-q="${k}" ${extra}>${inner}${fbDiv(k)}</div>`;
+const qn=(n,txt,inner,mk='')=>`<div class="qh"><span class="num">${n}</span><span class="qt">${txt}</span>${mk?`<span class="qm">${mk}</span>`:''}</div><div class="body">${inner}</div>`;
+const box = (k,label,inner) => `<div data-q="${k}" style="border:1.5px solid var(--line);border-radius:10px;padding:8px"><label class="f">${label}</label>${inner}${fbDiv(k)}</div>`;
+const gridW = (min,inner) => `<div class="q"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(${min}px,1fr));gap:8px">${inner}</div></div>`;
+function body(i){
+  const t=TASKS[i];
+  if(i===0){
+    let h=head(t,'<b>B1:</b> complete the definitions of <i>organisation</i> and <i>volunteer</i> with words from the box, then write your own definition of each in different words. <b>B2:</b> describe in full sentences what the people in pictures 1–4 are doing and what each organisation in pictures 5–8 tries to do. Finally, answer <b>B3a</b> in a paragraph of <b>60–80 words</b>.');
+    h+=subh('B1 – Complete the definitions')+`<div class="keybox"><span>Box: <b>person · group · helping · willingly · purpose · members</b></span></div><div class="q"><p style="margin:0 0 6px"><b>organisation:</b> a <b>(a)</b> ________ whose <b>(b)</b> ________ work together for a shared <b>(c)</b> ________ in a continuing way</p><p style="margin:0"><b>volunteer:</b> a <b>(d)</b> ________ who does something, especially <b>(e)</b> ________ other people, <b>(f)</b> ________ and without being forced or paid to do it</p></div>`;
+    h+=gridW(170,B1K.map((x,k)=>box('t1b'+k,'('+'abcdef'[k]+')',inp('t1b'+k,'one word'))).join(''));
+    h+=subh('Your own definitions – use different words');
+    h+=qk('t1d0',`<label class="f">organisation</label>${inp('t1d0','An organisation is a … of people who …')}`)+qk('t1d1',`<label class="f">volunteer</label>${inp('t1d1','A volunteer is someone who …')}`);
+    h+=subh('B2a – What are the people in pictures 1–4 doing?')+`<div class="keybox"><span>Use the present continuous: <i>She <b>is teaching</b> … · They <b>are serving</b> …</i></span></div>`;
+    PIC.forEach((x,k)=>{h+=qk('t1p'+k,qn(x[0],`<span class="where">Picture ${x[0]}: ${x[1]}</span>`,inp('t1p'+k,'She is … / They are …'),'[½]'))});
+    h+=subh('B2b – What do the organisations in pictures 5–8 try to do?');
+    LOGO.forEach((x,k)=>{h+=qk('t1l'+k,qn(x[0],`<b>${x[1]}</b>`,inp('t1l'+k,'It tries to … / It helps … / It protects …'),'[½]'))});
+    h+=`${subh('B3a – My paragraph')}<div class="q"><label class="f">Have you ever volunteered to do something? What exactly did you do and why did you do it? (If you have never volunteered, give the reasons why you haven’t.) (60–80 words)</label>${ta('t1txt',7,'Last year, I volunteered at … I helped … because … / I have never volunteered because …')}<div class="wc" data-wc="t1txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===1){
+    let h=head(t,'<b>C2b:</b> say which continent each destination is in. <b>C3:</b> match the twelve jigsaw words to their definitions. <b>C1:</b> make a short fact file about <b>one</b> of the four destinations. <b>C7c:</b> write an advertisement of <b>70–90 words</b> for an International Volunteer HQ project in your own country or another destination, using <b>at least five</b> words from C3.');
+    h+=subh('C2b – In which continent is each destination?');
+    h+=gridW(190,C2B.map((x,k)=>box('t2k'+k,x[0],sel('t2k'+k,CONTS,'— continent —'))).join(''));
+    h+=subh('C3 – Match the words to their definitions (a–l)')+`<div class="keybox"><span>Student A: currently · outreach · throughout</span><span>Student B: boost · confidence · craft</span><span>Student C: agriculture · caring for · nurseries</span><span>Student D: based · range · unique</span></div>`;
+    h+=gridW(250,C3W.map((w,k)=>box('t2v'+k,w,sel('t2v'+k,C3O,'— definition —'))).join(''));
+    h+=subh('C1 – Fact file')+`<div class="q"><label class="f">My destination</label>${pick('t2dest',['Vietnam','Jordan','Italy','Brazil'])}<p class="where" style="margin:8px 0 0">Use different reference sources (an atlas, an encyclopedia, a reliable website) and write short notes.</p></div>`;
+    h+=gridW(250,FF.map((x,k)=>box('t2f'+k,x[0],inp('t2f'+k,x[1]))).join(''));
+    h+=`${subh('C7c – Advertisement for a volunteer project')}<div class="keybox"><span>Like the Appendix 2 texts: <i>Why not volunteer in … with International Volunteer HQ? We offer a wide range of …</i> Say where the project is, what volunteers will do and who it suits.</span></div>
+      <div class="q"><label class="f">Headline</label>${inp('t2h','e.g. Volunteer in Madinah – make a difference!')}</div>
+      <div class="q"><label class="f">Your advertisement (70–90 words) – use at least five words from C3</label>${ta('t2ad',8,'Why not volunteer in … with International Volunteer HQ? Our unique … project is based in … Volunteers will … We currently …')}<div class="wc" data-wc="t2ad"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===2){
+    let h=head(t,'<b>D2:</b> match the words in bold to their definitions. <b>D3:</b> complete the phrases from the interview with the D2 words. Write <b>five sentences</b> of your own, each with a different D2 word. Finally, answer <b>D9b</b> in a paragraph of <b>80–100 words</b>.');
+    h+=`<div class="keybox"><span>🎧 D4–D7: in class you listen to the interview about the World Scout Jamboree. Check those answers with the audioscript in Appendix 3 – the recording is not reproduced here.</span></div>`;
+    h+=subh('D2 – Read the text and match the words in bold')+`<div class="q" style="font-style:italic">The <b>duration</b> of the online event varies, depending on the number of <b>participants</b>, but it usually lasts no longer than two hours. The purpose is to promote <b>mutual</b> understanding among the organisation’s global members. Furthermore, we aim to offer opportunities for people to take on <b>leadership</b> roles with our youth members. The organisation <b>embraces</b> global cultures and works <b>specifically</b> towards peace and stability.</div>`;
+    h+=gridW(250,D2W.map((w,k)=>box('t3m'+k,w,sel('t3m'+k,D2D,'— definition —'))).join(''));
+    h+=subh('D3 – Complete the phrases from the interview');
+    D3.forEach((x,k)=>{h+=qk('t3g'+k,qn('abcdee'[k]+(k>=4?(k-3):''),`<i>${esc(x[0])}</i> ${inp('t3g'+k,'word','display:inline-block;width:170px')} <i>${esc(x[1])}</i>`,'','[½]'))});
+    h+=subh('Five sentences of your own')+`<div class="keybox"><span>Use a <b>different</b> D2 word in each sentence: duration · participants · mutual · leadership · embraces · specifically. Write about your own life – school, family, sport, your community.</span></div>`;
+    R(0,5).forEach(k=>{h+=qk('t3s'+k,qn(k+1,inp('t3s'+k,['The duration of …','… participants took part in …','My friend and I have a mutual …','… showed great leadership when …','This book is specifically for …'][k]),'','[⅗]'))});
+    h+=`${subh('D9b – My paragraph')}<div class="q"><label class="f">If you attended a jamboree, what insights about your culture and country could you give other Scouts? Think about traditions, festivals, food, etc. (80–100 words)</label>${ta('t3txt',8,'If I attended a jamboree, I would show other Scouts … First, I would … because … I would also …')}<div class="wc" data-wc="t3txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===3){
+    let h=head(t,'<b>E5:</b> make notes on Soma Akriton (Text 12.1, paragraphs 2–3). <b>Language focus:</b> do Activities 1–2, choose the right relative pronoun and correct the sentences (Language tip). <b>Activity 3:</b> write <b>ten sentences</b>, each with a non-defining relative clause. Finally, answer <b>E7–E8</b> in <b>60–80 words</b>.');
+    h+=subh('E5 – Notes on paragraphs 2 and 3');
+    E5.forEach((x,k)=>{h+=qk('t4e'+k,`<label class="f">${x[0]}</label>${inp('t4e'+k,'two or three short notes')}`)});
+    h+=subh('Language focus – Non-defining relative clauses')+`<div class="keybox"><span>A non-defining relative clause gives <b>extra information</b>: <i>The World Scout Jamboree, <u>which is held every four years</u>, is designed for young people aged 14 to 17 years old.</i></span><span>✔ comma + <b>who</b> (people) · comma + <b>which</b> (things) · <b>whose · where · when · whom</b> &nbsp; ✘ never <b>that</b> &nbsp; ✘ never leave out the pronoun &nbsp; · in the middle of a sentence: a comma <b>before AND after</b> the clause</span></div>`;
+    h+=subh('Activity 1 – True or false?');
+    LF1.forEach((x,k)=>{h+=qk('t4t'+k,qn('abcde'[k],esc(x[0]),pick('t4t'+k,['True','False']),'[⅖]'))});
+    h+=subh('Activity 2 – Copy the non-defining relative clause');
+    LF2.forEach((x,k)=>{h+=qk('t4c'+k,qn('abcde'[k],`<i>${esc(x[0])}</i>`,inp('t4c'+k,'who / which / when / all of whom …'),'[⅖]'))});
+    h+=subh('Choose the relative pronoun');
+    LF3.forEach((x,k)=>{h+=qk('t4r'+k,qn(k+1,esc(x[0]),pick('t4r'+k,PRON,true),'[⅓]'))});
+    h+=subh('Language tip – Remember which and who: correct the sentences')+`<div class="keybox"><span>Incorrect: <i>Thank you for your email I have just received.</i> · Correct: <i>Thank you for your email<b>, which</b> I have just received.</i></span></div>`;
+    COR.forEach((x,k)=>{h+=qk('t4x'+k,qn(k+1,`✘ <i>${esc(x[0])}</i>`,inp('t4x'+k,'✔ rewrite the whole sentence correctly'),'[½]'))});
+    h+=subh('Activity 3 – Ten sentences with a non-defining relative clause')+`<div class="keybox"><span>Use information from this unit and Unit 11. Example: <i>Cyprus<b>, whose</b> capital is Nicosia<b>,</b> is home to the youth group Soma Akriton.</i></span></div>`;
+    TOP.forEach((x,k)=>{h+=qk('t4s'+k,qn(x[0],`<b>${x[1]}</b>`,inp('t4s'+k,x[3]?x[1]+', who …, …':x[1].replace(/^the/,'The')+', which / where …, …'),'[⅖]'))});
+    h+=`${subh('E7–E8 – My paragraph')}<div class="q"><label class="f">Which of Soma Akriton’s five areas of interest appeals to you most, and why? How important is it for young people to be involved in organisations such as Soma Akriton and the Scouts? Use at least one non-defining relative clause. (60–80 words)</label>${ta('t4txt',7,'Nature exploration, which …, appeals to me most because … In my opinion, it is very important for young people to …')}<div class="wc" data-wc="t4txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===4){
+    let h=head(t,'<b>F7:</b> choose <b>one</b> of the two exam-style tasks in Section F. First answer the <b>F1</b> planning questions, plan with <b>Structure 1</b> or <b>Structure 2</b> from the Writing tip, then write your essay (<b>120–160 words</b>) using linking phrases from <b>F5</b>.');
+    h+=subh('F1 – Unjumble the five planning questions');
+    F1.forEach((x,k)=>{h+=qk('t5u'+k,qn('abcde'[k],`<i>${esc(x[0])}</i>`,inp('t5u'+k,'Write the question …?'),'[⅗]'))});
+    h+=subh('Choose your task');
+    h+=examBox('EXAM-STYLE QUESTION 1 · p. 175',['Some people think that we rely too much on youth organisations to keep young people entertained and occupied. Write an essay for the school magazine on the topic.','<b>In your essay, consider the role of youth organisations today, and give your views.</b>'],['💬 ‘I think they are an essential way of helping young people keep fit.’','💬 ‘We already learn about different cultures and countries at school.’'],'<b>Write about 120 to 160 words.</b> <i>You will receive up to 6 marks for the content of your essay, and up to 9 marks for the language used. [Total: 15]</i>');
+    h+=examBox('EXAM-STYLE QUESTION 2 · p. 176',['At school, you have been discussing the ways that teenagers spend their free time. Your teacher wants you to write an essay for the school magazine.','<b>In your essay, discuss voluntary work and how it can benefit students.</b>'],['💬 ‘Volunteering gives young people plenty of skills for the future.’','💬 ‘It makes me angry when people believe that I do nothing to help others.’'],'<b>Write about 120 to 160 words.</b> <i>You will receive up to 6 marks for the content of your essay, and up to 9 marks for the language used. [Total: 15]</i>');
+    h+=`<div class="q"><label class="f">I am answering …</label>${pick('t5c',T5OPT)}</div>`;
+    h+=`<div class="keybox"><span><b>Structure 1:</b> Introduction · Opinion (agree) · Opinion (disagree) · Conclusion</span><span><b>Structure 2:</b> Introduction · Reason 1 · Reason 2 · Conclusion</span><span><b>F5 phrases:</b> nowadays · many people argue · however · two points of view · on the one hand · people often maintain · furthermore · I believe · on the other hand · I am against the idea · personally, I believe · nevertheless · what matters most · in conclusion · while · as a result</span><span><b>Audience:</b> readers of the school magazine – a serious topic, so a fairly formal style (no contractions or slang).</span></div>`;
+    h+=`<div class="q"><b>Planner</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">${PLAN5.map((x,k)=>`<div><label class="f">${x[0]}</label>${inp('t5p'+k,x[1])}</div>`).join('')}</div></div>`;
+    h+=`<div class="q"><label class="f">Your essay (title on the first line; leave a line between paragraphs)</label>${ta('t5txt',16,'Title\n\nNowadays, … Many people argue that … There are two points of view …\n\nOn the one hand, …\n\nOn the other hand, …\n\nIn conclusion, I believe …')}<div class="wc" data-wc="t5txt"></div><div data-live></div></div>`;
+    h+=rubBox(RUB5,'rub5_','essay');
+    return h+modelBox(t);
+  }
+  if(i===5){
+    let h=head(t,'<b>Exam-style question – Writing, formal writing.</b> Write an essay for your school magazine.');
+    h+=examBox('EXAM-STYLE QUESTION · Writing, formal writing · p. 179',['The headteacher at your school wants students to get involved in raising money for charity. Your teacher has asked you to write an essay for your school magazine.','<b>In your essay, suggest different ways that students could raise money for charity, and explain what kind of charities you think the money should be for and why.</b>','Here are some comments from other students:'],['💬 ‘People are more willing to donate money to charity if the person asking them is prepared to do something special in return.’','💬 ‘If the money is raised by young people, then it should benefit young people.’'],'<b>Now write an essay for the school magazine.</b> The comments may give you some ideas, and you should also use some ideas of your own. <b>Write about 120 to 160 words.</b> <i>You will receive up to 6 marks for the content of your essay, and up to 9 marks for the language used. [Total: 15]</i>');
+    h+=`<div class="keybox"><span>✍ <b>Writing tip (p. 179):</b> use linking words and phrases to connect your sentences, and a range of grammatical structures – past tenses, <b>conditionals</b> (<i>If we organised …, people would …</i>), <b>passives</b> (<i>money could be raised by …</i>) and <b>non-defining relative clauses</b> (<i>a bake sale, which is easy to organise, …</i>).</span></div>
+      <div class="q"><b>Planner</b> <span class="where">(optional – not marked)</span><div style="display:grid;gap:8px;margin-top:8px">${[['Ways to raise money','e.g. a sponsored walk, a bake sale, a talent show'],['Which charities? Why?','e.g. a children’s hospital – because …'],['My response to the comments','e.g. I agree / partly agree that …']].map((x,k)=>`<div><label class="f">${x[0]}</label>${inp('t6p'+k,x[1])}</div>`).join('')}</div></div>
+      <div class="q"><label class="f">Your essay (title on the first line; leave a line between paragraphs)</label>${ta('t6txt',16,'Title\n\nOur headteacher wants … I believe …\n\nFirstly, … For example, a sponsored walk, which …, would …\n\nAs for the charities, …\n\nIn conclusion, if we …, …')}<div class="wc" data-wc="t6txt"></div><div data-live></div></div>`;
+    h+=rubBox(RUB6,'rub6_','essay');
+    return h+modelBox(t);
+  }
+}
+
+
+function setFb(k,r,qsel){const A_=$('#qArea'),e=A_.querySelector(`[data-fb="${k}"]`);if(!e)return;const q=qsel?A_.querySelector(qsel):null;
+  if(r.empty||r.ex){e.className='fb';e.innerHTML='';if(q&&q.classList.contains('q'))q.className='q';else if(q)q.style.borderColor='';return}
+  const cls=r.ok?(r.two?'part':'ok'):'bad';e.className='fb '+cls;e.innerHTML=(r.ok?'✔ ':'✘ ')+esc(r.msg);
+  if(q){if(q.classList.contains('q'))q.className='q '+cls;else q.style.borderColor=`var(--${cls==='ok'?'ok':cls==='part'?'part':'bad'})`}}
+const WR={t1txt:[60,80],t2ad:[70,90],t3txt:[80,100],t4txt:[60,80],t5txt:[120,160],t6txt:[120,160]};
+const FB=[()=>[...R(0,6).map(k=>['t1b'+k,b1g(k)]),...R(0,2).map(k=>['t1d'+k,d1(k)]),...R(0,4).map(k=>['t1p'+k,p2(k)]),...R(0,4).map(k=>['t1l'+k,l2(k)])],
+ ()=>[...R(0,4).map(k=>['t2k'+k,c2b(k)]),...R(0,12).map(k=>['t2v'+k,c3(k)]),...R(0,6).map(k=>['t2f'+k,ff(k)])],
+ ()=>[...R(0,6).map(k=>['t3m'+k,d2(k)]),...R(0,6).map(k=>['t3g'+k,d3(k)]),...R(0,5).map(k=>['t3s'+k,s5(k)])],
+ ()=>[...R(0,3).map(k=>['t4e'+k,e5(k)]),...R(0,5).map(k=>['t4t'+k,lf1(k)]),...R(0,5).map(k=>['t4c'+k,lf2(k)]),...R(0,6).map(k=>['t4r'+k,lf3(k)]),...R(0,4).map(k=>['t4x'+k,cor(k)]),...R(0,10).map(k=>['t4s'+k,ten(k)])],
+ ()=>R(0,5).map(k=>['t5u'+k,f1(k)]),
+ ()=>[]];
+
+function live(i){
+  const A_=$('#qArea');
+  A_.querySelectorAll('[data-wc]').forEach(e=>{const k=e.dataset.wc,w=wc(A(k)),rng=WR[k];
+    e.textContent=w+' words (aim for '+rng[0]+'–'+rng[1]+')';e.classList.toggle('over',w>rng[1])});
+  FB[i]().forEach(([k,r])=>setFb(k,r,`[data-q="${k}"]`));
+  A_.querySelectorAll('[data-pk]').forEach(b=>b.classList.toggle('sel',A(b.dataset.pk)===b.dataset.pv));
+  const L=A_.querySelector('[data-live]');
+  if(L){const c=TASKS[i].chk();let h='<div class="livehd">Live checklist · '+c.score+'/'+TASKS[i].max+'</div>'+checklist(c.items);
+    if(c.errs&&c.errs.length)h+='<div class="warn">'+c.errs.map(x=>'⚠ '+esc(x)).join('<br>')+'</div>';L.innerHTML=h}
+  A_.querySelectorAll('[data-self]').forEach(e=>{const p=e.dataset.self,[c,l]=selfScore(RBP[p],p);e.innerHTML=`Your self-assessment: <b>Content ${c}/6 · Language ${l}/9 · Total ${c+l}/15</b>`});
+  updBar();
+}
+
+
+
+function renderTask(i){
+  st.cur=i;save();renderTabs();
+  const last=i===TASKS.length-1;
+  let h=body(i);
+  h+=`<div class="nav"><button class="btn ghost" id="prevB" ${i===0?'style="visibility:hidden"':''}>← Previous</button>${st.submitted?`<button class="btn" id="toRes">Back to my result</button>`:''}${last?(st.submitted?'':`<button class="btn red" id="subB">Submit my writing ✓</button>`):`<button class="btn" id="nextB">Next task →</button>`}</div>`;
+  const A_=$('#qArea');A_.innerHTML=h;
+  A_.querySelectorAll('[data-k]').forEach(el=>{el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{st.a[el.dataset.k]=el.value;save();live(i)})});
+  A_.querySelectorAll('[data-pk]').forEach(b=>b.addEventListener('click',()=>{st.a[b.dataset.pk]=b.dataset.pv;save();live(i)}));
+  A_.querySelectorAll('[data-tg]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.tg,v=b.dataset.tv;let s=(A(k)||'').split('|').filter(Boolean);s=s.includes(v)?s.filter(x=>x!==v):[...s,v];st.a[k]=s.join('|');save();live(i)}));
+  A_.querySelectorAll('[data-c11]').forEach(el=>el.addEventListener('change',()=>{st.a['c11_'+el.dataset.c11]=el.checked;save()}));
+  A_.querySelectorAll('[data-rub]').forEach(el=>el.addEventListener('change',()=>{st.a[el.dataset.rub]=el.checked;save();live(i)}));
+  live(i);
+  if($('#prevB'))$('#prevB').onclick=()=>{renderTask(i-1);scrollTo({top:0,behavior:'smooth'})};
+  if($('#nextB'))$('#nextB').onclick=()=>{renderTask(i+1);scrollTo({top:0,behavior:'smooth'})};
+  if($('#subB'))$('#subB').onclick=()=>submit();
+  if($('#toRes'))$('#toRes').onclick=showResults;
+}
+/* ---------- flow ---------- */
+const prev=load();
+if(prev&&prev.name){st=prev;$('#nm').value=st.name;$('#cl').value=st.cls;
+  $('#resumeNote').textContent=st.submitted?'You have already submitted – press Start to see your result.':'Your saved writing will be restored.';}
+$('#startBtn').onclick=()=>{
+  const n=$('#nm').value.trim(),c=$('#cl').value.trim();
+  if(n.length<3){$('#startErr').textContent='Please write your full name.';return}
+  if(!c){$('#startErr').textContent='Please write your class or grade.';return}
+  if(st.name&&st.name!==n){st={name:'',cls:'',a:{},start:0,submitted:false,res:null,cur:0}}
+  st.name=n;st.cls=c;if(!st.start)st.start=Date.now();save();
+  $('#startScreen').classList.add('hidden');
+  if(st.submitted){showResults();return}
+  openTest();
+};
+function openTest(){$('#testScreen').classList.remove('hidden');$('#resScreen').classList.add('hidden');$('#who').textContent='👤 '+st.name+' · '+st.cls;renderTask(st.cur||0)}
+async function submit(){
+  const left=TASKS.filter(t=>!t.done()).length;
+  const ok=await modal('Submit your writing?',left?`You have <b>${left}</b> task${left>1?'s':''} not finished. You cannot change your writing after you submit.`:'You have completed every task. You cannot change your writing after you submit.',{ok:'Yes, submit'});
+  if(!ok)return;
+  st.submitted=true;
+  const secs=TASKS.map(t=>Math.min(t.max,t.chk().score));
+  st.res={total:secs.reduce((a,b)=>a+b,0),secs,time:Math.floor((Date.now()-st.start)/1000),at:new Date().toLocaleString()};
+  save();showResults();
+}
+function grade(p){return p>=85?'Excellent – your writing includes almost every required feature.':p>=70?'Very good. Check the red items in the checklist to improve further.':p>=50?'Good effort. Review each task’s checklist and add the missing features.':'Keep going! Read the checklist under each task and try again with your teacher’s help.'}
+function showResults(){
+  $('#testScreen').classList.add('hidden');$('#resScreen').classList.remove('hidden');$('#startScreen').classList.add('hidden');
+  const r=st.res,p=Math.round(r.total/TOTAL*100);
+  $('#resName').textContent=st.name+' · '+st.cls;$('#resScore').textContent=r.total;$('#resOut').textContent='out of '+TOTAL;$('#resGrade').textContent=p+'% of checklist features';$('#resMsg').textContent=grade(p);
+  setTimeout(()=>$('#ringC').style.strokeDashoffset=465-465*r.total/TOTAL,60);
+  $('#brk').innerHTML=TASKS.map((t,i)=>`<div class="br"><span>${t.id}. ${esc(t.title)}</span><span class="t"><i style="width:${r.secs[i]/t.max*100}%"></i></span><span class="s">${r.secs[i]}/${t.max}</span></div>`).join('');
+  $('#wcSum').innerHTML='<b>Words written:</b> '+TASKS.map(t=>`Task ${t.id}: ${t.words()}`).join(' · ')+' · <b>Total: '+TASKS.reduce((s,t)=>s+t.words(),0)+'</b>';
+  const [c5,l5]=selfScore(RUB5,'rub5_'),[c6,l6]=selfScore(RUB6,'rub6_');$('#selfBox').innerHTML=`<b>Self-assessment</b> – essay (Task 5): Content ${c5}/6 · Language ${l5}/9 · Total ${c5+l5}/15<br><b>Self-assessment</b> – exam-style essay (Task 6): Content ${c6}/6 · Language ${l6}/9 · Total ${c6+l6}/15`;
+  scrollTo({top:0});
+}
+function resultText(){
+  const r=st.res,[c5,l5]=selfScore(RUB5,'rub5_'),[c6,l6]=selfScore(RUB6,'rub6_'),mm=Math.floor(r.time/60),tk=ok=>ok?'✓':'✗',v=k=>A(k).trim()||'—';
+  let s=`IGCSE ESL Writing Studio – Unit 12 (Organisations and volunteers)\nName: ${st.name}\nClass: ${st.cls}\nChecklist score: ${r.total}/${TOTAL} (${Math.round(r.total/TOTAL*100)}%)\n`+
+   TASKS.map((t,i)=>`Task ${t.id} ${t.title}: ${r.secs[i]}/${t.max} (${t.words()} words)`).join('\n')+
+   `\nSelf-assessment – essay (Task 5): Content ${c5}/6, Language ${l5}/9\nSelf-assessment – exam-style essay (Task 6): Content ${c6}/6, Language ${l6}/9\nTime: ${mm} min · Submitted: ${r.at}\n`;
+  s+='\n— Task 1: Organisations and volunteering —\nB1: '+B1K.map((x,k)=>`(${'abcdef'[k]}) ${v('t1b'+k)} ${tk(b1g(k).ok)}`).join(' · ')+
+   `\nMy definitions:\norganisation = ${v('t1d0')} ${tk(d1(0).ok)}\nvolunteer = ${v('t1d1')} ${tk(d1(1).ok)}`+
+   '\nB2a:\n'+PIC.map((x,k)=>`${x[0]}. ${v('t1p'+k)} ${tk(p2(k).ok)}`).join('\n')+
+   '\nB2b:\n'+LOGO.map((x,k)=>`${x[0]}. ${v('t1l'+k)} ${tk(l2(k).ok)}`).join('\n')+`\n\nParagraph (B3a):\n${v('t1txt')}`;
+  s+='\n\n— Task 2: Volunteer destinations —\nC2b: '+C2B.map((x,k)=>`${x[0]} – ${A('t2k'+k)||'—'} ${tk(c2b(k).ok)}`).join(' · ')+
+   '\nC3: '+C3W.map((w,k)=>`${w} – ${(A('t2v'+k)||'—')[0]} ${tk(c3(k).ok)}`).join(' · ')+
+   `\nC1 fact file – ${A('t2dest')||'—'}:\n`+FF.map((x,k)=>`${x[0]}: ${v('t2f'+k)}`).join('\n')+`\n\nAdvertisement (C7c):\n${v('t2h')}\n${v('t2ad')}`;
+  s+='\n\n— Task 3: The World Scout Jamboree —\nD2: '+D2W.map((w,k)=>`${w} – ${(A('t3m'+k)||'—')[0]} ${tk(d2(k).ok)}`).join(' · ')+
+   '\nD3: '+D3.map((x,k)=>`${'abcdee'[k]} ${v('t3g'+k)} ${tk(d3(k).ok)}`).join(' · ')+
+   '\nFive sentences:\n'+R(0,5).map(k=>`${k+1}. ${v('t3s'+k)} ${tk(s5(k).ok)}`).join('\n')+`\n\nParagraph (D9b):\n${v('t3txt')}`;
+  s+='\n\n— Task 4: Soma Akriton & non-defining relative clauses —\nE5:\n'+E5.map((x,k)=>`${x[0]}: ${v('t4e'+k)} ${tk(e5(k).ok)}`).join('\n')+
+   '\nActivity 1: '+LF1.map((x,k)=>`${'abcde'[k]} ${A('t4t'+k)||'—'} ${tk(lf1(k).ok)}`).join(' · ')+
+   '\nActivity 2:\n'+R(0,5).map(k=>`${'abcde'[k]} ${v('t4c'+k)} ${tk(lf2(k).ok)}`).join('\n')+
+   '\nPronouns: '+LF3.map((x,k)=>`${k+1} ${A('t4r'+k)||'—'} ${tk(lf3(k).ok)}`).join(' · ')+
+   '\nCorrections:\n'+R(0,4).map(k=>`${k+1}. ${v('t4x'+k)} ${tk(cor(k).ok)}`).join('\n')+
+   '\nActivity 3:\n'+TOP.map((x,k)=>`${x[0]} ${v('t4s'+k)} ${tk(ten(k).ok)}`).join('\n')+`\n\nParagraph (E7–E8):\n${v('t4txt')}`;
+  s+='\n\n— Task 5: Writing an essay —\nF1:\n'+R(0,5).map(k=>`${'abcde'[k]} ${v('t5u'+k)} ${tk(f1(k).ok)}`).join('\n')+
+   `\nTask chosen: ${A('t5c')||'—'}\nPlanner: ${PLAN5.map((x,k)=>x[0]+': '+v('t5p'+k)).join(' | ')}\n\n${v('t5txt')}`;
+  s+=`\n\n— Task 6: Exam-style essay – raising money for charity —\n${v('t6txt')}`;
+  return s;
+}
+
+$('#copyBtn').onclick=async()=>{const t=resultText();const ta=$('#copyArea');ta.value=t;ta.classList.remove('hidden');
+  try{await navigator.clipboard.writeText(t);toast('Result copied – paste it into a message to your teacher.')}catch(e){ta.select();toast('Select the text below and copy it.')}};
+$('#reviewBtn').onclick=()=>{openTest();renderTask(0);scrollTo({top:0})};
+$('#retryBtn').onclick=async()=>{if(!await modal('Start again?','All your writing will be cleared.',{ok:'Yes, start again'}))return;
+  const n=st.name,c=st.cls;st={name:n,cls:c,a:{},start:Date.now(),submitted:false,res:null,cur:0};showModel=false;save();openTest();scrollTo({top:0})};
+async function hsh(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.trim().toLowerCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('#teachBtn').onclick=async()=>{const c=await modal('Teacher access','Enter the teacher code to show the model answers.',{input:true,ok:'Unlock'});if(!c)return;
+  let ok=false;try{ok=(await hsh(c))===TEACHER_HASH}catch(e){}
+  if(!ok){toast('Incorrect code.');return}showModel=true;toast('Model answers unlocked.');openTest();renderTask(0)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
+</script>
