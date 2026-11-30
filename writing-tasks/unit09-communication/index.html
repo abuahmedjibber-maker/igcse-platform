@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGCSE ESL Writing Studio – Unit 9: Communication</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#00838F;--teal-d:#006064;--teal-l:#E0F2F1;--red:#C62828;--ok:#2E7D32;--ok-l:#E8F5E9;--bad:#C62828;--bad-l:#FFEBEE;--part:#EF6C00;--part-l:#FFF3E0;--ink:#1d2b2f;--mut:#5f6f73;--line:#d6e2e3;--bg:#F4F8F8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16.5px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;padding:28px 16px 34px}
+.hero .wrap{padding-bottom:0}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;opacity:.85}
+.hero h1{font-family:Merriweather,serif;font-size:clamp(24px,4.5vw,34px);margin:6px 0 6px;line-height:1.2}
+.hero p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.start{margin-top:-18px;position:relative}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input[type=text],textarea,select{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,131,143,.15)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{background:var(--teal-l);color:var(--teal-d);font-weight:700;font-size:13.5px;padding:5px 11px;border-radius:999px}
+ul.ins{margin:10px 0 0;padding-left:20px;color:var(--mut)} ul.ins li{margin:3px 0}
+.btn{font:inherit;font-weight:800;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:var(--teal);color:#fff;transition:.15s}
+.btn:hover{background:var(--teal-d)} .btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)} .btn.ghost:hover{background:var(--teal-l)}
+.btn.red{background:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:20px;margin-top:8px}
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.who{font-weight:800;font-size:14px;color:var(--teal-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.prog{flex:1;min-width:120px;height:9px;background:var(--teal-l);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.ptxt,.timer{font-size:13.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+.timer.low{color:var(--red)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;max-width:860px;margin:0 auto;scrollbar-width:none}
+.tab{flex:0 0 auto;font:inherit;font-size:13.5px;font-weight:800;border:1.5px solid var(--line);background:#fff;color:var(--mut);padding:6px 12px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tab .d{font-weight:700;opacity:.8;margin-left:4px}
+/* sections */
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--teal);color:#fff;border-radius:12px;padding:12px 16px;margin-top:22px}
+.sec-h h2{margin:0;font-size:19px} .sec-h .mk{font-weight:800;font-size:14px;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.sec-i{color:var(--mut);font-style:italic;margin:10px 2px 4px}
+.keybox{display:flex;flex-wrap:wrap;gap:6px 14px;background:var(--teal-l);border:1.5px solid var(--teal);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:700;color:var(--teal-d);font-size:14.5px}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;transition:border-color .2s}
+.q.done{border-left:4px solid var(--teal)}
+.q.ok{border-color:var(--ok);background:linear-gradient(0deg,#fff,#fff) padding-box}
+.q.ok{border-left:5px solid var(--ok)} .q.bad{border-left:5px solid var(--bad)} .q.part{border-left:5px solid var(--part)}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--teal-l);color:var(--teal-d);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.qt{flex:1;font-weight:600} .qm{font-size:13px;font-weight:800;color:var(--mut);white-space:nowrap}
+.where{color:var(--mut);font-weight:600;font-size:14px}
+.body{margin:12px 0 0 44px}
+@media(max-width:600px){.body{margin-left:0}}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;width:100%}
+.opt:hover{border-color:var(--teal)}
+.opt .L{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--teal);color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13.5px}
+.opt.sel{border-color:var(--teal);background:var(--teal-l)} .opt.sel .L{background:var(--teal);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-l)} .opt.right .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-l)} .opt.wrong .L{background:var(--bad);border-color:var(--bad);color:#fff}
+.tfrow{display:flex;gap:8px;flex-wrap:wrap}
+.tf{font:inherit;font-weight:800;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;cursor:pointer;color:var(--ink);min-width:96px}
+.tf:hover{border-color:var(--teal)} .tf.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.tf.right{background:var(--ok);border-color:var(--ok);color:#fff} .tf.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+button:disabled,.opt:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)} .fb.part{color:var(--part)}
+.ans{margin-top:8px;background:var(--ok-l);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:14.5px}
+.ans b{color:var(--ok)} .ans .n{color:var(--mut);font-style:italic;display:block;margin-top:2px}
+.wc{font-size:12.5px;color:var(--mut);text-align:right;margin-top:4px;font-weight:700} .wc.over{color:var(--red)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+/* results */
+.res-top{text-align:center;padding:28px 20px}
+.ring{width:170px;height:170px;margin:6px auto 10px;position:relative}
+.ring svg{transform:rotate(-90deg)} .ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .big{font-size:40px;font-weight:800;color:var(--teal-d);line-height:1} .ring .sm{color:var(--mut);font-weight:800}
+.grade{display:inline-block;font-weight:800;background:var(--teal);color:#fff;border-radius:999px;padding:5px 16px;margin-top:4px}
+.msg{margin:10px auto 0;max-width:520px;color:var(--mut)}
+.brk{display:grid;gap:10px;margin-top:6px}
+.br{display:grid;grid-template-columns:minmax(150px,1.3fr) 3fr 60px;gap:12px;align-items:center;font-weight:700;font-size:14.5px}
+.br .t{height:12px;background:var(--teal-l);border-radius:9px;overflow:hidden} .br .t i{display:block;height:100%;background:var(--teal);border-radius:9px}
+.br .s{text-align:right;color:var(--teal-d)}
+@media(max-width:600px){.br{grid-template-columns:1fr 60px}.br .t{grid-column:1/3;grid-row:2}}
+.note{font-size:13.5px;color:var(--mut);margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(10,30,32,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:22px}
+.modal h3{margin:0 0 8px;font-size:20px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:40px}
+.chk{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.chk li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+.chk li .ic{flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:var(--bad)}
+.chk li.y{border-color:var(--ok);background:var(--ok-l)} .chk li.y .ic{background:var(--ok)}
+.chk li.p{border-color:var(--part);background:var(--part-l)} .chk li.p .ic{background:var(--part)}
+.chk li .pt{margin-left:auto;font-weight:800;color:var(--mut);white-space:nowrap}
+.livehd{margin-top:14px;font-weight:800;color:var(--teal-d);font-size:14.5px}
+.warn{margin-top:10px;background:var(--part-l);border-left:4px solid var(--part);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600}
+.wchip{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:800;background:#fff;color:var(--mut);margin-left:4px}
+.wchip.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.rub{display:grid;gap:6px;margin-top:10px} .rb{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.rb input{margin-top:3px;width:18px;height:18px;accent-color:var(--teal)}
+.q .num{flex:0 0 32px}
+textarea{resize:vertical;line-height:1.55}
+.q > .keybox{margin-top:0}
+@media(max-width:600px){.q .row div[style*="grid-template-columns"]{grid-template-columns:1fr!important}}
+@media(max-width:600px){.q div[style*="repeat(5,1fr)"]{grid-template-columns:1fr 1fr!important}.q div[style*="grid-template-columns:1fr 1fr;gap:8px"]{grid-template-columns:1fr!important}}
+.cvbox{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.cvh{background:var(--teal-d);color:#fff;font-weight:800;border-radius:8px;padding:7px 12px;margin-top:14px;font-size:15px}
+.cvh:first-child{margin-top:0}
+.cvrow{display:grid;grid-template-columns:170px 1fr;gap:8px}
+.cvrow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:600px){.cvrow,.cvrow3{grid-template-columns:1fr}}
+.advert{margin-top:18px}
+.slide{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#006064,#00838F);color:#fff;padding:14px 16px;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:13.5px;overflow:hidden}
+.slide .sl-h{font-family:Merriweather,serif;font-size:16px;border-bottom:2px solid rgba(255,255,255,.4);padding-bottom:6px;margin-bottom:6px}
+.slide ul{margin:0;padding-left:18px;flex:1} .slide li{margin:3px 0}
+.slide .sl-f{font-size:11px;opacity:.75;text-align:right}
+.slide.ttl{justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#00838F,#26A69A)}
+.slide .sl-t{font-family:Merriweather,serif;font-size:19px;line-height:1.25} .slide .sl-s{margin-top:8px;opacity:.9}
+details.q summary::-webkit-details-marker{color:var(--teal)}
+</style>
+
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Cambridge IGCSE™ English as a Second Language (0510/0511)</div>
+  <h1>Writing Studio: Communication</h1>
+  <p>Unit 9 · Grade 8 · Interactive writing tasks</p>
+</div></header>
+
+<!-- START SCREEN -->
+<div class="wrap" id="startScreen">
+  <div class="card start">
+    <h2 style="margin:0 0 4px">Before you begin</h2>
+    <div class="facts"><span class="chip">6 writing tasks</span><span class="chip">100 checklist marks</span><span class="chip">✍ live feedback</span><span class="chip">+ self-assessment</span></div>
+    <ul class="ins">
+      <li>Complete the tasks in order. Each one practises a skill from <b>Unit 9</b> of your Coursebook (pages 122–135).</li>
+      <li>As you type, the <b>live checklist</b> under each task turns green when you include what is needed. Use it to improve your writing.</li>
+      <li>Your writing is saved on this device while you work. Press <b>Submit</b> when you finish.</li>
+      <li>The checklist score is a guide only – your teacher will read your work and give the final mark.</li>
+    </ul>
+    <div class="grid2" style="margin-top:18px">
+      <div><label class="f" for="nm">Full name</label><input type="text" id="nm" autocomplete="name" placeholder="e.g. Ahmed Ali"></div>
+      <div><label class="f" for="cl">Class / Grade</label><input type="text" id="cl" placeholder="e.g. Grade 8A"></div>
+    </div>
+    <div class="err" id="startErr"></div>
+    <div class="row" style="margin-top:6px"><button class="btn" id="startBtn">Start writing →</button><span id="resumeNote" class="note"></span></div>
+  </div>
+</div>
+
+<!-- TASKS -->
+<div id="testScreen" class="hidden">
+  <div class="bar">
+    <div class="wrap"><span class="who" id="who"></span><div class="prog"><i id="progI"></i></div><span class="ptxt" id="ptxt">0/6 tasks</span><span class="timer" id="wtot">✍ 0 words</span></div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="wrap" id="qArea"></div>
+</div>
+
+<!-- RESULTS -->
+<div class="wrap hidden" id="resScreen">
+  <div class="card res-top">
+    <div class="kicker" style="color:var(--teal)">Your writing checklist score</div>
+    <h2 style="margin:4px 0 0" id="resName"></h2>
+    <div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="74" stroke="#E0F2F1" stroke-width="14" fill="none"/><circle id="ringC" cx="85" cy="85" r="74" stroke="#00838F" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465" style="transition:stroke-dashoffset 1s"/></svg>
+      <div class="c"><span class="big" id="resScore">0</span><span class="sm" id="resOut">out of 100</span></div></div>
+    <span class="grade" id="resGrade"></span>
+    <p class="msg" id="resMsg"></p>
+  </div>
+  <div class="card"><h3 style="margin:0 0 12px">Score by task</h3><div class="brk" id="brk"></div>
+    <div id="wcSum" class="note"></div>
+    <div id="selfBox" class="note"></div>
+    <p class="note">The checklist score shows how many of the required features your writing includes. <b>Your teacher will read your work and give the final mark.</b></p></div>
+  <div class="card">
+    <h3 style="margin:0 0 6px">Send your work to your teacher</h3>
+    <p class="note" style="margin-top:0">Press <b>Copy my result</b>, then paste it into a message to your teacher (WhatsApp, email or Teams). All your writing is included.</p>
+    <div class="row"><button class="btn" id="copyBtn">📋 Copy my result</button><button class="btn ghost" id="reviewBtn">Review my answers</button><button class="btn ghost" id="retryBtn">Try again</button></div>
+    <textarea id="copyArea" readonly rows="8" style="margin-top:12px;font-size:13px" class="hidden"></textarea>
+  </div>
+  <div class="card"><div class="row" style="justify-content:space-between"><span class="note" style="margin:0">Teacher only</span><button class="btn ghost" id="teachBtn" style="padding:8px 14px;font-size:14px">🔒 Show model answers</button></div></div>
+</div>
+
+<div class="modal" id="modal"><div class="box"><h3 id="mT"></h3><p id="mB" style="color:var(--mut);margin:0 0 14px"></p><input type="text" id="mIn" class="hidden" placeholder="Teacher code" style="margin-bottom:12px"><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo">Cancel</button><button class="btn" id="mYes">OK</button></div></div></div>
+<div class="toast" id="toast"></div>
+<footer class="wrap">London International Schools – IGCSE Section · Prepared by Mr. Jibber Ahmed Mohammed, English Language Trainer &amp; Instructor</footer>
+
+<script>
+const TEACHER_HASH = "3c701e64a26adab33442218fa8875a59ef40519c41cddcef7b8151efec9db91a";
+const KEY = 'igcse-u09-writing-v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => (s||'').replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-');
+const wc = s => { s=(s||'').trim(); return s ? s.split(/\s+/).length : 0; };
+let st = {name:'',cls:'',a:{},start:0,submitted:false,res:null,cur:0};
+let showModel = false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.a)return s}catch(e){}return null}
+const A = k => st.a[k] || '';
+const got = it => it[1]?it[2]:(typeof it[3]==='number'?it[3]:(it[3]&&it[2]>1?1:0));
+const sum = items => items.reduce((s,it)=>s+got(it),0);
+const R = (a,b) => [...Array(b-a).keys()].map(x=>x+a);
+
+
+/* ---------- shared word lists ---------- */
+const LK={
+ 'Sequence':['first of all','to begin with','firstly','secondly','thirdly','after that','afterwards','in addition','moreover','furthermore','besides','finally','lastly','to sum up','in conclusion','as well as','also','then','next','first'],
+ 'Contrast / comparison':['on the other hand','in spite of','in contrast','even though','compared with','compared to','nevertheless','nonetheless','however','although','whereas','despite','similarly','likewise','unlike','though','while','but','yet'],
+ 'Cause / effect':['as a result','for this reason','because of','that is why','due to','consequently','therefore','because','since','thus','so','as']};
+const LCAT=Object.keys(LK);
+function links(t){
+  const out={};let s=' '+t+' ';
+  LCAT.forEach(c=>out[c]=new Set());
+  const all=[];LCAT.forEach(c=>LK[c].forEach(w=>all.push([w,c])));all.sort((a,b)=>b[0].length-a[0].length);
+  all.forEach(([w,c])=>{const re=new RegExp('\\b'+w.replace(/ /g,'\\s+')+'\\b','g');if(re.test(s)){out[c].add(w);s=s.replace(re,' ## ')}});
+  return out;
+}
+const linkCount = L => LCAT.reduce((n,c)=>n+L[c].size,0);
+const REG_BAD=/\b(lol|omg|u|ur|gonna|wanna|gotta|kinda|dunno|ya|cuz|coz|stupid|rubbish|sucks)\b|!!|\?\?/;
+const paras = raw => (raw||'').split(/\n\s*\n|\n/).map(x=>x.trim()).filter(x=>wc(x)>=5);
+const sents = raw => norm(raw).split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+/* ---------- unit word lists ---------- */
+const REASON=/\b(because|as|since|so|that's\s+why|the\s+reason|this\s+(helps|means|makes)|which\s+(helps|means|makes)|it\s+helps|helps\s+me)\b/;
+const lc_ = s => norm(s).toLowerCase();
+const nrm = s => norm(s).toLowerCase().replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
+const E0 = {ok:false,empty:true,msg:''};
+const capOk = raw => /^[A-Z]/.test(raw)&&/[.!]$/.test(raw);
+const IRR='been|done|gone|seen|made|found|had|known|taken|given|written|chosen|become|begun|brought|thought|taught|bought|grown|shown|spoken|told|felt|kept|left|met|read|won|lost|heard|built|driven|eaten|flown|run|come|put|set|got|understood|learnt|sent|spent|said|sold|paid|worn|broken|forgotten|fallen|held|stood|led|meant|cut|let|thrown|drawn|caught|woken|born|hidden|stolen|hung|lit|rung|shut';
+const ADJPP=/^(amazed|disappointed|interested|surprised|excited|bored|tired|worried|pleased|delighted|fascinated|impressed|confused|scared|frightened|shocked|satisfied|annoyed|used|supposed|based|located|called|named|married|concerned|involved|related|connected|qualified|experienced|skilled|talented|motivated|prepared|engaged|retired|isolated|limited|advanced|detailed|complicated|crowded|educated|amused|relaxed|stressed|embarrassed|determined|red|need|feed|speed|seed)$/;
+const PASSG="\\b(am|is|are|was|were|be|been|being)\\s+(?:not\\s+|first\\s+|also\\s+|then\\s+|later\\s+|often\\s+|usually\\s+|still\\s+|now\\s+|all\\s+|finally\\s+|only\\s+|carefully\\s+|quickly\\s+|regularly\\s+|always\\s+)?([a-z]+ed|"+IRR+")\\b";
+function passCount(t){let n=0,m;const re=new RegExp(PASSG,'g'),s=lc_(t);while((m=re.exec(s)))if(!ADJPP.test(m[2]))n++;return n}
+const CONTR=/\b(\w+n't|i'm|you're|we're|they're|i've|we've|you've|they've|i'll|we'll|you'll|they'll|it'll|i'd|we'd|you'd|they'd|it's|that's|there's|what's|let's|he's|she's|who's|here's|gonna|wanna)\b/;
+const EMOJI=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]|:\)|:\(|:D/u;
+const FLINK=/\b(moreover|furthermore|however|on\s+the\s+other\s+hand|in\s+addition|nevertheless|therefore|as\s+a\s+result|consequently|overall|in\s+conclusion|although|whereas|to\s+sum\s+up|additionally)\b/g;
+const flinks = t => new Set((lc_(t).match(FLINK)||[]).map(x=>x.replace(/\s+/g,' '))).size;
+
+/* reporting verbs */
+const RVP="said|told|asked|explained|suggested|mentioned|informed|promised|refused|agreed|decided|discussed|offered|admitted|denied|warned|advised|recommended|reminded|claimed|announced|replied|complained|insisted|persuaded|invited|encouraged|described|reported|stated|answered|added|argued|confirmed|pointed\\s+out|revealed|requested|urged|emphasised|emphasized|joked|showed|noted|commented|responded|reassured|proposed|predicted|instructed|begged|wondered|enquired|inquired|demanded|threatened|apologised|apologized|acknowledged|repeated|declared|exclaimed|remarked|expressed|shared";
+const RVB="say|says|tell|tells|ask|asks|explain|explains|suggest|suggests|mention|mentions|promise|promises|refuse|refuses|agree|agrees|decide|decides|discuss|discusses|offer|offers|admit|admits|deny|denies|warn|warns|advise|advises|recommend|recommends|remind|reminds|claim|claims|complain|complains|insist|insists|persuade|persuades|encourage|encourages|invite|invites|inform|informs";
+const RVALL=RVP+'|'+RVB;
+const OBJ="(?:me|us|him|her|them|you|everyone|everybody|the\\s+\\w+|our\\s+\\w+|my\\s+\\w+|his\\s+\\w+|their\\s+\\w+|[a-z]+)";
+const PAT={A:new RegExp("\\b("+RVALL+")\\s+(?:"+OBJ+"\\s+)?that\\b"),
+ B:new RegExp("\\b("+RVALL+")\\s+(?:"+OBJ+"\\s+)?(what|how|why|when|where|who|which|whether|if)\\b"),
+ C:new RegExp("\\b("+RVALL+")\\s+(?:"+OBJ+"\\s+)?(?:not\\s+)?to\\s+(?!the\\b|a\\b|an\\b|me\\b|us\\b|him\\b|her\\b|them\\b|you\\b|my\\b|our\\b|their\\b|his\\b|its\\b|it\\b|school\\b|work\\b|everyone\\b|people\\b)[a-z]+")};
+const pats = t => Object.keys(PAT).filter(p=>PAT[p].test(lc_(t)));
+const lemma = w => w.replace(/\s+/g,' ').replace(/(ied|ies)$/,'y').replace(/(ed|es|s|d)$/,'').replace(/^(sai|say)$/,'say').replace(/^tol$/,'tell');
+const RVPRES=/\b(i|we|they|people|most|many|some|several|everyone|who|he|she|all)\s+(?:also\s+|strongly\s+|would\s+|all\s+|often\s+)?(say|says|explain|explains|suggest|suggests|recommend|recommends|mention|mentions|admit|admits|agree|agrees|complain|complains|claim|claims|advise|advises|insist|insists|report|reports)\b/g;
+function rvSet(t){const s=lc_(t),out=new Set();(s.match(new RegExp("\\b("+RVP+")\\b",'g'))||[]).forEach(w=>out.add(lemma(w)));let m;const re=new RegExp(RVPRES.source,'g');while((m=re.exec(s)))out.add(lemma(m[2]));return out}
+const REPV=['suggest','mention','inform','promise','refuse','agree','decide','discuss','offer','admit','deny','warn','advise','recommend','remind','claim','announce','reply','complain','insist','persuade','invite','order','encourage','describe','report','state','answer','add','argue','confirm','point out','reveal','request','urge','emphasise','emphasize','joke','show','note','comment','respond','reassure','propose','predict','instruct','beg','wonder','enquire','inquire','demand','threaten','apologise','apologize','acknowledge','repeat','declare','exclaim','remark','shout','whisper','yell','scream','cry','swear','vow','boast','accuse','blame','congratulate','thank','forbid','permit','allow','command','guarantee','assure','convince','object','protest','recall','mutter','plead','query','question','hint','imply','estimate','observe','concede','teach','write','tell','ask','say','explain'];
+const REPF=(()=>{const m={};REPV.forEach(v=>{[v,v+'s',v+'es',v+'d',v+'ed',v+v.slice(-1)+'ed',v.replace(/y$/,'ied'),v.replace(/y$/,'ies'),v+'ing',v.replace(/e$/,'ing')].forEach(f=>m[f]=v)});
+  Object.assign(m,{told:'tell',said:'say',taught:'teach',wrote:'write',written:'write',swore:'swear',sworn:'swear',forbade:'forbid',shown:'show',cried:'cry',replied:'reply',denied:'deny','pointed out':'point out','points out':'point out'});return m})();
+const BANNED1=['tell','ask','say','explain'];
+const QSTART=/^(what|how|when|where|why|which|who|whose|do|does|did|are|is|am|have|has|can|could|would|will|should|may|was|were)\b/;
+const QSUBJ="(you|he|she|they|we|i|people|your\\s+\\w+|grandparents?|parents?|families|friends|older\\s+people)";
+function qform(raw0){const raw=norm(raw0).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(!/^[A-Z]/.test(raw))return {ok:false,msg:'Start with a capital letter.'};
+  if(!/\?$/.test(raw))return {ok:false,msg:'End your question with a question mark (?).'};
+  if(wc(raw)<4)return {ok:false,msg:'Make your question longer and clearer.'};
+  if(!QSTART.test(t))return {ok:false,msg:'Start with a question word (What, How, When …) or an auxiliary (Did, Were, Do …).'};
+  if(new RegExp("^(what|how|when|where|why|which\\s+\\w+|how\\s+often|how\\s+much|how\\s+many|how\\s+long)\\s+"+QSUBJ+"\\s+(?!are|is|were|was|do|does|did|have|has|can|will|should|would|could|am|used\\b)").test(t))return {ok:false,msg:'Add an auxiliary: How did you …? / What do you …?'};
+  if(new RegExp("^(what|how|when|where|why|which\\s+\\w+)\\s+"+QSUBJ+"\\s+(should|can|could|will|would|do|does|did|is|are|was|were|have|has)\\b").test(t))return {ok:false,msg:'Word order: put the auxiliary before the subject (How did you keep in touch?).'};
+  const m=t.match(new RegExp("^(do|does|did|what\\s+did|how\\s+did|when\\s+did|where\\s+did|why\\s+did|how\\s+often\\s+did|how\\s+do|what\\s+do)\\s+"+QSUBJ+"\\s+(?:usually\\s+|ever\\s+|often\\s+|first\\s+|really\\s+)?([a-z]+)"));
+  if(m){const v=m[3];if(/did$/.test(m[1])&&/ed$/.test(v)&&!/^(need|feed)$/.test(v))return {ok:false,msg:'After did use the base form: Did you send …? / How did you communicate …?'};
+    if(/^(sent|wrote|spoke|told|said|made|got|had|went|took|kept|knew|saw|bought|paid)$/.test(v))return {ok:false,msg:'After did use the base form of the verb (send, write, speak …).'}}
+  return {ok:true,msg:/^(do|does|did|are|is|am|have|has|can|could|would|will|should|may|was|were)\b/.test(t)?'Correct yes/no question.':'Correct open question.'}}
+
+/* ---------- Task 1: forms of communication vocabulary (B1–B3) ---------- */
+const OLD=[['1','A sailor in a dark uniform and a white cap stands on the deck of a ship, holding a square signal flag in each hand.',/\b(semaphore|flags?)\b/,'semaphore – sending messages with flags held in different positions',null,''],
+ ['2','A boy kneels on desert sand, holding a blanket over a small fire; puffs of smoke rise into the blue sky.',/\bsmoke\b/,'smoke signals – covering and uncovering a fire with a blanket',/\b(fires?|blankets?)\b/,'Look at what rises into the sky: s… signals.'],
+ ['3','A grey-and-white pigeon with a dark speckled neck sits on a branch.',/\b(pigeons?|carrier|homing)\b/,'carrier / homing pigeon – a bird carrying a message tied to its leg',/\b(birds?|doves?)\b/,'Yes – what kind of bird carries messages? (a c… pigeon)'],
+ ['4','A close-up of orange-brown clay covered in wedge-shaped carved symbols.',/\b(cuneiform|clay\s+tablets?|tablets?|clay)\b/,'cuneiform – early writing pressed into clay tablets',/\b(writing|symbols|letters|carv\w*|hieroglyph\w*|stones?)\b/,'Yes, it is early writing – what was it pressed into? (cuneiform on c… tablets)'],
+ ['5','An old engraving of a rocky hill-top with castle ruins, men beside a signal fire and a telescope on a stand.',/\b(beacons?|signal\s+fires?|fires?|bonfires?)\b/,'beacons / signal fires – a chain of fires from hill to hill',/\b(telescopes?|smoke|castles?|hills?)\b/,'What is burning on the hill-top to send a warning? (b… / signal f…)'],
+ ['6','A man in a blue and red ceremonial coat and a tricorn hat rings a large hand bell in a street.',/\b(town\s+criers?|criers?|bell\s?man)\b/,'town crier – a man who rings a bell and shouts out public news',/\b(bells?|announce\w*|shout\w*|news)\b/,'Yes – what do we call the man who rings the bell and shouts the news? (town c…)']];
+function b1(k){const raw=norm(A('t1o'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;const x=OLD[k];
+  if(x[2].test(t))return {ok:true,msg:'Correct – '+x[3]+'.'};
+  if(x[4]&&x[4].test(t))return {ok:false,msg:x[5]};
+  return {ok:false,msg:'Look again at the picture description – how is the message sent?'}}
+const MOD=[['1','A man in a suit speaks into an early telephone mouthpiece at a table, watched by a crowd of men in suits.','an early telephone call'],
+ ['2','A close-up of a smartphone screen showing the blue Facebook app icon and the Skype icon.','social networking / video calling'],
+ ['3','Two black silhouettes holding phones on a bright green background with a white phone-in-a-speech-bubble logo.','instant messaging (WhatsApp)'],
+ ['4','Men in suits sit at desks with early electrical equipment in a large room.','an early radio station'],
+ ['5','A large, brick-shaped cream-coloured mobile phone with an aerial and big buttons.','the first hand-held mobile phone'],
+ ['6','A blue-green open envelope with a white letter showing the @ symbol.','email'],
+ ['7','A small model of an old wooden and metal printing machine.','the printing press'],
+ ['8','A hand holding an old grey mobile phone with a short message on its small screen.','a text message (SMS)']];
+const MODOPT=[5,2,6,0,7,3,1,4].map(i=>MOD[i][2]);
+const MODH=['Who is he speaking to? Think of Alexander Graham Bell.','Look at the two app icons.','Look at the logo: a phone in a speech bubble.','The equipment sends sound to many listeners.','Very large, with an aerial – one of the first …','Look at the @ symbol.','Gutenberg invented this machine.','A short message on a small screen.'];
+function b3(k){const v=A('t1m'+k);if(!v)return E0;
+  if(R(0,8).some(j=>j!==k&&A('t1m'+j)===v))return {ok:false,msg:'You have used this answer twice.'};
+  return v===MOD[k][2]?{ok:true,msg:'Correct.'}:{ok:false,msg:'Hint: '+MODH[k]}}
+const OLDN=['semaphore flags','smoke signals','carrier pigeons','cuneiform (clay tablets)','beacons (signal fires)','town criers'];
+const EQ=[/\b(flags?|poles?|sticks?|arms?|hands?)\b/,/\b(fires?|blankets?|cloth|wood)\b/,/\b(pigeons?|birds?|paper|legs?|tubes?|notes?)\b/,/\b(clay|tablets?|reeds?|stylus|sticks?|tools?)\b/,/\b(fires?|wood|fuel|hills?|telescopes?|towers?)\b/,/\b(bells?|scrolls?|notices?|voice|paper)\b/];
+const EQH=['flags','a fire and a blanket','a trained pigeon and paper','clay and a reed / stylus','wood or fuel and a telescope','a bell and a written notice'];
+const HOWV=new RegExp("\\b(was|were)\\s+([a-z]+ed|"+IRR+")\\b|\\b(held|waved|moved|covered|uncovered|lifted|tied|carried|flew|pressed|carved|wrote|lit|burned|burnt|rang|shouted|read|called|announced|sent|used|put|made|took|could|needed|showed|watched|saw)\\b");
+function b2(k){const m=A('t1k'+k),raw=norm(A('t1s'+k)).trim(),t=raw.toLowerCase();if(!m&&!raw)return E0;
+  if(!m)return {ok:false,msg:'Choose the method of communication.'};
+  if(R(0,3).some(j=>j!==k&&A('t1k'+j)===m))return {ok:false,msg:'Choose a different method for each sentence.'};
+  if(wc(raw)<10)return {ok:false,msg:'Write one complete sentence (10+ words): how were messages sent, and what equipment was needed?'};
+  const i=OLDN.indexOf(m);if(!EQ[i].test(t))return {ok:false,msg:'Mention the equipment that was needed (e.g. '+EQH[i]+').'};
+  if(!HOWV.test(t))return {ok:false,msg:'Explain how the messages were sent – use the past (were sent / were tied / people held …).'};
+  if(!capOk(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Clear explanation'+(passCount(t)?' – good use of the passive.':'.')}}
+const PREF1=/\b(i\s+(much\s+|usually\s+|generally\s+|really\s+|definitely\s+)?prefer|i\s+would\s+(much\s+)?(rather|prefer)|i'd\s+(much\s+)?(rather|prefer)|i\s+like\s+\w+ing\s+(more|better)|my\s+preference)\b/;
+const ADV1=/\b(advantages?|benefits?|positive|good\s+thing|fast|faster|quick\w*|free|cheap\w*|convenient|easy|easier|instant\w*|at\s+once|anytime|any\s+time)\b/;
+const DIS1=/\b(disadvantages?|drawbacks?|negative|downside|problems?|misunderstand\w*|less\s+personal|tone\s+of\s+voice|privacy|addict\w*|impersonal|lonely|confus\w*|rude|fake)\b/;
+const PASTM=/\b(in\s+the\s+past|years\s+ago|used\s+to|long\s+ago|centuries|in\s+(the\s+)?(1[4-9]\d\d|olden|old)\b|when\s+my\s+(grand)?parents\s+were|before\s+the\s+internet|in\s+the\s+old\s+days|previously)/;
+const NOWM=/\b(nowadays|today|these\s+days|now|at\s+present|currently|modern)\b/;
+const CONTRL=/\b(however|on\s+the\s+other\s+hand|whereas|although|even\s+though|while|nevertheless|in\s+contrast)\b/;
+const UV1=/\b(social\s+media|instant\s+messag\w*|text\s+messages?|texting|e-?mails?|video\s+calls?|smartphones?|mobile\s+phones?|letters?|telephones?|landlines?|semaphore|pigeons?|town\s+criers?|printing\s+press|whatsapp|facebook|skype|emojis?|smoke\s+signals?|beacons?|radio|messaging\s+apps?)\b/g;
+function chk1(){
+  const n1=R(0,6).filter(k=>b1(k).ok).length,n3=R(0,8).filter(k=>b3(k).ok).length,n2=R(0,3).filter(k=>b2(k).ok).length;
+  const raw=A('t1txt'),t=lc_(raw),w=wc(t),uv=new Set((t.match(UV1)||[]).map(x=>x.replace(/s$/,''))).size,pref=PREF1.test(t);
+  const prefR=sents(raw).map(s=>s.toLowerCase()).some((s,j,S)=>PREF1.test(s)&&(REASON.test(s)||REASON.test(S[j+1]||'')));
+  const items=[[`B1: the six old forms of communication named (${n1}/6)`,n1===6,3,Math.floor(n1/2)],
+   [`B3a: the eight modern pictures matched (${n3}/8)`,n3===8,4,Math.floor(n3/2)],
+   [`B2a–b: three sentences – how messages were sent and the equipment needed (${n2}/3)`,n2===3,3,n2],
+   [`Paragraph: 80–100 words (${w})`,w>=80&&w<=100,1],
+   ['B3c: whether you prefer to speak to someone or use social media',pref,1],
+   ['B3c: a reason for your preference (because …)',prefR,1],
+   ['B3d: at least one advantage of social media',ADV1.test(t),1],
+   ['B3d: at least one disadvantage of social media',DIS1.test(t),1],
+   ['How communication has changed: then (In the past …) and now (Nowadays …)',PASTM.test(t)&&NOWM.test(t),1],
+   ['A contrast linker (however / on the other hand / whereas / although)',CONTRL.test(t),1],
+   [`Communication vocabulary – 3+ (${uv}): social media, instant messaging, email …`,uv>=3,1]];
+  return {items,score:sum(items)};
+}
+
+/* ---------- Task 2: the passive voice & the history of communication (B4–B6) ---------- */
+const EV=[['a','Neil Papworth sent the first text message.','8','1992','Active'],
+ ['b','KDKA in Pittsburgh became the first radio station in the USA.','4','1920','Active'],
+ ['c','The first truly portable hand-held phone was introduced.','5','1983','Passive'],
+ ['d','WhatsApp was launched.','3','2009','Passive'],
+ ['e','Johannes Gutenberg invented the printing machine.','7','1450','Active'],
+ ['f','The first email was sent.','6','1965','Passive'],
+ ['g','Alexander Graham Bell and Thomas Watson demonstrated how their electric telephone worked.','1','1876','Active'],
+ ['h','Facebook was launched, becoming the largest social networking site.','2','2004','Passive']];
+const YRS=['1450','1920','1965','1983','2004','2009'];
+const GIVEN=[0,6];
+function ev4(k){const v=A('t2p'+k);if(!v)return E0;
+  if(R(0,8).some(j=>j!==k&&A('t2p'+j)===v))return {ok:false,msg:'You have used picture '+v+' twice.'};
+  return v===EV[k][2]?{ok:true,msg:'Correct – picture '+v+': '+MOD[+v-1][2]+'.'}:{ok:false,msg:'Look for the key word in the note and find the picture that shows it.'}}
+function ev5(k){if(GIVEN.includes(k))return {ok:true,ex:true,msg:''};const v=A('t2y'+k);if(!v)return E0;
+  if(R(0,8).some(j=>j!==k&&A('t2y'+j)===v))return {ok:false,msg:'Each date is used once.'};
+  return v===EV[k][3]?{ok:true,msg:'Correct.'}:{ok:false,msg:'Think about the order: printing → telephone (1876) → radio → email → mobile phones → text messages (1992) → social media → WhatsApp.'}}
+function ev6(k){const v=A('t2v'+k);if(!v)return E0;
+  if(v===EV[k][4])return {ok:true,msg:v==='Passive'?'Correct – was + past participle.':'Correct – the subject does the action (past simple).'};
+  return {ok:false,msg:v==='Passive'?'Is there a form of be + past participle? No – so it is active.':'Look for was + past participle – it is passive.'}}
+const B6=[{y:'1992',o:/\b(text\s+messages?|sms)\b/,on:'text message',ag:/\bby\s+(neil\s+)?papworth\b/,agN:'by Neil Papworth',free:0},
+ {y:'1920',o:/\b(kdka|radio\s+station)\b/,on:'radio station',ag:null,free:1},
+ {y:'1983',o:/\b(hand-?held|portable|mobile)\b[\w\s-]{0,25}\bphones?\b/,on:'hand-held phone',ag:null,free:0},
+ {y:'2009',o:/\bwhatsapp\b/,on:'WhatsApp',ag:null,free:0},
+ {y:'1450',o:/\bprinting\s+(machine|press)\b/,on:'printing machine',ag:/\bby\s+(johannes\s+)?gutenberg\b/,agN:'by Johannes Gutenberg',free:0},
+ {y:'1965',o:/\be-?mails?\b/,on:'email',ag:null,free:0},
+ {y:'1876',o:/\b(electric\s+)?(tele)?phones?\b/,on:'telephone',ag:/\bby\s+(alexander\s+graham\s+)?bell\b/,agN:'by Bell and Watson',free:0},
+ {y:'2004',o:/\bfacebook\b/,on:'Facebook',ag:null,free:0}];
+const ACTV=/\b(invented|demonstrated|showed|became|sent|introduced|launched|created|founded|started|opened|set\s+up|built|made|developed|designed|released|established|produced|began|wrote|presented)\b/;
+const WASPP=new RegExp("\\b(was|were)\\s+(?:first\\s+|also\\s+|officially\\s+|successfully\\s+)?([a-z]+ed|"+IRR+")\\b");
+const dateOk=(t,y)=>{if(t.includes(y))return '';return /\b1[4-9]\d\d\b|\b20[0-2]\d\b/.test(t)?'Check the date – look at your timeline (B5).':'Include the date (in …) – use your timeline (B5).'};
+function act(k){const x=B6[k],raw=norm(A('t2a'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  const d=dateOk(t,x.y);if(d)return {ok:false,msg:d};
+  if(WASPP.test(t))return {ok:false,msg:'That is passive (was + past participle). For the active sentence, start with who did the action.'};
+  const m=t.match(ACTV);if(!m)return {ok:false,msg:'Use a past simple action verb (invented / sent / launched / introduced / became …).'};
+  if(!x.o.test(t))return {ok:false,msg:'Make the sentence about this event (the '+x.on+').'};
+  const pre=t.slice(0,m.index).trim();if(!pre)return {ok:false,msg:'Start with the subject – who did the action?'};
+  if(!x.free&&x.o.test(pre))return {ok:false,msg:'Here the '+x.on+' is the subject – that needs the passive (was + past participle). For the active, start with who did it (Someone / A company / the inventor …).'};
+  if(!capOk(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Correct active sentence (subject + past simple).'}}
+function pas(k){const x=B6[k],raw=norm(A('t2s'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  const d=dateOk(t,x.y);if(d)return {ok:false,msg:d};
+  if(new RegExp("\\b(is|are|has\\s+been|have\\s+been)\\s+([a-z]+ed|"+IRR+")\\b").test(t)&&!WASPP.test(t))return {ok:false,msg:'Wrong tense – the event is finished and in the past: use was / were + past participle.'};
+  if(/\b(was|were)\s+(invent|demonstrate|introduce|launch|send|establish|open|found|create|start|show|make|develop|release|build|write|begin)\b/.test(t))return {ok:false,msg:'After was / were, use the past participle (was launched / was invented / was sent).'};
+  const m=t.match(WASPP);
+  if(!m){if(x.o.test(t)&&ACTV.test(t))return {ok:false,msg:'Add the verb be: … was sent / was launched (be + past participle).'};return {ok:false,msg:'Passive = was / were + past participle.'}}
+  if(!x.o.test(t.slice(0,m.index)))return {ok:false,msg:'In the passive, the '+x.on+' is the subject – start the sentence with it.'};
+  if(x.ag&&!x.ag.test(t))return {ok:false,msg:'We know who did it – add the agent with by: … '+x.agN+'.'};
+  if(/\bby\s+(someone|somebody|people|anyone|a\s+person)\b/.test(t))return {ok:false,msg:'Leave out “by someone” – the agent is not important here.'};
+  if(!capOk(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Correct passive: was + past participle'+(x.ag?' + by-agent.':'.')}}
+const ERRS=[['He woken by a loud noise.',/^he was woken by a loud noise$/,'Include the correct form of be: He was woken …','Language tip'],
+ ['The first email sent in 1965.',/^the first e-?mail was sent in 1965$/,'The email did not send itself – add was: The first email was sent …',''],
+ ['WhatsApp was launch in 2009.',/^whatsapp was launched in 2009$/,'After was, use the past participle: launch → launched.',''],
+ ['The telephone was demonstrate by Bell and Watson in 1876.',/^the (electric )?telephone was demonstrated by (alexander graham )?bell and (thomas )?watson in 1876$/,'Past participle: demonstrate → demonstrated.',''],
+ ['Facebook is launched in 2004.',/^facebook was launched in 2004$/,'This happened in the past (2004) – use was, not is.','']];
+function er(k){const raw=norm(A('t2e'+k)).trim();if(!raw)return E0;const t=nrm(raw);
+  if(ERRS[k][1].test(t)){if(!capOk(raw))return {ok:false,msg:'Correct words – now start with a capital letter and end with a full stop.'};return {ok:true,msg:'Correct.'}}
+  if(t===nrm(ERRS[k][0]))return {ok:false,msg:'This is the wrong sentence – correct it.'};
+  return {ok:false,msg:ERRS[k][2]}}
+function chk2(){
+  const n4=R(0,8).filter(k=>ev4(k).ok).length,nv=R(0,8).filter(k=>ev6(k).ok).length,n5=R(0,8).filter(k=>!GIVEN.includes(k)&&ev5(k).ok).length;
+  const na=R(0,8).filter(k=>act(k).ok).length,np=R(0,8).filter(k=>pas(k).ok).length,ne=R(0,5).filter(k=>er(k).ok).length;
+  const items=[[`B4: events matched to the B3 pictures (${n4}/8)`,n4===8,2,Math.floor(n4/4)],
+   [`B4: active or passive? (${nv}/8)`,nv===8,1,0],
+   [`B5: the timeline completed (${n5}/6)`,n5===6,2,Math.floor(n5/3)],
+   [`B6: active sentences with the date (${na}/8)`,na===8,4,Math.floor(na/2)],
+   [`B6: passive sentences – was / were + past participle (+ by-agent) (${np}/8)`,np===8,6,Math.floor(np*6/8)],
+   [`Language tip: passive errors corrected (${ne}/5)`,ne===5,3,Math.floor(ne*3/5)]];
+  return {items,score:sum(items)};
+}
+
+/* ---------- Task 3: reporting verbs (Language focus, C8, Project) ---------- */
+const ACT2=[['a','He <u>explained</u> that the message was wrong.','A'],['b','She <u>promised</u> to correct the mistakes.','C'],['c','They <u>decided</u> what to do after the meeting.','B'],['d','Adjit <u>agreed</u> the reason why the emoji was not accurate.','B'],['e','My manager <u>informed</u> me that I had to write the report again.','A'],['f','But I <u>refused</u> to do it!','C'],['g','We <u>discussed</u> how to find a solution to the problem.','B'],['h','I <u>suggested</u> that we could get help from someone else.','A'],['i','Nobody <u>offered</u> to help me.','C'],['j','My friend <u>mentioned</u> that the problem was not very important.','A']];
+const PATN={A:'A – that clause',B:'B – wh- / how clause',C:'C – to infinitive'};
+function a2(k){const v=A('t3p'+k);if(!v)return E0;const key=ACT2[k][2];
+  return v===PATN[key]?{ok:true,msg:'Correct – '+PATN[key]+'.'}:{ok:false,msg:'Look at the words straight after the verb (and its object): that … = A · what / how / why … = B · to + verb = C.'}}
+const a1items = () => [...new Set(norm(A('t3v')).split(/[\n,;•\/]+/).map(x=>nrm(x).replace(/^[-*\d.)\s]+/,'').replace(/^to\s+/,'').trim()).filter(Boolean))];
+function a1(){const it=a1items();if(!it.length)return E0;
+  const lem=it.map(x=>REPF[x]||null),bad=it.filter((x,j)=>!lem[j]),ban=it.filter((x,j)=>BANNED1.includes(lem[j]));
+  const okL=[...new Set(lem.filter(l=>l&&!BANNED1.includes(l)))];
+  if(ban.length)return {ok:okL.length>=8,n:okL.length,msg:`“${ban[0]}” is one of the four examples – it does not count. ${okL.length} other reporting verbs so far.`};
+  if(okL.length<8)return {ok:false,n:okL.length,msg:`${okL.length} reporting verb${okL.length===1?'':'s'} so far – list at least eight (one per line or separated by commas).`+(bad.length?` Not recognised: “${bad[0]}”.`:'')};
+  return {ok:true,n:okL.length,msg:`${okL.length} reporting verbs – well done.`+(bad.length?` (Not recognised: “${bad[0]}” – check it with your teacher.)`:'')}}
+const XP=[['advise','advise + person + to + infinitive','My teacher advised me to check my spelling.'],
+ ['suggest','suggest + -ing  /  suggest + that … (NOT suggest someone to …)','Omar suggested meeting in person.'],
+ ['agree','agree + to + infinitive','We agreed to use formal English in emails.'],
+ ['promise','promise + to + infinitive','She promised to reply to my message.'],
+ ['explain','explain + that / how … (NOT explain me …)','He explained how to send an email.'],
+ ['refuse','refuse + to + infinitive','My grandfather refused to use social media.']];
+const TOINF="to\\s+(?!the\\b|a\\b|an\\b|me\\b|us\\b|him\\b|her\\b|them\\b|you\\b|my\\b|our\\b|this\\b|that\\b|it\\b|school\\b|work\\b)[a-z]+";
+function xp(k){const raw=norm(A('t3x'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;const v=XP[k][0],st_=v.replace(/e$/,'');
+  if(!new RegExp('\\b'+st_+'(e|es|ed|ing|s)?\\b').test(t))return {ok:false,msg:`Use the verb ${v} in your sentence.`};
+  if(nrm(raw)===nrm(XP[k][2]))return {ok:false,msg:'That is the example – write your own sentence.'};
+  const P=st_+'\\w*\\s+';let ok=false,msg='';
+  if(v==='advise'){if(new RegExp(P+'to\\s+(me|us|him|her|them|you)\\b').test(t))msg='advise someone to do something (advised me to …), not “advised to me”.';
+    else ok=new RegExp(P+"(?:me|us|him|her|them|you|everyone|[a-z]+|the\\s+\\w+|my\\s+\\w+|our\\s+\\w+|his\\s+\\w+|their\\s+\\w+)\\s+(not\\s+)?"+TOINF).test(t);if(!ok&&!msg)msg='Use the pattern advise + person + to + verb (advised us to …).'}
+  if(v==='suggest'){if(new RegExp(P+'(me|us|him|her|them|you)\\s+to\\b').test(t)||new RegExp(P+TOINF).test(t))msg='We don’t say “suggest (someone) to do” – use suggest + -ing or suggest that …';
+    else ok=new RegExp(P+'(that\\s+\\w+|[a-z]+ing\\b)').test(t);if(!ok&&!msg)msg='Use suggest + -ing (suggested meeting …) or suggest that + clause.'}
+  if(v==='agree'||v==='refuse'){if(new RegExp(P+'[a-z]+ing\\b').test(t))msg=v+' + to + infinitive ('+(v==='agree'?'agreed to meet':'refused to answer')+'), not -ing.';
+    else ok=new RegExp(P+'(not\\s+)?'+TOINF).test(t);if(!ok&&!msg)msg='Use '+v+' + to + infinitive.'}
+  if(v==='promise'){if(new RegExp(P+'[a-z]+ing\\b').test(t))msg='promise + to + infinitive (promised to help), not -ing.';
+    else ok=new RegExp(P+'(?:(me|us|him|her|them|you)\\s+)?(not\\s+)?'+TOINF).test(t);if(!ok&&!msg)msg='Use promise + to + infinitive.'}
+  if(v==='explain'){if(new RegExp(P+'(me|us|him|her|them|you)\\b').test(t))msg='We don’t say “explain me” – say explained (to me) that … / explained how …';
+    else ok=new RegExp(P+'(to\\s+\\w+(\\s+\\w+)?\\s+)?(that|how|what|why|where|when|who|which)\\b').test(t);if(!ok&&!msg)msg='Use explain + that … or explain + how / what / why …'}
+  if(!ok)return {ok:false,msg};
+  if(wc(raw)<5)return {ok:false,msg:'Write a longer sentence (5+ words).'};
+  if(!capOk(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Correct pattern: '+(v==='suggest'?(/suggest\w*\s+that\b/.test(t)?'suggest + that + clause':'suggest + -ing'):v==='explain'?'explain + that / wh- clause':XP[k][1].split(' (')[0])+'.'}}
+const C8Q=['a What could be the result of using the wrong emoji in a message? Give some examples.','b What communication challenges might you have when you first start work? What could you do to overcome them?','c How do you feel about using different communication platforms? Do you prefer these to talking in person? Why, or why not?'];
+const C8R=[/\b(emojis?|misunderst\w*|confus\w*|upset\w*|offen\w*|rude|angry|jokes?|wrong|unprofessional)\b/,/\b(work|job|office|colleagues?|manager|boss|formal|e-?mails?|meetings?|ask|learn|practi[sc]e|training|older)\b/,/\b(platforms?|apps?|in\s+person|face[\s-]to[\s-]face|video|calls?|whatsapp|zoom|teams|social\s+media|messag\w*|prefer|talk\w*)\b/];
+function c8(k){const raw=norm(A('t3n'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(wc(raw)<4)return {ok:false,msg:'Add more key points (at least 4 words).'};
+  if(!C8R[k].test(t))return {ok:false,msg:'Make your notes answer this question.'};
+  return {ok:true,msg:'Notes ready – use them in Activity 3.'}}
+const COMM=/\b(communicat\w*|phones?|telephones?|landlines?|letters?|write|wrote|messages?|keep\s+in\s+touch|contact\w*|talk\w*|e-?mails?|internet|mobiles?|radio|newspapers?|post|telegrams?|video|social\s+media|devices?|computers?|friends|family|news|calls?|apps?|technology|emojis?|send|sent)\b/;
+const PASTQ=/\b(did|was|were|used\s+to|when\s+you\s+were|had)\b/;
+function qq(k){const raw=A('t3q'+k);const r=qform(raw);if(r.empty||!r.ok)return r;const t=lc_(raw);
+  if(!COMM.test(t))return {ok:false,msg:'Ask about communication (phones, letters, messages, keeping in touch …).'};
+  if(R(0,k).some(j=>nrm(A('t3q'+j))===nrm(raw)))return {ok:false,msg:'Write a different question.'};
+  return {ok:true,msg:r.msg+(PASTQ.test(t)?' (about the past ✓)':'')}}
+function rr(k){const raw=norm(A('t3r'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(/["“”]/.test(raw))return {ok:false,msg:'Use reported speech – no quotation marks.'};
+  if(/\?$/.test(raw))return {ok:false,msg:'Report the answer in a statement, not a question.'};
+  if(!new RegExp("\\b("+RVP+")\\b").test(t))return {ok:false,msg:'Use a reporting verb in the past (explained / told us / admitted / mentioned …).'};
+  const p=pats(t);if(!p.length)return {ok:false,msg:'Follow a pattern: … explained that … (A) / … described how … (B) / … advised us to … (C).'};
+  if(wc(raw)<8)return {ok:false,msg:'Add more detail (8+ words).'};
+  if(!capOk(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  if(k&&nrm(A('t3r0'))===nrm(raw))return {ok:false,msg:'Report a different answer.'};
+  return {ok:true,msg:'Well reported – pattern '+p.join(' + ')+'.'}}
+function chk3(){
+  const v1=a1(),n2=R(0,10).filter(k=>a2(k).ok).length,nx=R(0,6).filter(k=>xp(k).ok).length,nn=R(0,3).filter(k=>c8(k).ok).length;
+  const raw=A('t3txt'),t=lc_(raw),w=wc(t),rv=rvSet(t),P=pats(t);
+  const nq=R(0,6).filter(k=>qq(k).ok).length,npast=R(0,6).filter(k=>qq(k).ok&&PASTQ.test(lc_(A('t3q'+k)))).length,nr=[0,1].filter(k=>rr(k).ok).length;
+  const items=[[`Activity 1: eight more reporting verbs (${v1.n||0})`,!!v1.ok,2,(v1.n||0)>=4?1:0],
+   [`Activity 2: the pattern after each verb – A, B or C (${n2}/10)`,n2===10,4,Math.floor(n2*4/10)],
+   [`Extra practice: your own sentences with the correct pattern (${nx}/6)`,nx===6,3,Math.floor(nx/2)],
+   [`C8: discussion notes for questions a–c (${nn}/3)`,nn===3,1,0],
+   [`Activity 3: report of your discussion – 80–100 words (${w})`,w>=80&&w<=100,1],
+   [`Activity 3: five or more different reporting verbs (${rv.size})`,rv.size>=5,1],
+   [`Activity 3: all three patterns – that (A), wh-/how (B), to + verb (C) (${P.join(', ')||'none yet'})`,P.length===3,1],
+   [`Project: six interview questions, correctly formed (${nq}/6), three or more about the past (${npast})`,nq===6&&npast>=3,2,nq===6?1:Math.floor(nq/3)],
+   [`Project: two answers reported with reporting verbs (${nr}/2)`,nr===2,1,0]];
+  return {items,score:sum(items)};
+}
+
+/* ---------- Task 4: report structure (D1–D5) ---------- */
+const D1S=[['a','Make a short plan with some ideas of what you want to include.'],['b','Read the question carefully. Underline the important points (what to include, who is going to read it, etc.).'],['c','Respond to what the question is asking for in the … of your report. Give examples about what you did/experienced and what you learnt.'],['d','The … needs only a couple of sentences. Say what you thought about the subject of the report and make one or two suggestions.'],['e','Think of a title.'],['f','Write the …, which needs to include the details of the event that you are reporting on and say why you are writing the report.']];
+const D1OPT=D1S.map(x=>x[0]+' – '+(x[1].length>62?x[1].slice(0,60).replace(/\s\S*$/,'')+' …':x[1]));
+const D1K=['b','a','e','f','c','d'];
+const D1H=['First, understand the task.','Then plan your ideas.','Before you write, decide what goes at the very top.','The first part of the report.','The main part of the report.','The last part of the report.'];
+function d1o(k){const v=A('t4o'+k);if(!v)return E0;
+  if(R(0,6).some(j=>j!==k&&A('t4o'+j)===v))return {ok:false,msg:'You have used this stage twice.'};
+  return v[0]===D1K[k]?{ok:true,msg:'Correct.'}:{ok:false,msg:'Hint: '+D1H[k]}}
+const D1G=[['c','body'],['d','conclusion'],['f','introduction']];
+function d1g(k){const v=A('t4g'+k);if(!v)return E0;return v===D1G[k][1]?{ok:true,msg:'Correct.'}:{ok:false,msg:['Where do you give examples of what you did and learnt?','Which part has only a couple of sentences and suggestions?','Which part says why you are writing the report?'][k]}}
+function d2w(){const t=lc_(A('t4w'));if(!t.trim())return E0;const L=/\blearn\w*/.test(t),S=/\b(suggest\w*|improv\w*|better|recommend\w*)\b/.test(t);
+  return L&&S?{ok:true,msg:'Correct – both parts of the task.'}:{ok:false,msg:!L?'What must you say about the trip? (what you l…)':'And the second part: suggest how the trip could be …'}}
+function d2r(){const t=lc_(A('t4r'));if(!t.trim())return E0;
+  if(/\bteachers?\b/.test(t))return {ok:true,msg:'Correct – your teacher, so use a formal style.'};
+  return {ok:false,msg:'Read the question again: who has asked you to write the report?'}}
+const CATS=['experiences','things you learnt','thoughts','suggestions'];
+const D3P=[['a','difficult to know when speech first used','things you learnt'],['b','talked with employees','experiences'],['c','learnt a great deal','things you learnt'],['d','make your own semaphore flag','experiences'],['e','not long enough','thoughts'],['f','prepare questions in advance','suggestions'],['g','provide information points','suggestions'],['h','there’s an app for everything nowadays','thoughts']];
+function d3(k){const v=A('t4c'+k);if(!v)return E0;return v===D3P[k][2]?{ok:true,msg:'Correct.'}:{ok:false,msg:'Think again: is it something you did, something you learnt, an opinion, or an idea for next time?'}}
+const D4P=[['Introduction','The purpose of this report is to …',/\b(purpose|aim|this\s+report|intend\w*|objective|summari[sz]es?)\b/],
+ ['Body – positive','We were amazed to discover …',/\b(amaz\w*|fascinat\w*|highlights?|interest\w*|enjoy\w*|impress\w*|best|surpris\w*|exciting|great|wonderful|thrilled|delighted|memorable)\b/],
+ ['Body – negative','Some of us were disappointed …',/\b(unfortunately|disappoint\w*|drawbacks?|downside|however|not\s+everyone|problems?|negative|bored|boring|sadly|frustrat\w*|unhappy|less\s+(enjoyable|interesting))\b/],
+ ['Conclusion','Overall, I suggest that …',/\b(recommend\w*|suggest\w*|in\s+conclusion|to\s+sum\s+up|all\s+in\s+all|good\s+idea|to\s+conclude)\b/]];
+function d4(k){const raw=norm(A('t4d'+k)).trim(),t=nrm(raw);if(!raw)return E0;
+  if(t.replace(/[.…\s]+$/,'')===nrm(D4P[k][1]).replace(/[.…\s]+$/,''))return {ok:false,msg:'Write a different phrase from the example.'};
+  if(wc(raw)<3)return {ok:false,msg:'Write a phrase of 3+ words.'};
+  return D4P[k][2].test(t)?{ok:true,msg:'Good introductory phrase.'}:{ok:false,msg:'This phrase does not fit this part of the report – look at the example.'}}
+const BOX=['prepare questions in advance','moreover','difficult to know when speech','on the other hand','furthermore','trip','however','make a semaphore flag','last week','we were amazed to discover','some of us were disappointed'];
+const D5K=['trip','last week','we were amazed to discover','make a semaphore flag',['moreover','furthermore'],'difficult to know when speech',['however','on the other hand'],'some of us were disappointed',['on the other hand','however'],'prepare questions in advance',['furthermore','moreover']];
+const D5H=['a noun: our class … to the museum','when did the trip happen?','what did you find? (a positive phrase)','what did the employees show you how to do?','you are adding another point','what is hard to know?','contrast – something negative is coming','who felt negative?','contrast with the sentence before','a suggestion for students','you are adding another suggestion'];
+function d5(k){const v=A('t4b'+k);if(!v)return E0;
+  if(R(0,11).some(j=>j!==k&&A('t4b'+j)===v))return {ok:false,msg:'Each word or phrase in the box is used once.'};
+  const K=D5K[k];return (Array.isArray(K)?K.includes(v):v===K)?{ok:true,msg:'Correct.'}:{ok:false,msg:'Hint: '+D5H[k]+'.'}}
+const D5I=[[/^the\s+(main\s+)?(purpose|aim)\s+of\s+this\s+report$/,'Introduction: “The p… of this report” – the sentence continues “… is to highlight”.'],
+ [/^(overall|in\s+general|on\s+the\s+whole|all\s+in\s+all|generally(\s+speaking)?|to\s+begin\s+with|first(ly)?(\s+of\s+all)?)$/,'A short positive opening phrase, e.g. Overall / On the whole.'],
+ [/^(i|we)\s+(would\s+|strongly\s+|would\s+strongly\s+|highly\s+|definitely\s+|would\s+definitely\s+)?(recommend|suggest)$/,'A phrase that is followed by -ing: I would recommend …']];
+function d5i(k){const raw=norm(A('t4i'+k)).trim();if(!raw)return E0;const t=nrm(raw).replace(/[,…]+$/,'').trim();
+  if(k===2&&/repeating/.test(t))return {ok:false,msg:'Write only the phrase that goes before “repeating the trip”.'};
+  if(k===0&&/is\s+to/.test(t))return {ok:false,msg:'Write only the words before “is to highlight”.'};
+  return D5I[k][0].test(t)?{ok:true,msg:'Correct.'}:{ok:false,msg:D5I[k][1]}}
+function musHTML(){const g=(k,lab)=>{const v=A('t4b'+k),r=d5(k);return v?`<b style="color:var(--${r.ok?'ok':'bad'})">${esc(cap0(k,v))}</b>`:`<b>(${lab})</b> …`};
+  const gi=k=>{const v=norm(A('t4i'+k)).trim(),r=d5i(k);return v?`<b style="color:var(--${r.ok?'ok':'bad'})">${esc(v)}</b>`:`<b>[${k+1}]</b> …`};
+  return `<p style="margin:0 0 8px;font-weight:800;font-size:17px">Museum of Communication</p><p style="margin:0"><b>Introduction</b><br>${gi(0)} is to highlight points of interest from our class ${g(0,'a')} to the new Museum of Communication. The trip happened ${g(1,'b')} to support our school project.</p><p style="margin:10px 0 0"><b>Summary of visit</b><br>${gi(1)}, the visit was fascinating and ${g(2,'c')} so many things which we discussed with the employees. They showed us how to ${g(3,'d')} for messaging. ${g(4,'e')}, they let us try different devices. Someone mentioned it is ${g(5,'f')} was first used, and another joked that there is an app for everything nowadays. ${g(6,'g')}, ${g(7,'h')} because of the ban on photography.</p><p style="margin:10px 0 0"><b>Recommendations</b><br>${gi(2)} repeating the trip because we learnt a lot. ${g(8,'i')}, it was too short, and we needed more time in the museum. I suggest that students ${g(9,'j')}. ${g(10,'k')} it would be a good idea if the museum provided information points with each device.</p>`}
+const cap0=(k,v)=>[4,6,8,10].includes(k)?cap(v):v;
+function chk4(){
+  const no=R(0,6).filter(k=>d1o(k).ok).length,ng=R(0,3).filter(k=>d1g(k).ok).length,n3=R(0,8).filter(k=>d3(k).ok).length,n4=R(0,4).filter(k=>d4(k).ok).length,ni=R(0,3).filter(k=>d5i(k).ok).length,nb=R(0,11).filter(k=>d5(k).ok).length;
+  const items=[[`D1: the six stages in a logical order (${no}/6)`,no===6,3,Math.floor(no/2)],
+   [`D1: the missing parts named in c, d and f (${ng}/3)`,ng===3,1,0],
+   ['D2: what you need to include',!!d2w().ok,1],
+   ['D2: who is going to read the report',!!d2r().ok,1],
+   [`D3: phrases sorted into the four types of content (${n3}/8)`,n3===8,4,Math.floor(n3/2)],
+   [`D4: your own introductory phrases (${n4}/4)`,n4===4,2,Math.floor(n4/2)],
+   [`D5: introductory phrases [1]–[3] (${ni}/3)`,ni===3,2,ni>=2?1:0],
+   [`D5: gaps (a)–(k) completed from the box (${nb}/11)`,nb===11,4,Math.floor(nb*4/11)]];
+  return {items,score:sum(items)};
+}
+
+/* ---------- Tasks 5–6: exam-style reports ---------- */
+const HEADW=/^(introduction|summary(\s+of\s+(the\s+|our\s+)?(visit|trip|research|results))?|recommendations?|conclusions?(\s+(and|&)\s+recommendations?)?|findings|methods?|methodology|how\s+.{3,45}|(the\s+)?(main\s+)?results?(\s+of\s+the\s+research)?|(the\s+)?(visit|trip|research)|background|purpose|what\s+we\s+(learnt|learned|did|found)|suggestions?|our\s+research|research\s+method)$/i;
+function rep(raw0){const r=norm(raw0||''),lines=r.split('\n').map(x=>x.trim()).filter(Boolean),t=r.toLowerCase();
+  const title=lines.length>2&&wc(lines[0])>=2&&wc(lines[0])<=12&&!/[.,!?]$/.test(lines[0])&&!HEADW.test(lines[0]);
+  const H=lines.slice(title?1:0).filter(l=>wc(l)<=8&&HEADW.test(l.replace(/[:.]$/,'').trim())).length;
+  return {r,lines,t,title,H,W:wc(r)}}
+const PURP=/\b(the\s+(main\s+)?(purpose|aim)\s+of\s+this\s+report|this\s+report\s+(aims|will|describes|summari[sz]es|presents|is\s+(to|about|based))|the\s+aim\s+of\s+(this|our)\s+report)\b/;
+const RECM=/\b(recommend\w*|suggest\w*|it\s+would\s+be\s+(a\s+good\s+idea|better|useful|helpful)|could\s+be\s+improved|in\s+the\s+future|next\s+time|should\s+be)\b/;
+const formal = R_ => R_.W>0&&!CONTR.test(R_.t)&&!REG_BAD.test(R_.t)&&!EMOJI.test(R_.r)&&!/^(dear|hi|hello|hey)\b/.test((R_.lines[0]||'').toLowerCase());
+const D4USE=/\b(the\s+(purpose|aim)\s+of\s+this\s+report|we\s+were\s+(amazed|fascinated|surprised)\s+to|some\s+of\s+us\s+were\s+disappointed|overall,?\s+i\s+(would\s+)?suggest|one\s+of\s+the\s+highlights|the\s+most\s+interesting\s+part|unfortunately|one\s+drawback|in\s+conclusion,?\s+i\s+(would\s+)?recommend|i\s+(would\s+)?strongly\s+recommend|to\s+sum\s+up|it\s+would\s+be\s+a\s+good\s+idea|not\s+everyone\s+enjoyed)\b/g;
+const D8=[['a','A plan for your answer (stage 1)','e.g. introduction, two paragraphs for the body, conclusion'],['b','A suitable title (stage 2)','e.g. Report on our class trip to a mobile-phone factory'],['c','Who, what, when, where and why (stage 3)','e.g. our class + teacher, last Tuesday, factory in …, for our project'],['d','What you experienced and learnt (stage 4)','e.g. production line, robots, quality tests, staff answered questions'],['e','Your thoughts and suggestions (stage 5)','e.g. most enjoyed it; some found phones old-fashioned – add a hands-on activity']];
+function chk5(){
+  const R5=rep(A('t5txt')),t=R5.t,rv=rvSet(t).size,pc=passCount(t),fl=flinks(t),d4c=new Set((t.match(D4USE)||[]).map(x=>x.replace(/\s+/g,' '))).size,npl=R(0,5).filter(k=>wc(A('t5p'+k))>=2).length;
+  const items=[['A title on the first line',R5.title,1],
+   [`Headings – Introduction / Summary of visit / Recommendations (${R5.H})`,R5.H>=2,1],
+   [`Length 120–160 words (${R5.W})`,R5.W>=120&&R5.W<=160,1],
+   ['Introduction: the purpose of the report (The purpose of this report is to …)',PURP.test(t),1],
+   ['Introduction: the details of the trip – the factory and when (last week …)',/\bfactor(y|ies)\b/.test(t)&&/\b(last\s+(week|month|monday|tuesday|wednesday|thursday|friday|saturday|sunday|term)|yesterday|recently|on\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday)|in\s+(january|february|march|april|may|june|july|august|september|october|november|december)|\d{1,2}(st|nd|rd|th)?\s+(january|february|march|april|may|june|july|august|september|october|november|december))\b/.test(t),1],
+   ['What you learnt or experienced during the trip',/\b(learn\w*|discover\w*|found\s+out|were\s+(amazed|surprised|fascinated)|we\s+saw|showed\s+us|it\s+takes|production\s+line|assembl\w*|tested)\b/.test(t),1],
+   ['Comment 1: the factory staff answered your questions',/\b(staff|employees|workers|engineers?|guides?|managers?)\b[^.]{0,90}\b(answer\w*|questions?|explain\w*|offered)\b/.test(t),1],
+   ['Comment 2: some students thought mobile phones are old-fashioned / wanted somewhere more interesting',/\b(old-fashioned|old\s+fashioned|boring|more\s+interesting|not\s+(everyone|all\s+of\s+us)\s+enjoyed|some\s+(students|of\s+us|classmates)|disappoint\w*)\b/.test(t),1],
+   ['Recommendations: how the trip could be improved in the future',RECM.test(t)&&/\b(future|next\s+time|improv\w*|recommend\w*|suggest\w*|good\s+idea)\b/.test(t),1],
+   ['Formal register: no contractions, slang or emojis (did not, not didn’t)',formal(R5),1],
+   [`Reporting verbs – 2+ (${rv}): explained, offered, suggested …`,rv>=2,1],
+   [`The passive – 1+ (${pc}): phones are tested / we were shown …`,pc>=1,1],
+   [`Formal linking words – 2+ (${fl}): moreover, furthermore, however, on the other hand`,fl>=2,1],
+   [`Introductory phrases from D4 – 2+ (${d4c})`,d4c>=2,1],
+   [`D8: notes made for stages a–e (${npl}/5)`,npl===5,1]];
+  return {items,score:sum(items)};
+}
+function chk6(){
+  const R6=rep(A('t6txt')),t=R6.t,rv=rvSet(t).size,pc=passCount(t),fl=flinks(t);
+  const items=[['A title on the first line',R6.title,1],
+   [`Headings – e.g. Introduction / How the research was carried out / Main results / Conclusion (${R6.H})`,R6.H>=3,1],
+   [`Length 120–160 words (${R6.W})`,R6.W>=120&&R6.W<=160,1],
+   ['Introduction: the purpose of the report',PURP.test(t),1],
+   ['Part 1: how you carried out the research (questionnaire, survey, interviews …)',/\b(questionnaires?|surveys?|interview\w*|asked|spoke\s+to|talked\s+to|online\s+forms?|polls?)\b/.test(t),1],
+   ['Part 1: details – who, how many people, when or where',/\b(\d+|ten|twelve|fifteen|twenty|thirty|forty|fifty|several|a\s+group\s+of|a\s+number\s+of)\b[\w\s-]{0,30}\b(people|grandparents|neighbours|adults|residents|relatives|participants|men|women|members|pensioners|teachers|parents)\b|\b(over|for|during)\s+(two|three|four|\d+|a)\s+(days?|weeks?|months?)\b|\bcommunity\s+cent(re|er)\b/.test(t),1],
+   ['Part 2: the main results (Most people … / Many … said that …)',/\b(most|many|the\s+majority|half|a\s+few|nearly\s+all|almost\s+all|\d+\s?%|per\s?cent|several|only\s+a\s+few|all\s+of\s+them)\b[^.]{0,50}\b(said|explained|admitted|felt|feel|feels|found|find|use|used|prefer|preferred|enjoy|enjoyed|complained|reported|mentioned|agreed|told|believe|believed|think|thought|have|had|are|were)\b/.test(t),1],
+   ['Comment 1: older people feel nervous about new devices and systems',/\b(nervous|anxious|worried|confus\w*|afraid|scared|struggle\w*|not\s+confident|difficult|uncomfortable)\b/.test(t)&&/\b(devices?|systems?|apps?|technology|smartphones?|computers?|online|passwords?|gadgets?)\b/.test(t),1],
+   ['Comment 2: video calls help families who live far apart',/\bvideo[\s-]call\w*\b/.test(t)||/\b(grandparents|grandchildren|family|families|relatives)\b[^.]{0,70}\b(far|away|abroad|distance|in\s+touch)\b/.test(t),1],
+   ['Your own idea: another result (emojis, online banking, messaging apps, photos …)',/\b(emojis?|abbreviations?|online\s+banking|banking|scams?|passwords?|social\s+media|messaging|photos?|lonely|loneliness|left\s+out|isolat\w*|doctors?|appointments?|shopping|whatsapp|e-?mails?|texting|small\s+screens?|eyesight|news)\b/.test(t),1],
+   ['Conclusion: a recommendation or suggestion',RECM.test(t),1],
+   ['Formal register: no contractions, slang or emojis',formal(R6),1],
+   [`Reporting verbs – 3+ (${rv}): explained, admitted, mentioned …`,rv>=3,1],
+   [`The passive – 1+ (${pc}): twenty people were interviewed …`,pc>=1,1],
+   [`Formal linking words – 2+ (${fl}): moreover, however, overall …`,fl>=2,1]];
+  return {items,score:sum(items)};
+}
+const RUB5=[['c1','Content','I said what we learnt from the trip AND suggested how it could be improved',2],['c2','Content','The purpose, the audience (my teacher) and the formal register are clear',1],['c3','Content','My ideas are developed and explained with details and examples',2],['c4','Content','I used both comments and some ideas of my own',1],
+ ['l1','Language','My report has a title, headings and clear paragraphs',2],['l2','Language','I used complex vocabulary and structures (reporting verbs, the passive)',2],['l3','Language','I used introductory phrases and linking words (moreover, however …)',2],['l4','Language','No contractions, slang or emojis – a formal register throughout',1],['l5','Language','My spelling, grammar and punctuation are accurate; about 120–160 words',2]];
+const RUB6=[['c1','Content','I described how I carried out the research AND explained the main results',2],['c2','Content','The purpose, the audience (my teacher) and the formal register are clear',1],['c3','Content','My results are developed and explained with details and examples',2],['c4','Content','I used both comments and some ideas of my own',1],
+ ['l1','Language','My report has a title, headings and clear paragraphs',2],['l2','Language','I used unit vocabulary and complex structures (reporting verbs, the passive)',2],['l3','Language','I used introductory phrases and linking words (moreover, however, overall …)',2],['l4','Language','No contractions, slang or emojis – a formal register throughout',1],['l5','Language','My spelling, grammar and punctuation are accurate; about 120–160 words',2]];
+function selfScore(RB,p){let c=0,l=0;RB.forEach(r=>{if(st.a[p+r[0]]){if(r[1]==='Content')c+=r[3];else l+=r[3]}});return [c,l]}
+const WT=['Is my answer relevant?','Are the purpose, audience and level of formality clear?','Are my ideas developed and explained?','Are my vocabulary and sentence structures complex?','Is my spelling, grammar and punctuation accurate?','Have I organised the text accurately?'];
+const WS = keys => keys.reduce((s,k)=>s+wc(A(k)),0);
+
+/* ---------- task definitions ---------- */
+const TASKS=[
+ {id:1,title:'Forms of communication',icon:'📯',max:18,lesson:'Lesson 9.1 · B1–B3, Coursebook pp. 122–124',chk:chk1,
+  done:()=>R(0,6).filter(k=>A('t1o'+k).trim()).length>=4&&R(0,8).filter(k=>A('t1m'+k)).length>=6&&wc(A('t1txt'))>=50,
+  words:()=>WS([...R(0,6).map(k=>'t1o'+k),...R(0,3).map(k=>'t1s'+k),'t1txt']),
+  model:`<b>B1 (suggested):</b> 1 semaphore – someone with flags, a way of signalling information (book example) · 2 smoke signals – covering and uncovering a fire with a blanket · 3 carrier / homing pigeon – a bird carrying a message tied to its leg · 4 cuneiform – early writing pressed into clay tablets · 5 beacons / signal fires on hill-tops – a chain of fires to send a warning · 6 town crier – a man who rings a bell and shouts out public announcements<br><b>B3a:</b> 1 an early telephone call · 2 social networking / video calling (Facebook, Skype) · 3 instant messaging (WhatsApp) · 4 an early radio station · 5 the first hand-held mobile phone · 6 email · 7 the printing press · 8 a text message (SMS)<br><b>B2a–b (examples):</b> Semaphore messages were sent by holding two flags in different positions, so the sender needed two flags and a good view. · Carrier pigeons carried short messages on paper, which were tied to the bird’s leg. · A town crier rang a large bell and then read the news aloud from a written notice.<br><b>Paragraph (example, 86 words):</b> In the past, people used letters, landlines and even pigeons to communicate, but nowadays we use social media and instant messaging. Personally, I prefer to speak to someone on the phone because I can hear their tone of voice. However, social media has some advantages. It is fast and free, and you can send photos to many people at once. On the other hand, messages can cause misunderstandings, and chatting online is less personal than a real conversation. That is why I always call my grandparents.`},
+ {id:2,title:'The passive & communication history',icon:'⏳',max:18,lesson:'Lesson 9.2 · B4–B6 & Language tip: The passive voice, Coursebook p. 124',chk:chk2,
+  done:()=>R(0,8).filter(k=>A('t2p'+k)).length>=6&&R(0,8).filter(k=>A('t2a'+k).trim()).length+R(0,8).filter(k=>A('t2s'+k).trim()).length>=10,
+  words:()=>WS([...R(0,8).map(k=>'t2a'+k),...R(0,8).map(k=>'t2s'+k),...R(0,5).map(k=>'t2e'+k)]),
+  model:`<b>B4:</b> a 8 · b 4 · c 5 · d 3 · e 7 · f 6 · g 1 · h 2 · <i>active:</i> a, b, e, g · <i>passive:</i> c, d, f, h<br><b>B5:</b> 1450 e · 1876 g · 1920 b · 1965 f · 1983 c · 1992 a · 2004 h · 2009 d<br><b>B6 (model answers):</b> e Johannes Gutenberg invented the printing machine in 1450. / The printing machine was invented by Johannes Gutenberg in 1450. · g Alexander Graham Bell and Thomas Watson demonstrated their electric telephone in 1876. / The electric telephone was demonstrated by Bell and Watson in 1876. · b KDKA in Pittsburgh became the first radio station in the USA in 1920. / KDKA was opened as the first radio station in the USA in 1920. · f Someone sent the first email in 1965. / The first email was sent in 1965. · c A company introduced the first truly portable hand-held phone in 1983. / The first truly portable hand-held phone was introduced in 1983. · a Neil Papworth sent the first text message in 1992. / The first text message was sent by Neil Papworth in 1992. · h Its founders launched Facebook in 2004. / Facebook was launched in 2004. · d Its founders launched WhatsApp in 2009. / WhatsApp was launched in 2009.<br><b>Language tip corrections:</b> He was woken by a loud noise. · The first email was sent in 1965. · WhatsApp was launched in 2009. · The telephone was demonstrated by Bell and Watson in 1876. · Facebook was launched in 2004.`},
+ {id:3,title:'Reporting verbs & interviews',icon:'🗣',max:16,lesson:'Lessons 9.4 & 9.8 · C8, Language focus: Reporting verbs (Activities 1–3) & Project, Coursebook pp. 128–129 and 133–134',chk:chk3,
+  done:()=>R(0,10).filter(k=>A('t3p'+k)).length>=6&&wc(A('t3txt'))>=50,
+  words:()=>WS(['t3v',...R(0,6).map(k=>'t3x'+k),...R(0,3).map(k=>'t3n'+k),'t3txt',...R(0,6).map(k=>'t3q'+k),'t3r0','t3r1']),
+  model:`<b>Activity 1 (suggested):</b> suggest, mention, inform, promise, refuse, agree, decide, discuss, offer, admit, deny, warn, advise, recommend, remind, claim, announce, reply, complain, insist, persuade, invite, encourage, describe<br><b>Activity 2:</b> a A · b C · c B · d B · e A · f C · g B · h A · i C · j A<br><b>Extra practice (examples):</b> The manager advised us to write shorter emails. · Lina suggested using video calls. / Lina suggested that we should use video calls. · My classmates agreed to send the report by Friday. · My cousin promised to call me every week. · The teacher explained that capital letters mean yelling. · Some people refuse to use emojis at work.<br><b>C8 notes (examples):</b> a misunderstandings, upset / offend someone, look unprofessional, e.g. laughing emoji after bad news · b formal emails, video meetings, older colleagues – watch others, ask questions, check before sending · c video calls fast and useful, but prefer talking in person – tone of voice, body language<br><b>Activity 3 (example, 86 words):</b> In our group, we discussed how communication can go wrong. Sara explained that the wrong emoji can cause confusion or upset someone. Omar mentioned that a laughing emoji in reply to bad news looks rude. Then we talked about starting work. Lina suggested that new employees should ask questions, and Omar advised us to check every email before sending it. We also discussed how to write formal messages. Finally, Sara admitted that she likes video calls, but everyone agreed that talking in person is more personal.<br><b>Project questions (examples):</b> How did you keep in touch with friends when you were my age? · Did your family have a telephone at home? · How did you send messages to people who lived far away? · How long did it take to get a reply to a letter? · When did you first use a mobile phone? · What do you like and dislike about modern communication?<br><b>Reported answers (examples):</b> My grandfather explained that he wrote letters to his brother every month. · My grandmother told us that her family shared one telephone with the neighbours.`},
+ {id:4,title:'Report structure: museum trip',icon:'🏛',max:18,lesson:'Lessons 9.5–9.6 · D1–D5, Coursebook pp. 130–132',chk:chk4,
+  done:()=>R(0,6).filter(k=>A('t4o'+k)).length>=4&&R(0,8).filter(k=>A('t4c'+k)).length>=6&&R(0,11).filter(k=>A('t4b'+k)).length>=8,
+  words:()=>WS(['t4w','t4r',...R(0,4).map(k=>'t4d'+k),...R(0,3).map(k=>'t4i'+k)]),
+  model:`<b>D1:</b> b → a → e → f → c → d · c body · d conclusion · f introduction<br><b>D2:</b> include what you learnt from the trip and suggestions for how it could be improved · reader: your teacher (formal style, 120–160 words)<br><b>D3:</b> experiences – b, d · things you learnt – a, c · thoughts – e, h · suggestions – f, g<br><b>D4 (suggested):</b> Introduction – This report aims to … / The aim of this report is to describe … · Body (positive) – One of the highlights was … / We were fascinated by … · Body (negative) – Unfortunately, … / One drawback was … · Conclusion – In conclusion, I would recommend … / It would be a good idea if …<br><b>D5:</b> [1] The purpose of this report · (a) trip · (b) last week · [2] Overall · (c) we were amazed to discover · (d) make a semaphore flag · (e) Moreover / Furthermore · (f) difficult to know when speech · (g) However / On the other hand · (h) some of us were disappointed · [3] I would recommend · (i) On the other hand / However · (j) prepare questions in advance · (k) Furthermore / Moreover`},
+ {id:5,title:'Exam-style report: factory trip',icon:'🏭',max:15,lesson:'Lesson 9.7 · D7–D11, Coursebook pp. 132–133',chk:chk5,done:()=>wc(A('t5txt'))>=60,
+  words:()=>WS([...R(0,5).map(k=>'t5p'+k),'t5txt']),
+  model:`<b>Report on Our Visit to a Mobile-Phone Factory</b><br><br><b>Introduction</b><br>The purpose of this report is to describe our class trip to a mobile-phone factory last week. The visit was organised to support our communication project.<br><br><b>Summary of visit</b><br>We were amazed to discover how quickly a phone is assembled. Robots were used on the production line, and every phone was tested carefully. Moreover, the factory staff offered to answer all our questions, and one engineer explained that old phones are recycled. However, some of us were disappointed because we were not allowed to see the design department. One student complained that mobile phones are old-fashioned.<br><br><b>Recommendations</b><br>Overall, I suggest that the trip is repeated next year. In the future, it would be a good idea to include a hands-on activity. Furthermore, I recommend that students prepare questions in advance.`},
+ {id:6,title:'Exam-style report: digital communication',icon:'📊',max:15,lesson:'Lesson 9.9 · Exam-style question: Writing, formal writing, Coursebook p. 135',chk:chk6,done:()=>wc(A('t6txt'))>=60,words:()=>WS(['t6p0','t6p1','t6p2','t6txt']),
+  model:`<b>The Effects of Digital Communication on Older Generations</b><br><br><b>Introduction</b><br>The purpose of this report is to present the results of our research into how digital communication has affected older people.<br><br><b>How the research was carried out</b><br>Over two weeks, twenty grandparents and neighbours were interviewed face to face, and a short questionnaire was given to members of a local community centre.<br><br><b>Main results</b><br>Most people explained that they feel nervous when they use new devices and systems, especially passwords and online banking. However, many admitted that video calls have changed their lives. One grandmother mentioned that she sees her grandchildren abroad every week. Moreover, several people said that emojis and abbreviations are confusing.<br><br><b>Conclusion and recommendations</b><br>Overall, digital technology has brought families closer, but many older people need support. I recommend that our school organises digital-skills sessions for older members of the community.`}
+];
+
+
+
+const TOTAL=TASKS.reduce((s,t)=>s+t.max,0);
+
+/* ---------- UI helpers ---------- */
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+function modal(title,body,{input=false,ok='OK',cancel=true}={}){return new Promise(res=>{
+  $('#mT').textContent=title;$('#mB').innerHTML=body;$('#mIn').value='';$('#mIn').classList.toggle('hidden',!input);
+  $('#mYes').textContent=ok;$('#mNo').classList.toggle('hidden',!cancel);$('#modal').classList.add('on');if(input)setTimeout(()=>$('#mIn').focus(),50);
+  const done=r=>{$('#modal').classList.remove('on');$('#mYes').onclick=$('#mNo').onclick=null;res(r)};
+  $('#mYes').onclick=()=>done(input?$('#mIn').value:true);$('#mNo').onclick=()=>done(false);})}
+function checklist(items){return '<ul class="chk">'+items.map(it=>{const part=!it[1]&&(typeof it[3]==='number'?it[3]>0:!!it[3]);const g=got(it);
+  return `<li class="${it[1]?'y':(part?'p':'n')}"><span class="ic">${it[1]?'✔':(part?'◐':'✘')}</span><span>${it[0]}</span>${it[2]?`<span class="pt">${g}/${it[2]}</span>`:''}</li>`}).join('')+'</ul>'}
+function ta(key,rows,ph,extra=''){return `<textarea data-k="${key}" rows="${rows}" placeholder="${esc(ph)}" ${st.submitted?'disabled':''} ${extra}>${esc(A(key))}</textarea>`}
+function inp(key,ph,style=''){return `<input type="text" data-k="${key}" value="${esc(A(key))}" placeholder="${esc(ph)}" ${st.submitted?'disabled':''} style="${style}" autocomplete="off">`}
+function sel(key,opts,ph,style=''){return `<select data-k="${key}" ${st.submitted?'disabled':''} style="${style}"><option value="">${ph}</option>${opts.map(o=>`<option ${A(key)===o?'selected':''}>${o}</option>`).join('')}</select>`}
+
+/* ---------- render ---------- */
+function renderTabs(){
+  $('#tabs').innerHTML=TASKS.map((t,i)=>`<button class="tab ${i===st.cur?'on':''}" data-i="${i}">${t.id}. ${esc(t.title)}<span class="d">${t.done()?'✓':''}</span></button>`).join('');
+  $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{renderTask(+b.dataset.i);scrollTo({top:0,behavior:'smooth'})});
+  updBar();
+}
+function updBar(){const d=TASKS.filter(t=>t.done()).length;$('#ptxt').textContent=d+'/6 tasks';$('#progI').style.width=(d/6*100)+'%';
+  $('#wtot').textContent='✍ '+TASKS.reduce((s,t)=>s+t.words(),0)+' words';
+  $('#tabs').querySelectorAll('.tab').forEach((b,i)=>{const e=b.querySelector('.d');if(e)e.textContent=TASKS[i].done()?'✓':''})}
+function head(t,instr){return `<div class="sec-h"><h2>${t.icon} Task ${t.id} – ${esc(t.title)}</h2><span class="mk">${t.max} marks</span></div><p class="sec-i">${t.lesson}. ${instr}</p>`}
+function modelBox(t){return st.submitted&&showModel?`<div class="ans"><b>Model answer:</b><br>${t.model}</div>`:''}
+const fbDiv=k=>`<div class="fb" data-fb="${k}"></div>`;
+
+
+function pick(key,opts,small=false){return `<div class="tfrow" data-pkw="${key}">${opts.map(o=>`<button type="button" class="tf ${A(key)===o?'sel':''}" data-pk="${key}" data-pv="${esc(o)}" ${st.submitted?'disabled':''} style="${small?'min-width:0;padding:7px 11px;font-size:14px':''}">${esc(o)}</button>`).join('')}</div>`}
+
+
+function tog(key,opts,allowed){const s=(A(key)||'').split('|');return `<div class="tfrow">${opts.map(o=>`<button type="button" class="tf ${s.includes(o)?'sel':''}" data-tg="${key}" data-tv="${esc(o)}" ${st.submitted?'disabled':''} style="min-width:0;padding:7px 11px;font-size:14px">${esc(o)}</button>`).join('')}</div>`}
+const subh = t => `<div class="sec-i" style="margin-top:18px;font-style:normal;font-weight:800;color:var(--teal-d)">${t}</div>`;
+function advert(title,lines,foot,col){return `<div class="q advert" style="border:2px solid ${col};background:${col}0d"><div style="font-weight:800;font-size:18px;color:${col};letter-spacing:.04em">${title}</div>${lines.map(l=>`<p style="margin:6px 0">${l}</p>`).join('')}<p class="where" style="margin:6px 0 0;font-style:italic">${foot}</p></div>`}
+function examBox(title,lines,bubbles,foot){return `<div class="q" style="border:2px solid var(--teal)"><div style="font-weight:800;color:var(--teal-d);letter-spacing:.04em;margin-bottom:6px">${title}</div>${lines.map(l=>`<p style="margin:6px 0">${l}</p>`).join('')}<div class="keybox" style="margin:8px 0">${bubbles.map(b=>`<span>${b}</span>`).join('')}</div><p style="margin:6px 0 0">${foot}</p></div>`}
+function rubBox(RB,p,what){return `<div class="q"><b>Self-assessment</b> <span class="where">– tick what is true about your ${what} (Content /6, Language /9)</span>
+      <div class="rub">${RB.map(r=>`<label class="rb"><input type="checkbox" data-rub="${p+r[0]}" ${st.a[p+r[0]]?'checked':''} ${st.submitted?'disabled':''}><span><b>${r[1]}</b> · ${r[2]} <span class="where">(${r[3]})</span></span></label>`).join('')}</div>
+      <div class="note" data-self="${p}"></div></div>`}
+function body(i){
+  const t=TASKS[i];
+  if(i===0){
+    let h=head(t,'<b>B1:</b> name the form of communication in each of the six old pictures, following the model. <b>B3a:</b> match the eight modern pictures to what they show. <b>B2a–b:</b> choose three of the old methods and write one sentence about each – how messages were sent and what equipment was needed. Finally, write a paragraph of <b>80–100 words</b> answering <b>B3c–d</b> and explaining how communication has changed.');
+    h+=`${subh('B1 – What form of communication does each picture show?')}<div class="keybox"><span>Model: <i>1 someone with flags – a way of signalling information</i></span></div>`;
+    OLD.forEach((p,k)=>{h+=`<div class="q" data-q1o="${k}"><div class="qh"><span class="num">${p[0]}</span><span class="qt">${esc(p[1])}</span><span class="qm">[½]</span></div><div class="body">${inp('t1o'+k,'Form of communication – how it works …')}${fbDiv('1o'+k)}</div></div>`});
+    h+=subh('B3a – These eight pictures are also connected with communication. What does each one show?');
+    MOD.forEach((p,k)=>{h+=`<div class="q" data-q1m="${k}"><div class="qh"><span class="num">${p[0]}</span><span class="qt">${esc(p[1])}</span><span class="qm">[½]</span></div><div class="body">${sel('t1m'+k,MODOPT,'— choose —','max-width:420px')}${fbDiv('1m'+k)}</div></div>`});
+    h+=`${subh('B2a–b – How were messages sent? What equipment was needed?')}<div class="keybox"><span>Example: <i>Smoke signals were sent by covering and uncovering a fire with a blanket.</i></span></div>`;
+    R(0,3).forEach(k=>{h+=`<div class="q" data-q1k="${k}"><div class="qh"><span class="num">${k+1}</span><span class="qt">${sel('t1k'+k,OLDN,'— choose an old method —','max-width:340px')}<div style="margin-top:8px">${inp('t1s'+k,'How were messages sent, and what equipment was needed? (one sentence)')}</div></span><span class="qm">[1]</span></div>${fbDiv('1k'+k)}</div>`});
+    h+=`${subh('B3c–d – My paragraph')}<div class="q"><label class="f">How has communication changed? Do you prefer to speak to someone or use social media to contact them? Why? What are the advantages and disadvantages of using social media rather than calling someone? (80–100 words)</label>${ta('t1txt',8,'In the past, people … but nowadays … Personally, I prefer … because … One advantage of social media is … However, …')}<div class="wc" data-wc="t1txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===1){
+    let h=head(t,'<b>B4:</b> match notes a–h to the B3 pictures and decide whether each note is active or passive. <b>B5:</b> complete the timeline – two events are done for you. <b>B6:</b> for each event write <b>two</b> sentences that include the date: one <b>active</b> and one <b>passive</b>. Then correct the passive errors.');
+    h+=`<div class="keybox"><span><b>The passive voice</b> = the correct form of <b>be</b> + <b>past participle</b>. The thing that <i>experiences</i> the action becomes the subject. Add <b>by + agent</b> only when it is important who did it.</span><span>✘ <i>He woken by a loud noise.</i> → ✔ <i>He <b>was woken</b> by a loud noise.</i></span></div>`;
+    h+=`<div class="keybox" style="background:#fff;color:var(--ink);font-weight:600"><span><b>B3 pictures:</b> ${MOD.map(p=>p[0]+' '+p[2]).join(' · ')}</span></div>`;
+    h+=subh('B4 & B5 – Match each event to a picture, say if it is active or passive, and add its date');
+    EV.forEach((x,k)=>{const g=GIVEN.includes(k);h+=`<div class="q" data-q2p="${k}"><div class="qh"><span class="num">${x[0]}</span><span class="qt">${esc(x[1])}</span><span class="qm">[½]</span></div><div class="body"><div class="row"><span style="flex:1;min-width:150px">${sel('t2p'+k,['1','2','3','4','5','6','7','8'],'— picture —')}</span><span style="flex:1;min-width:150px">${g?`<span class="chip">${x[3]} (example)</span>`:sel('t2y'+k,YRS,'— date —')}</span></div><div style="margin-top:8px">${pick('t2v'+k,['Active','Passive'],true)}</div>${fbDiv('2p'+k)}${fbDiv('2y'+k)}${fbDiv('2v'+k)}</div></div>`});
+    h+=`<div class="q"><b>My timeline</b><div data-tl style="display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:10px"></div></div>`;
+    h+=`${subh('B6 – Two sentences for each event: active and passive (include the date)')}<div class="keybox"><span>Example: <i>Johannes Gutenberg invented the printing machine in 1450.</i> (active) · <i>The printing machine was invented by Johannes Gutenberg in 1450.</i> (passive)</span></div>`;
+    EV.forEach((x,k)=>{h+=`<div class="q" data-q2b="${k}"><div class="qh"><span class="num">${x[0]}</span><span class="qt" style="font-weight:500"><i>${esc(x[1])}</i></span><span class="qm">[1¼]</span></div><div class="body"><label class="f">Active</label><div data-q2a="${k}">${inp('t2a'+k,'Who did it + past simple … in (date).')}${fbDiv('2a'+k)}</div><label class="f" style="margin-top:10px">Passive</label><div data-q2s="${k}">${inp('t2s'+k,'The … was / were + past participle (+ by …) in (date).')}${fbDiv('2s'+k)}</div></div></div>`});
+    h+=subh('Language tip – correct the passive errors');
+    ERRS.forEach((x,k)=>{h+=`<div class="q" data-q2e="${k}"><div class="qh"><span class="num">${k+1}</span><span class="qt">✘ <i>${esc(x[0])}</i>${x[3]?` <span class="where">(${x[3]})</span>`:''}</span><span class="qm">[⅗]</span></div><div class="body">${inp('t2e'+k,'Write the correct sentence…')}${fbDiv('2e'+k)}</div></div>`});
+    h+=`<div class="q"><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===2){
+    let h=head(t,'<b>Activity 1:</b> list reporting verbs. <b>Activity 2:</b> decide which pattern follows each verb. <b>Extra practice:</b> write your own sentences with the correct pattern. <b>C8 + Activity 3:</b> make notes on your group discussion, then report it (<b>80–100 words</b>) with a variety of reporting verbs and patterns. <b>Project:</b> write interview questions for a person from a different generation and report two answers.');
+    h+=`<div class="keybox"><span><b>A</b> a <i>that</i> clause: <i>The expert told me <b>that</b> every generation develops its own ‘language’.</i></span><span><b>B</b> a <i>wh-</i> / <i>how</i> clause: <i>He told me <b>what</b> to do. · The teacher asked (me) <b>how</b> I knew the answer.</i></span><span><b>C</b> the <i>to</i> infinitive: <i>She told me <b>to be</b> more careful. · He asked the teacher <b>to explain</b>.</i></span></div>`;
+    h+=`${subh('Activity 1 – Tell, ask, say and explain are reporting verbs. List at least eight more.')}<div class="q" data-q3v><label class="f">One per line or separated by commas</label>${ta('t3v',3,'e.g. suggest, mention, …')}${fbDiv('3v')}</div>`;
+    h+=subh('Activity 2 – Which pattern follows the reporting verb: A, B or C?');
+    ACT2.forEach((x,k)=>{h+=`<div class="q" data-q3p="${k}"><div class="qh"><span class="num">${x[0]}</span><span class="qt" style="font-weight:500">${x[1]}</span><span class="qm">[⅖]</span></div><div class="body">${pick('t3p'+k,Object.values(PATN),true)}${fbDiv('3p'+k)}</div></div>`});
+    h+=`${subh('Extra practice – write your own sentence with each verb, using the correct pattern')}`;
+    XP.forEach((x,k)=>{h+=`<div class="q" data-q3x="${k}"><div class="qh"><span class="num">${k+1}</span><span class="qt"><label class="f">${x[0]} <span class="where">– ${esc(x[1])}</span></label>${inp('t3x'+k,'e.g. '+x[2])}</span><span class="qm">[½]</span></div>${fbDiv('3x'+k)}</div>`});
+    h+=subh('C8 – Notes on your group discussion (key points only)');
+    C8Q.forEach((q,k)=>{h+=`<div class="q" data-q3n="${k}"><label class="f">${esc(q)}</label>${ta('t3n'+k,2,'Notes …')}${fbDiv('3n'+k)}</div>`});
+    h+=`${subh('Activity 3 – Report your group’s discussion to another group')}<div class="q"><label class="f">Use your C8 notes. Use at least <b>five different reporting verbs</b> and <b>all three patterns</b> (A, B and C). (80–100 words)</label>${ta('t3txt',8,'In our group, we discussed how … Sara explained that … Omar advised us to … We also discussed how …')}<div class="wc" data-wc="t3txt"></div></div>`;
+    h+=`${subh('Project – Interview two people from a different generation')}<div class="keybox"><span>Research: <i>communication methods used by people from a different generation</i>. Questions should be relevant and clearly worded – try them out with your partner first.</span></div>`;
+    R(0,6).forEach(k=>{h+=`<div class="q" data-q3q="${k}"><div class="qh"><span class="num">${k+1}</span><span class="qt">${inp('t3q'+k,['e.g. How did you keep in touch with your friends when you were my age?','e.g. Did your family have a telephone at home?','Question 3 …','Question 4 …','Question 5 …','Question 6 …'][k])}</span></div>${fbDiv('3q'+k)}</div>`});
+    h+=`<div class="q"><label class="f">Report two of the answers with reporting verbs</label>${[0,1].map(k=>`<div data-q3r="${k}" style="margin-top:8px">${inp('t3r'+k,k?'e.g. My grandmother told us that …':'e.g. My grandfather explained that he wrote letters to …')}${fbDiv('3r'+k)}</div>`).join('')}</div>`;
+    h+=`<div class="q"><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===3){
+    let h=head(t,'Reports are a mixture of fact and opinion and are usually written in a <b>formal</b> style with a three-part structure: <b>Introduction</b> (reasons for writing) · <b>Body</b> (what you did/experienced and learnt) · <b>Conclusion</b> (suggestions, recommendations or solutions). Headings can help. Complete <b>D1–D5</b>.');
+    h+=subh('D1 – Put the stages for writing a report in a logical order');
+    R(0,6).forEach(k=>{h+=`<div class="q" data-q4o="${k}"><div class="qh"><span class="num">${k+1}</span><span class="qt">${sel('t4o'+k,D1OPT,'— choose stage '+(k+1)+' —','max-width:620px')}</span></div>${fbDiv('4o'+k)}</div>`});
+    h+=subh('D1 – Name the part of the report that fits the gaps in c, d and f');
+    D1G.forEach((x,k)=>{const s=D1S.find(y=>y[0]===x[0]);h+=`<div class="q" data-q4g="${k}"><div class="qh"><span class="num">${x[0]}</span><span class="qt" style="font-weight:500">${esc(s[1])}</span></div><div class="body">${pick('t4g'+k,['introduction','body','conclusion'],true)}${fbDiv('4g'+k)}</div></div>`});
+    h+=`${subh('D2 – Analyse the exam-style question')}`+examBox('EXAM-STYLE QUESTION',['Your class recently went on a day trip to a museum of communication. Your teacher has asked you to write a report on the trip.','<b>In your report, say what you learnt from the trip and suggest how it could be improved.</b>','Here are some comments from other students in your class:'],['“The museum employees explained so much about different methods of communication.”','“The time in the museum was too short to see everything.”'],'<b>Now write a report for your teacher.</b> The comments may give you some ideas, and you should also use some ideas of your own. <b>Write about 120 to 160 words.</b> <i>You will receive up to 6 marks for the content of your report, and up to 9 marks for the language used. [Total: 15]</i>');
+    h+=`<div class="q"><div data-q4w><label class="f">What do you need to include in your report?</label>${inp('t4w','I need to include …')}${fbDiv('4w')}</div><div data-q4r style="margin-top:10px"><label class="f">Who is going to read it?</label>${inp('t4r','… will read it.')}${fbDiv('4r')}</div></div>`;
+    h+=`${subh('D3 – Match the phrases to the types of content')}<div class="keybox"><span>${CATS.join(' · ')}</span></div>`;
+    D3P.forEach((x,k)=>{h+=`<div class="q" data-q4c="${k}"><div class="qh"><span class="num">${x[0]}</span><span class="qt"><i>${esc(x[1])}</i></span><span class="qm">[½]</span></div><div class="body">${pick('t4c'+k,CATS,true)}${fbDiv('4c'+k)}</div></div>`});
+    h+=subh('D4 – Write one more introductory phrase for each part');
+    D4P.forEach((x,k)=>{h+=`<div class="q" data-q4d="${k}"><div class="qh"><span class="num">${k+1}</span><span class="qt"><label class="f">${x[0]} <span class="where">– example: <i>${esc(x[1])}</i></span></label>${inp('t4d'+k,'Your phrase …')}</span><span class="qm">[½]</span></div>${fbDiv('4d'+k)}</div>`});
+    h+=`${subh('D5 – Complete the model report')}<div class="keybox"><span><b>Box:</b> ${BOX.join(' · ')}</span></div><div class="q" style="font-size:15.5px;line-height:1.7;background:#FFFDF5" data-mus></div>`;
+    h+=`<div class="q"><b>[1]–[3] Add an introductory phrase</b>${R(0,3).map(k=>`<div data-q4i="${k}" style="margin-top:8px"><label class="f">[${k+1}] ${['Introduction (… is to highlight)','Summary of visit (…, the visit was fascinating)','Recommendations (… repeating the trip)'][k]}</label>${inp('t4i'+k,'Introductory phrase …')}${fbDiv('4i'+k)}</div>`).join('')}</div>`;
+    h+=`<div class="q"><b>(a)–(k) Choose from the box</b> <span class="where">(each item once)</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">${R(0,11).map(k=>`<div data-q4b="${k}"><label class="f">(${'abcdefghijk'[k]})</label>${sel('t4b'+k,BOX,'— choose —')}${fbDiv('4b'+k)}</div>`).join('')}</div></div>`;
+    h+=`<div class="q"><div data-live></div><p class="note">D6: Compare your answers with a partner. What similarities and differences do you notice? Is one answer better than the other? Why, or why not?</p></div>`;
+    return h+modelBox(t);
+  }
+  if(i===4){
+    let h=head(t,'<b>D7:</b> decide what you need to include and who will read the report. <b>D8:</b> make notes for each stage. <b>D9:</b> write your first draft. <b>D10:</b> swap with a partner and evaluate each other’s report with the Writing tip questions. <b>D11:</b> improve your report.');
+    h+=examBox('EXAM-STYLE QUESTION',['Your class recently visited a mobile-phone factory. Your teacher has asked you to write a report on the trip.','<b>In your report, say what you learnt from the trip and suggest how it could be improved in the future.</b>','Here are some comments from other students in your class:'],['“The factory staff offered to answer all our questions.”','“Mobile phones are so old-fashioned. Why couldn’t we visit somewhere more interesting?”'],'<b>Now write a report for your teacher.</b> The comments may give you some ideas, and you should also use some ideas of your own. <b>Write about 120 to 160 words.</b> <i>You will receive up to 6 marks for the content of your report, and up to 9 marks for the language used. [Total: 15]</i>');
+    h+=`<div class="keybox"><span>✍ Use headings (Introduction / Summary of visit / Recommendations), a formal register (no contractions), linking words (<i>moreover, furthermore, however, on the other hand</i>), at least two reporting verbs and one passive.</span></div>`;
+    h+=`<div class="q"><b>D8 – Planner</b> <span class="where">(notes for each stage)</span><div style="display:grid;gap:8px;margin-top:8px">${D8.map((x,k)=>`<div><label class="f">${x[0]} ${x[1]}</label>${inp('t5p'+k,x[2])}</div>`).join('')}</div></div>`;
+    h+=`<div class="q"><label class="f">D9 / D11 – Your report (title on the first line; each heading on its own line)</label>${ta('t5txt',16,'Title\nIntroduction\nThe purpose of this report is to …\nSummary of visit\nWe were amazed to discover …\nRecommendations\nOverall, I suggest that …')}<div class="wc" data-wc="t5txt"></div><div data-live></div></div>`;
+    h+=`<div class="q"><b>D10 – Writing tip: peer evaluation</b> <span class="where">– your partner ticks what is true</span><div class="rub">${WT.map((x,k)=>`<label class="rb"><input type="checkbox" data-c11="wt_${k}" ${st.a['c11_wt_'+k]?'checked':''} ${st.submitted?'disabled':''}><span>${x}</span></label>`).join('')}</div><label class="f" style="margin-top:10px">Partner’s feedback – what was done well, and one suggestion <span class="where">(optional)</span></label>${ta('t5f',3,'You did well … One suggestion is …')}</div>`;
+    h+=rubBox(RUB5,'rub5_','report');
+    return h+modelBox(t);
+  }
+  if(i===5){
+    let h=head(t,'<b>Exam-style question – Writing, formal writing.</b> Write a report for your teacher.');
+    h+=examBox('EXAM-STYLE QUESTION · Writing, formal writing',['Your class has been looking at how developments in communication via digital technology have affected people’s lives. You have carried out some research into the effects these developments have had on older generations, and your teacher has asked you to write a report.','<b>In your report, describe how you carried out the research, and explain the main results of your research.</b>','Here are some comments you have heard while doing the research:'],['“Many older people feel nervous when it comes to using new devices and systems.”','“My grandparents live a long way from me but I do a video call with them at least once a week.”'],'<b>Now write a report for your teacher.</b> The comments may give you some ideas, and you should also use some ideas of your own. <b>Write about 120 to 160 words.</b> <i>You will receive up to 6 marks for the content of your report, and up to 9 marks for the language used. [Total: 15]</i>');
+    h+=`<div class="keybox"><span>✍ Writing tip: the instructions give you the structure – part of your answer describes <b>what you did</b> (the research) and the other part discusses <b>the results</b>. Use headings, a formal register, reporting verbs (<i>Most people explained that …</i>) and the passive (<i>Twenty people were interviewed …</i>).</span></div>
+      <div class="q"><b>Planner</b> <span class="where">(optional – not marked)</span><div style="display:grid;gap:8px;margin-top:8px">${[['How I carried out the research','e.g. questionnaire + interviews, 20 grandparents and neighbours, two weeks'],['Main results','e.g. nervous about devices and passwords; video calls with family; emojis confusing'],['Conclusion / recommendation','e.g. students could run digital-skills sessions for older people']].map((x,k)=>`<div><label class="f">${x[0]}</label>${inp('t6p'+k,x[1])}</div>`).join('')}</div></div>
+      <div class="q"><label class="f">Your report (title on the first line; each heading on its own line)</label>${ta('t6txt',16,'Title\nIntroduction\nThe purpose of this report is to …\nHow the research was carried out\n…\nMain results\n…\nConclusion\n…')}<div class="wc" data-wc="t6txt"></div><div data-live></div></div>`;
+    h+=rubBox(RUB6,'rub6_','report');
+    return h+modelBox(t);
+  }
+}
+
+function setFb(k,r,qsel){const A_=$('#qArea'),e=A_.querySelector(`[data-fb="${k}"]`);if(!e)return;const q=qsel?A_.querySelector(qsel):null;
+  if(r.empty||r.ex){e.className='fb';e.innerHTML='';if(q&&q.classList.contains('q'))q.className='q';else if(q)q.style.borderColor='';return}
+  const cls=r.ok?(r.two?'part':'ok'):'bad';e.className='fb '+cls;e.innerHTML=(r.ok?'✔ ':'✘ ')+esc(r.msg);
+  if(q){if(q.classList.contains('q'))q.className='q '+cls;else q.style.borderColor=`var(--${cls==='ok'?'ok':cls==='part'?'part':'bad'})`}}
+const WR={t1txt:[80,100],t3txt:[80,100],t5txt:[120,160],t6txt:[120,160]};
+function live(i){
+  const A_=$('#qArea');
+  A_.querySelectorAll('[data-wc]').forEach(e=>{const k=e.dataset.wc,w=wc(A(k)),rng=WR[k];
+    e.textContent=w+' words (aim for '+rng[0]+'–'+rng[1]+')';e.classList.toggle('over',w>rng[1])});
+  if(i===0){R(0,6).forEach(k=>setFb('1o'+k,b1(k),`[data-q1o="${k}"]`));R(0,8).forEach(k=>setFb('1m'+k,b3(k),`[data-q1m="${k}"]`));R(0,3).forEach(k=>setFb('1k'+k,b2(k),`[data-q1k="${k}"]`))}
+  if(i===1){R(0,8).forEach(k=>{setFb('2p'+k,ev4(k));setFb('2y'+k,ev5(k));setFb('2v'+k,ev6(k));
+      const rs=[ev4(k),ev5(k),ev6(k)].filter(r=>!r.empty&&!r.ex),q=A_.querySelector(`[data-q2p="${k}"]`);if(q)q.className='q'+(rs.length?(rs.every(r=>r.ok)?(rs.length===(GIVEN.includes(k)?2:3)?' ok':''):' bad'):'');
+      setFb('2a'+k,act(k),`[data-q2a="${k}"]`);setFb('2s'+k,pas(k),`[data-q2s="${k}"]`)});
+    R(0,5).forEach(k=>setFb('2e'+k,er(k),`[data-q2e="${k}"]`));
+    const tl=A_.querySelector('[data-tl]');if(tl){const ys=['1450','1876','1920','1965','1983','1992','2004','2009'];
+      tl.innerHTML=ys.map(y=>{const ks=R(0,8).filter(k=>GIVEN.includes(k)?EV[k][3]===y:A('t2y'+k)===y),ok=ks.length===1&&EV[ks[0]][3]===y;
+        return `<div style="text-align:center;border-top:4px solid #F9A825;padding-top:6px"><div style="font-weight:800;font-size:13px">${y}</div><div style="margin-top:4px;font-weight:800;font-size:18px;color:var(--${ks.length?(ok?'ok':'bad'):'mut'})">${ks.length?ks.map(k=>EV[k][0]).join(' '):'…'}</div></div>`}).join('')}}
+  if(i===2){setFb('3v',a1(),'[data-q3v]');R(0,10).forEach(k=>setFb('3p'+k,a2(k),`[data-q3p="${k}"]`));R(0,6).forEach(k=>setFb('3x'+k,xp(k),`[data-q3x="${k}"]`));
+    R(0,3).forEach(k=>setFb('3n'+k,c8(k),`[data-q3n="${k}"]`));R(0,6).forEach(k=>setFb('3q'+k,qq(k),`[data-q3q="${k}"]`));[0,1].forEach(k=>setFb('3r'+k,rr(k)))}
+  if(i===3){R(0,6).forEach(k=>setFb('4o'+k,d1o(k),`[data-q4o="${k}"]`));R(0,3).forEach(k=>setFb('4g'+k,d1g(k),`[data-q4g="${k}"]`));setFb('4w',d2w());setFb('4r',d2r());
+    R(0,8).forEach(k=>setFb('4c'+k,d3(k),`[data-q4c="${k}"]`));R(0,4).forEach(k=>setFb('4d'+k,d4(k),`[data-q4d="${k}"]`));R(0,3).forEach(k=>setFb('4i'+k,d5i(k)));R(0,11).forEach(k=>setFb('4b'+k,d5(k)));
+    const m=A_.querySelector('[data-mus]');if(m)m.innerHTML=musHTML()}
+  A_.querySelectorAll('[data-pk]').forEach(b=>b.classList.toggle('sel',A(b.dataset.pk)===b.dataset.pv));
+  const L=A_.querySelector('[data-live]');
+  if(L){const c=TASKS[i].chk();let h='<div class="livehd">Live checklist · '+c.score+'/'+TASKS[i].max+'</div>'+checklist(c.items);
+    if(c.errs&&c.errs.length)h+='<div class="warn">'+c.errs.map(x=>'⚠ '+esc(x)).join('<br>')+'</div>';L.innerHTML=h}
+  A_.querySelectorAll('[data-self]').forEach(e=>{const p=e.dataset.self,[c,l]=selfScore(p==='rub5_'?RUB5:RUB6,p);e.innerHTML=`Your self-assessment: <b>Content ${c}/6 · Language ${l}/9 · Total ${c+l}/15</b>`});
+  updBar();
+}
+
+
+function renderTask(i){
+  st.cur=i;save();renderTabs();
+  const last=i===TASKS.length-1;
+  let h=body(i);
+  h+=`<div class="nav"><button class="btn ghost" id="prevB" ${i===0?'style="visibility:hidden"':''}>← Previous</button>${st.submitted?`<button class="btn" id="toRes">Back to my result</button>`:''}${last?(st.submitted?'':`<button class="btn red" id="subB">Submit my writing ✓</button>`):`<button class="btn" id="nextB">Next task →</button>`}</div>`;
+  const A_=$('#qArea');A_.innerHTML=h;
+  A_.querySelectorAll('[data-k]').forEach(el=>{el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{st.a[el.dataset.k]=el.value;save();live(i)})});
+  A_.querySelectorAll('[data-pk]').forEach(b=>b.addEventListener('click',()=>{st.a[b.dataset.pk]=b.dataset.pv;save();live(i)}));
+  A_.querySelectorAll('[data-tg]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.tg,v=b.dataset.tv;let s=(A(k)||'').split('|').filter(Boolean);s=s.includes(v)?s.filter(x=>x!==v):[...s,v];st.a[k]=s.join('|');save();live(i)}));
+  A_.querySelectorAll('[data-c11]').forEach(el=>el.addEventListener('change',()=>{st.a['c11_'+el.dataset.c11]=el.checked;save()}));
+  A_.querySelectorAll('[data-rub]').forEach(el=>el.addEventListener('change',()=>{st.a[el.dataset.rub]=el.checked;save();live(i)}));
+  live(i);
+  if($('#prevB'))$('#prevB').onclick=()=>{renderTask(i-1);scrollTo({top:0,behavior:'smooth'})};
+  if($('#nextB'))$('#nextB').onclick=()=>{renderTask(i+1);scrollTo({top:0,behavior:'smooth'})};
+  if($('#subB'))$('#subB').onclick=()=>submit();
+  if($('#toRes'))$('#toRes').onclick=showResults;
+}
+
+/* ---------- flow ---------- */
+const prev=load();
+if(prev&&prev.name){st=prev;$('#nm').value=st.name;$('#cl').value=st.cls;
+  $('#resumeNote').textContent=st.submitted?'You have already submitted – press Start to see your result.':'Your saved writing will be restored.';}
+$('#startBtn').onclick=()=>{
+  const n=$('#nm').value.trim(),c=$('#cl').value.trim();
+  if(n.length<3){$('#startErr').textContent='Please write your full name.';return}
+  if(!c){$('#startErr').textContent='Please write your class or grade.';return}
+  if(st.name&&st.name!==n){st={name:'',cls:'',a:{},start:0,submitted:false,res:null,cur:0}}
+  st.name=n;st.cls=c;if(!st.start)st.start=Date.now();save();
+  $('#startScreen').classList.add('hidden');
+  if(st.submitted){showResults();return}
+  openTest();
+};
+function openTest(){$('#testScreen').classList.remove('hidden');$('#resScreen').classList.add('hidden');$('#who').textContent='👤 '+st.name+' · '+st.cls;renderTask(st.cur||0)}
+async function submit(){
+  const left=TASKS.filter(t=>!t.done()).length;
+  const ok=await modal('Submit your writing?',left?`You have <b>${left}</b> task${left>1?'s':''} not finished. You cannot change your writing after you submit.`:'You have completed every task. You cannot change your writing after you submit.',{ok:'Yes, submit'});
+  if(!ok)return;
+  st.submitted=true;
+  const secs=TASKS.map(t=>Math.min(t.max,t.chk().score));
+  st.res={total:secs.reduce((a,b)=>a+b,0),secs,time:Math.floor((Date.now()-st.start)/1000),at:new Date().toLocaleString()};
+  save();showResults();
+}
+function grade(p){return p>=85?'Excellent – your writing includes almost every required feature.':p>=70?'Very good. Check the red items in the checklist to improve further.':p>=50?'Good effort. Review each task’s checklist and add the missing features.':'Keep going! Read the checklist under each task and try again with your teacher’s help.'}
+function showResults(){
+  $('#testScreen').classList.add('hidden');$('#resScreen').classList.remove('hidden');$('#startScreen').classList.add('hidden');
+  const r=st.res,p=Math.round(r.total/TOTAL*100);
+  $('#resName').textContent=st.name+' · '+st.cls;$('#resScore').textContent=r.total;$('#resOut').textContent='out of '+TOTAL;$('#resGrade').textContent=p+'% of checklist features';$('#resMsg').textContent=grade(p);
+  setTimeout(()=>$('#ringC').style.strokeDashoffset=465-465*r.total/TOTAL,60);
+  $('#brk').innerHTML=TASKS.map((t,i)=>`<div class="br"><span>${t.id}. ${esc(t.title)}</span><span class="t"><i style="width:${r.secs[i]/t.max*100}%"></i></span><span class="s">${r.secs[i]}/${t.max}</span></div>`).join('');
+  $('#wcSum').innerHTML='<b>Words written:</b> '+TASKS.map(t=>`Task ${t.id}: ${t.words()}`).join(' · ')+' · <b>Total: '+TASKS.reduce((s,t)=>s+t.words(),0)+'</b>';
+  const [c5,l5]=selfScore(RUB5,'rub5_'),[c6,l6]=selfScore(RUB6,'rub6_');$('#selfBox').innerHTML=`<b>Self-assessment</b> – factory report (Task 5): Content ${c5}/6 · Language ${l5}/9 · Total ${c5+l5}/15 · digital communication report (Task 6): Content ${c6}/6 · Language ${l6}/9 · Total ${c6+l6}/15`;
+  scrollTo({top:0});
+}
+function resultText(){
+  const r=st.res,[c5,l5]=selfScore(RUB5,'rub5_'),[c6,l6]=selfScore(RUB6,'rub6_'),mm=Math.floor(r.time/60),tk=ok=>ok?'✓':'✗',v=k=>A(k).trim()||'—';
+  let s=`IGCSE ESL Writing Studio – Unit 9 (Communication)\nName: ${st.name}\nClass: ${st.cls}\nChecklist score: ${r.total}/${TOTAL} (${Math.round(r.total/TOTAL*100)}%)\n`+
+   TASKS.map((t,i)=>`Task ${t.id} ${t.title}: ${r.secs[i]}/${t.max} (${t.words()} words)`).join('\n')+
+   `\nSelf-assessment – factory report: Content ${c5}/6, Language ${l5}/9 · digital communication report: Content ${c6}/6, Language ${l6}/9\nTime: ${mm} min · Submitted: ${r.at}\n`;
+  s+='\n— Task 1: Forms of communication —\nB1: '+OLD.map((x,k)=>`${x[0]} ${v('t1o'+k)} ${tk(b1(k).ok)}`).join(' · ')+
+   '\nB3a: '+MOD.map((x,k)=>`${x[0]} ${A('t1m'+k)||'—'} ${tk(b3(k).ok)}`).join(' · ')+
+   '\nB2a–b:\n'+R(0,3).map(k=>`${A('t1k'+k)||'—'}: ${v('t1s'+k)} ${tk(b2(k).ok)}`).join('\n')+
+   `\n\nParagraph (B3c–d):\n${v('t1txt')}`;
+  s+='\n\n— Task 2: The passive & communication history —\nB4/B5: '+EV.map((x,k)=>`${x[0]} pic ${A('t2p'+k)||'—'}, ${GIVEN.includes(k)?x[3]:(A('t2y'+k)||'—')}, ${A('t2v'+k)||'—'} ${tk(ev4(k).ok&&ev5(k).ok&&ev6(k).ok)}`).join(' · ')+
+   '\nB6:\n'+EV.map((x,k)=>`${x[0]} A: ${v('t2a'+k)} ${tk(act(k).ok)}\n  P: ${v('t2s'+k)} ${tk(pas(k).ok)}`).join('\n')+
+   '\nCorrections:\n'+R(0,5).map(k=>`${k+1}. ${v('t2e'+k)} ${tk(er(k).ok)}`).join('\n');
+  s+='\n\n— Task 3: Reporting verbs & interviews —\nActivity 1: '+v('t3v').replace(/\n/g,', ')+' '+tk(a1().ok)+
+   '\nActivity 2: '+ACT2.map((x,k)=>`${x[0]} ${(A('t3p'+k)||'—').charAt(0)} ${tk(a2(k).ok)}`).join(' · ')+
+   '\nExtra practice:\n'+XP.map((x,k)=>`${x[0]}: ${v('t3x'+k)} ${tk(xp(k).ok)}`).join('\n')+
+   '\nC8 notes:\n'+R(0,3).map(k=>`${'abc'[k]} ${v('t3n'+k)}`).join('\n')+
+   `\n\nActivity 3 report:\n${v('t3txt')}`+
+   '\n\nProject questions:\n'+R(0,6).map(k=>`${k+1}. ${v('t3q'+k)} ${tk(qq(k).ok)}`).join('\n')+
+   '\nReported answers:\n'+[0,1].map(k=>`• ${v('t3r'+k)} ${tk(rr(k).ok)}`).join('\n');
+  s+='\n\n— Task 4: Report structure (museum trip) —\nD1 order: '+R(0,6).map(k=>`${(A('t4o'+k)||'—').charAt(0)}`).join(' → ')+` ${tk(R(0,6).every(k=>d1o(k).ok))}`+
+   '\nD1 parts: '+D1G.map((x,k)=>`${x[0]} ${A('t4g'+k)||'—'} ${tk(d1g(k).ok)}`).join(' · ')+
+   `\nD2: include – ${v('t4w')} ${tk(d2w().ok)} · reader – ${v('t4r')} ${tk(d2r().ok)}`+
+   '\nD3: '+D3P.map((x,k)=>`${x[0]} ${A('t4c'+k)||'—'} ${tk(d3(k).ok)}`).join(' · ')+
+   '\nD4:\n'+D4P.map((x,k)=>`${x[0]}: ${v('t4d'+k)} ${tk(d4(k).ok)}`).join('\n')+
+   '\nD5: '+R(0,3).map(k=>`[${k+1}] ${v('t4i'+k)} ${tk(d5i(k).ok)}`).join(' · ')+'\n'+R(0,11).map(k=>`(${'abcdefghijk'[k]}) ${A('t4b'+k)||'—'} ${tk(d5(k).ok)}`).join(' · ');
+  s+='\n\n— Task 5: Exam-style report (factory trip) —\nD8 notes:\n'+D8.map((x,k)=>`${x[0]} ${v('t5p'+k)}`).join('\n')+`\n\nReport:\n${v('t5txt')}`+(A('t5f').trim()?`\n\nPartner’s feedback: ${v('t5f')}`:'');
+  s+=`\n\n— Task 6: Exam-style report (digital communication & older generations) —\n${v('t6txt')}`;
+  return s;
+}
+
+
+$('#copyBtn').onclick=async()=>{const t=resultText();const ta=$('#copyArea');ta.value=t;ta.classList.remove('hidden');
+  try{await navigator.clipboard.writeText(t);toast('Result copied – paste it into a message to your teacher.')}catch(e){ta.select();toast('Select the text below and copy it.')}};
+$('#reviewBtn').onclick=()=>{openTest();renderTask(0);scrollTo({top:0})};
+$('#retryBtn').onclick=async()=>{if(!await modal('Start again?','All your writing will be cleared.',{ok:'Yes, start again'}))return;
+  const n=st.name,c=st.cls;st={name:n,cls:c,a:{},start:Date.now(),submitted:false,res:null,cur:0};showModel=false;save();openTest();scrollTo({top:0})};
+async function hsh(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.trim().toLowerCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('#teachBtn').onclick=async()=>{const c=await modal('Teacher access','Enter the teacher code to show the model answers.',{input:true,ok:'Unlock'});if(!c)return;
+  let ok=false;try{ok=(await hsh(c))===TEACHER_HASH}catch(e){}
+  if(!ok){toast('Incorrect code.');return}showModel=true;toast('Model answers unlocked.');openTest();renderTask(0)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
+</script>
