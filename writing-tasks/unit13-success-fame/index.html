@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGCSE ESL Writing Studio – Unit 13: Success and fame</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#00838F;--teal-d:#006064;--teal-l:#E0F2F1;--red:#C62828;--ok:#2E7D32;--ok-l:#E8F5E9;--bad:#C62828;--bad-l:#FFEBEE;--part:#EF6C00;--part-l:#FFF3E0;--ink:#1d2b2f;--mut:#5f6f73;--line:#d6e2e3;--bg:#F4F8F8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16.5px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;padding:28px 16px 34px}
+.hero .wrap{padding-bottom:0}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;opacity:.85}
+.hero h1{font-family:Merriweather,serif;font-size:clamp(24px,4.5vw,34px);margin:6px 0 6px;line-height:1.2}
+.hero p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.start{margin-top:-18px;position:relative}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input[type=text],textarea,select{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,131,143,.15)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{background:var(--teal-l);color:var(--teal-d);font-weight:700;font-size:13.5px;padding:5px 11px;border-radius:999px}
+ul.ins{margin:10px 0 0;padding-left:20px;color:var(--mut)} ul.ins li{margin:3px 0}
+.btn{font:inherit;font-weight:800;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:var(--teal);color:#fff;transition:.15s}
+.btn:hover{background:var(--teal-d)} .btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)} .btn.ghost:hover{background:var(--teal-l)}
+.btn.red{background:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:20px;margin-top:8px}
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.who{font-weight:800;font-size:14px;color:var(--teal-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.prog{flex:1;min-width:120px;height:9px;background:var(--teal-l);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.ptxt,.timer{font-size:13.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+.timer.low{color:var(--red)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;max-width:860px;margin:0 auto;scrollbar-width:none}
+.tab{flex:0 0 auto;font:inherit;font-size:13.5px;font-weight:800;border:1.5px solid var(--line);background:#fff;color:var(--mut);padding:6px 12px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tab .d{font-weight:700;opacity:.8;margin-left:4px}
+/* sections */
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--teal);color:#fff;border-radius:12px;padding:12px 16px;margin-top:22px}
+.sec-h h2{margin:0;font-size:19px} .sec-h .mk{font-weight:800;font-size:14px;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.sec-i{color:var(--mut);font-style:italic;margin:10px 2px 4px}
+.keybox{display:flex;flex-wrap:wrap;gap:6px 14px;background:var(--teal-l);border:1.5px solid var(--teal);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:700;color:var(--teal-d);font-size:14.5px}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;transition:border-color .2s}
+.q.done{border-left:4px solid var(--teal)}
+.q.ok{border-color:var(--ok);background:linear-gradient(0deg,#fff,#fff) padding-box}
+.q.ok{border-left:5px solid var(--ok)} .q.bad{border-left:5px solid var(--bad)} .q.part{border-left:5px solid var(--part)}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--teal-l);color:var(--teal-d);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.qt{flex:1;font-weight:600} .qm{font-size:13px;font-weight:800;color:var(--mut);white-space:nowrap}
+.where{color:var(--mut);font-weight:600;font-size:14px}
+.body{margin:12px 0 0 44px}
+@media(max-width:600px){.body{margin-left:0}}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;width:100%}
+.opt:hover{border-color:var(--teal)}
+.opt .L{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--teal);color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13.5px}
+.opt.sel{border-color:var(--teal);background:var(--teal-l)} .opt.sel .L{background:var(--teal);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-l)} .opt.right .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-l)} .opt.wrong .L{background:var(--bad);border-color:var(--bad);color:#fff}
+.tfrow{display:flex;gap:8px;flex-wrap:wrap}
+.tf{font:inherit;font-weight:800;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;cursor:pointer;color:var(--ink);min-width:96px}
+.tf:hover{border-color:var(--teal)} .tf.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.tf.right{background:var(--ok);border-color:var(--ok);color:#fff} .tf.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+button:disabled,.opt:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)} .fb.part{color:var(--part)}
+.ans{margin-top:8px;background:var(--ok-l);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:14.5px}
+.ans b{color:var(--ok)} .ans .n{color:var(--mut);font-style:italic;display:block;margin-top:2px}
+.wc{font-size:12.5px;color:var(--mut);text-align:right;margin-top:4px;font-weight:700} .wc.over{color:var(--red)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+/* results */
+.res-top{text-align:center;padding:28px 20px}
+.ring{width:170px;height:170px;margin:6px auto 10px;position:relative}
+.ring svg{transform:rotate(-90deg)} .ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .big{font-size:40px;font-weight:800;color:var(--teal-d);line-height:1} .ring .sm{color:var(--mut);font-weight:800}
+.grade{display:inline-block;font-weight:800;background:var(--teal);color:#fff;border-radius:999px;padding:5px 16px;margin-top:4px}
+.msg{margin:10px auto 0;max-width:520px;color:var(--mut)}
+.brk{display:grid;gap:10px;margin-top:6px}
+.br{display:grid;grid-template-columns:minmax(150px,1.3fr) 3fr 60px;gap:12px;align-items:center;font-weight:700;font-size:14.5px}
+.br .t{height:12px;background:var(--teal-l);border-radius:9px;overflow:hidden} .br .t i{display:block;height:100%;background:var(--teal);border-radius:9px}
+.br .s{text-align:right;color:var(--teal-d)}
+@media(max-width:600px){.br{grid-template-columns:1fr 60px}.br .t{grid-column:1/3;grid-row:2}}
+.note{font-size:13.5px;color:var(--mut);margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(10,30,32,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:22px}
+.modal h3{margin:0 0 8px;font-size:20px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:40px}
+.chk{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.chk li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+.chk li .ic{flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:var(--bad)}
+.chk li.y{border-color:var(--ok);background:var(--ok-l)} .chk li.y .ic{background:var(--ok)}
+.chk li.p{border-color:var(--part);background:var(--part-l)} .chk li.p .ic{background:var(--part)}
+.chk li .pt{margin-left:auto;font-weight:800;color:var(--mut);white-space:nowrap}
+.livehd{margin-top:14px;font-weight:800;color:var(--teal-d);font-size:14.5px}
+.warn{margin-top:10px;background:var(--part-l);border-left:4px solid var(--part);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600}
+.wchip{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:800;background:#fff;color:var(--mut);margin-left:4px}
+.wchip.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.rub{display:grid;gap:6px;margin-top:10px} .rb{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.rb input{margin-top:3px;width:18px;height:18px;accent-color:var(--teal)}
+.q .num{flex:0 0 32px}
+textarea{resize:vertical;line-height:1.55}
+.q > .keybox{margin-top:0}
+@media(max-width:600px){.q .row div[style*="grid-template-columns"]{grid-template-columns:1fr!important}}
+@media(max-width:600px){.q div[style*="repeat(5,1fr)"]{grid-template-columns:1fr 1fr!important}.q div[style*="grid-template-columns:1fr 1fr;gap:8px"]{grid-template-columns:1fr!important}}
+.cvbox{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.cvh{background:var(--teal-d);color:#fff;font-weight:800;border-radius:8px;padding:7px 12px;margin-top:14px;font-size:15px}
+.cvh:first-child{margin-top:0}
+.cvrow{display:grid;grid-template-columns:170px 1fr;gap:8px}
+.cvrow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:600px){.cvrow,.cvrow3{grid-template-columns:1fr}}
+.advert{margin-top:18px}
+.slide{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#006064,#00838F);color:#fff;padding:14px 16px;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:13.5px;overflow:hidden}
+.slide .sl-h{font-family:Merriweather,serif;font-size:16px;border-bottom:2px solid rgba(255,255,255,.4);padding-bottom:6px;margin-bottom:6px}
+.slide ul{margin:0;padding-left:18px;flex:1} .slide li{margin:3px 0}
+.slide .sl-f{font-size:11px;opacity:.75;text-align:right}
+.slide.ttl{justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#00838F,#26A69A)}
+.slide .sl-t{font-family:Merriweather,serif;font-size:19px;line-height:1.25} .slide .sl-s{margin-top:8px;opacity:.9}
+details.q summary::-webkit-details-marker{color:var(--teal)}
+</style>
+
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Cambridge IGCSE™ English as a Second Language (0510/0511)</div>
+  <h1>Writing Studio: Success and fame</h1>
+  <p>Unit 13 · Grade 9 · Interactive writing tasks</p>
+</div></header>
+
+<!-- START SCREEN -->
+<div class="wrap" id="startScreen">
+  <div class="card start">
+    <h2 style="margin:0 0 4px">Before you begin</h2>
+    <div class="facts"><span class="chip">6 writing tasks</span><span class="chip">100 checklist marks</span><span class="chip">✍ live feedback</span><span class="chip">+ self-assessment</span></div>
+    <ul class="ins">
+      <li>Complete the tasks in order. Each one practises a skill from <b>Unit 13</b> of your Coursebook (pages 180–194).</li>
+      <li>As you type, the <b>live checklist</b> under each task turns green when you include what is needed. Use it to improve your writing.</li>
+      <li>Your writing is saved on this device while you work. Press <b>Submit</b> when you finish.</li>
+      <li>The checklist score is a guide only – your teacher will read your work and give the final mark.</li>
+    </ul>
+    <div class="grid2" style="margin-top:18px">
+      <div><label class="f" for="nm">Full name</label><input type="text" id="nm" autocomplete="name" placeholder="e.g. Ahmed Ali"></div>
+      <div><label class="f" for="cl">Class / Grade</label><input type="text" id="cl" placeholder="e.g. Grade 9A"></div>
+    </div>
+    <div class="err" id="startErr"></div>
+    <div class="row" style="margin-top:6px"><button class="btn" id="startBtn">Start writing →</button><span id="resumeNote" class="note"></span></div>
+  </div>
+</div>
+
+<!-- TASKS -->
+<div id="testScreen" class="hidden">
+  <div class="bar">
+    <div class="wrap"><span class="who" id="who"></span><div class="prog"><i id="progI"></i></div><span class="ptxt" id="ptxt">0/6 tasks</span><span class="timer" id="wtot">✍ 0 words</span></div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="wrap" id="qArea"></div>
+</div>
+
+<!-- RESULTS -->
+<div class="wrap hidden" id="resScreen">
+  <div class="card res-top">
+    <div class="kicker" style="color:var(--teal)">Your writing checklist score</div>
+    <h2 style="margin:4px 0 0" id="resName"></h2>
+    <div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="74" stroke="#E0F2F1" stroke-width="14" fill="none"/><circle id="ringC" cx="85" cy="85" r="74" stroke="#00838F" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465" style="transition:stroke-dashoffset 1s"/></svg>
+      <div class="c"><span class="big" id="resScore">0</span><span class="sm" id="resOut">out of 100</span></div></div>
+    <span class="grade" id="resGrade"></span>
+    <p class="msg" id="resMsg"></p>
+  </div>
+  <div class="card"><h3 style="margin:0 0 12px">Score by task</h3><div class="brk" id="brk"></div>
+    <div id="wcSum" class="note"></div>
+    <div id="selfBox" class="note"></div>
+    <p class="note">The checklist score shows how many of the required features your writing includes. <b>Your teacher will read your work and give the final mark.</b></p></div>
+  <div class="card">
+    <h3 style="margin:0 0 6px">Send your work to your teacher</h3>
+    <p class="note" style="margin-top:0">Press <b>Copy my result</b>, then paste it into a message to your teacher (WhatsApp, email or Teams). All your writing is included.</p>
+    <div class="row"><button class="btn" id="copyBtn">📋 Copy my result</button><button class="btn ghost" id="reviewBtn">Review my answers</button><button class="btn ghost" id="retryBtn">Try again</button></div>
+    <textarea id="copyArea" readonly rows="8" style="margin-top:12px;font-size:13px" class="hidden"></textarea>
+  </div>
+  <div class="card"><div class="row" style="justify-content:space-between"><span class="note" style="margin:0">Teacher only</span><button class="btn ghost" id="teachBtn" style="padding:8px 14px;font-size:14px">🔒 Show model answers</button></div></div>
+</div>
+
+<div class="modal" id="modal"><div class="box"><h3 id="mT"></h3><p id="mB" style="color:var(--mut);margin:0 0 14px"></p><input type="text" id="mIn" class="hidden" placeholder="Teacher code" style="margin-bottom:12px"><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo">Cancel</button><button class="btn" id="mYes">OK</button></div></div></div>
+<div class="toast" id="toast"></div>
+<footer class="wrap">London International Schools – IGCSE Section · Prepared by Mr. Jibber Ahmed Mohammed, English Language Trainer &amp; Instructor</footer>
+
+<script>
+const TEACHER_HASH = "3c701e64a26adab33442218fa8875a59ef40519c41cddcef7b8151efec9db91a";
+const KEY = 'igcse-u13-writing-v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => (s||'').replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-');
+const wc = s => { s=(s||'').trim(); return s ? s.split(/\s+/).length : 0; };
+let st = {name:'',cls:'',a:{},start:0,submitted:false,res:null,cur:0};
+let showModel = false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.a)return s}catch(e){}return null}
+const A = k => st.a[k] || '';
+const got = it => it[1]?it[2]:(typeof it[3]==='number'?it[3]:(it[3]&&it[2]>1?1:0));
+const sum = items => items.reduce((s,it)=>s+got(it),0);
+const R = (a,b) => [...Array(b-a).keys()].map(x=>x+a);
+
+
+/* ---------- shared word lists ---------- */
+const LK={
+ 'Sequence':['first of all','to begin with','firstly','secondly','thirdly','after that','afterwards','in addition','moreover','furthermore','besides','finally','lastly','to sum up','in conclusion','as well as','also','then','next','first'],
+ 'Contrast / comparison':['on the other hand','in spite of','in contrast','even though','compared with','compared to','nevertheless','nonetheless','however','although','whereas','despite','similarly','likewise','unlike','though','while','but','yet'],
+ 'Cause / effect':['as a result','for this reason','because of','that is why','due to','consequently','therefore','because','since','thus','so','as']};
+const LCAT=Object.keys(LK);
+function links(t){
+  const out={};let s=' '+t+' ';
+  LCAT.forEach(c=>out[c]=new Set());
+  const all=[];LCAT.forEach(c=>LK[c].forEach(w=>all.push([w,c])));all.sort((a,b)=>b[0].length-a[0].length);
+  all.forEach(([w,c])=>{const re=new RegExp('\\b'+w.replace(/ /g,'\\s+')+'\\b','g');if(re.test(s)){out[c].add(w);s=s.replace(re,' ## ')}});
+  return out;
+}
+const linkCount = L => LCAT.reduce((n,c)=>n+L[c].size,0);
+const REG_BAD=/\b(lol|omg|u|ur|gonna|wanna|gotta|kinda|dunno|ya|cuz|coz|stupid|rubbish|sucks)\b|!!|\?\?/;
+const paras = raw => (raw||'').split(/\n\s*\n|\n/).map(x=>x.trim()).filter(x=>wc(x)>=5);
+const sents = raw => norm(raw).split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+/* ---------- unit 13 shared helpers ---------- */
+const REASON=/\b(because|as|since|so|that's\s+why|the\s+reason|this\s+(helps|means|makes)|which\s+(helps|means|makes)|it\s+helps|helps\s+me)\b/;
+const lc_ = s => norm(s).toLowerCase();
+const nrm = s => norm(s).toLowerCase().replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
+const E0 = {ok:false,empty:true,msg:''};
+const capOk = raw => /^[A-Z"']/.test(raw)&&/[.!?]$/.test(raw);
+const CONTR=/\b(\w+n't|i'm|you're|we're|they're|i've|we've|you've|they've|i'll|we'll|you'll|they'll|it'll|i'd|we'd|you'd|they'd|it's|that's|there's|what's|let's|he's|she's|who's|here's|gonna|wanna)\b/;
+const EMOJI=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]|:\)|:\(|:D/u;
+const distinct = (t,re) => new Set((lc_(t).match(new RegExp(re.source,'g'))||[]).map(x=>x.replace(/\s+/g,' ').replace(/s$/,''))).size;
+const OPIN=/\b(i\s+(really\s+|strongly\s+|honestly\s+|also\s+|do\s+|firmly\s+)?(think|believe|feel|reckon|guess|suppose|admire)|in\s+my\s+(opinion|view)|personally|as\s+far\s+as\s+i'm\s+concerned|it\s+seems\s+to\s+me|from\s+my\s+point\s+of\s+view|for\s+me)\b/;
+const PASTW=new Set(('was were had did didn\'t could couldn\'t went came saw knew got made took spoke wrote won lost left met became began bought brought thought taught found gave spent sent felt kept chose grew ran sat stood understood told said paid ate drove flew wore fell forgot heard held built caught drew threw woke rode sang swam broke led meant sold slept lent fought drank sank froze rose beat overcame set put hit hurt struck spun dug shot stole wasn\'t weren\'t learnt spelt').split(' '));
+const EDX=/^(need|feed|speed|succeed|proceed|exceed|bleed|seed|indeed|bed|red|shed|breed|weed|reed|embed|hundred|sacred|wicked|naked|ted|wed|led|fled|bred|sled|shred|biped|interested|excited|tired|bored|talented|skilled|educated|advanced|crowded|detailed|complicated|limited|based|related|connected|concerned|determined|dedicated|committed|motivated|qualified|experienced|ashamed|amazed|surprised|scared|worried|pleased|frightened|relaxed|confused|disappointed|stressed|embarrassed|varied|united|isolated|disadvantaged|underprivileged|involved|prepared|used|supposed|organised|impaired|disabled|frustrated|talented)$/;
+function pastSet(t){const s=new Set();(lc_(t).match(/[a-z']+/g)||[]).forEach(w=>{if(PASTW.has(w)||(/^[a-z]{3,}ed$/.test(w)&&!EDX.test(w)))s.add(w)});return s}
+const CONCL=/\b(in\s+conclusion|to\s+sum\s+up|in\s+summary|to\s+conclude|overall|all\s+in\s+all|in\s+short|on\s+balance|for\s+all\s+these\s+reasons|that\s+is\s+why|finally)\b/;
+function art(raw0){const r=norm(raw0||''),lines=r.split('\n').map(x=>x.trim()).filter(Boolean),t=r.toLowerCase();
+  const title=lines.length>1&&wc(lines[0])>=2&&wc(lines[0])<=12&&!/[.,]$/.test(lines[0]);
+  const bodyL=lines.slice(title?1:0),PL=bodyL.filter(l=>wc(l)>=12),P=PL.length;
+  return {r,t,title,P,PL,W:wc(r),bodyL}}
+const FORMAL_ERR = raw => {const t=lc_(raw),e=[];if(CONTR.test(t))e.push('Semi-formal register: avoid contractions – write do not / it is / I am in full.');if(REG_BAD.test(t)||EMOJI.test(raw))e.push('Semi-formal register: no slang, text-speak, emojis or !!');return e};
+const formalOk = raw => wc(raw)>0&&!CONTR.test(lc_(raw))&&!REG_BAD.test(lc_(raw))&&!EMOJI.test(raw);
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+const togSet = k => (A(k)||'').split('|').filter(Boolean);
+const toks = s => lc_(s).replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
+/* contrast markers (Language focus) */
+const CMK=['on the other hand','in spite of','even though','nevertheless','nonetheless','although','however','whereas','despite'];
+const CMKR=/\b(on\s+the\s+other\s+hand|in\s+spite\s+of|even\s+though|nevertheless|nonetheless|although|however|whereas|despite)\b/g;
+const cmkSet = t => new Set((lc_(t).match(CMKR)||[]).map(x=>x.replace(/\s+/g,' ')));
+const SUBJ='(i|you|he|she|it|we|they|keller|helen|sullivan|anne|eus[eé]bio|kumar|my\\s+\\w+|his\\s+\\w+|her\\s+\\w+)';
+const FINV='(was|were|is|are|had|has|have|could|can|did|does|do|would|will|faced|struggled|learnt|learned|taught|became|lost|grew|lived|came|felt|found|wanted|played|scored|could\\s+not|couldn\'t|didn\'t|did\\s+not)';
+function struct(s,m){const t=lc_(s),M=m.replace(/ /g,'\\s+');
+  if(!new RegExp('\\b'+M+'\\b').test(t))return '';
+  if(/^(however|nevertheless|nonetheless|on the other hand)$/.test(m)){
+    if(new RegExp('[a-z0-9’\'"]\\s*,\\s*'+M+'\\b(?!\\s*,)').test(t)&&!new RegExp('[.;:]\\s*'+M+'\\b').test(t))return 'Comma splice: end the first sentence with a full stop, then start with '+cap(m)+', …';
+    if(!new RegExp('\\b'+M+'\\s*,').test(t))return 'Put a comma after '+cap(m)+'.';}
+  if(m==='despite'||m==='in spite of'){
+    if(/\bdespite\s+of\b/.test(t))return 'Write despite or in spite of – never despite of.';
+    if(new RegExp('\\b'+M+'\\s+'+SUBJ+'\\s+'+FINV+'\\b').test(t))return cap(m)+' + noun or -ing form, not subject + verb: '+cap(m)+' being … / '+cap(m)+' her … (or use although + subject + verb).';}
+  if(m==='although'||m==='even though'){
+    if(new RegExp('\\b'+M+'\\s+(being|having|her\\s+\\w+\\s*,|his\\s+\\w+\\s*,|the\\s+\\w+\\s*,)').test(t))return cap(m)+' + subject + verb: '+cap(m)+' she was … (or use despite + noun / -ing).';
+    if(/\bbut\b/.test(t))return 'Do not use but with '+m+' – one linking word is enough.';}
+  return ''}
+const sents2 = raw => norm(raw).split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+function structErrs(raw){const out=[];sents2(raw).forEach(s=>{CMK.forEach(m=>{const e=struct(s,m);if(e&&!out.includes(e))out.push(e)})});return out}
+
+/* ---------- Task 1: famous people and their qualities (B1–B6) ---------- */
+const PICS=['1 – a black-and-white photo of a man playing a trumpet','2 – a young woman athlete in a white headscarf running on a track at the London 2012 Olympics','3 – a bald, smiling man holding up a tablet / e-reader','4 – a woman in a blue blouse in front of a curved white modern building','5 – a man in a dark suit at a film premiere','6 – a teenage girl with plaits speaking into a microphone at a lectern'];
+const PEOPLE=[
+ ['Idris Elba','5',[/\b(star\s+trek|fast\s+(and|&)\s+(the\s+)?furious|actor)\b/,'his films (Star Trek, Fast and Furious)'],[/\b(kick-?box\w*|rapp?er|rap|children'?s\s+(books?|stories)|author|writer)\b/,'his other jobs (kickboxer, rapper, author)']],
+ ['Sarah Attar','2',[/\b(london|olympic\w*|2012)\b/,'the London 2012 Olympics'],[/\bsaudi\b/,'her country']],
+ ['Louis Armstrong','1',[/\b(musician|singer|actor|music|trumpet\w*|jazz)\b/,'his job (musician, singer and actor)'],[/\b(left|leaving|quit)\s+school\b|\b(11|eleven)\b/,'when he left school']],
+ ['Greta Thunberg','6',[/\b2003\b|\bborn\b/,'when she was born'],[/\benvironment\w*|\bclimate\b/,'her environmental activities']],
+ ['Jeff Bezos','3',[/\b(degree|electrical\s+engineering|computer\s+science|engineer\w*|graduat\w*)\b/,'his university degree'],[/\bspace\b/,'his interest in space travel']],
+ ['Zaha Hadid','4',[/\b(architect\w*|iraqi|british)\b/,'her job and nationality'],[/\b(american\s+university|beirut)\b/,'where she studied']]];
+const FACTX=[[0,/\b(star\s+trek|furious|kick-?box\w*|rapp?er)\b/],[1,/\b(olympic\w*|saudi)\b/],[2,/\b(left|leaving)\s+school\b/],[3,/\b2003\b|\benvironment\w*\b/],[4,/\b(engineering|computer\s+science|space)\b/],[5,/\b(architect\w*|beirut)\b/]];
+const PICO=R(1,7).map(n=>'Picture '+n);
+function pn(k){const v=A('t1n'+k);if(!v)return E0;return v==='Picture '+PEOPLE[k][1]?{ok:true,msg:'Correct.'}:{ok:false,msg:'Not this picture – read the facts about '+PEOPLE[k][0]+' again.'}}
+function fs(k){const raw=norm(A('t1f'+k)).trim(),t=raw.toLowerCase(),P=PEOPLE[k];if(!raw)return E0;
+  if(wc(raw)<8)return {ok:false,msg:'Write one full sentence with both facts (8+ words).'};
+  const sur=P[0].split(' ')[1].toLowerCase();
+  if(!new RegExp('\\b'+sur+'\\b').test(t))return {ok:false,msg:'Start with the person’s full name: '+P[0]+' …'};
+  const wrong=FACTX.find(([j,re])=>j!==k&&re.test(t));if(wrong)return {ok:false,msg:'One of these facts belongs to '+PEOPLE[wrong[0]][0]+', not '+P[0]+'.'};
+  if(!P[2][0].test(t))return {ok:false,msg:'Add the fact about '+P[2][1]+'.'};
+  if(!P[3][0].test(t))return {ok:false,msg:'Add the fact about '+P[3][1]+'.'};
+  if(k===2&&(!/\b(was|left)\b/.test(t)||(/\b(is|has)\b/.test(t)&&!/\bwas\b/.test(t))))return {ok:false,msg:'Louis Armstrong is no longer alive – use the past simple: was … / left …'};
+  if(!capOk(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Both facts in one clear sentence.'}}
+const B3=[['confidence',['confident'],'Change -ence to -ent.'],['dedication',['dedicated'],'Change -ion to -ed: dedicat…'],['determination',['determined'],'Think of the verb determine + -d.'],['fearlessness',['fearless'],'Remove -ness.'],['independence',['independent'],'Change -ence to -ent.'],['selfishness',['selfish'],'Remove -ness.'],['skill',['skilful','skilled','skillful'],'Add -ful (British spelling: skil-ful) or -ed.'],['strength',['strong'],'An irregular adjective: s _ _ _ _ g.']];
+function adj(k){const v=nrm(A('t1a'+k));if(!v)return E0;const x=B3[k];
+  if(x[1].includes(v))return {ok:true,msg:v==='skillful'?'Correct (American spelling – British English: skilful).':'Correct.'};
+  if(v===x[0])return {ok:false,msg:'That is the noun – write the adjective.'};
+  if(x[1].some(a=>lev(v,a)<=2))return {ok:false,msg:'Almost – check the spelling.'};
+  return {ok:false,msg:x[2]}}
+const B3N=B3.map(x=>x[0]);
+function neg(){const v=A('t1neg');if(!v)return E0;return v==='selfishness'?{ok:true,msg:'Correct – selfishness is a negative quality, even if it helps some people to succeed.'}:{ok:false,msg:'This is a positive quality. Which one describes someone who thinks only about himself or herself?'}}
+const ADJR=/\b(confident|dedicated|determined|fearless|independent|selfish|skilful|skillful|skilled|strong)\b/;
+const NOUNR=/\b(confidence|dedication|determination|fearlessness|independence|selfishness|skill|strength)\b/;
+const NAMES=/\b(idris|elba|sarah|attar|louis|armstrong|greta|thunberg|jeff|bezos|zaha|hadid)\b/;
+function b4(k){const raw=norm(A('t1q'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(wc(raw)<7)return {ok:false,msg:'Write a full sentence (7+ words).'};
+  if(!NAMES.test(t))return {ok:false,msg:'Write about one of the six people in the pictures.'};
+  const m=t.match(ADJR);if(!m)return {ok:false,msg:NOUNR.test(t)?'Use the adjective form (… is very determined), not the noun.':'Use an adjective from B3: confident, determined, skilful …'};
+  const a=m[1].replace(/^(skillful|skilled)$/,'skilful');
+  if(R(0,k).some(j=>b4(j).adj===a))return {ok:false,msg:'You have already used “'+a+'” – choose a different adjective.'};
+  if(!REASON.test(t))return {ok:false,msg:'B4 asks why – add a reason: … because …'};
+  if(!capOk(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,adj:a,msg:'Good – “'+a+'” with a reason.'}}
+const QUALW=/\b(confident|confidence|dedicated|dedication|determined|determination|fearless|fearlessness|independent|independence|skilful|skillful|skilled|skill|strong|strength)\b/g;
+const B6W=/\b(hard-?working|talented|brave|generous|humble|humility|creative|ambitious|ambition|patient|patience|kind|intelligent|passionate|inspiring|courageous|courage|honest|modest|clever|caring|motivated|disciplined|persistent|perseverance|ambitious|focused|calm|responsible)\b/;
+function chk1(){
+  const np=R(0,6).filter(k=>pn(k).ok).length,nf=R(0,5).filter(k=>fs(k).ok).length,na=R(0,8).filter(k=>adj(k).ok).length,nq=R(0,4).filter(k=>b4(k).ok).length;
+  const raw=A('t1txt'),t=lc_(raw),w=wc(raw),qn_=new Set((t.match(QUALW)||[]).map(x=>x.replace(/ness$|ence$|ation$/,''))).size,lk=linkCount(links(t));
+  const named=NAMES.test(t)||/\b(?!I\b)[A-Z][a-z]+\s+[A-Z][a-z]+/.test(norm(raw).replace(/^\s*\S+/,''));
+  const items=[[`B1–B2: the picture for each person (${np}/6)`,np===6,1],
+   [`B2: two facts about each person in one full sentence (${nf}/5)`,nf===5,3,Math.floor(nf*3/5)],
+   [`B3: the adjective form of each noun (${na}/8)`,na===8,3,Math.floor(na*3/8)],
+   ['B3: the quality that is negative',neg().ok===true,1],
+   [`B4: four sentences – a different B3 adjective + a reason (${nq}/4)`,nq===4,2,Math.floor(nq/2)],
+   [`Paragraph: 60–80 words (${w})`,w>=60&&w<=80,1],
+   ['B5–B6: the famous person you most admire is named',named&&/\b(admire\w*|role\s+model|inspir\w*|look\s+up\s+to)\b/.test(t),1],
+   [`Qualities from B3 – 2+ (${qn_}): determined, dedicated, confident …`,qn_>=2,1],
+   ['B6: a describing word of your own (hard-working, talented, generous, humble …)',B6W.test(t),1],
+   ['Reasons: why they were successful (because, as, so …)',REASON.test(t),1],
+   [`Linking words – 2+ (${linkCount(links(t))}): also, however, because, as a result …`,lk>=2,1]];
+  return {items,score:sum(items)};
+}
+
+/* ---------- Task 2: Eusébio – notes and a short talk (C5–C7) ---------- */
+const HEADS=['Home life','Family and nationality','Education','Physical skills','Travel','Other famous footballers','Achievements','Hobbies and interests'];
+const H3=['Family and nationality','Physical skills','Achievements'];
+function c5(){const s=togSet('t2h');if(!s.length)return E0;const wr=s.find(x=>!H3.includes(x));
+  if(wr)return {ok:false,msg:wr==='Other famous footballers'?'Other footballers are only mentioned in the introduction – the text is about Eusébio.':'The text gives no information about “'+wr+'”.'};
+  if(s.length<3)return {ok:false,msg:`Good so far – choose three headings (${s.length}/3).`};return {ok:true,msg:'Correct – the text has information under these three headings.'}}
+const C6=[['638 goals in 614 matches for club','Achievements'],['Accurate right-foot shot','Physical skills'],['Nicknamed Black Panther','Does not fit'],['Angolan father','Family and nationality'],['Athleticism','Physical skills'],['Bronze Ball award','Achievements'],['Greatest footballer of all time','Does not fit']];
+const C6O=[...H3,'Does not fit'];
+function c6(k){const v=A('t2s'+k);if(!v)return E0;if(v===C6[k][1])return {ok:true,msg:'Correct.'};
+  return {ok:false,msg:C6[k][1]==='Does not fit'?'Is this a fact about his family, his physical skills or his achievements?':'Read paragraphs 2–4 again: where does this information belong?'}}
+function why6(){const raw=norm(A('t2why')).trim(),t=raw.toLowerCase();if(!raw)return E0;if(wc(raw)<6)return {ok:false,msg:'Explain in a full sentence (6+ words).'};
+  if(!/\b(nickname\w*|opinion|title|view|not\s+(a\s+)?facts?|isn't\s+a\s+fact|not\s+(an?\s+)?(skill|achievement|physical|award))\b/.test(t))return {ok:false,msg:'Say what kind of information they are: a nickname and an opinion / a title – not facts about …'};
+  return {ok:true,msg:'Clear reason.'}}
+const C7P=[
+ [['C6',/\bborn\s+in\s+mozambique\b|\bangol\w*\s+father\b|\bfather\b/],['terr',/\bterritor(y|ies)\b|\boverseas\b|\bcolon(y|ies)\b/],['life',/\b1942\b/],['died',/\b2014\b|\bdied\b|\bdeath\b/],['nat',/\bportug\w*\b|\bnationality\b/]],
+ [['C6',/\baccurate\b|\bright[- ]?foot\w*\b|\bathletic\w*\b/],['speed',/\bspeed\w*\b|\bfast\b|\bquick\b|\b100\s*m\b|\b100\s+metres\b|\b11\s+seconds\b/],['tech',/\btechni(que|cal)\b/],['shot',/\bpowerful\s+shot\b|\bferocious\b|\bstrong\s+shot\b|\bshot\b/],['str',/\bstrength\b|\bstrong\b|\bmental\w*\b|\bnot\s+scared\b|\bfearless\b/],['skill',/\bbewildering\b|\bskill\w*\b/],['fk',/\bfree[- ]?kicks?\b|\bfree[- ]?kick-?takers?\b/]],
+ [['C6',/\b638\b|\b614\b|\bbronze\s+ball\b/],['g733',/\b733\b|\b745\b/],['ballon',/\bballon\b|\brunner-?up\b/],['wc66',/\bworld\s+cup\b|\b1966\b|\bnorth\s+korea\b|\b(nine|9)\s+goals\b/],['ec',/\beuropean\s+cup\b/],['bola',/\bbola\b|\bprata\b|\b(seven|7)\s+times\b/],['boot',/\bgolden\s+boot\b|\b1968\b|\b1973\b/],['top',/\btop\s+scorer\b|\ball-?time\b/],['fam',/\bmost\s+famous\b|\bworld-?class\b|\bafrican\s+strikers?\b/],['amb',/\bambassador\b|\btributes?\b/]]];
+const pid=(h,t)=>{const f=C7P[h].find(x=>x[1].test(t));return f?f[0]:''};
+const SENT=/^(he|eus[eé]bio|it|this)\s+(was|is|had|could|won|scored|played|became|helped|received|has)\b/;
+function c7(h,j){const raw=norm(A('t2n'+h+j)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(wc(raw)>8)return {ok:false,msg:'Notes are short – use 8 words or fewer.'};
+  if(SENT.test(t)&&wc(raw)>=4)return {ok:false,msg:'Write a note, not a full sentence – leave out He was / He had …'};
+  const id=pid(h,t);
+  if(id==='C6')return {ok:false,msg:'This note is already in the C6 table – find new information.'};
+  if(!id){const o=[0,1,2].find(x=>x!==h&&pid(x,t)&&pid(x,t)!=='C6');return {ok:false,msg:o!==undefined?'This information belongs under “'+H3[o]+'”.':'Find this information in Text 13.1 (paragraphs 2–4).'}}
+  if(j===1&&pid(h,lc_(A('t2n'+h+'0')))===id&&c7(h,0).ok)return {ok:false,msg:'This is the same point as your first note – find a different piece of information.'};
+  return {ok:true,msg:'Good note from the text.'}}
+const TFAM=/\b(portug\w*|mozambi\w*|angol\w*|father|1942|nationality)\b/,TSK=/\b(speed|fast|quick|technique|athlet\w*|shot|strength|strong|skill\w*|free-?kicks?|100\s*m\w*)\b/,TACH=/\b(goals?|world\s+cup|ballon|awards?|golden\s+boot|bola|top\s+scorer|european\s+cup|trophy|record)\b/;
+function chk2(){
+  const n6=R(0,7).filter(k=>c6(k).ok).length,n7=[0,1,2].reduce((s,h)=>s+[0,1].filter(j=>c7(h,j).ok).length,0);
+  const notes=[0,1,2].flatMap(h=>[0,1].map(j=>norm(A('t2n'+h+j)).trim())),nf=notes.every(x=>x&&wc(x)<=8&&!(SENT.test(x.toLowerCase())&&wc(x)>=4));
+  const raw=A('t2txt'),t=lc_(raw),w=wc(raw),hd=[TFAM,TSK,TACH].filter(r=>r.test(t)).length,nums=(t.match(/\b\d+\b/g)||[]).length,ls=sents2(raw),last=lc_(ls[ls.length-1]||'');
+  const items=[['C5: the three most suitable headings',c5().ok===true,1],
+   [`C6: the notes sorted under the headings (${n6}/7)`,n6===7,3,Math.floor(n6*3/7)],
+   ['C6: why the two notes do not fit',why6().ok===true,1],
+   [`C7: two more notes from the text for each heading (${n7}/6)`,n7===6,4,Math.floor(n7*2/3)],
+   ['Note form: short notes (max. 8 words), no full sentences',nf,1],
+   [`Talk: 80–100 words (${w})`,w>=80&&w<=100,1],
+   ['Opening: Today I am going to talk about …',/^\s*today,?\s+i\s*('m|\s+am)\s+going\s+to\s+talk\s+about\b/.test(t),1],
+   [`Information under all three headings (${hd}/3)`,hd===3,2,hd===2?1:0],
+   [`Facts and figures – 2+ numbers (${nums}): 733 goals, 1966 …`,nums>=2,1],
+   [`Linking / sequencing words – 2+ (${linkCount(links(t))}): first, next, finally, also …`,linkCount(links(t))>=2,1],
+   ['A polite closing: Thank you for listening. / To sum up …',/\b(thank\s+you|thanks\s+for\s+listening|in\s+conclusion|to\s+sum\s+up|to\s+conclude)\b/.test(last),1]];
+  return {items,score:sum(items)};
+}
+
+/* ---------- Task 3: Helen Keller – word families and -ly words (D5c, D6, Language tip) ---------- */
+const COLS=['Adjective','Noun','Adverb','Verb'];
+const WF=[['rapid',0,[null,['rapidity','rapidness'],['rapidly'],null]],['quickly',2,[['quick'],['quickness'],null,['quicken']]],['proficient',0,[null,['proficiency'],['proficiently'],null]],['disability',1,[['disabled'],null,null,['disable']]],['previously',2,[['previous'],null,null,null]],['persuade',3,[['persuasive'],['persuasion'],['persuasively'],null]],['difficulty',1,[['difficult'],null,null,null]],['fund',3,[null,['fund','funding','funds'],null,null]]];
+const WFC=WF.flatMap((r,i)=>r[2].map((a,c)=>a&&c!==r[1]?[i,c]:null).filter(Boolean));
+function wf(i,c){const v=nrm(A('t3w'+i+c));if(!v)return E0;const r=WF[i],a=r[2][c];
+  if(a.includes(v))return {ok:true,msg:'Correct.'};
+  const oc=r[2].findIndex((x,cc)=>cc!==c&&x&&x.includes(v));if(oc>=0)return {ok:false,msg:'That is the '+COLS[oc].toLowerCase()+'.'};
+  if(v===r[0])return {ok:false,msg:'That is the word given.'};
+  if(a.some(x=>lev(v,x)<=2))return {ok:false,msg:'Check the spelling.'};
+  return {ok:false,msg:COLS[c]+' of '+r[0]+'?'}}
+const LYW=['completely','only','badly','properly','friendly','currently','nearly','fully','family','quickly','previously','successfully','unfriendly','extremely','poorly'];
+const NOTADV=['friendly','family','unfriendly'];
+function d6(){const s=togSet('t3ly');if(!s.length)return E0;const wr=s.find(x=>!NOTADV.includes(x));
+  if(wr)return {ok:false,msg:'“'+wr+'” is an adverb – it describes how, when or how much.'};
+  if(s.length<3)return {ok:false,msg:`Correct so far – find ${3-s.length} more.`};return {ok:true,msg:'Correct – these three -ly words are not adverbs.'}}
+const POS=[['friendly','Adjective'],['unfriendly','Adjective'],['family','Noun']];
+function d6p(k){const v=A('t3ps'+k);if(!v)return E0;return v===POS[k][1]?{ok:true,msg:'Correct.'}:{ok:false,msg:POS[k][0]==='family'?'Family is a person, place or thing word.':'It describes a noun: a … person.'}}
+const LT=[['careful','carefully','Adjectives ending in -l: add -ly.'],['gentle','gently','Consonant + -le: remove the -e and add -y.'],['easy','easily','Adjectives ending in -y: remove the -y and add -ily.'],['whole','wholly','An exception – like true → truly.'],['dramatic','dramatically','Adjectives ending in -ic: add -ally.'],['terrible','terribly','Consonant + -le: remove the -e and add -y.'],['angry','angrily','Adjectives ending in -y: remove the -y and add -ily.'],['complete','completely','Adjectives ending in -e: add -ly.']];
+function lt(k){const v=nrm(A('t3lt'+k));if(!v)return E0;return v===LT[k][1]?{ok:true,msg:'Correct.'}:{ok:false,msg:LT[k][2]}}
+const ADV5=['completely','properly','quickly','previously','successfully','extremely'];
+const KTXT=`Helen Keller was only 19 months old when she experienced a severe childhood illness that left her deaf and almost completely blind. For the first few years of her life, she was only able to communicate with her family through a rudimentary number of signs. She had a little more success communicating with the six-year-old daughter of the family cook, with whom she had become friendly. Nevertheless, being unable to communicate properly, she was considered to be badly behaved and a problem. In 1886, Keller was sent to see an eye, ear and nose specialist in Baltimore. The specialist put them in touch with Alexander Graham Bell (who later developed the first telephone), who was currently investigating issues of deafness and sound. Bell helped Keller to visit the Perkins Institute for the Blind, and this led to a long relationship with Anne Sullivan, who was a former student herself. In spite of being visually impaired, quite young (she was only 20 when they met) and having no prior experience, Sullivan set about teaching Helen how to communicate. The two maintained a relationship for nearly 50 years. In the beginning, Keller was frustrated by her inability to pick up the hand signals that Sullivan was giving. Nonetheless, after a difficult first month, they had a breakthrough: Sullivan poured water over Keller's left hand and wrote out on her right hand the word water. Keller understood this word, and from this she came to fully understand the system of hand signals. Soon, she was able to identify a variety of household objects. Keller made rapid progress after that, and quickly overcame many obstacles. She became proficient in Braille, and was able to begin a fruitful education, although her disability held her back sometimes. Keller made more progress than anyone had previously expected. Keller came into contact with the American author Mark Twain, who wrote The Adventures of Tom Sawyer. Twain admired Keller's perseverance so much that he helped persuade Henry Rogers, an oil businessman, to fund her education. Although she faced great difficulties, Keller was able to study at Radcliffe College, and in 1904, at the age of 24, she successfully graduated with a Bachelor of Arts degree. In this time, she also learnt to speak and to practise lip-reading, and her sense of touch became extremely subtle.`;
+const KT=toks(KTXT);
+const copied=(raw,n)=>{const S=new Set();for(let i=0;i+n<=KT.length;i++)S.add(KT.slice(i,i+n).join(' '));const w=toks(raw);for(let i=0;i+n<=w.length;i++){const g=w.slice(i,i+n).join(' ');if(S.has(g))return g}return ''};
+const advOf = t => ADV5.find(a=>new RegExp('\\b'+a+'\\b').test(t))||'';
+function s3(k){const raw=norm(A('t3s'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(wc(raw)<7)return {ok:false,msg:'Write a full sentence of your own (7+ words).'};
+  const a=advOf(t);if(!a)return {ok:false,msg:'Use one of the -ly adverbs: completely, properly, quickly, previously, successfully, extremely.'};
+  if(!/\b(keller|helen|she|her|sullivan|anne)\b/.test(t))return {ok:false,msg:'Write about Helen Keller (or Anne Sullivan).'};
+  const cp=copied(raw,7);if(cp)return {ok:false,msg:'Do not copy from the text (“'+cp+'”) – use your own words.'};
+  if(R(0,k).some(j=>s3(j).ok&&advOf(lc_(A('t3s'+j)))===a))return {ok:false,msg:'You have already used “'+a+'” – choose a different adverb.'};
+  if(!capOk(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Good sentence with “'+a+'”.'}}
+const SUMP=[/\b(visually\s+impaired|partially\s+sighted|young|20|twenty|no\s+(prior\s+|previous\s+)?experience|inexperienced|former\s+student)\b/,/\bhand\s+signals?\b|\bsigns?\b|\bspel(t|led|l|ling)\b/,/\bfrustrat\w*|\bfirst\s+month\b|\bat\s+first\b|\bin\s+the\s+beginning\b/,/\bwater\b/,/\bhousehold\b|\bobjects?\b|\bthings\b/,/\bbraille\b|\bprogress\w*\b|\beducation\b/,/\b(50|fifty)\b/];
+const SEQ=/\b(at\s+first|in\s+the\s+beginning|first|then|after\s+that|afterwards|later|soon|eventually|finally|however|nonetheless|nevertheless|after\s+a|before|when)\b/g;
+function chk3(){
+  const nw=WFC.filter(([i,c])=>wf(i,c).ok).length,nl=R(0,8).filter(k=>lt(k).ok).length,ns=R(0,5).filter(k=>s3(k).ok).length,np=R(0,3).filter(k=>d6p(k).ok).length;
+  const raw=A('t3txt'),t=lc_(raw),w=wc(raw),pts=SUMP.filter(r=>r.test(t)).length,cp=copied(raw,8),sq=new Set((t.match(SEQ)||[]).map(x=>x.replace(/\s+/g,' '))).size,ps=pastSet(raw).size;
+  const items=[[`D5c: the word-family table (${nw}/${WFC.length})`,nw===WFC.length,4,Math.floor(nw*4/WFC.length)],
+   ['D6a: the three -ly words that are not adverbs',d6().ok===true,1],
+   [`D6a: their parts of speech (${np}/3)`,np===3,1],
+   [`Language tip: adjective → adverb (${nl}/8)`,nl===8,2,Math.floor(nl/4)],
+   [`Five sentences about Helen Keller, each with a different -ly adverb (${ns}/5)`,ns===5,3,Math.floor(ns*3/5)],
+   [`Summary: 70–90 words (${w})`,w>=70&&w<=90,1],
+   [`Summary: key points from paragraphs 3–5 – 4+ (${pts}): Sullivan’s background, hand signals, frustration, water, objects, progress`,pts>=4,2,pts>=2?1:0],
+   ['Anne Sullivan named, and your own words (no long copying from the text)',/\bsullivan\b/.test(t)&&w>=30&&!cp,1],
+   [`Sequence words – 2+ (${sq}): at first, after that, soon, eventually …`,sq>=2,1],
+   [`Past tenses for the story – 4+ verbs (${ps})`,ps>=4,1]];
+  const errs=cp?['Copied from the text: “'+cp+' …” – write the summary in your own words.']:[];
+  return {items,score:sum(items),errs};
+}
+
+/* ---------- Task 4: Discourse markers showing contrast (Language focus) ---------- */
+const BOX1=['Additionally','As a result','Finally','For example','Generally speaking','Even though','In spite of','On the other hand','Similarly','Meanwhile'];
+const CON1=['Even though','In spite of','On the other hand'];
+function lf1(){const s=togSet('t4a');if(!s.length)return E0;const wr=s.find(x=>!CON1.includes(x));
+  if(wr)return {ok:false,msg:'“'+wr+'” does not show contrast.'};if(s.length<3)return {ok:false,msg:`Correct so far – find ${3-s.length} more.`};return {ok:true,msg:'Correct – these three show contrast.'}}
+const GRID=['Despite','In spite of','Although','Even though','However','Nonetheless','Nevertheless'];
+const HNN=['However','Nonetheless','Nevertheless'];
+const LF2=[['a','____ this challenge, she became the first deaf-blind person to attain a bachelor’s degree.',['Despite','In spite of'],'A noun phrase follows (this challenge) → despite / in spite of.'],
+ ['b (1)','She was only able to communicate with her family through a rudimentary number of signs. ____, she had a little more success communicating with the daughter of the family cook, with whom she had become friendly.',HNN,'A new sentence + comma → however / nonetheless / nevertheless.'],
+ ['b (2)','… she had a little more success communicating with the daughter of the family cook. ____, being unable to communicate properly, she was considered to be badly behaved and a ‘problem’.',HNN,'A new sentence + comma → however / nonetheless / nevertheless.'],
+ ['c','____ being visually impaired, quite young and having no prior experience, Sullivan set about teaching Helen how to communicate.',['In spite of','Despite'],'An -ing form follows (being …) → despite / in spite of.'],
+ ['d','In the beginning, Keller was frustrated by her inability to pick up the hand signals that Sullivan was giving. ____, after a difficult first month, they had a breakthrough.',HNN,'A new sentence + comma → however / nonetheless / nevertheless.'],
+ ['e','She became proficient in Braille, and was able to begin a fruitful education, ____ her disability held her back sometimes.',['Although','Even though'],'Subject + verb follows (her disability held …) → although / even though.'],
+ ['f','____ she faced great difficulties, Keller was able to study at Radcliffe College.',['Although','Even though'],'Subject + verb follows (she faced …) → although / even though.']];
+function lf2(k){const v=A('t4g'+k);if(!v)return E0;return LF2[k][2].includes(v)?{ok:true,msg:'Correct.'}:{ok:false,msg:LF2[k][3]}}
+const MKO=['However','On the other hand','Whereas','Although','Despite','Nevertheless'];
+const MK=[['Eusébio was born in Mozambique. ____, he played for the Portuguese national team.',['However','Nevertheless'],'A new sentence + comma → however / nevertheless.'],
+ ['____ his fame, Eusébio was often praised for his fair play and humility.',['Despite'],'A noun phrase follows (his fame) → despite.'],
+ ['Some players are called the greatest because of their followers on social media, ____ Eusébio earned the title with his goals.',['Whereas','Although'],'Two different people are compared in one sentence → whereas.'],
+ ['____ Helen Keller could not see or hear, she learnt to speak and to lip-read.',['Although'],'Subject + verb follows (Helen Keller could not …) → although.'],
+ ['Being famous has many advantages. ____, it also has some serious disadvantages.',['On the other hand','However'],'A second side of an argument, new sentence + comma → on the other hand / however.'],
+ ['Keller’s illness left her deaf and almost completely blind. ____, she became a proficient writer and speaker.',['Nevertheless','However'],'A new sentence + comma → nevertheless / however.']];
+function mk(k){const v=A('t4m'+k);if(!v)return E0;if(!MK[k][1].includes(v))return {ok:false,msg:MK[k][2]};return {ok:true,msg:k===2&&v==='Although'?'Possible – but whereas is best for comparing two different people.':'Correct.'}}
+const COR=[['Despite she was blind, Keller learnt to read Braille.',t=>/\b(despite|in\s+spite\s+of)\s+(being|her)\b/.test(t)||/^(although|even\s+though)\s+(she|keller|helen)\s+was\s+blind\b/.test(t),/braille/,'Despite + -ing / noun: Despite being blind, … – or Although she was blind, …'],
+ ['Keller was frustrated at first, however she soon had a breakthrough.',t=>/frustrated\s+at\s+first\s*(\.|;)\s*however\s*,\s*she\s+soon\b/.test(t),/breakthrough/,'Full stop (or semicolon) before However, and a comma after it.'],
+ ['In spite of Eusébio was born in Mozambique, he played for Portugal.',t=>/\bin\s+spite\s+of\s+(being\s+born|his\s+birth)\b/.test(t)||/^(although|even\s+though)\s+(eus[eé]bio|he)\s+was\s+born\b/.test(t),/portugal/,'In spite of + -ing: In spite of being born in Mozambique, … – or Although Eusébio was born …'],
+ ['Although she faced great difficulties, but she studied at Radcliffe College.',t=>!/\bbut\b/.test(t)&&(/^(although|even\s+though)\s+she\s+faced\s+great\s+difficulties\s*,\s*she\s+studied\b/.test(t)||/^she\s+faced\s+great\s+difficulties\s*,\s*but\s+she\s+studied\b/.test(t)),/radcliffe/,'Use although OR but – not both in one sentence.']];
+function cor(k){const raw=norm(A('t4x'+k)).trim(),t=raw.toLowerCase(),x=COR[k];if(!raw)return E0;
+  if(nrm(raw)===nrm(norm(x[0])))return {ok:false,msg:'Correct the mistake in the sentence.'};
+  if(k===3&&/\bbut\b/.test(t)&&/\b(although|even\s+though)\b/.test(t))return {ok:false,msg:x[3]};
+  if(!x[2].test(t))return {ok:false,msg:'Keep the rest of the sentence.'};
+  if(!x[1](t))return {ok:false,msg:x[3]};
+  if(!capOk(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Correct.'}}
+const AC=[['She had to struggle to overcome many obstacles. She obtained a university degree.',['however','in spite of'],[/\bobstacles?\b/,/\bdegree\b/],'many obstacles … a university degree'],
+ ['She could only communicate using signs. Her young friend helped her to become more successful.',['although','nevertheless'],[/\bsigns?\b/,/\bfriend\b/],'signs … her young friend'],
+ ['Sullivan was also visually impaired. She taught Keller how to communicate.',['in spite of','even though'],[/\bimpaired\b/,/\b(taught|teach\w*)\b/],'visually impaired … taught Keller']];
+function ac(k){const r=k>>1,m=AC[r][1][k%2],raw=norm(A('t4c'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(wc(raw)<8)return {ok:false,msg:'Combine both sentences into one answer (8+ words).'};
+  if(!new RegExp('\\b'+m.replace(/ /g,'\\s+')+'\\b').test(t))return {ok:false,msg:'Use '+cap(m)+' in this answer.'};
+  const e=struct(raw,m);if(e)return {ok:false,msg:e};
+  if(!AC[r][2].every(re=>re.test(t)))return {ok:false,msg:'Keep both ideas: '+AC[r][3]+'.'};
+  if(m==='in spite of'&&!/\bin\s+spite\s+of\s+(having|being|her|the|all|many|struggling)\b/.test(t))return {ok:false,msg:'In spite of + -ing / noun: In spite of having … / In spite of being …'};
+  if(!capOk(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Correct use of '+m+'.'}}
+const DE=[['Keller was frustrated at her lack of progress. Sullivan helped her to start understanding.',[/\bfrustrat\w*\b/,/\b(sullivan|understand\w*)\b/],'frustrated … Sullivan helped her'],['Keller learnt lip-reading. She was blind and deaf.',[/\blip-?read\w*\b/,/\b(blind|deaf)\b/],'lip-reading … blind and deaf']];
+function de(k){const raw=norm(A('t4d'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(wc(raw)<7)return {ok:false,msg:'Combine both sentences (7+ words).'};
+  const ms=[...cmkSet(t)];if(!ms.length)return {ok:false,msg:'Use a contrast marker: despite, in spite of, although, even though, however, nonetheless, nevertheless.'};
+  for(const m of ms){const e=struct(raw,m);if(e)return {ok:false,msg:e}}
+  if(!DE[k][1].every(re=>re.test(t)))return {ok:false,msg:'Keep both ideas: '+DE[k][2]+'.'};
+  if(!capOk(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Correct use of '+ms[0]+'.'}}
+const OVERD=/\b(difficult\w*|problems?|obstacles?|challenges?|disabilit\w*|disabled|struggl\w*|poor|poverty|ill|illness|injur\w*|blind|deaf|lost|hardships?|failed|failure)\b/;
+const OVERS=/\b(succe\w*|became|achiev\w*|won|graduat\w*|famous|overc[ao]me\w*|managed|opened|started|built|never\s+gave\s+up)\b/;
+function chk4(){
+  const n2=R(0,7).filter(k=>lf2(k).ok).length,nm=R(0,6).filter(k=>mk(k).ok).length,nc=R(0,4).filter(k=>cor(k).ok).length,na=R(0,6).filter(k=>ac(k).ok).length,nd=R(0,2).filter(k=>de(k).ok).length;
+  const raw=A('t4txt'),t=lc_(raw),w=wc(raw),ms=cmkSet(t).size,errs=structErrs(raw),ps=pastSet(raw).size;
+  const items=[['Activity 1: the three markers that show contrast',lf1().ok===true,1],
+   [`Activity 2: the markers in the gaps from Text 13.2 (${n2}/7)`,n2===7,2,Math.floor(n2*2/7)],
+   [`Choose the best marker – however, whereas, despite … (${nm}/6)`,nm===6,2,Math.floor(nm/3)],
+   [`Correct the mistakes – punctuation and structure (${nc}/4)`,nc===4,2,Math.floor(nc/2)],
+   [`Activity 3 a–c: each pair combined in two ways (${na}/6)`,na===6,4,Math.floor(na*2/3)],
+   [`Activity 3 d–e: combined with your own markers (${nd}/2)`,nd===2,1],
+   [`Paragraph: 80–100 words (${w})`,w>=80&&w<=100,1],
+   [`Four different contrast markers (${ms}): despite, although, however, nevertheless …`,ms>=4,2,ms===3?1:0],
+   ['Markers used correctly: despite + noun / -ing · although + clause · However, + comma',ms>=2&&!errs.length,1],
+   ['A person who overcame difficulties to succeed',OVERD.test(t)&&OVERS.test(t),1],
+   [`Past tenses for the story – 4+ verbs (${ps})`,ps>=4,1]];
+  return {items,score:sum(items),errs};
+}
+
+/* ---------- Task 5: a Himalayan adventure (E1–E2, Project) ---------- */
+const FEAT=['deserts','glaciers','gorges','gravel','lakes','mountains','mud','plains','rivers','sand dunes','slush','snow','valleys'];
+const ICON=[['1','snowy mountain peaks','mountains'],['2','a narrow rocky gorge with water at the bottom','gorges'],['3','a heap of small stones with a shovel','gravel'],['4','a green wellington boot in brown mud','mud'],['5','a blue lake surrounded by green land and plants','lakes'],['6','a sandy desert with cacti','deserts'],['7','a river of ice between mountains','glaciers']];
+function ic(k){const v=A('t5i'+k);if(!v)return E0;return v===ICON[k][2]?{ok:true,msg:'Correct.'}:{ok:false,msg:'Look at the picture again: '+ICON[k][1]+'.'}}
+const E1B=[['the highest mountains','e.g. Mount …'],['the deepest gorges','e.g. the … Gorge'],['great biodiversity','e.g. the … rainforest']];
+function eb(k){const raw=norm(A('t5b'+k)).trim();if(!raw)return E0;if(!/[A-Z]/.test(raw))return {ok:false,msg:'Give a named example – a place name starts with a capital letter.'};return {ok:true,msg:'Named example.'}}
+const E2W=['accessible','biodiversity','en route','entire','feat','fuelled his passion','resembles'];
+const E2D=['a – on the way','b – looks like or is similar to','c – the variety of plants and animals in an area','d – whole, complete','e – able to be reached or entered','f – made his strong interest even greater','g – an achievement that needs a lot of skill or courage'];
+const E2K=['e','c','a','d','g','f','b'];
+function e2(k){const v=A('t5v'+k);if(!v)return E0;return v[0]===E2K[k]?{ok:true,msg:'Correct.'}:{ok:false,msg:'Not quite – check “'+E2W[k]+'” in a dictionary.'}}
+const WEA=/\b(cold|freezing|snow\w*|ice|icy|wind\w*|storms?|rain\w*|weather|temperatures?|blizzards?|frost\w*)\b/,ROAD=/\b(roads?|gravel|mud\w*|slush\w*|narrow|steep|landslides?|bends?|potholes?|slippery|rocks?|rocky|tracks?|surface)\b/,HLTH=/\b(altitude|oxygen|breath\w*|tired\w*|exhaust\w*|headaches?|sick\w*|ill|illness|fear\w*|scared|lonely|loneliness|stress\w*|concentrat\w*|mental\w*|physical\w*|health\w*|fit|fitness|energy|frightened|nervous|dizzy)\b/;
+const FEATR=/\b(deserts?|glaciers?|gorges?|gravel|lakes?|mountains?|mud|plains?|rivers?|sand\s+dunes?|slush|snow|valleys?)\b/g;
+const E2R=/\b(accessib\w*|biodiversity|en\s+route|entire\w*|feats?|fuel\w*|resembl\w*)\b/g;
+const SPEC=/\b(might|may|could|would|probably|must\s+have|perhaps|maybe|i\s+think|i\s+imagine|i\s+expect)\b/;
+const FOC=['The geography of the trip','Kumar’s route','Kumar’s life before the trip'];
+const VIS=['A map','A photo','Geographical-feature icons','A chart or table','A timeline'];
+const blt=k=>R(0,3).map(j=>norm(A('t5p'+k+j)).trim()).filter(Boolean);
+function slide(k){const hd=norm(A('t5h'+k)).trim(),B=blt(k),v=A('t5g'+k);if(!hd&&!B.length&&!v)return E0;
+  if(!hd)return {ok:false,part:B.length>=2,msg:'Write a title for this slide.'};
+  if(wc(hd)>8)return {ok:false,part:true,msg:'Keep the slide title short (max. 8 words).'};
+  if(/[.]$/.test(hd))return {ok:false,part:true,msg:'Slide titles do not end with a full stop.'};
+  if(B.length<2)return {ok:false,part:B.length>=1,msg:`Write 2–3 short bullet points (${B.length} so far).`};
+  if(B.some(x=>wc(x)>10))return {ok:false,part:true,msg:'One bullet is too long – max. 10 words. Slides use short points.'};
+  if(B.some(x=>wc(x)<2))return {ok:false,part:true,msg:'Each bullet needs at least two words.'};
+  if(!v)return {ok:false,part:true,msg:'Choose a visual for this slide.'};
+  if(R(0,k).some(j=>nrm(A('t5h'+j))===nrm(hd)))return {ok:false,part:true,msg:'Give each slide a different title.'};
+  return {ok:true,msg:'Clear slide: title, '+B.length+' bullet points and a visual.'}}
+function chk5(){
+  const ni=R(0,7).filter(k=>ic(k).ok).length,nb=R(0,3).filter(k=>eb(k).ok).length,nv=R(0,7).filter(k=>e2(k).ok).length,ss=R(0,5).map(slide),ns=ss.filter(r=>r.ok).length;
+  const raw=A('t5txt'),t=lc_(raw),w=wc(raw),ch=[WEA,ROAD,HLTH].filter(r=>r.test(t)).length,nf=new Set((t.match(FEATR)||[]).map(x=>x.replace(/s$/,''))).size,n2=new Set((t.match(E2R)||[]).map(x=>x.replace(/s$/,'').replace(/^fuel\w*/,'fuel').replace(/^accessib\w*/,'access').replace(/^resembl\w*/,'resemble').replace(/^entire\w*/,'entire'))).size;
+  const B=R(0,5).flatMap(blt);
+  const items=[[`E1c: the seven pictures matched to features (${ni}/7)`,ni===7,2,Math.floor(ni*2/7)],
+   [`E1b: a named example of each geographical feature (${nb}/3)`,nb===3,1],
+   [`E2: the words matched to their meanings (${nv}/7)`,nv===7,2,Math.floor(nv*2/7)],
+   [`E1a paragraph: 60–80 words (${w})`,w>=60&&w<=80,1],
+   [`Challenges: weather, road conditions, physical and mental health (${ch}/3)`,ch===3,2,ch===2?1:0],
+   [`Words from E1c – 4+ (${nf}): mountains, gravel, mud, slush, snow …`,nf>=4,1],
+   [`Words from E2 – 3+ (${n2}): accessible, entire, feat, en route …`,n2>=3,1],
+   ['Speculating: might / could / must have / probably …',SPEC.test(t),1],
+   ['Project: the focus of your slide show chosen',!!A('t5f'),1],
+   [`Five slides – a title, 2–3 bullet points and a visual (${ns}/5)`,ns===5,4,Math.floor(ns*4/5)],
+   ['Every bullet point is short (max. 10 words) and starts with a capital letter',B.length>=10&&B.every(x=>/^[A-Z0-9]/.test(x)&&wc(x)<=10),1]];
+  return {items,score:sum(items)};
+}
+function prevSlide(k){const hd=norm(A('t5h'+k)).trim(),B=blt(k);return `<div class="sl-h">${esc(hd||'Slide title')}</div><ul>${(B.length?B:['Bullet point …']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="sl-f">${esc(A('t5g'+k)||'Visual')} · ${k+1}/5</div>`}
+
+/* ---------- Task 6: exam-style essay – Success or fame? (enhancement) ---------- */
+const SUCQ=/\b(hard\s+work|hard-?working|work\s+hard|determin\w*|dedicat\w*|persever\w*|skil\w*|talent\w*|confiden\w*|practi[cs]\w*|ambiti\w*|patien\w*|disciplin\w*|helping\s+others|humility|humble|effort|commitment|never\s+giv\w*\s+up|passion\w*)\b/g;
+const FAMEP=/\b(role\s+models?|inspir\w*|opportunit\w*|money|rich|wealth\w*|influence|influential|platform|good\s+causes?|respect\w*|popular)\b/,FAMEN=/\b(pressure\w*|stress\w*|privacy|private\s+lives?|private\s+life|criticis\w*|judged|lonely|loneliness|social\s+media|attention|in\s+the\s+public\s+eye|followers)\b/;
+const EXN=/\b(keller|sullivan|eus[eé]bio|garrett|kumar|elba|attar|armstrong|thunberg|bezos|hadid|messi|ronaldo|salah)\b/;
+const T6V=/\b(determined|dedicated|confident|ambition|ambitious|perseverance|role\s+models?|in\s+the\s+public\s+eye|achievements?|feats?|success|successful|talent\w*|celebrit\w*|fame|famous|humility|skilful|independent|fearless)\b/g;
+function chk6(){
+  const X=art(A('t6txt')),t=X.t,sq=new Set((t.match(SUCQ)||[]).map(x=>x.replace(/\s+/g,' ').slice(0,6))).size,ms=cmkSet(t).size,errs=structErrs(X.r),tv=distinct(t,T6V);
+  const items=[['A title on the first line',X.title,1],
+   [`Length 120–160 words (${X.W})`,X.W>=120&&X.W<=160,1],
+   [`Clear paragraphs with an introduction and a conclusion – 3+ (${X.P})`,X.P>=3&&CONCL.test(lc_(X.PL[X.PL.length-1]||'')),1],
+   [`Point 1: what makes a person truly successful – 2+ qualities (${sq}): hard work, determination, skill …`,/\bsuccess\w*\b/.test(t)&&sq>=2,2,sq>=1?1:0],
+   ['Point 2: whether fame is a good thing for young people',/\b(fame|famous|celebrit\w*)\b/.test(t)&&/\b(young\s+people|teenagers|students|young|children)\b/.test(t),1],
+   ['Both sides of fame: advantages (role models, opportunities …) and disadvantages (pressure, privacy …)',FAMEP.test(t)&&FAMEN.test(t),1],
+   ['You respond to a comment (hard work and talent / a private life)',(/\btalent\w*\b/.test(t)&&/\b(hard\s+work|determination)\b/.test(t))||/\bprivate\s+li(fe|ves)|\bprivacy\b/.test(t),1],
+   ['An example of a successful or famous person (Helen Keller, Eusébio …)',EXN.test(t),1],
+   ['Your own opinion (In my opinion / I believe …)',OPIN.test(t),1],
+   [`Contrast markers from this unit – 2+ (${ms}): although, despite, however, on the other hand …`,ms>=2,2,ms===1?1:0],
+   ['Contrast markers used correctly (despite + noun / -ing · However, + comma)',ms>=1&&!errs.length,1],
+   [`Topic vocabulary – 3+ (${tv}): determined, role model, achievement, in the public eye …`,tv>=3,1],
+   ['Semi-formal register for a school magazine – no contractions, slang or emojis',formalOk(X.r),1]];
+  return {items,score:sum(items),errs:[...FORMAL_ERR(X.r),...errs]};
+}
+const RUB6=[['c1','Content','I explained what makes a person truly successful, with examples',2],['c2','Content','I discussed whether fame is good for young people – its advantages and disadvantages',2],['c3','Content','I used the comments and ideas of my own; the register suits a school magazine',2],
+ ['l1','Language','My essay has a title, an introduction, clear paragraphs and a conclusion',2],['l2','Language','I used a range of linking words, including contrast markers',2],['l3','Language','I used a range of structures (despite + -ing, although + clause, relative clauses …)',2],['l4','Language','I used a range of vocabulary (determined, role model, in the public eye …)',1],['l5','Language','My spelling, grammar and punctuation are accurate; about 120–160 words',2]];
+function selfScore(RB,p){let c=0,l=0;RB.forEach(r=>{if(st.a[p+r[0]]){if(r[1]==='Content')c+=r[3];else l+=r[3]}});return [c,l]}
+const RBP={rub6_:RUB6};
+const WS = keys => keys.reduce((s,k)=>s+wc(A(k)),0);
+
+/* ---------- task definitions ---------- */
+const TASKS=[
+ {id:1,title:'Famous people and their qualities',icon:'🌟',max:16,lesson:'Lesson 13.1 · B1–B6: Speaking and vocabulary, Coursebook pp. 180–181',chk:chk1,
+  done:()=>R(0,8).filter(k=>A('t1a'+k).trim()).length>=6&&wc(A('t1txt'))>=40,
+  words:()=>WS([...R(0,5).map(k=>'t1f'+k),...R(0,4).map(k=>'t1q'+k),'t1txt']),
+  model:`<b>B1–B2 pictures:</b> 1 Louis Armstrong · 2 Sarah Attar · 3 Jeff Bezos · 4 Zaha Hadid · 5 Idris Elba · 6 Greta Thunberg<br><b>B2 sentences (examples):</b> Idris Elba is an actor in the <i>Star Trek</i> and <i>Fast and Furious</i> movies, and he is also a kickboxer, a rapper and an author of children’s books. · Sarah Attar is from Saudi Arabia, and she competed in the London 2012 Olympics. · Louis Armstrong was an American musician, singer and actor who left school when he was 11. · Greta Thunberg was born in January 2003, and she organises environmental activities. · Jeff Bezos has a degree in electrical engineering and computer science, and he is interested in space travel.<br><b>B3:</b> confident · dedicated · determined · fearless · independent · selfish · skilful (skilled) · strong. Negative quality: <b>selfishness</b>.<br><b>B4 (examples):</b> Sarah Attar was very determined because she trained hard to compete at the Olympics. · Greta Thunberg is confident, as she speaks to world leaders in public. · Zaha Hadid was extremely skilful because she designed amazing modern buildings. · Louis Armstrong was dedicated, since he played music for most of his life.<br><b>Paragraph (example, 77 words):</b> Of all the people in the pictures, I most admire Sarah Attar because she represented Saudi Arabia at the London 2012 Olympics. In my opinion, she was very determined and fearless, as she ran in front of thousands of people. She was also dedicated, because athletes must train every day for years. Furthermore, she is a brave and inspiring role model for young people in our country. I would like to be as hard-working as she is.`},
+ {id:2,title:'Eusébio – notes and a short talk',icon:'⚽',max:17,lesson:'Lesson 13.3 · C5–C7: Note-taking (Text 13.1 ‘Eusébio da Silva Ferreira’), Coursebook pp. 184–185',chk:chk2,
+  done:()=>R(0,7).filter(k=>A('t2s'+k)).length>=5&&wc(A('t2txt'))>=50,
+  words:()=>WS(['t2why',...[0,1,2].flatMap(h=>[0,1].map(j=>'t2n'+h+j)),'t2txt']),
+  model:`<b>C5:</b> Family and nationality · Physical skills · Achievements (the text has no information about home life, education, travel or hobbies; other footballers are only mentioned in the introduction).<br><b>C6:</b> Family and nationality – Born in Mozambique; Angolan father · Physical skills – Accurate right-foot shot; Athleticism · Achievements – 638 goals in 614 matches for club; Bronze Ball award · <b>Do not fit:</b> Nicknamed Black Panther; Greatest footballer of all time – a nickname and an opinion / title, not facts about his family, skills or achievements.<br><b>C7 (any two per heading):</b> Family and nationality – Portuguese nationality; Mozambique and Angola: overseas territories; 1942–2014 · Physical skills – speed: 100 m in 11 seconds; technique; powerful shot; physical and mental strength; great free-kick-taker · Achievements – 733 goals in 745 matches; top scorer, 1966 World Cup (nine goals); Ballon d’Or 1965; first European Golden Boot (1968); Bola de Prata a record seven times<br><b>Talk (example, 92 words):</b> Today I am going to talk about Eusébio da Silva Ferreira, one of the greatest footballers of all time. First, his family and nationality. He was born in Mozambique in 1942 and had an Angolan father, but he was Portuguese, so he played for Portugal. Next, his physical skills. He was very fast – he could run 100 metres in 11 seconds – and he had a ferocious, accurate right-footed shot. Finally, his achievements. He scored 733 goals in 745 matches and won the Ballon d’Or in 1965. Thank you for listening.`},
+ {id:3,title:'Helen Keller – word families & -ly words',icon:'✋',max:17,lesson:'Lesson 13.5 · D5c, D6 & Language tip: Words ending in -ly (Text 13.2 ‘Helen Keller: Survivor’), Coursebook pp. 187–188',chk:chk3,
+  done:()=>WFC.filter(([i,c])=>A('t3w'+i+c).trim()).length>=10&&wc(A('t3txt'))>=40,
+  words:()=>WS([...R(0,5).map(k=>'t3s'+k),'t3txt']),
+  model:`<b>D5c (suggested):</b> rapid – rapidity (rapidness) – rapidly – (no verb) · quick – quickness – quickly – quicken · proficient – proficiency – proficiently – (no verb) · disabled – disability – (no adverb) – disable · previous – (no noun) – previously – (no verb) · persuasive – persuasion – persuasively – persuade · difficult – difficulty – (no adverb; <i>with difficulty</i>) – (no verb) · (no common adjective) – fund / funding – (no adverb) – fund<br><b>D6a:</b> -ly adverbs – completely, only, badly, properly, currently, nearly, fully, quickly, previously, successfully, extremely, poorly · not adverbs – <b>friendly</b> and <b>unfriendly</b> (adjectives), <b>family</b> (noun)<br><b>Language tip:</b> carefully · gently · easily · wholly · dramatically · terribly · angrily · completely<br><b>Five sentences (examples):</b> After her illness, Helen Keller was almost completely unable to see. · Because she could not communicate properly, people thought she was badly behaved. · Once she understood the word ‘water’, Helen learnt new words very quickly. · Nobody had previously believed that a deaf-blind child like Helen could go to university. · In 1904, Helen successfully completed her degree at Radcliffe College.<br><b>Summary (example, 79 words):</b> Anne Sullivan was young, visually impaired and had no prior experience, but she set about teaching Helen to communicate. At first, Helen was frustrated because she could not learn the hand signals. However, after a difficult first month, Sullivan poured water over one of Helen’s hands and spelt the word ‘water’ on the other. Helen finally understood, and soon she could name many household objects. After that, she progressed quickly, learnt Braille and began her education with Sullivan’s help.`},
+ {id:4,title:'Discourse markers showing contrast',icon:'⚖',max:18,lesson:'Lesson 13.6 · Language focus: Discourse markers showing contrast (Activities 1–3), Coursebook pp. 188–190',chk:chk4,
+  done:()=>R(0,6).filter(k=>A('t4c'+k).trim()).length>=4&&wc(A('t4txt'))>=50,
+  words:()=>WS([...R(0,4).map(k=>'t4x'+k),...R(0,6).map(k=>'t4c'+k),'t4d0','t4d1','t4txt']),
+  model:`<b>Activity 1:</b> Even though · In spite of · On the other hand<br><b>Activity 2 (text words first):</b> a Despite (In spite of) · b (1) However (Nonetheless / Nevertheless), (2) Nevertheless (However / Nonetheless) · c In spite of (Despite) · d Nonetheless (However / Nevertheless) · e although (even though) · f Although (Even though)<br><b>Choose the best marker:</b> 1 However / Nevertheless · 2 Despite · 3 whereas · 4 Although · 5 On the other hand / However · 6 Nevertheless / However<br><b>Corrections:</b> 1 Despite being blind, Keller learnt to read Braille. (Although she was blind, …) · 2 Keller was frustrated at first. However, she soon had a breakthrough. · 3 In spite of being born in Mozambique, he played for Portugal. (Although Eusébio was born …) · 4 Although she faced great difficulties, she studied at Radcliffe College.<br><b>Activity 3 (suggested):</b> a She had to struggle to overcome many obstacles. However, she obtained a university degree. / In spite of having to struggle to overcome many obstacles, she obtained a university degree. · b Although she could only communicate using signs, her young friend helped her to become more successful. / She could only communicate using signs. Nevertheless, her young friend helped her to become more successful. · c In spite of being visually impaired herself, Sullivan taught Keller how to communicate. / Even though Sullivan was also visually impaired, she taught Keller how to communicate. · d Keller was frustrated at her lack of progress. Nonetheless, Sullivan helped her to start understanding. · e Despite being blind and deaf, Keller learnt lip-reading.<br><b>Paragraph (example, 87 words):</b> My grandfather grew up in a poor village. Although his family had very little money, he was determined to study. Every day he walked ten kilometres to school despite the heat. His father wanted him to work on the farm. However, my grandfather continued his studies and later became a teacher. In spite of losing his job when the village school closed, he never gave up. He opened a small school for poor children in Madinah. Nevertheless, he always said that his greatest success was his family.`},
+ {id:5,title:'A Himalayan adventure',icon:'🏔',max:17,lesson:'Lessons 13.7–13.8 · E1–E2 & Project: Prepare a slide show about a Himalayan adventure, Coursebook pp. 190–192',chk:chk5,
+  done:()=>wc(A('t5txt'))>=40&&R(0,5).filter(k=>A('t5h'+k).trim()).length>=3,
+  words:()=>WS(['t5txt',...R(0,5).flatMap(k=>['t5h'+k,...R(0,3).map(j=>'t5p'+k+j)])]),
+  model:`<b>E1c:</b> 1 mountains · 2 gorges · 3 gravel · 4 mud · 5 lakes · 6 deserts · 7 glaciers (the other six: plains, rivers, sand dunes, slush, snow, valleys)<br><b>E1b (suggested examples):</b> highest mountains – Mount Everest / K2 (the Himalayas) · deepest gorges – the Yarlung Tsangpo Grand Canyon (Tibet), the Kali Gandaki Gorge (Nepal) · biodiversity – the Himalayas, the Amazon rainforest, the Western Ghats<br><b>E2:</b> accessible – e · biodiversity – c · en route – a · entire – d · feat – g · fuelled his passion – f · resembles – b<br><b>E1a paragraph (example, 73 words):</b> I think Kumar faced many challenges on the Khardung La. The weather must have been freezing, and strong winds and snow could have made the journey dangerous. The narrow road was probably covered in gravel, mud and slush, so it was not easily accessible. At such a high altitude, he might have felt tired and short of breath. Riding the entire route alone was an amazing feat, and it needed great mental strength.<br><b>Slide-show plan (example – the facts in [brackets] must come from the audioscript in Appendix 3):</b> 1 <i>The Khardung La challenge</i> • The world’s highest motorable road • Kumar’s solo motorcycle ride [how long it took] · 2 <i>Who is Nelson Suresh Kumar?</i> • [Where he was born] • [What fuelled his passion] · 3 <i>Himalayan Moto Adventure</i> • Kumar’s tour company • [When he decided to start it] · 4 <i>Amazing geography en route</i> • The world’s second-longest glacier • [four features: mountains, gorges …] · 5 <i>When can you go?</i> • Only possible during four months of the year • [why – from the audioscript] • [the animal in danger of extinction]<br><span class="where">Evaluate each slide show with the four criteria: content, slides, writing, non-verbal communication.</span>`},
+ {id:6,title:'Enhancement – exam-style essay: Success or fame?',icon:'⭐',max:15,lesson:'Lesson 13.10 (homework) · Check your progress, Coursebook p. 194',chk:chk6,done:()=>wc(A('t6txt'))>=60,words:()=>WS(['t6p0','t6p1','t6p2','t6txt']),
+  model:`<b>Success or fame?</b><br><br>Many young people dream of becoming famous, but is fame the same as success? In my opinion, true success comes from hard work and determination.<br><br>For example, Helen Keller became the first deaf-blind person to attain a degree, even though she faced enormous obstacles. Similarly, Eusébio scored hundreds of goals, but he was praised for his humility as much as his skill.<br><br>Fame, on the other hand, can be a mixed blessing. Although famous people can inspire others and use their influence to help good causes, they often suffer great pressure. Some students believe that being famous means you can never have a private life, and I agree. Despite the money and attention, many stars feel lonely and stressed.<br><br>In conclusion, I believe young people should aim to be successful rather than famous. If fame comes as a result of real achievement, it is far more likely to be deserved.<br><br><i>(suggested model answer – about 150 words)</i>`}
+];
+
+
+const TOTAL=TASKS.reduce((s,t)=>s+t.max,0);
+
+
+/* ---------- UI helpers ---------- */
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+function modal(title,body,{input=false,ok='OK',cancel=true}={}){return new Promise(res=>{
+  $('#mT').textContent=title;$('#mB').innerHTML=body;$('#mIn').value='';$('#mIn').classList.toggle('hidden',!input);
+  $('#mYes').textContent=ok;$('#mNo').classList.toggle('hidden',!cancel);$('#modal').classList.add('on');if(input)setTimeout(()=>$('#mIn').focus(),50);
+  const done=r=>{$('#modal').classList.remove('on');$('#mYes').onclick=$('#mNo').onclick=null;res(r)};
+  $('#mYes').onclick=()=>done(input?$('#mIn').value:true);$('#mNo').onclick=()=>done(false);})}
+function checklist(items){return '<ul class="chk">'+items.map(it=>{const part=!it[1]&&(typeof it[3]==='number'?it[3]>0:!!it[3]);const g=got(it);
+  return `<li class="${it[1]?'y':(part?'p':'n')}"><span class="ic">${it[1]?'✔':(part?'◐':'✘')}</span><span>${it[0]}</span>${it[2]?`<span class="pt">${g}/${it[2]}</span>`:''}</li>`}).join('')+'</ul>'}
+function ta(key,rows,ph,extra=''){return `<textarea data-k="${key}" rows="${rows}" placeholder="${esc(ph)}" ${st.submitted?'disabled':''} ${extra}>${esc(A(key))}</textarea>`}
+function inp(key,ph,style=''){return `<input type="text" data-k="${key}" value="${esc(A(key))}" placeholder="${esc(ph)}" ${st.submitted?'disabled':''} style="${style}" autocomplete="off">`}
+function sel(key,opts,ph,style=''){return `<select data-k="${key}" ${st.submitted?'disabled':''} style="${style}"><option value="">${ph}</option>${opts.map(o=>`<option ${A(key)===o?'selected':''}>${o}</option>`).join('')}</select>`}
+
+/* ---------- render ---------- */
+function renderTabs(){
+  $('#tabs').innerHTML=TASKS.map((t,i)=>`<button class="tab ${i===st.cur?'on':''}" data-i="${i}">${t.id}. ${esc(t.title)}<span class="d">${t.done()?'✓':''}</span></button>`).join('');
+  $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{renderTask(+b.dataset.i);scrollTo({top:0,behavior:'smooth'})});
+  updBar();
+}
+function updBar(){const d=TASKS.filter(t=>t.done()).length;$('#ptxt').textContent=d+'/6 tasks';$('#progI').style.width=(d/6*100)+'%';
+  $('#wtot').textContent='✍ '+TASKS.reduce((s,t)=>s+t.words(),0)+' words';
+  $('#tabs').querySelectorAll('.tab').forEach((b,i)=>{const e=b.querySelector('.d');if(e)e.textContent=TASKS[i].done()?'✓':''})}
+function head(t,instr){return `<div class="sec-h"><h2>${t.icon} Task ${t.id} – ${esc(t.title)}</h2><span class="mk">${t.max} marks</span></div><p class="sec-i">${t.lesson}. ${instr}</p>`}
+function modelBox(t){return st.submitted&&showModel?`<div class="ans"><b>Model answer:</b><br>${t.model}</div>`:''}
+const fbDiv=k=>`<div class="fb" data-fb="${k}"></div>`;
+
+
+function pick(key,opts,small=false){return `<div class="tfrow" data-pkw="${key}">${opts.map(o=>`<button type="button" class="tf ${A(key)===o?'sel':''}" data-pk="${key}" data-pv="${esc(o)}" ${st.submitted?'disabled':''} style="${small?'min-width:0;padding:7px 11px;font-size:14px':''}">${esc(o)}</button>`).join('')}</div>`}
+
+
+function tog(key,opts,allowed){const s=(A(key)||'').split('|');return `<div class="tfrow">${opts.map(o=>`<button type="button" class="tf ${s.includes(o)?'sel':''}" data-tg="${key}" data-tv="${esc(o)}" ${st.submitted?'disabled':''} style="min-width:0;padding:7px 11px;font-size:14px">${esc(o)}</button>`).join('')}</div>`}
+const subh = t => `<div class="sec-i" style="margin-top:18px;font-style:normal;font-weight:800;color:var(--teal-d)">${t}</div>`;
+function advert(title,lines,foot,col){return `<div class="q advert" style="border:2px solid ${col};background:${col}0d"><div style="font-weight:800;font-size:18px;color:${col};letter-spacing:.04em">${title}</div>${lines.map(l=>`<p style="margin:6px 0">${l}</p>`).join('')}<p class="where" style="margin:6px 0 0;font-style:italic">${foot}</p></div>`}
+function examBox(title,lines,bubbles,foot){return `<div class="q" style="border:2px solid var(--teal)"><div style="font-weight:800;color:var(--teal-d);letter-spacing:.04em;margin-bottom:6px">${title}</div>${lines.map(l=>`<p style="margin:6px 0">${l}</p>`).join('')}<div class="keybox" style="margin:8px 0">${bubbles.map(b=>`<span>${b}</span>`).join('')}</div><p style="margin:6px 0 0">${foot}</p></div>`}
+function rubBox(RB,p,what){return `<div class="q"><b>Self-assessment</b> <span class="where">– tick what is true about your ${what} (Content /6, Language /9)</span>
+      <div class="rub">${RB.map(r=>`<label class="rb"><input type="checkbox" data-rub="${p+r[0]}" ${st.a[p+r[0]]?'checked':''} ${st.submitted?'disabled':''}><span><b>${r[1]}</b> · ${r[2]} <span class="where">(${r[3]})</span></span></label>`).join('')}</div>
+      <div class="note" data-self="${p}"></div></div>`}
+const qk=(k,inner,extra='')=>`<div class="q" data-q="${k}" ${extra}>${inner}${fbDiv(k)}</div>`;
+const qn=(n,txt,inner,mk='')=>`<div class="qh"><span class="num">${n}</span><span class="qt">${txt}</span>${mk?`<span class="qm">${mk}</span>`:''}</div><div class="body">${inner}</div>`;
+const box = (k,label,inner) => `<div data-q="${k}" style="border:1.5px solid var(--line);border-radius:10px;padding:8px"><label class="f">${label}</label>${inner}${fbDiv(k)}</div>`;
+const gridW = (min,inner) => `<div class="q"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(${min}px,1fr));gap:8px">${inner}</div></div>`;
+function body(i){
+  const t=TASKS[i];
+  if(i===0){
+    let h=head(t,'<b>B1–B2:</b> match each person to a picture and write their <b>two</b> facts as one full sentence. <b>B3:</b> give the adjective form of each noun and say which quality is negative. <b>B4:</b> write four sentences about the people in the pictures, each with a different B3 adjective and a reason. Finally, answer <b>B5–B6</b> in a paragraph of <b>60–80 words</b>.');
+    h+=subh('B1 – The six pictures')+`<div class="keybox">${PICS.map(x=>`<span>📷 ${x}</span>`).join('')}</div>`;
+    h+=gridW(190,PEOPLE.map((x,k)=>box('t1n'+k,x[0],sel('t1n'+k,PICO,'— picture —'))).join(''));
+    h+=subh('B2 – Two facts about each person in one full sentence')+`<div class="keybox"><span><b>Information:</b> American musician, singer and actor · Born in January 2003 · Actor in <i>Star Trek</i> and <i>Fast and Furious</i> movies · Competed in London 2012 Olympics · Has degree in electrical engineering and computer science · Iraqi-British architect · Left school when he was 11 · Studied at the American University in Beirut · Kickboxer, rapper and author of children’s books · Organises environmental activities · From Saudi Arabia · Interested in space travel</span><span>Example: <i>Zaha Hadid was an Iraqi-British architect who studied at the American University in Beirut.</i></span></div>`;
+    R(0,5).forEach(k=>{h+=qk('t1f'+k,qn(k+1,`<b>${PEOPLE[k][0]}</b>`,inp('t1f'+k,PEOPLE[k][0]+' is / was … and …'),'[⅗]'))});
+    h+=subh('B3 – Nouns → adjectives')+`<div class="keybox"><span>Box: <b>confidence · dedication · determination · fearlessness · independence · selfishness · skill · strength</b></span></div>`;
+    h+=gridW(170,B3.map((x,k)=>box('t1a'+k,x[0]+' →',inp('t1a'+k,'adjective'))).join(''));
+    h+=qk('t1neg',qn('?','Which of these qualities is <b>negative</b>, even if it helps some people to become successful?',pick('t1neg',B3N,true)));
+    h+=subh('B4 – Which qualities do the people in the pictures have? Why?')+`<div class="keybox"><span>Use a <b>different adjective</b> in each sentence and give a reason: <i>Sarah Attar was very <b>determined</b> because she …</i></span></div>`;
+    R(0,4).forEach(k=>{h+=qk('t1q'+k,qn(k+1,inp('t1q'+k,['… was very determined because …','… is confident, as …','… was extremely skilful because …','… is …, since …'][k]),'','[½]'))});
+    h+=`${subh('B5–B6 – My paragraph')}<div class="q"><label class="f">Which person in the pictures, or which other famous person, do you most admire? Which qualities made them successful? Use words from B3 and at least one describing word of your own (B6). (60–80 words)</label>${ta('t1txt',7,'I most admire … because … In my opinion, he / she is very … and … He / She is also …')}<div class="wc" data-wc="t1txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===1){
+    let h=head(t,'Your teacher has asked you to give a <b>short talk</b> to your class about Eusébio. <b>C5:</b> choose the three best headings. <b>C6:</b> sort the notes and say which two do not fit. <b>C7:</b> add <b>two more notes</b> from Text 13.1 under each heading. Then use your notes to write the <b>script of your talk (80–100 words)</b>.');
+    h+=`<div class="keybox"><span>📖 <b>Reading tip:</b> skim and scan for key words – paragraphs usually focus on one topic. For note-taking you can copy information directly from the text, but keep each note <b>short</b>.</span></div>`;
+    h+=subh('C5 – Choose three headings')+qk('t2h',tog('t2h',HEADS));
+    h+=subh('C6 – Sort the notes')+`<div class="keybox"><span>Example: <b>Born in Mozambique</b> → Family and nationality</span></div>`;
+    h+=gridW(250,C6.map((x,k)=>box('t2s'+k,x[0],sel('t2s'+k,C6O,'— heading —'))).join(''));
+    h+=`<div class="q"><b>My table</b> <span class="where">(updates as you work)</span><div data-c6tab style="margin-top:8px"></div></div>`;
+    h+=qk('t2why',`<label class="f">Why do the two notes not fit under any of the three headings?</label>${inp('t2why','They do not fit because … is a … and … is …')}`);
+    h+=subh('C7 – Two more notes for each heading (from Text 13.1)')+`<div class="keybox"><span>Short notes (max. 8 words), not sentences: ✔ <i>733 goals in 745 matches</i> &nbsp; ✘ <i>He scored 733 goals in 745 matches.</i></span></div>`;
+    h+=`<div class="q"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px">${H3.map((hd,hh)=>`<div><div class="cvh" style="margin-top:0">${hd}</div><div style="display:grid;gap:8px;margin-top:8px">${[0,1].map(j=>box('t2n'+hh+j,'Note '+(j+1),inp('t2n'+hh+j,'short note'))).join('')}</div></div>`).join('')}</div></div>`;
+    h+=`${subh('My talk about Eusébio')}<div class="q"><label class="f">Use your notes to write the script of a short talk for your class. Begin <i>Today I am going to talk about …</i>, give information under all three headings and end politely. (80–100 words)</label>${ta('t2txt',8,'Today I am going to talk about … First, … Next, … Finally, … Thank you for listening.')}<div class="wc" data-wc="t2txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===2){
+    let h=head(t,'<b>D5c:</b> complete the word-family table (paragraphs 5–6). <b>D6:</b> find the <i>-ly</i> words that are not adverbs. <b>Language tip:</b> make adverbs from adjectives. Write <b>five sentences</b> about Helen Keller with <i>-ly</i> adverbs, then a <b>summary (70–90 words)</b> of how Anne Sullivan helped her learn to communicate (paragraphs 3–5).');
+    h+=subh('D5c – Word families')+`<div class="keybox"><span>Fill in the missing forms. <b>—</b> = no common form.</span></div>`;
+    h+=`<div class="q" style="overflow-x:auto"><table style="width:100%;border-collapse:separate;border-spacing:6px;min-width:560px"><tr>${COLS.map(c=>`<th style="text-align:left;font-size:14px;color:var(--teal-d)">${c}</th>`).join('')}</tr>${WF.map((r,ri)=>`<tr>${r[2].map((a,c)=>`<td style="vertical-align:top">${c===r[1]?`<div style="font-weight:800;padding:10px 4px">${r[0]}</div>`:(a?`<div data-q="t3w${ri}${c}">${inp('t3w'+ri+c,COLS[c].toLowerCase())}${fbDiv('t3w'+ri+c)}</div>`:`<div style="color:var(--mut);padding:10px 4px">—</div>`)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    h+=subh('D6a – Which -ly words in Text 13.2 are NOT adverbs?')+qk('t3ly',tog('t3ly',LYW));
+    h+=gridW(190,POS.map((x,k)=>box('t3ps'+k,'What part of speech is <i>'+x[0]+'</i>?',sel('t3ps'+k,['Noun','Verb','Adjective','Adverb'],'— choose —'))).join(''));
+    h+=subh('Language tip – Words ending in -ly')+`<div class="keybox"><span>-l / -e: add <b>-ly</b> (special → specially, nice → nicely) · exceptions: true → truly, whole → wholly, full → fully · -y: <b>-ily</b> (happy → happily) · consonant + -le: remove -e, add <b>-y</b> (horrible → horribly) · -ic: add <b>-ally</b> (enthusiastic → enthusiastically)</span></div>`;
+    h+=gridW(170,LT.map((x,k)=>box('t3lt'+k,x[0]+' →',inp('t3lt'+k,'adverb'))).join(''));
+    h+=subh('Five sentences about Helen Keller')+`<div class="keybox"><span>Use a <b>different</b> adverb from the text in each sentence: completely · properly · quickly · previously · successfully · extremely. Use your own words – do not copy sentences from the text.</span></div>`;
+    R(0,5).forEach(k=>{h+=qk('t3s'+k,qn(k+1,inp('t3s'+k,['After her illness, Helen …','Because she could not … properly, …','Helen learnt … quickly …','Nobody had previously …','In 1904, she successfully …'][k]),'','[⅗]'))});
+    h+=`${subh('Summary – How did Anne Sullivan help Helen Keller?')}<div class="q"><label class="f">Write a summary of how Anne Sullivan helped Helen Keller to communicate (paragraphs 3–5). Use your own words and put the events in order. (70–90 words)</label>${ta('t3txt',8,'Anne Sullivan was … At first, Helen … However, after … Soon, … After that, …')}<div class="wc" data-wc="t3txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===3){
+    let h=head(t,'Do <b>Activities 1–3</b> of the Language focus, then choose the best marker and correct the mistakes. Finally, write a paragraph of <b>80–100 words</b> about a person – famous or someone you know – who overcame difficulties to succeed, using <b>at least four different</b> contrast markers.');
+    h+=`<div class="keybox"><span><b>Despite / In spite of</b> + noun or -ing: <i>Despite her problems, … · In spite of having problems, …</i></span><span><b>Although / Even though</b> + subject + verb: <i>Although she had problems, she became famous.</i> (never + but)</span><span><b>However, / Nonetheless, / Nevertheless,</b> start a new sentence + comma: <i>She had problems. However, she became famous.</i></span><span><b>On the other hand,</b> gives the other side of an argument · <b>whereas</b> compares two different people or things in one sentence.</span></div>`;
+    h+=subh('Activity 1 – Which three markers show contrast?')+qk('t4a',tog('t4a',BOX1));
+    h+=subh('Activity 2 – Which markers from the grid go in the gaps? (Text 13.2)');
+    LF2.forEach((x,k)=>{h+=qk('t4g'+k,qn(x[0],`<i>${esc(x[1])}</i>`,sel('t4g'+k,GRID,'— marker —','max-width:260px'),'[⅖]'))});
+    h+=subh('Choose the best marker');
+    MK.forEach((x,k)=>{h+=qk('t4m'+k,qn(k+1,`<i>${esc(x[0])}</i>`,pick('t4m'+k,MKO,true),'[⅓]'))});
+    h+=subh('Correct the mistakes – rewrite each sentence');
+    COR.forEach((x,k)=>{h+=qk('t4x'+k,qn(k+1,`✘ <i>${esc(x[0])}</i>`,inp('t4x'+k,'✔ rewrite the whole sentence correctly'),'[½]'))});
+    h+=subh('Activity 3 – Combine the sentences in two different ways')+`<div class="keybox"><span>You may need to change the tense and word order. Example: <i>In spite of <b>having</b> to struggle …</i></span></div>`;
+    AC.forEach((x,r)=>{[0,1].forEach(j=>{const k=r*2+j;h+=qk('t4c'+k,qn('abc'[r]+(j+1),`<i>${esc(x[0])}</i> <b>(${cap(x[1][j])})</b>`,inp('t4c'+k,'Use '+cap(x[1][j])+' …'),'[⅔]'))})});
+    DE.forEach((x,k)=>{h+=qk('t4d'+k,qn('de'[k],`<i>${esc(x[0])}</i> <b>(your own marker)</b>`,inp('t4d'+k,'Combine with a contrast marker of your choice …'),'[½]'))});
+    h+=`${subh('My paragraph')}<div class="q"><label class="f">Write about a person (famous or someone you know) who overcame difficulties to succeed. Use at least four different contrast markers: despite, in spite of, although, even though, however, nonetheless, nevertheless. (80–100 words)</label>${ta('t4txt',8,'My … grew up … Although …, he / she … However, … In spite of …, … Nevertheless, …')}<div class="wc" data-wc="t4txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===4){
+    let h=head(t,'<b>E1:</b> match the pictures to geographical features and find a named example of each feature in E1b. <b>E2:</b> match the words to their meanings. Answer <b>E1a</b> in a paragraph of <b>60–80 words</b>. Then plan the text for a <b>five-slide show</b> (Project).');
+    h+=`<div class="keybox"><span>🎧 In class you listen to a speaker talking about <b>Nelson Suresh Kumar</b>, who rode his motorcycle on the <b>Khardung La</b> – the world’s highest motorable road – and later started the <b>Himalayan Moto Adventure</b>. The recording is <b>not reproduced here</b>: take all the facts for your slides from the audioscript in <b>Appendix 3</b> of your Coursebook.</span></div>`;
+    h+=subh('E1c – Match the pictures to seven of the features');
+    h+=`<div class="keybox"><span>Box: ${FEAT.join(' · ')}</span></div>`;
+    h+=gridW(220,ICON.map((x,k)=>box('t5i'+k,x[0]+' – '+x[1],sel('t5i'+k,FEAT,'— feature —'))).join(''));
+    h+=subh('E1b – Find a named example of each feature (use reference sources)');
+    h+=gridW(220,E1B.map((x,k)=>box('t5b'+k,x[0],inp('t5b'+k,x[1]))).join(''));
+    h+=subh('E2 – Match the words to their meanings');
+    h+=gridW(250,E2W.map((w,k)=>box('t5v'+k,w,sel('t5v'+k,E2D,'— meaning —'))).join(''));
+    h+=`${subh('E1a – My paragraph')}<div class="q"><label class="f">What challenges do you think someone would face riding a motorcycle on the Khardung La? Think about the weather, road conditions, and physical and mental health. Use at least four words from E1c and three from E2. (60–80 words)</label>${ta('t5txt',7,'I think Kumar faced … The weather must have been … The road was probably … He might have felt …')}<div class="wc" data-wc="t5txt"></div><div data-live></div></div>`;
+    h+=subh('Project – Plan a five-slide show about a Himalayan adventure')+`<div class="q"><label class="f">Step 1 – What will your slide show focus on?</label>${pick('t5f',FOC)}<p class="where" style="margin:8px 0 0">Step 2: read the audioscript in Appendix 3 and find the information. Step 3: agree on visuals – a map or geographical-feature icons. Write a <b>title</b> and <b>2–3 short bullet points</b> for each slide. <b>Do not invent facts.</b></p></div>`;
+    R(0,5).forEach(k=>{h+=`<div class="q" data-q5s="${k}"><div class="qh"><span class="num">${k+1}</span><span class="qt">Slide ${k+1}</span><span class="qm">[⅘]</span></div><div class="grid2" style="margin-top:10px"><div><label class="f">Slide title</label>${inp('t5h'+k,['e.g. The Khardung La challenge','e.g. Who is Nelson Suresh Kumar?','Title…','Title…','Title…'][k])}<label class="f" style="margin-top:10px">Bullet points (2–3, max. 10 words each)</label><div style="display:grid;gap:6px">${R(0,3).map(j=>inp('t5p'+k+j,'• point '+(j+1)+(j===2?' (optional)':''))).join('')}</div><label class="f" style="margin-top:10px">Visual</label>${sel('t5g'+k,VIS,'— choose a visual —')}</div><div class="slide" data-prev="${k}"></div></div>${fbDiv('5s'+k)}</div>`});
+    h+=`<div class="q"><b>Evaluation criteria</b> <span class="where">– tick when your slide show is ready (not marked)</span><div class="rub">${['Content: Does the presentation have logical sequencing and contain interesting information?','Slides: Are the slides attractive, colourful and legible, with appropriate text and supporting pictures and graphics?','Writing: Is the text simple and error-free?','Non-verbal communication: Will we make eye contact, use hand gestures and make use of humour?'].map((x,k)=>`<label class="rb"><input type="checkbox" data-c11="ev_${k}" ${st.a['c11_ev_'+k]?'checked':''} ${st.submitted?'disabled':''}><span>${x}</span></label>`).join('')}</div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===5){
+    let h=head(t,'<b>Enhancement task.</b> This exam-style question was designed for this unit (the Unit 13 exam-style question in the Coursebook is reading note-taking). Write an essay for your school magazine.');
+    h+=examBox('ENHANCEMENT · EXAM-STYLE QUESTION · Writing, extended',['Your class has been discussing whether it is better to be successful or to be famous. Your teacher has asked you to write an essay for your school magazine.','<b>In your essay, explain what you think makes a person truly successful, and discuss whether fame is a good thing for young people.</b>','Here are some comments from other students:'],['💬 ‘Hard work and determination are more important than talent.’','💬 ‘Being famous means you can never have a private life.’'],'<b>Now write an essay for the school magazine.</b> The comments may give you some ideas, and you should also use some ideas of your own. <b>Write about 120 to 160 words.</b> <i>You will receive up to 6 marks for the content of your essay, and up to 9 marks for the language used. [Total: 15]</i>');
+    h+=`<div class="keybox"><span>✍ Use ideas from this unit – Eusébio, Helen Keller, David Garrett, the people in B1 – and the contrast markers from the Language focus (<i>although, even though, despite, in spite of, however, nevertheless, on the other hand</i>). A school magazine needs a <b>semi-formal</b> style.</span></div>
+      <div class="q"><b>Planner</b> <span class="where">(optional – not marked)</span><div style="display:grid;gap:8px;margin-top:8px">${[['What makes a person truly successful?','e.g. hard work, determination – Helen Keller'],['Is fame good for young people? Advantages / disadvantages','e.g. role models, opportunities / pressure, no private life'],['My response to the comments','e.g. I agree that … / I partly agree …']].map((x,k)=>`<div><label class="f">${x[0]}</label>${inp('t6p'+k,x[1])}</div>`).join('')}</div></div>
+      <div class="q"><label class="f">Your essay (title on the first line; leave a line between paragraphs)</label>${ta('t6txt',16,'Title\n\nMany young people dream of … In my opinion, …\n\nFor example, …\n\nFame, on the other hand, … Although …, …\n\nIn conclusion, I believe …')}<div class="wc" data-wc="t6txt"></div><div data-live></div></div>`;
+    h+=rubBox(RUB6,'rub6_','essay');
+    return h+modelBox(t);
+  }
+}
+
+
+
+function setFb(k,r,qsel){const A_=$('#qArea'),e=A_.querySelector(`[data-fb="${k}"]`);if(!e)return;const q=qsel?A_.querySelector(qsel):null;
+  if(r.empty||r.ex){e.className='fb';e.innerHTML='';if(q&&q.classList.contains('q'))q.className='q';else if(q)q.style.borderColor='';return}
+  const cls=r.ok?(r.two?'part':'ok'):'bad';e.className='fb '+cls;e.innerHTML=(r.ok?'✔ ':'✘ ')+esc(r.msg);
+  if(q){if(q.classList.contains('q'))q.className='q '+cls;else q.style.borderColor=`var(--${cls==='ok'?'ok':cls==='part'?'part':'bad'})`}}
+const WR={t1txt:[60,80],t2txt:[80,100],t3txt:[70,90],t4txt:[80,100],t5txt:[60,80],t6txt:[120,160]};
+const FB=[()=>[...R(0,6).map(k=>['t1n'+k,pn(k)]),...R(0,5).map(k=>['t1f'+k,fs(k)]),...R(0,8).map(k=>['t1a'+k,adj(k)]),['t1neg',neg()],...R(0,4).map(k=>['t1q'+k,b4(k)])],
+ ()=>[['t2h',c5()],...R(0,7).map(k=>['t2s'+k,c6(k)]),['t2why',why6()],...[0,1,2].flatMap(h=>[0,1].map(j=>['t2n'+h+j,c7(h,j)]))],
+ ()=>[...WFC.map(([i,c])=>['t3w'+i+c,wf(i,c)]),['t3ly',d6()],...R(0,3).map(k=>['t3ps'+k,d6p(k)]),...R(0,8).map(k=>['t3lt'+k,lt(k)]),...R(0,5).map(k=>['t3s'+k,s3(k)])],
+ ()=>[['t4a',lf1()],...R(0,7).map(k=>['t4g'+k,lf2(k)]),...R(0,6).map(k=>['t4m'+k,mk(k)]),...R(0,4).map(k=>['t4x'+k,cor(k)]),...R(0,6).map(k=>['t4c'+k,ac(k)]),...R(0,2).map(k=>['t4d'+k,de(k)])],
+ ()=>[...R(0,7).map(k=>['t5i'+k,ic(k)]),...R(0,3).map(k=>['t5b'+k,eb(k)]),...R(0,7).map(k=>['t5v'+k,e2(k)])],
+ ()=>[]];
+
+function live(i){
+  const A_=$('#qArea');
+  A_.querySelectorAll('[data-wc]').forEach(e=>{const k=e.dataset.wc,w=wc(A(k)),rng=WR[k];
+    e.textContent=w+' words (aim for '+rng[0]+'–'+rng[1]+')';e.classList.toggle('over',w>rng[1])});
+  FB[i]().forEach(([k,r])=>setFb(k,r,`[data-q="${k}"]`));
+  A_.querySelectorAll('[data-pk]').forEach(b=>b.classList.toggle('sel',A(b.dataset.pk)===b.dataset.pv));
+  A_.querySelectorAll('[data-tg]').forEach(b=>b.classList.toggle('sel',togSet(b.dataset.tg).includes(b.dataset.tv)));
+  if(i===1){const tb=A_.querySelector('[data-c6tab]');if(tb){const col=hd=>[...(hd==='Family and nationality'?['Born in Mozambique (example)']:[]),...C6.filter((x,k)=>A('t2s'+k)===hd).map(x=>x[0])];
+    tb.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px">${C6O.map(hd=>`<div style="border:1.5px solid var(--line);border-radius:10px;overflow:hidden"><div style="background:${hd==='Does not fit'?'var(--part)':'var(--teal-d)'};color:#fff;font-weight:800;font-size:14px;padding:6px 10px">${hd}</div><ul style="margin:6px 0;padding-left:26px;font-size:14px">${col(hd).map(x=>`<li>${esc(x)}</li>`).join('')||'<li style="list-style:none;margin-left:-14px;color:var(--mut)">…</li>'}</ul></div>`).join('')}</div>`}}
+  if(i===4)R(0,5).forEach(k=>{setFb('5s'+k,slide(k),`[data-q5s="${k}"]`);const p=A_.querySelector(`[data-prev="${k}"]`);if(p)p.innerHTML=prevSlide(k)});
+  const L=A_.querySelector('[data-live]');
+  if(L){const c=TASKS[i].chk();let h='<div class="livehd">Live checklist · '+c.score+'/'+TASKS[i].max+'</div>'+checklist(c.items);
+    if(c.errs&&c.errs.length)h+='<div class="warn">'+c.errs.map(x=>'⚠ '+esc(x)).join('<br>')+'</div>';L.innerHTML=h}
+  A_.querySelectorAll('[data-self]').forEach(e=>{const p=e.dataset.self,[c,l]=selfScore(RBP[p],p);e.innerHTML=`Your self-assessment: <b>Content ${c}/6 · Language ${l}/9 · Total ${c+l}/15</b>`});
+  updBar();
+}
+
+
+
+
+function renderTask(i){
+  st.cur=i;save();renderTabs();
+  const last=i===TASKS.length-1;
+  let h=body(i);
+  h+=`<div class="nav"><button class="btn ghost" id="prevB" ${i===0?'style="visibility:hidden"':''}>← Previous</button>${st.submitted?`<button class="btn" id="toRes">Back to my result</button>`:''}${last?(st.submitted?'':`<button class="btn red" id="subB">Submit my writing ✓</button>`):`<button class="btn" id="nextB">Next task →</button>`}</div>`;
+  const A_=$('#qArea');A_.innerHTML=h;
+  A_.querySelectorAll('[data-k]').forEach(el=>{el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{st.a[el.dataset.k]=el.value;save();live(i)})});
+  A_.querySelectorAll('[data-pk]').forEach(b=>b.addEventListener('click',()=>{st.a[b.dataset.pk]=b.dataset.pv;save();live(i)}));
+  A_.querySelectorAll('[data-tg]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.tg,v=b.dataset.tv;let s=(A(k)||'').split('|').filter(Boolean);s=s.includes(v)?s.filter(x=>x!==v):[...s,v];st.a[k]=s.join('|');save();live(i)}));
+  A_.querySelectorAll('[data-c11]').forEach(el=>el.addEventListener('change',()=>{st.a['c11_'+el.dataset.c11]=el.checked;save()}));
+  A_.querySelectorAll('[data-rub]').forEach(el=>el.addEventListener('change',()=>{st.a[el.dataset.rub]=el.checked;save();live(i)}));
+  live(i);
+  if($('#prevB'))$('#prevB').onclick=()=>{renderTask(i-1);scrollTo({top:0,behavior:'smooth'})};
+  if($('#nextB'))$('#nextB').onclick=()=>{renderTask(i+1);scrollTo({top:0,behavior:'smooth'})};
+  if($('#subB'))$('#subB').onclick=()=>submit();
+  if($('#toRes'))$('#toRes').onclick=showResults;
+}
+/* ---------- flow ---------- */
+const prev=load();
+if(prev&&prev.name){st=prev;$('#nm').value=st.name;$('#cl').value=st.cls;
+  $('#resumeNote').textContent=st.submitted?'You have already submitted – press Start to see your result.':'Your saved writing will be restored.';}
+$('#startBtn').onclick=()=>{
+  const n=$('#nm').value.trim(),c=$('#cl').value.trim();
+  if(n.length<3){$('#startErr').textContent='Please write your full name.';return}
+  if(!c){$('#startErr').textContent='Please write your class or grade.';return}
+  if(st.name&&st.name!==n){st={name:'',cls:'',a:{},start:0,submitted:false,res:null,cur:0}}
+  st.name=n;st.cls=c;if(!st.start)st.start=Date.now();save();
+  $('#startScreen').classList.add('hidden');
+  if(st.submitted){showResults();return}
+  openTest();
+};
+function openTest(){$('#testScreen').classList.remove('hidden');$('#resScreen').classList.add('hidden');$('#who').textContent='👤 '+st.name+' · '+st.cls;renderTask(st.cur||0)}
+async function submit(){
+  const left=TASKS.filter(t=>!t.done()).length;
+  const ok=await modal('Submit your writing?',left?`You have <b>${left}</b> task${left>1?'s':''} not finished. You cannot change your writing after you submit.`:'You have completed every task. You cannot change your writing after you submit.',{ok:'Yes, submit'});
+  if(!ok)return;
+  st.submitted=true;
+  const secs=TASKS.map(t=>Math.min(t.max,t.chk().score));
+  st.res={total:secs.reduce((a,b)=>a+b,0),secs,time:Math.floor((Date.now()-st.start)/1000),at:new Date().toLocaleString()};
+  save();showResults();
+}
+function grade(p){return p>=85?'Excellent – your writing includes almost every required feature.':p>=70?'Very good. Check the red items in the checklist to improve further.':p>=50?'Good effort. Review each task’s checklist and add the missing features.':'Keep going! Read the checklist under each task and try again with your teacher’s help.'}
+function showResults(){
+  $('#testScreen').classList.add('hidden');$('#resScreen').classList.remove('hidden');$('#startScreen').classList.add('hidden');
+  const r=st.res,p=Math.round(r.total/TOTAL*100);
+  $('#resName').textContent=st.name+' · '+st.cls;$('#resScore').textContent=r.total;$('#resOut').textContent='out of '+TOTAL;$('#resGrade').textContent=p+'% of checklist features';$('#resMsg').textContent=grade(p);
+  setTimeout(()=>$('#ringC').style.strokeDashoffset=465-465*r.total/TOTAL,60);
+  $('#brk').innerHTML=TASKS.map((t,i)=>`<div class="br"><span>${t.id}. ${esc(t.title)}</span><span class="t"><i style="width:${r.secs[i]/t.max*100}%"></i></span><span class="s">${r.secs[i]}/${t.max}</span></div>`).join('');
+  $('#wcSum').innerHTML='<b>Words written:</b> '+TASKS.map(t=>`Task ${t.id}: ${t.words()}`).join(' · ')+' · <b>Total: '+TASKS.reduce((s,t)=>s+t.words(),0)+'</b>';
+  const [sc6,sl6]=selfScore(RUB6,'rub6_');$('#selfBox').innerHTML=`<b>Self-assessment</b> – enhancement exam-style essay (Task 6): Content ${sc6}/6 · Language ${sl6}/9 · Total ${sc6+sl6}/15`;
+  scrollTo({top:0});
+}
+function resultText(){
+  const r=st.res,[sc6,sl6]=selfScore(RUB6,'rub6_'),mm=Math.floor(r.time/60),tk=ok=>ok?'✓':'✗',v=k=>A(k).trim()||'—';
+  let s=`IGCSE ESL Writing Studio – Unit 13 (Success and fame)\nName: ${st.name}\nClass: ${st.cls}\nChecklist score: ${r.total}/${TOTAL} (${Math.round(r.total/TOTAL*100)}%)\n`+
+   TASKS.map((t,i)=>`Task ${t.id} ${t.title}: ${r.secs[i]}/${t.max} (${t.words()} words)`).join('\n')+
+   `\nSelf-assessment – exam-style essay (Task 6): Content ${sc6}/6, Language ${sl6}/9\nTime: ${mm} min · Submitted: ${r.at}\n`;
+  s+='\n— Task 1: Famous people and their qualities —\nPictures: '+PEOPLE.map((x,k)=>`${x[0]} – ${A('t1n'+k)||'—'} ${tk(pn(k).ok)}`).join(' · ')+
+   '\nB2:\n'+R(0,5).map(k=>`${k+1}. ${v('t1f'+k)} ${tk(fs(k).ok)}`).join('\n')+
+   '\nB3: '+B3.map((x,k)=>`${x[0]} → ${v('t1a'+k)} ${tk(adj(k).ok)}`).join(' · ')+`\nNegative quality: ${v('t1neg')} ${tk(neg().ok)}`+
+   '\nB4:\n'+R(0,4).map(k=>`${k+1}. ${v('t1q'+k)} ${tk(b4(k).ok)}`).join('\n')+`\n\nParagraph (B5–B6):\n${v('t1txt')}`;
+  s+='\n\n— Task 2: Eusébio – notes and a short talk —\nC5: '+(togSet('t2h').join(', ')||'—')+' '+tk(c5().ok)+
+   '\nC6: '+C6.map((x,k)=>`${x[0]} → ${A('t2s'+k)||'—'} ${tk(c6(k).ok)}`).join(' · ')+`\nWhy they do not fit: ${v('t2why')} ${tk(why6().ok)}`+
+   '\nC7:\n'+H3.map((hd,h)=>`${hd}: ${[0,1].map(j=>`${v('t2n'+h+j)} ${tk(c7(h,j).ok)}`).join(' | ')}`).join('\n')+`\n\nTalk:\n${v('t2txt')}`;
+  s+='\n\n— Task 3: Helen Keller – word families & -ly words —\nD5c:\n'+WF.map((rw,ri)=>rw[2].map((a,c)=>c===rw[1]?rw[0]:(a?`${v('t3w'+ri+c)}${tk(wf(ri,c).ok)}`:'–')).join(' | ')).join('\n')+
+   '\nD6a not adverbs: '+(togSet('t3ly').join(', ')||'—')+' '+tk(d6().ok)+' · '+POS.map((x,k)=>`${x[0]} = ${A('t3ps'+k)||'—'} ${tk(d6p(k).ok)}`).join(' · ')+
+   '\nLanguage tip: '+LT.map((x,k)=>`${x[0]} → ${v('t3lt'+k)} ${tk(lt(k).ok)}`).join(' · ')+
+   '\nFive sentences:\n'+R(0,5).map(k=>`${k+1}. ${v('t3s'+k)} ${tk(s3(k).ok)}`).join('\n')+`\n\nSummary:\n${v('t3txt')}`;
+  s+='\n\n— Task 4: Discourse markers showing contrast —\nActivity 1: '+(togSet('t4a').join(', ')||'—')+' '+tk(lf1().ok)+
+   '\nActivity 2: '+LF2.map((x,k)=>`${x[0]} ${A('t4g'+k)||'—'} ${tk(lf2(k).ok)}`).join(' · ')+
+   '\nBest marker: '+MK.map((x,k)=>`${k+1} ${A('t4m'+k)||'—'} ${tk(mk(k).ok)}`).join(' · ')+
+   '\nCorrections:\n'+R(0,4).map(k=>`${k+1}. ${v('t4x'+k)} ${tk(cor(k).ok)}`).join('\n')+
+   '\nActivity 3:\n'+R(0,6).map(k=>`${'abc'[k>>1]}${k%2+1} ${v('t4c'+k)} ${tk(ac(k).ok)}`).join('\n')+'\n'+R(0,2).map(k=>`${'de'[k]} ${v('t4d'+k)} ${tk(de(k).ok)}`).join('\n')+`\n\nParagraph:\n${v('t4txt')}`;
+  s+='\n\n— Task 5: A Himalayan adventure —\nE1c: '+ICON.map((x,k)=>`${x[0]} ${A('t5i'+k)||'—'} ${tk(ic(k).ok)}`).join(' · ')+
+   '\nE1b: '+E1B.map((x,k)=>`${x[0]}: ${v('t5b'+k)}`).join(' · ')+
+   '\nE2: '+E2W.map((w,k)=>`${w} – ${(A('t5v'+k)||'—')[0]} ${tk(e2(k).ok)}`).join(' · ')+`\n\nParagraph (E1a):\n${v('t5txt')}`+
+   `\n\nSlide show – focus: ${A('t5f')||'—'}\n`+R(0,5).map(k=>`Slide ${k+1}: ${v('t5h'+k)} [${A('t5g'+k)||'—'}]\n`+blt(k).map(x=>'  • '+x).join('\n')).join('\n');
+  s+=`\n\n— Task 6: Enhancement – exam-style essay: Success or fame? —\n${v('t6txt')}`;
+  return s;
+}
+
+
+$('#copyBtn').onclick=async()=>{const t=resultText();const ta=$('#copyArea');ta.value=t;ta.classList.remove('hidden');
+  try{await navigator.clipboard.writeText(t);toast('Result copied – paste it into a message to your teacher.')}catch(e){ta.select();toast('Select the text below and copy it.')}};
+$('#reviewBtn').onclick=()=>{openTest();renderTask(0);scrollTo({top:0})};
+$('#retryBtn').onclick=async()=>{if(!await modal('Start again?','All your writing will be cleared.',{ok:'Yes, start again'}))return;
+  const n=st.name,c=st.cls;st={name:n,cls:c,a:{},start:Date.now(),submitted:false,res:null,cur:0};showModel=false;save();openTest();scrollTo({top:0})};
+async function hsh(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.trim().toLowerCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('#teachBtn').onclick=async()=>{const c=await modal('Teacher access','Enter the teacher code to show the model answers.',{input:true,ok:'Unlock'});if(!c)return;
+  let ok=false;try{ok=(await hsh(c))===TEACHER_HASH}catch(e){}
+  if(!ok){toast('Incorrect code.');return}showModel=true;toast('Model answers unlocked.');openTest();renderTask(0)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
+</script>
