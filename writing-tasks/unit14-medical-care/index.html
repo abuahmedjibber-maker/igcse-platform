@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGCSE ESL Writing Studio – Unit 14: Medical care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#00838F;--teal-d:#006064;--teal-l:#E0F2F1;--red:#C62828;--ok:#2E7D32;--ok-l:#E8F5E9;--bad:#C62828;--bad-l:#FFEBEE;--part:#EF6C00;--part-l:#FFF3E0;--ink:#1d2b2f;--mut:#5f6f73;--line:#d6e2e3;--bg:#F4F8F8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16.5px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;padding:28px 16px 34px}
+.hero .wrap{padding-bottom:0}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;opacity:.85}
+.hero h1{font-family:Merriweather,serif;font-size:clamp(24px,4.5vw,34px);margin:6px 0 6px;line-height:1.2}
+.hero p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.start{margin-top:-18px;position:relative}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input[type=text],textarea,select{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,131,143,.15)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{background:var(--teal-l);color:var(--teal-d);font-weight:700;font-size:13.5px;padding:5px 11px;border-radius:999px}
+ul.ins{margin:10px 0 0;padding-left:20px;color:var(--mut)} ul.ins li{margin:3px 0}
+.btn{font:inherit;font-weight:800;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:var(--teal);color:#fff;transition:.15s}
+.btn:hover{background:var(--teal-d)} .btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)} .btn.ghost:hover{background:var(--teal-l)}
+.btn.red{background:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:20px;margin-top:8px}
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.who{font-weight:800;font-size:14px;color:var(--teal-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.prog{flex:1;min-width:120px;height:9px;background:var(--teal-l);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.ptxt,.timer{font-size:13.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+.timer.low{color:var(--red)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;max-width:860px;margin:0 auto;scrollbar-width:none}
+.tab{flex:0 0 auto;font:inherit;font-size:13.5px;font-weight:800;border:1.5px solid var(--line);background:#fff;color:var(--mut);padding:6px 12px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tab .d{font-weight:700;opacity:.8;margin-left:4px}
+/* sections */
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--teal);color:#fff;border-radius:12px;padding:12px 16px;margin-top:22px}
+.sec-h h2{margin:0;font-size:19px} .sec-h .mk{font-weight:800;font-size:14px;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.sec-i{color:var(--mut);font-style:italic;margin:10px 2px 4px}
+.keybox{display:flex;flex-wrap:wrap;gap:6px 14px;background:var(--teal-l);border:1.5px solid var(--teal);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:700;color:var(--teal-d);font-size:14.5px}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;transition:border-color .2s}
+.q.done{border-left:4px solid var(--teal)}
+.q.ok{border-color:var(--ok);background:linear-gradient(0deg,#fff,#fff) padding-box}
+.q.ok{border-left:5px solid var(--ok)} .q.bad{border-left:5px solid var(--bad)} .q.part{border-left:5px solid var(--part)}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--teal-l);color:var(--teal-d);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.qt{flex:1;font-weight:600} .qm{font-size:13px;font-weight:800;color:var(--mut);white-space:nowrap}
+.where{color:var(--mut);font-weight:600;font-size:14px}
+.body{margin:12px 0 0 44px}
+@media(max-width:600px){.body{margin-left:0}}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;width:100%}
+.opt:hover{border-color:var(--teal)}
+.opt .L{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--teal);color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13.5px}
+.opt.sel{border-color:var(--teal);background:var(--teal-l)} .opt.sel .L{background:var(--teal);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-l)} .opt.right .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-l)} .opt.wrong .L{background:var(--bad);border-color:var(--bad);color:#fff}
+.tfrow{display:flex;gap:8px;flex-wrap:wrap}
+.tf{font:inherit;font-weight:800;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;cursor:pointer;color:var(--ink);min-width:96px}
+.tf:hover{border-color:var(--teal)} .tf.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.tf.right{background:var(--ok);border-color:var(--ok);color:#fff} .tf.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+button:disabled,.opt:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)} .fb.part{color:var(--part)}
+.ans{margin-top:8px;background:var(--ok-l);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:14.5px}
+.ans b{color:var(--ok)} .ans .n{color:var(--mut);font-style:italic;display:block;margin-top:2px}
+.wc{font-size:12.5px;color:var(--mut);text-align:right;margin-top:4px;font-weight:700} .wc.over{color:var(--red)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+/* results */
+.res-top{text-align:center;padding:28px 20px}
+.ring{width:170px;height:170px;margin:6px auto 10px;position:relative}
+.ring svg{transform:rotate(-90deg)} .ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .big{font-size:40px;font-weight:800;color:var(--teal-d);line-height:1} .ring .sm{color:var(--mut);font-weight:800}
+.grade{display:inline-block;font-weight:800;background:var(--teal);color:#fff;border-radius:999px;padding:5px 16px;margin-top:4px}
+.msg{margin:10px auto 0;max-width:520px;color:var(--mut)}
+.brk{display:grid;gap:10px;margin-top:6px}
+.br{display:grid;grid-template-columns:minmax(150px,1.3fr) 3fr 60px;gap:12px;align-items:center;font-weight:700;font-size:14.5px}
+.br .t{height:12px;background:var(--teal-l);border-radius:9px;overflow:hidden} .br .t i{display:block;height:100%;background:var(--teal);border-radius:9px}
+.br .s{text-align:right;color:var(--teal-d)}
+@media(max-width:600px){.br{grid-template-columns:1fr 60px}.br .t{grid-column:1/3;grid-row:2}}
+.note{font-size:13.5px;color:var(--mut);margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(10,30,32,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:22px}
+.modal h3{margin:0 0 8px;font-size:20px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:40px}
+.chk{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.chk li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+.chk li .ic{flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:var(--bad)}
+.chk li.y{border-color:var(--ok);background:var(--ok-l)} .chk li.y .ic{background:var(--ok)}
+.chk li.p{border-color:var(--part);background:var(--part-l)} .chk li.p .ic{background:var(--part)}
+.chk li .pt{margin-left:auto;font-weight:800;color:var(--mut);white-space:nowrap}
+.livehd{margin-top:14px;font-weight:800;color:var(--teal-d);font-size:14.5px}
+.warn{margin-top:10px;background:var(--part-l);border-left:4px solid var(--part);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600}
+.wchip{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:800;background:#fff;color:var(--mut);margin-left:4px}
+.wchip.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.rub{display:grid;gap:6px;margin-top:10px} .rb{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.rb input{margin-top:3px;width:18px;height:18px;accent-color:var(--teal)}
+.q .num{flex:0 0 32px}
+textarea{resize:vertical;line-height:1.55}
+.q > .keybox{margin-top:0}
+@media(max-width:600px){.q .row div[style*="grid-template-columns"]{grid-template-columns:1fr!important}}
+@media(max-width:600px){.q div[style*="repeat(5,1fr)"]{grid-template-columns:1fr 1fr!important}.q div[style*="grid-template-columns:1fr 1fr;gap:8px"]{grid-template-columns:1fr!important}}
+.cvbox{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.cvh{background:var(--teal-d);color:#fff;font-weight:800;border-radius:8px;padding:7px 12px;margin-top:14px;font-size:15px}
+.cvh:first-child{margin-top:0}
+.cvrow{display:grid;grid-template-columns:170px 1fr;gap:8px}
+.cvrow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:600px){.cvrow,.cvrow3{grid-template-columns:1fr}}
+.advert{margin-top:18px}
+.slide{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#006064,#00838F);color:#fff;padding:14px 16px;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:13.5px;overflow:hidden}
+.slide .sl-h{font-family:Merriweather,serif;font-size:16px;border-bottom:2px solid rgba(255,255,255,.4);padding-bottom:6px;margin-bottom:6px}
+.slide ul{margin:0;padding-left:18px;flex:1} .slide li{margin:3px 0}
+.slide .sl-f{font-size:11px;opacity:.75;text-align:right}
+.slide.ttl{justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#00838F,#26A69A)}
+.slide .sl-t{font-family:Merriweather,serif;font-size:19px;line-height:1.25} .slide .sl-s{margin-top:8px;opacity:.9}
+details.q summary::-webkit-details-marker{color:var(--teal)}
+</style>
+
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Cambridge IGCSE™ English as a Second Language (0510/0511)</div>
+  <h1>Writing Studio: Medical care</h1>
+  <p>Unit 14 · Grade 9 · Interactive writing tasks</p>
+</div></header>
+
+<!-- START SCREEN -->
+<div class="wrap" id="startScreen">
+  <div class="card start">
+    <h2 style="margin:0 0 4px">Before you begin</h2>
+    <div class="facts"><span class="chip">6 writing tasks</span><span class="chip">100 checklist marks</span><span class="chip">✍ live feedback</span><span class="chip">+ self-assessment</span></div>
+    <ul class="ins">
+      <li>Complete the tasks in order. Each one practises a skill from <b>Unit 14</b> of your Coursebook (pages 195–212).</li>
+      <li>As you type, the <b>live checklist</b> under each task turns green when you include what is needed. Use it to improve your writing.</li>
+      <li>Your writing is saved on this device while you work. Press <b>Submit</b> when you finish.</li>
+      <li>The checklist score is a guide only – your teacher will read your work and give the final mark.</li>
+    </ul>
+    <div class="grid2" style="margin-top:18px">
+      <div><label class="f" for="nm">Full name</label><input type="text" id="nm" autocomplete="name" placeholder="e.g. Ahmed Ali"></div>
+      <div><label class="f" for="cl">Class / Grade</label><input type="text" id="cl" placeholder="e.g. Grade 9A"></div>
+    </div>
+    <div class="err" id="startErr"></div>
+    <div class="row" style="margin-top:6px"><button class="btn" id="startBtn">Start writing →</button><span id="resumeNote" class="note"></span></div>
+  </div>
+</div>
+
+<!-- TASKS -->
+<div id="testScreen" class="hidden">
+  <div class="bar">
+    <div class="wrap"><span class="who" id="who"></span><div class="prog"><i id="progI"></i></div><span class="ptxt" id="ptxt">0/6 tasks</span><span class="timer" id="wtot">✍ 0 words</span></div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="wrap" id="qArea"></div>
+</div>
+
+<!-- RESULTS -->
+<div class="wrap hidden" id="resScreen">
+  <div class="card res-top">
+    <div class="kicker" style="color:var(--teal)">Your writing checklist score</div>
+    <h2 style="margin:4px 0 0" id="resName"></h2>
+    <div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="74" stroke="#E0F2F1" stroke-width="14" fill="none"/><circle id="ringC" cx="85" cy="85" r="74" stroke="#00838F" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465" style="transition:stroke-dashoffset 1s"/></svg>
+      <div class="c"><span class="big" id="resScore">0</span><span class="sm" id="resOut">out of 100</span></div></div>
+    <span class="grade" id="resGrade"></span>
+    <p class="msg" id="resMsg"></p>
+  </div>
+  <div class="card"><h3 style="margin:0 0 12px">Score by task</h3><div class="brk" id="brk"></div>
+    <div id="wcSum" class="note"></div>
+    <div id="selfBox" class="note"></div>
+    <p class="note">The checklist score shows how many of the required features your writing includes. <b>Your teacher will read your work and give the final mark.</b></p></div>
+  <div class="card">
+    <h3 style="margin:0 0 6px">Send your work to your teacher</h3>
+    <p class="note" style="margin-top:0">Press <b>Copy my result</b>, then paste it into a message to your teacher (WhatsApp, email or Teams). All your writing is included.</p>
+    <div class="row"><button class="btn" id="copyBtn">📋 Copy my result</button><button class="btn ghost" id="reviewBtn">Review my answers</button><button class="btn ghost" id="retryBtn">Try again</button></div>
+    <textarea id="copyArea" readonly rows="8" style="margin-top:12px;font-size:13px" class="hidden"></textarea>
+  </div>
+  <div class="card"><div class="row" style="justify-content:space-between"><span class="note" style="margin:0">Teacher only</span><button class="btn ghost" id="teachBtn" style="padding:8px 14px;font-size:14px">🔒 Show model answers</button></div></div>
+</div>
+
+<div class="modal" id="modal"><div class="box"><h3 id="mT"></h3><p id="mB" style="color:var(--mut);margin:0 0 14px"></p><input type="text" id="mIn" class="hidden" placeholder="Teacher code" style="margin-bottom:12px"><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo">Cancel</button><button class="btn" id="mYes">OK</button></div></div></div>
+<div class="toast" id="toast"></div>
+<footer class="wrap">London International Schools – IGCSE Section · Prepared by Mr. Jibber Ahmed Mohammed, English Language Trainer &amp; Instructor</footer>
+
+<script>
+const TEACHER_HASH = "3c701e64a26adab33442218fa8875a59ef40519c41cddcef7b8151efec9db91a";
+const KEY = 'igcse-u14-writing-v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => (s||'').replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-');
+const wc = s => { s=(s||'').trim(); return s ? s.split(/\s+/).length : 0; };
+let st = {name:'',cls:'',a:{},start:0,submitted:false,res:null,cur:0};
+let showModel = false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.a)return s}catch(e){}return null}
+const A = k => st.a[k] || '';
+const got = it => it[1]?it[2]:(typeof it[3]==='number'?it[3]:(it[3]&&it[2]>1?1:0));
+const sum = items => items.reduce((s,it)=>s+got(it),0);
+const R = (a,b) => [...Array(b-a).keys()].map(x=>x+a);
+
+
+/* ---------- shared word lists ---------- */
+const LK={
+ 'Sequence':['first of all','to begin with','firstly','secondly','thirdly','after that','afterwards','in addition','moreover','furthermore','besides','finally','lastly','to sum up','in conclusion','as well as','also','then','next','first'],
+ 'Contrast / comparison':['on the other hand','in spite of','in contrast','even though','compared with','compared to','nevertheless','nonetheless','however','although','whereas','despite','similarly','likewise','unlike','though','while','but','yet'],
+ 'Cause / effect':['as a result','for this reason','because of','that is why','due to','consequently','therefore','because','since','thus','so','as']};
+const LCAT=Object.keys(LK);
+function links(t){
+  const out={};let s=' '+t+' ';
+  LCAT.forEach(c=>out[c]=new Set());
+  const all=[];LCAT.forEach(c=>LK[c].forEach(w=>all.push([w,c])));all.sort((a,b)=>b[0].length-a[0].length);
+  all.forEach(([w,c])=>{const re=new RegExp('\\b'+w.replace(/ /g,'\\s+')+'\\b','g');if(re.test(s)){out[c].add(w);s=s.replace(re,' ## ')}});
+  return out;
+}
+const linkCount = L => LCAT.reduce((n,c)=>n+L[c].size,0);
+const REG_BAD=/\b(lol|omg|u|ur|gonna|wanna|gotta|kinda|dunno|ya|cuz|coz|stupid|rubbish|sucks)\b|!!|\?\?/;
+const paras = raw => (raw||'').split(/\n\s*\n|\n/).map(x=>x.trim()).filter(x=>wc(x)>=5);
+const sents = raw => norm(raw).split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+
+const REASON=/\b(because|as|since|so|that's\s+why|the\s+reason|this\s+(helps|means|makes)|which\s+(helps|means|makes)|it\s+helps|helps\s+me)\b/;
+const lc_ = s => norm(s).toLowerCase();
+const nrm = s => norm(s).toLowerCase().replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
+const E0 = {ok:false,empty:true,msg:''};
+const capOk = raw => /^[A-Z"']/.test(raw)&&/[.!?]$/.test(raw);
+const CONTR=/\b(\w+n't|i'm|you're|we're|they're|i've|we've|you've|they've|i'll|we'll|you'll|they'll|it'll|i'd|we'd|you'd|they'd|it's|that's|there's|what's|let's|he's|she's|who's|here's|gonna|wanna)\b/;
+const EMOJI=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]|:\)|:\(|:D/u;
+const distinct = (t,re) => new Set((lc_(t).match(new RegExp(re.source,'g'))||[]).map(x=>x.replace(/\s+/g,' ').replace(/s$/,''))).size;
+const OPIN=/\b(i\s+(really\s+|strongly\s+|honestly\s+|also\s+|do\s+|firmly\s+)?(think|believe|feel|reckon|guess|suppose|admire)|in\s+my\s+(opinion|view)|personally|as\s+far\s+as\s+i'm\s+concerned|it\s+seems\s+to\s+me|from\s+my\s+point\s+of\s+view|for\s+me)\b/;
+const PASTW=new Set(('was were had did didn\'t could couldn\'t went came saw knew got made took spoke wrote won lost left met became began bought brought thought taught found gave spent sent felt kept chose grew ran sat stood understood told said paid ate drove flew wore fell forgot heard held built caught drew threw woke rode sang swam broke led meant sold slept lent fought drank sank froze rose beat overcame set put hit hurt struck spun dug shot stole wasn\'t weren\'t learnt spelt').split(' '));
+const EDX=/^(need|feed|speed|succeed|proceed|exceed|bleed|seed|indeed|bed|red|shed|breed|weed|reed|embed|hundred|sacred|wicked|naked|ted|wed|led|fled|bred|sled|shred|biped|interested|excited|tired|bored|talented|skilled|educated|advanced|crowded|detailed|complicated|limited|based|related|connected|concerned|determined|dedicated|committed|motivated|qualified|experienced|ashamed|amazed|surprised|scared|worried|pleased|frightened|relaxed|confused|disappointed|stressed|embarrassed|varied|united|isolated|disadvantaged|underprivileged|involved|prepared|used|supposed|organised|impaired|disabled|frustrated|talented)$/;
+function pastSet(t){const s=new Set();(lc_(t).match(/[a-z']+/g)||[]).forEach(w=>{if(PASTW.has(w)||(/^[a-z]{3,}ed$/.test(w)&&!EDX.test(w)))s.add(w)});return s}
+const CONCL=/\b(in\s+conclusion|to\s+sum\s+up|in\s+summary|to\s+conclude|overall|all\s+in\s+all|in\s+short|on\s+balance|for\s+all\s+these\s+reasons|that\s+is\s+why|finally)\b/;
+function art(raw0){const r=norm(raw0||''),lines=r.split('\n').map(x=>x.trim()).filter(Boolean),t=r.toLowerCase();
+  const title=lines.length>1&&wc(lines[0])>=2&&wc(lines[0])<=12&&!/[.,]$/.test(lines[0]);
+  const bodyL=lines.slice(title?1:0),PL=bodyL.filter(l=>wc(l)>=12),P=PL.length;
+  return {r,t,title,P,PL,W:wc(r),bodyL}}
+const FORMAL_ERR = raw => {const t=lc_(raw),e=[];if(CONTR.test(t))e.push('Semi-formal register: avoid contractions – write do not / it is / I am in full.');if(REG_BAD.test(t)||EMOJI.test(raw))e.push('Semi-formal register: no slang, text-speak, emojis or !!');return e};
+const formalOk = raw => wc(raw)>0&&!CONTR.test(lc_(raw))&&!REG_BAD.test(lc_(raw))&&!EMOJI.test(raw);
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+const togSet = k => (A(k)||'').split('|').filter(Boolean);
+const toks = s => lc_(s).replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
+
+/* ---------- Unit 14 shared helpers ---------- */
+const INV='Invention',DIS='Discovery',PRO='Procedure';
+const FIP=/\b(would|'d|wouldn't|was\s+going\s+to|were\s+going\s+to|wasn't\s+going\s+to|weren't\s+going\s+to|was\s+to|were\s+to|was\s+about\s+to|were\s+about\s+to|was\s+(not\s+)?\w+ing|were\s+(not\s+)?\w+ing|wasn't\s+\w+ing|weren't\s+\w+ing)\b/;
+const FIPG=/\b(would|'d|wouldn't|was\s+going\s+to|were\s+going\s+to|wasn't\s+going\s+to|weren't\s+going\s+to|was\s+to|were\s+to|was\s+about\s+to|were\s+about\s+to|was\s+(not\s+)?[a-z]+ing|were\s+(not\s+)?[a-z]+ing|wasn't\s+[a-z]+ing|weren't\s+[a-z]+ing)\b/g;
+const fipType = m => /would|'d/.test(m)?'would':/going\s+to/.test(m)?'was/were going to':/about\s+to/.test(m)?'was/were about to':/\bto$/.test(m)?'was/were to':'past continuous';
+const fipTypes = t => new Set((lc_(t).match(FIPG)||[]).filter(m=>!/\b(was|were)\s+(not\s+)?(thing|nothing|something|anything|everything|during|morning|evening|amazing|interesting|exciting|boring|surprising|disappointing|frightening|worrying|annoying|relaxing|tiring)\b/.test(m)).map(fipType));
+const PRES_FUT=/\b(will|won't|'ll|am\s+going\s+to|is\s+going\s+to|are\s+going\s+to|'s\s+going\s+to|'re\s+going\s+to|'m\s+going\s+to)\b/;
+const REPV=/\b(thought|believed|expected|hoped|knew|said|promised|was\s+sure|were\s+sure|imagined|told|decided|was\s+certain|were\s+certain|was\s+determined|predicted|guessed|assumed|realised|realized)\b/;
+const willErrs = raw => sents2(raw).filter(s=>{const t=lc_(s);return REPV.test(t)&&/\b(will|'ll)\b/.test(t)}).map(s=>'Future in the past: use would, not will – “'+s.slice(0,60)+(s.length>60?'…':'')+'”');
+const sents2 = raw => norm(raw).split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+const okS = raw => capOk(raw);
+
+/* ---------- Task 1: medical care vocabulary and two careers (B1, C1, C4) ---------- */
+const B1K=[[/\bblood\s+pressure\b|\bcheck-?up\b|\bcuff\b|\bmonitor\w*\b/,'blood pressure'],
+ [/\bherb\w*|\bremed(y|ies)\b|\bnatural\s+(medicine|treatment)|\balternative\s+(medicine|treatment)|\blemons?\b/,'herbal remedies'],
+ [/\blab\b|\blaborator(y|ies)\b|\bscientists?\b|\bresearch\w*|\bpipette\b|\bsamples?\b/,'laboratory research'],
+ [/\brobot\w*|\bsurg(eon|eons|ery|ical)\b|\boperat(ion|ing|e)\b|\boperating\s+theatre\b/,'robot-assisted surgery'],
+ [/\binjections?\b|\bvaccin\w*|\bjab\b|\bsyringe\b|\bneedle\b|\bimmuni[sz]\w*/,'an injection / vaccination'],
+ [/\bparamedics?\b|\bambulance\b|\bstretcher\b/,'paramedics and an ambulance']];
+const B1S=[/\bblood\s+pressure\b/,/\bherb\w*|\bremed(y|ies)\b/,/\blab\b|\blaborator(y|ies)\b|\bpipette\b/,/\brobot\w*/,/\binjections?\b|\bvaccin\w*|\bsyringe\b/,/\bparamedics?\b|\bambulance\b|\bstretcher\b/];
+const B1VERB=/\b(is|are)\s+(being\s+)?[a-z]+ing\b|\b(is|are)\s+(being\s+)?(given|taken|used|performed|loaded|carried|tested|done)\b|\bshows?\b|\bthere\s+(is|are)\b|\bcan\s+see\b|\bwe\s+see\b|\bi\s+can\s+see\b/;
+function b1(k){const raw=norm(A('t1p'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(wc(raw)<6)return {ok:false,msg:'Write a full sentence (6+ words): In picture '+(k+1)+' …'};
+  if(!B1K[k][0].test(t)){const o=B1S.findIndex((re,j)=>j!==k&&re.test(t));return {ok:false,msg:o>=0?'This describes picture '+(o+1)+' – look at picture '+(k+1)+' again (Coursebook p.196).':'Look at picture '+(k+1)+' again and use a medical-care word from the word bank.'}}
+  if(!B1VERB.test(t))return {ok:false,msg:'Use the present continuous (… is taking …) or There is / This picture shows …'};
+  if(!okS(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Clear description – '+B1K[k][1]+'.'}}
+const C1W=['patient','casualty','accident','incident','treatment','care'];
+const C1D=['A person injured or killed in a serious accident or war','A person who is receiving medical care, or who is cared for by a particular doctor or dentist','Something bad that is not expected or intended, and which often damages something or injures someone','An event that is either unpleasant or unusual','The process of protecting someone or something, and providing what they need','The use of drugs, exercises, etc. to cure a person of an illness'];
+const C1K=[1,0,2,3,5,4];
+function c1d(k){const v=A('t1d'+k);if(!v)return E0;return v===C1D[C1K[k]]?{ok:true,msg:'Correct.'}:{ok:false,msg:['Is a patient always injured in an accident?','A casualty is connected with accidents or war.','Which definition says “not expected or intended”?','Which definition says “unpleasant or unusual”?','Which definition is about curing an illness with drugs or exercises?','Which definition is about protecting someone and providing what they need?'][k]}}
+const C1S=[['I’m Dr Santi’s ____. Please can I make an appointment for tomorrow?',['patient'],'patient / casualty'],
+ ['Despite the collapse of the bridge, there were no ____, according to the police.',['casualties'],'patient / casualty'],
+ ['Nobody was hurt during the ____ at the weekend.',['incident'],'accident / incident'],
+ ['Unfortunately, the two different car ____ meant that the road was closed for several hours.',['accidents'],'accident / incident'],
+ ['Perhaps we should try an alternative type of ____.',['treatment'],'treatment / care'],
+ ['The standard of ____ provided by the nurses was extremely high.',['care'],'treatment / care']];
+function c1s(k){const v=nrm(A('t1s'+k));if(!v)return E0;const x=C1S[k],base=x[1][0];if(x[1].includes(v))return {ok:true,msg:'Correct.'};
+  if(k===1&&v==='casualty')return {ok:false,msg:'No … → plural: casualties.'};
+  if(v===base+'s'||base===v+'s'||v===base.replace(/ies$/,'y')+'s')return {ok:false,msg:'Check: singular or plural?'};
+  const P=[[/^casualt/,'A casualty is injured in an accident – here you are a doctor’s regular …'],[/^patient/,'The bridge collapsed – people injured or killed in an accident are …'],[/^accident/,'Nobody was hurt – use the word for an unpleasant or unusual event.'],[/^incident/,'Car crashes that damage cars or injure people are …'],[/^care/,'Curing an illness with drugs or exercises = …'],[/^treatment/,'Protecting patients and providing what they need = …']][k];
+  if(P[0].test(v))return {ok:false,msg:P[1]};
+  if(lev(v,base)<=2)return {ok:false,msg:'Check the spelling.'};
+  const ws=x[2].split(' / ');return {ok:false,msg:'Use '+ws[0]+' or '+ws[1]+' – in the correct form.'}}
+const C4BOX=['build','care','casualty','closely','emergency calls','provide','rely','scene','situation','support'];
+const C4=[['a','respond to ____',['emergency calls']],['b','assessing a ____',['casualty','situation']],['c','take ____ of patients',['care']],['d','____ specialist care',['provide']],['e','____ up a relationship',['build']],['f','work ____ with someone',['closely']],['g','deal with a ____',['situation','casualty']],['h','network of ____',['support']],['i','____ on each other',['rely']],['j','first professional on the ____',['scene']]];
+function c4(k){const v=A('t1c'+k);if(!v)return E0;if(!C4[k][2].includes(v))return {ok:false,msg:'This word does not make a natural collocation here.'};
+  const other=k===1?6:k===6?1:-1;if(other>=0&&A('t1c'+other)===v)return {ok:false,msg:'You have used “'+v+'” in '+C4[other][0]+' – each box word is used once.'};
+  return {ok:true,msg:k===1||k===6?'Possible – check with the audio (C5).':'Correct.'}}
+const COLL=[['respond to emergency calls',/\brespond(s|ed|ing)?\s+to\s+(\w+\s+)?emergency\s+calls?\b/],['assess a situation / casualty',/\bassess(es|ed|ing)?\s+(a|an|the|each|every)?\s*(\w+\s+)?(situation|casualt(y|ies)|patients?)\b/],['take care of patients',/\b(take|takes|took|taking|taken)\s+care\s+of\b/],['provide specialist care',/\bprovid(e|es|ed|ing)\s+(\w+\s+)?(specialist\s+)?care\b/],['build up a relationship',/\b(build|builds|built|building)\s+up\s+(a\s+|good\s+|close\s+|strong\s+)*relationships?\b/],['work closely with',/\bwork(s|ed|ing)?\s+closely\b/],['deal with a situation',/\b(deal|deals|dealt|dealing)\s+with\s+(a|an|the|difficult|any|every|emergency|\s)*(situations?|casualt(y|ies)|emergenc(y|ies))\b/],['network of support',/\bnetwork\s+of\s+support\b/],['rely on each other',/\brel(y|ies|ied|ying)\s+on\s+(each\s+other|one\s+another)\b/],['first professional on the scene',/\b(first\s+(professional|person|people)\s+on\s+the\s+scene|on\s+the\s+scene)\b/]];
+const collUsed = t => COLL.filter(c=>c[1].test(t)).map(c=>c[0]);
+const CMP=/\b(whereas|while|whilst|however|on\s+the\s+other\s+hand|unlike|but|in\s+contrast|both|similarly|compared\s+(with|to)|more\s+\w+\s+than|\w+er\s+than|the\s+same)\b/;
+const PREF=/\b(i\s+(would|'d)\s+(rather|prefer|like|love|choose)|i\s+prefer|my\s+(preferred|favourite|ideal)|i\s+(would|'d)\s+(not|never)\s+(like|want|choose)|i\s+want\s+to\s+(be|become))\b/;
+function chk1(){
+  const np=R(0,6).filter(k=>b1(k).ok).length,nd=R(0,6).filter(k=>c1d(k).ok).length,ns=R(0,6).filter(k=>c1s(k).ok).length,nc=R(0,10).filter(k=>c4(k).ok).length;
+  const raw=A('t1txt'),t=lc_(raw),w=wc(raw),cu=collUsed(t),cn=cu.length;
+  const items=[[`B1: a sentence describing each picture (${np}/6)`,np===6,3,Math.floor(np/2)],
+   [`C1: each word matched to its definition (${nd}/6)`,nd===6,2,Math.floor(nd/3)],
+   [`C1: the six sentences completed – correct form (${ns}/6)`,ns===6,2,Math.floor(ns/3)],
+   [`C4: the collocations completed (${nc}/10)`,nc===10,2,Math.floor(nc/5)],
+   [`Paragraph: 80–100 words (${w})`,w>=80&&w<=100,1],
+   ['Both jobs described – a nurse and a paramedic',/\bnurs(e|es|ing)\b/.test(t)&&/\bparamedics?\b/.test(t),1],
+   [`C4 collocations – 5+ (${cn})`+(cn?': '+cu.slice(0,5).join(' · '):''),cn>=5,3,cn>=4?2:cn>=2?1:0],
+   ['Comparing language: whereas, while, unlike, both, however …',CMP.test(t),1],
+   ['B3: which job you would prefer – and why',PREF.test(t)&&REASON.test(t),1]];
+  return {items,score:sum(items)};
+}
+
+/* ---------- Task 2: inventions, discoveries and procedures (D1–D4, D6b) ---------- */
+const D1=[['Something new that a person designs or makes',INV],['Finding something that already existed but was not known',DIS],['A way of doing something, especially a medical operation or treatment',PRO]];
+function d1(k){const v=A('t2d'+k);if(!v)return E0;return v===D1[k][1]?{ok:true,msg:'Correct.'}:{ok:false,msg:'Think again: did someone make it, find it, or is it a way of doing something?'}}
+const D2=[['b','X-rays',[DIS]],['c','antiseptic',[INV,DIS,PRO]],['e','bacteria',[DIS]],['f','stethoscope',[INV]],['g','kidney transplant',[PRO]],['h','electric hearing aid',[INV]],['i','blood types',[DIS]],['j','vitamin D',[DIS]]];
+const D2R={[INV]:/\b(made|make|invent\w*|design\w*|creat\w*|built|build|device|machine|instrument|tool|equipment|object|someone\s+made|people\s+made|did\s+not\s+exist|didn't\s+exist|new\s+thing)\b/,[DIS]:/\b(found|find|discover\w*|existed|exist|already|natur\w*|in\s+the\s+body|in\s+our\s+bodies|nobody\s+knew|no\s+one\s+knew|was\s+not\s+known|wasn't\s+known|identif\w*|noticed)\b/,[PRO]:/\b(operation|surgery|surgeons?|way\s+of|method|process|treatment|doctors?\s+(do|perform|carry)|perform\w*|steps)\b/};
+function d2(k){const v=A('t2c'+k);if(!v)return E0;const x=D2[k];
+  if(!x[2].includes(v))return {ok:false,msg:{'X-rays':'X-rays are a type of radiation that already existed in nature – X-ray machines came later.','bacteria':'Bacteria already existed – they were seen for the first time in 1674.','stethoscope':'A stethoscope is an instrument that someone designed and made.','kidney transplant':'A transplant is an operation – a way of doing something.','electric hearing aid':'Someone designed and made this device.','blood types':'Blood types already existed in our bodies.','vitamin D':'Vitamin D already existed – scientists found it.'}[x[1]]||'Think again.'};
+  return {ok:true,msg:x[1]==='antiseptic'?'Possible – antiseptic can be seen as an invention, a discovery or a procedure: give a good reason.':'Correct.'}}
+function d2r(k){const raw=norm(A('t2r'+k)).trim(),t=raw.toLowerCase(),v=A('t2c'+k);if(!raw)return E0;
+  if(wc(raw)<5)return {ok:false,msg:'Write a one-line reason (5+ words).'};
+  if(!v)return {ok:false,msg:'Choose invention, discovery or procedure first.'};
+  if(!D2R[v].test(t))return {ok:false,msg:{[INV]:'Explain that someone made or designed it (a device / instrument …).',[DIS]:'Explain that it already existed and someone found it.',[PRO]:'Explain that it is an operation or a way of treating someone.'}[v]};
+  return {ok:true,msg:'Clear reason.'}}
+const TL=[['1','1674','bacteria'],['2','1819',''],['3','1865',''],['4','1887','glass contact lenses'],['5','1895',''],['6','1898',''],['7','1901',''],['8','1921','vitamin D'],['9','1928',''],['10','1952','kidney transplant']];
+const TLO=['stethoscope','antiseptic','X-rays','electric hearing aid','blood types','penicillin'];
+const TLS=TL.map((x,i)=>x[2]?-1:i).filter(i=>i>=0);
+function tlState(){const v=TLS.map(i=>A('t2t'+i)),f=v.filter(Boolean),dup=f.find((x,j)=>f.indexOf(x)!==j);return {n:f.length,dup,complete:f.length===6&&!dup}}
+const D4=[['b','Why is the girl going to the doctor?',['A reason – an illness or injury']],['c','Who is going to give the first talk at the school?',['A person / a job']],['d','Which medical invention does the girl think is the most important?',['An object – an invention']],['e','Where did the boy first find out about the medical discovery?',['A place or a source of information']],['f','What did the girl enjoy most on her day trip?',['An activity or a place']]];
+const D4O=['A reason – an illness or injury','A person / a job','An object – an invention','A place or a source of information','An activity or a place'];
+function d4(k){const v=A('t2q'+k);if(!v)return E0;return D4[k][2].includes(v)?{ok:true,msg:'Correct.'}:{ok:false,msg:'Look at the question word: '+D4[k][1].split(' ')[0]+' …?'}}
+const ITEMS=/\b(penicillin|x-?rays?|antiseptics?|contact\s+lens(es)?|bacteria|stethoscopes?|kidney\s+transplants?|transplants?|hearing\s+aids?|blood\s+types?|blood\s+groups?|vitamin\s+d)\b/g;
+const SIGN=/\b(the\s+most\s+(significant|important|useful|valuable|amazing|incredible|influential|helpful)|the\s+greatest|the\s+best|more\s+(significant|important|useful)\s+than|the\s+least\s+(significant|important))\b/;
+const PASSV=/\b(was|were|has\s+been|have\s+been)\s+(first\s+)?(discovered|invented|performed|developed|found|made|designed|carried\s+out|used|introduced)\b/;
+function chk2(){
+  const n1=R(0,3).filter(k=>d1(k).ok).length,nc=R(0,8).filter(k=>d2(k).ok).length,nr=R(0,8).filter(k=>d2r(k).ok).length,T=tlState(),n4=R(0,5).filter(k=>d4(k).ok).length;
+  const raw=A('t2txt'),t=lc_(raw),w=wc(raw),it=new Set((t.match(ITEMS)||[]).map(x=>x.replace(/\s+/g,' ').replace(/^x-?rays?$/,'x-ray').replace(/^kidney /,'').replace(/s$/,''))).size;
+  const items=[[`D1: invention, discovery or procedure – the definitions (${n1}/3)`,n1===3,1],
+   [`D2: each item classified (${nc}/8)`,nc===8,3,Math.floor(nc*3/8)],
+   [`D2: a one-line reason for each choice (${nr}/8)`,nr===8,2,Math.floor(nr/4)],
+   [`D3: the timeline completed – each item once (${T.n}/6) · order checked in class`,T.complete,1],
+   [`D4: the type of answer needed (${n4}/5)`,n4===5,2,Math.floor(n4*2/5)],
+   [`D6b paragraph: 70–90 words (${w})`,w>=70&&w<=90,1],
+   ['One discovery, invention or procedure from D2 named and classified',it>=1&&/\b(invention|discovery|procedure|invented|discovered)\b/.test(t),1],
+   [`Compared with at least one other item (${it} named)`,it>=2,1],
+   ['Your opinion: I think / In my opinion …',OPIN.test(t),1],
+   ['A superlative: the most significant / the greatest …',SIGN.test(t),1],
+   ['Reasons: because, as, so, this means …',REASON.test(t),1],
+   ['Past passive: was discovered / was invented / was first performed',PASSV.test(t),1],
+   [`Linking words – 2+ (${linkCount(links(t))})`,linkCount(links(t))>=2,1]];
+  return {items,score:sum(items)};
+}
+
+/* ---------- Task 3: handwashing – details, summary and poster (E6, Project) ---------- */
+const E6=[['a','Place where Ignaz Semmelweis worked',/\bvienna\s+general\b|\bvienna\b.*\bhospital\b/,/\bhungar\w*\b/,'Name the hospital in paragraph 1.'],
+ ['b','Reason people kept their windows shut',/\bsmells?\b|\bsmelly\b/,null,'Paragraph 2: what did people believe spread disease?'],
+ ['c','Method Semmelweis used to test his theory',/\bchlorine\b/,null,'Paragraph 3: what did he ask doctors to wash their hands and instruments with?'],
+ ['d','Vienna doctors’ opinion of themselves',/\bclean\w*\b/,/\boffended\b/,'Paragraph 4: how did they see themselves compared with the working-class poor?'],
+ ['e','Events in 1890s/1900s',/\b(everybody|everyone|every\s*one|all\s+people|the\s+public|ordinary\s+people|vaccin\w*|antibiotic\w*)\b/,null,'Paragraphs 5–6: who was told to wash their hands by the 1890s?'],
+ ['f','Reason hygiene-centric era did not last',/\bvaccin\w*|\bantibiotic\w*/,null,'Paragraph 6: which two developments made death rates fall?'],
+ ['g','Effectiveness of handwashing',/\b25\s*(%|per\s*cent|percent)|\btwenty-?five\s+per\s*cent|\ba\s+quarter\b/,null,'Paragraph 7: give the statistic.'],
+ ['h','Goal of Global Handwashing Day',/\b(understanding|aware\w*|importance|important|highlight\w*|prevent\w*|prevention)\b/,null,'Paragraph 8: what is the aim?']];
+const E6X=[[0,/\bvienna\s+general\b/],[1,/\bsmells?\b/],[2,/\bchlorine\b/],[6,/\b25\s*(%|per)/],[7,/\b15\s+october\b|\bglobal\s+handwashing\s+day\b/]];
+function e6(k){const raw=norm(A('t3e'+k)).trim(),t=raw.toLowerCase(),x=E6[k];if(!raw)return E0;
+  if(wc(raw)<6)return {ok:false,msg:'Write a full sentence (6+ words), not a note.'};
+  if(!x[2].test(t)){const o=E6X.find(([j,re])=>j!==k&&re.test(t));if(o)return {ok:false,msg:'This is the answer to row '+E6[o[0]][0]+'. '+x[4]};
+    if(x[3]&&x[3].test(t))return {ok:false,msg:x[4]};return {ok:false,msg:x[4]}}
+  if(k===4&&/\bvaccin|antibiotic/.test(t)&&!/\b(19|20th|twentieth|early\s+20)/.test(t)&&!/\b(everybody|everyone|all\s+people)\b/.test(t))return {ok:false,msg:'Vaccines and antibiotics came in the early 20th century – say that, or say what happened by the 1890s.'};
+  if(!okS(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Correct detail in a full sentence.'}}
+const HTXT=`It took a surprisingly long time for doctors to understand the benefits of handwashing. While it has been important in some cultures for thousands of years, the idea of disease spreading by hand has been part of the medical care system for only about 130 years. Until the mid-1800s, doctors did not bother washing their hands. They would go from performing surgery to delivering a child. Then a Hungarian doctor, Ignaz Semmelweis, made an essential – but unpopular – breakthrough at Vienna General Hospital, one of the largest teaching hospitals in the world. Semmelweis was at the forefront of a more scientific approach to medicine. Germs were yet to be discovered, and it was still believed in the 1840s that disease was spread by bad smells in the air. Consequently, people at that time kept their windows firmly shut. It did not seem a problem that trainee doctors at Vienna General performed surgery and then attended other patients without washing their hands. One day a trainee doctor accidentally cut himself with a knife and subsequently died. Semmelweis hypothesised that something on the scalpel had infected the doctor, and this was how patients were getting ill. He tested his theory by asking doctors to use a chlorine solution to wash their hands and the instruments that they used. Before the experiment, infection rates were as high as 18%, but when the doctors started to be more hygienic, the rate dropped to about 1%. Semmelweis thought he was going to be successful, but his idea was not welcomed, as doctors were offended by the suggestion that they could be causing infections. The majority of doctors in Vienna thought of themselves as very clean people compared with the working-class poor. They were not prepared to believe that their hands could be dirty. Over the next 40 years, an understanding of germs would develop, and attitudes to hygiene gradually changed. Doctors started frequent handwashing, and by the 1890s handwashing had moved from being something doctors did to something everybody was told to do. Florence Nightingale helped. She improved hygiene in military hospitals during the Crimean War in the 1850s and, after returning to the UK, set about revolutionising nursing. She inspired a new interest in household cleanliness.`;
+const HT=toks(HTXT);
+const copied=(raw,n)=>{const S=new Set();for(let i=0;i+n<=HT.length;i++)S.add(HT.slice(i,i+n).join(' '));const w=toks(raw);for(let i=0;i+n<=w.length;i++){const g=w.slice(i,i+n).join(' ');if(S.has(g))return g}return ''};
+const SUMP=[/\bsmells?\b|\bgerms\s+(were|had)\s+(not|yet)|\bdid\s*n[o']t\s+know\b|\bno\s+one\s+knew\b|\bnobody\s+knew\b/,/\bchlorine\b|\b18\s*%|\b1\s*%|\bexperiment\b|\btested\b/,/\boffend\w*|\bupset\b|\binsult\w*|\b(very\s+)?clean\s+people\b|\bthought\s+(they|their\s+hands)\s+(were|was)\s+clean\b|\bnot\s+welcomed?\b|\brejected\b/,/\b(40|forty)\s+years\b|\bunderstand\w*\s+(of\s+)?germs\b|\bgerms\b.*\b(discovered|understood)\b|\bgradually\b/,/\b1890s\b|\b(everybody|everyone)\b/,/\bnightingale\b/];
+const SEQ=/\b(at\s+first|in\s+the\s+beginning|first|then|after\s+that|afterwards|later|soon|eventually|finally|however|until|by\s+the\s+1890s|over\s+the\s+next|as\s+a\s+result|consequently|because|so)\b/g;
+const USERS=['Medical professionals (hospitals and clinics)','Households and families','Schools and young people','Travellers and pilgrims'];
+const FORMS=['Liquid soap','A bar of soap','A spray','A gel'];
+const STAT=/\b25\s*(%|per\s*cent|percent)|\b18\s*(%|per\s*cent)|\b1\s*(%|per\s*cent)\b|\bfive\s+to\s+ten\b|\b5\s*(-|–|to)\s*10\b|\b15\s+october\b|\b130\s+years\b/;
+const NUMP=/\b(\d+)\s*(%|per\s*cent|percent)/g;
+const pts3 = () => R(0,3).map(j=>norm(A('t3s'+j)).trim()).filter(Boolean);
+function pname(){const v=norm(A('t3name')).trim();if(!v)return E0;if(wc(v)>4)return {ok:false,msg:'A product name is short – 1 to 4 words.'};if(!/^[A-Z0-9]/.test(v))return {ok:false,msg:'A product name starts with a capital letter.'};if(/[.]$/.test(v))return {ok:false,msg:'No full stop after a name.'};return {ok:true,msg:'Good, catchy name.'}}
+function pslog(){const v=norm(A('t3slog')).trim();if(!v)return E0;if(wc(v)<3)return {ok:false,msg:'A slogan needs a few words (3–10).'};if(wc(v)>10)return {ok:false,msg:'Keep your slogan short – max. 10 words.'};return {ok:true,msg:'Short and memorable.'}}
+function psp(k){const v=norm(A('t3s'+k)).trim(),t=v.toLowerCase();if(!v)return E0;if(wc(v)<3)return {ok:false,msg:'Write a short selling point (3–14 words).'};if(wc(v)>14)return {ok:false,msg:'Too long for a poster – max. 14 words.'};
+  const bad=[...t.matchAll(NUMP)].map(m=>m[1]).find(n=>!['25','18','1'].includes(n));if(bad)return {ok:false,msg:bad+'% is not in Text 14.1 – use a real statistic from the article.'};
+  return {ok:true,msg:STAT.test(t)?'Selling point with a statistic from the article.':'Clear selling point.'}}
+const PERS=/\b(you|your|yours|everyone|every\s+family|kill\w*|protect\w*|fresh|gentle|safe|clean|kind\s+to|healthy|germs?)\b/;
+function chk3(){
+  const ne=R(0,8).filter(k=>e6(k).ok).length,raw=A('t3txt'),t=lc_(raw),w=wc(raw),pts=SUMP.filter(r=>r.test(t)).length,cp=copied(raw,8),sq=new Set((t.match(SEQ)||[]).map(x=>x.replace(/\s+/g,' '))).size,ps=pastSet(raw).size;
+  const P=pts3(),np=R(0,3).filter(k=>psp(k).ok).length,all=lc_([A('t3slog'),...P].join(' '));
+  const items=[[`E6: the details table in full sentences (${ne}/8)`,ne===8,4,Math.floor(ne/2)],
+   [`Summary: 70–90 words (${w})`,w>=70&&w<=90,1],
+   [`Summary: key points from paragraphs 1–6 – 5+ (${pts}/6): bad smells, Semmelweis’s experiment, doctors offended, germs understood, 1890s, Nightingale`,pts>=5,3,pts===4?2:pts>=2?1:0],
+   ['Your own words – no long copying from the text',w>=30&&!cp,1],
+   [`Sequence / linking words – 2+ (${sq}): at first, however, by the 1890s, eventually …`,sq>=2,1],
+   [`Past tenses – 4+ verbs (${ps})`,ps>=4,1],
+   ['Poster: who will use the product and how it is sold',!!A('t3u')&&!!A('t3f'),1],
+   ['Poster: a short product name',pname().ok===true,1],
+   ['Poster: a slogan (3–10 words)',pslog().ok===true,1],
+   [`Poster: three short selling points (${np}/3)`,np===3,1],
+   ['Poster: one statistic from Text 14.1 (25%, 18% → 1%, 15 October …)',STAT.test(all)&&np>=1,1],
+   ['Poster: persuasive language that speaks to the reader (you / your, protect, germs …)',PERS.test(all),1]];
+  const errs=cp?['Copied from the text: “'+cp+' …” – write the summary in your own words.']:[];
+  return {items,score:sum(items),errs};
+}
+function prevPoster(){const nm=norm(A('t3name')).trim(),sl=norm(A('t3slog')).trim(),P=pts3();
+  return `<div class="sl-h" style="text-align:center;font-size:20px">${esc(nm||'Product name')}</div><div style="text-align:center;font-style:italic;margin-bottom:6px">${esc(sl||'Your slogan …')}</div><ul>${(P.length?P:['Selling point …']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="sl-f">${esc(A('t3f')||'Form')} · for ${esc((A('t3u')||'users').split(' (')[0].toLowerCase())}</div>`}
+
+/* ---------- Task 4: future in the past (Language focus + Language tip) ---------- */
+const LF1O=['The expectation was / Semmelweis thought','It would be boring / he was going to be successful'];
+function lf1(k){const v=A('t4a'+k);if(!v)return E0;return v===LF1O[k]?{ok:true,msg:k===0?'Correct – the thinking / expecting came first.':'Correct – these were still in the future at the time of thinking.'}:{ok:false,msg:k===0?'Which happened first: the thinking, or the thing that was expected?':'Which action was still in the future at that time?'}}
+const LF2B=['correct','future','past','past continuous','will'];
+const LF2=[['a','This use of would (as the past tense of ____) is often referred to as ‘future in the past’.','will'],['b','It is used to express the idea that in the ____ you (or someone else) thought …','past'],['c','… that something else would happen in the ____.','future'],['d','It does not matter if you are ____ or not.','correct'],['e','Both was/were going to and the ____ can also be used to express the future in the past.','past continuous']];
+function lf2(k){const v=A('t4g'+k);if(!v)return E0;return v===LF2[k][2]?{ok:true,msg:'Correct.'}:{ok:false,msg:'Read the whole sentence again – think about when the thinking and the event happen.'}}
+const CH=[['Semmelweis thought he ____ successful, but doctors were offended.',['will be','was going to be','is going to be','has been'],'was going to be','He thought it in the past → was going to be.'],
+ ['The emergency services said that the ambulance ____ with us in five minutes.',['will be','would be','is','has been'],'would be','Reported in the past: will → would.'],
+ ['I saw the nursing accommodation that I ____ live in while I was training.',['am to','was to','will','have to'],'was to','A past plan or arrangement: am to → was to.'],
+ ['The paramedics ____ leave the station when another emergency call came in.',['are about to','were about to','will','have'],'were about to','Something that was going to happen very soon in the past → were about to.'],
+ ['When I saw the doctor last week, he ____ on holiday the next day.',['is going','was going','will go','goes'],'was going','A past arrangement → past continuous: was going.'],
+ ['We ____ visit the museum exhibition, but it was closed.',['are going to','were going to','will','would have'],'were going to','A past plan that did not happen → were going to.']];
+function ch(k){const v=A('t4c'+k);if(!v)return E0;return v===CH[k][2]?{ok:true,msg:'Correct.'}:{ok:false,msg:CH[k][3]}}
+const LF3=[['a','My parents / move to Australia / but / decide / stay / Bahrain.',[/\bparents\b/,/\baustralia\b/,/\bdecided\b/,/\bbahrain\b/],'parents … Australia … decided … Bahrain'],
+ ['b','My sister / think / become / doctor / but / change her mind.',[/\bsister\b/,/\bthought\b/,/\bdoctor\b/,/\bchanged\b/],'sister thought … doctor … changed her mind'],
+ ['c','I think / we / eat / out tonight.',[/\bthought\b/,/\b(eat|eating)\s+out\b/,/\btonight\b/],'I thought … eat out tonight'],
+ ['d','He believe / he / pass / all his exams.',[/\bbelieved\b/,/\bpass(ing)?\b/,/\bexams\b/],'He believed … pass all his exams'],
+ ['e','I know / you not help / him / with his homework.',[/\bknew\b/,/\bhelp(ing)?\b/,/\bhomework\b/,/(n't|\bnot)\b/],'I knew … not … help him with his homework'],
+ ['f','Ali say / Hamed / come with him / but / he come alone.',[/\bali\b/,/\bsaid\b/,/\bhamed\b/,/\bcame\s+alone\b/],'Ali said … Hamed … but he came alone'],
+ ['g','She promise / text / her parents / as soon as / she arrive',[/\bpromised\b/,/\btext(ing)?\b/,/\bparents\b/,/\barrived\b/],'She promised … text her parents … as soon as she arrived'],
+ ['h','I already tell Sami / when / he arrive / we go / to the cinema.',[/\btold\b/,/\bsami\b/,/\barrived\b/,/\bcinema\b/],'I had already told Sami … when he arrived … cinema']];
+function lf3(k){const raw=norm(A('t4s'+k)).trim(),t=raw.toLowerCase(),x=LF3[k];if(!raw)return E0;
+  if(wc(raw)<5)return {ok:false,msg:'Write the complete sentence.'};
+  if(PRES_FUT.test(t))return {ok:false,msg:'Use a past form for the future: will → would, is going to → was going to.'};
+  if(k===2&&/\bi\s+think\b/.test(t))return {ok:false,msg:'Future in the past needs a past verb: I think → I thought.'};
+  const miss=x[2].findIndex(re=>!re.test(t));if(miss>=0)return {ok:false,msg:'Use all the notes, in the past: '+x[3]+'.'};
+  if(!FIP.test(t))return {ok:false,msg:k===6&&/\bpromised\s+to\b/.test(t)?'Correct English, but practise the form: She promised (that) she would text …':'Use a future-in-the-past form: would / was going to / was …ing / was to.'};
+  if(k===7&&!/\bhad\s+(already\s+)?told\b/.test(t))return {ok:false,msg:'The telling happened before the plan – use the past perfect: I had already told Sami …'};
+  if(!okS(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  const ty=[...fipTypes(raw)];return {ok:true,ty,msg:'Correct – '+ty.join(' / ')+'.'}}
+const TIP=[['He was determined he wanted it and he will get it.',/\bwanted\s+it\b/,/\b(would|'d)\s+get\s+it\b/],['She looked at her watch. In about an hour she will be in London.',/\bwatch\b.*\blondon\b|\blondon\b/,/\b(she\s+would|she'd)\s+be\s+in\s+london\b/],['He was screaming and shouting, hoping someone will help him.',/\bscreaming\b|\bshouting\b|\bhoping\b/,/\bsomeone\s+would\s+help\s+him\b/]];
+function tip(k){const raw=norm(A('t4t'+k)).trim(),t=raw.toLowerCase(),x=TIP[k];if(!raw)return E0;
+  if(nrm(raw)===nrm(norm(x[0])))return {ok:false,msg:'Correct the mistake in the sentence.'};
+  if(/\b(will|'ll)\b/.test(t))return {ok:false,msg:'There is still a will – change it to would.'};
+  if(!x[1].test(t))return {ok:false,msg:'Keep the rest of the sentence.'};
+  if(!x[2].test(t))return {ok:false,msg:'Use would + infinitive in the right place.'};
+  if(!okS(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Correct – would, not will.'}}
+const SURP=/\b(but|however|instead|in\s+fact|actually|it\s+turned\s+out|to\s+my\s+surprise|surprisingly|in\s+the\s+end|unfortunately|fortunately|although|then)\b/;
+function chk4(){
+  const n1=R(0,2).filter(k=>lf1(k).ok).length,n2=R(0,5).filter(k=>lf2(k).ok).length,nc=R(0,6).filter(k=>ch(k).ok).length,r3=R(0,8).map(lf3),n3=r3.filter(r=>r.ok).length,ty=new Set(r3.filter(r=>r.ok).flatMap(r=>r.ty)),nt=R(0,3).filter(k=>tip(k).ok).length;
+  const raw=A('t4txt'),t=lc_(raw),w=wc(raw),ft=fipTypes(raw),errs=willErrs(raw),ps=pastSet(raw).size;
+  const items=[[`Activity 1: which action came first / moves forward (${n1}/2)`,n1===2,1],
+   [`Activity 2: the words in gaps a–e (${n2}/5)`,n2===5,2,Math.floor(n2*2/5)],
+   [`Choose the correct form – would, was going to, was to, was about to … (${nc}/6)`,nc===6,2,Math.floor(nc/3)],
+   [`Activity 3: complete sentences from the notes (${n3}/8)`,n3===8,4,Math.floor(n3/2)],
+   [`Activity 3: different forms used – 3+ (${ty.size})`+(ty.size?': '+[...ty].join(', '):''),ty.size>=3,1],
+   [`Language tip: will → would (${nt}/3)`,nt===3,2,Math.floor(nt*2/3)],
+   [`Paragraph: 60–80 words (${w})`,w>=60&&w<=80,1],
+   [`Future-in-the-past forms – 2+ different (${ft.size})`+(ft.size?': '+[...ft].join(', '):''),ft.size>=2,2,ft.size===1?1:0],
+   ['What really happened – a contrast (but, however, in fact, instead …)',SURP.test(t),1],
+   [`Past tenses for the story – 4+ verbs (${ps})`,ps>=4,1],
+   ['No will after a past verb (thought / said / hoped … + would)',w>=20&&!errs.length,1]];
+  return {items,score:sum(items),errs};
+}
+
+/* ---------- shared informal-email checks (Tasks 5 & 6) ---------- */
+const SOFF=/^(love|lots\s+of\s+love|best\s+wishes|take\s+care|see\s+you\s+soon|see\s+you|write\s+soon|all\s+the\s+best|bye\s+for\s+now|speak\s+soon|talk\s+soon|cheers|warm\s+wishes|best|until\s+next\s+time|hope\s+to\s+hear\s+from\s+you\s+soon)\b/i;
+function mail(raw0){const r=norm(raw0||''),lines=r.split('\n').map(x=>x.trim()).filter(Boolean),t=r.toLowerCase(),errs=[];
+  const g=lines[0]||'',greet=/^(dear|hi|hello|hey)\s+/i.test(g)&&wc(g)<=5&&(/\s[A-Z]/.test(g)||/^hi\s+there\b/i.test(g))&&!/^(dear\s+my\s+friend|hello\s+friend|hello\s+cousin)\b/i.test(g);
+  if(/^(dear\s+my\s+friend|hello\s+friend)/i.test(g))errs.push('F3a: “'+g.replace(/[,!]$/,'')+'” is not natural – use the person’s name: Hi Sara, / Dear Cousin Marina,');
+  if(/^hello\s+cousin/i.test(g))errs.push('F8: “Hello cousin” is the weak greeting from the second student’s answer – use a name.');
+  const L=lines.length,last=lines[L-1]||'',prev=lines[L-2]||'';
+  const nameOnly=s=>/^[A-Z][a-z]+(\s+[A-Z][a-z]+)?[.!]?$/.test(s)&&!SOFF.test(s)&&!/^(bye|thanks|regards)/i.test(s);
+  const same=/^(love|lots\s+of\s+love|best\s+wishes|take\s+care|see\s+you\s+soon|write\s+soon|all\s+the\s+best|bye\s+for\s+now|speak\s+soon|talk\s+soon|cheers|warm\s+wishes|best)\s*,?\s+[A-Z][a-z]+[.!]?$/i.test(last)&&wc(last)<=6;
+  const signoff=L>3&&((SOFF.test(prev)&&wc(prev)<=7&&nameOnly(last))||same);
+  if(L>2&&/^bye[.!]?$/i.test(last)||/^bye[.!]?$/i.test(prev)&&nameOnly(last))errs.push('F8: “Bye.” alone is too short – use a sign-off from F4 (Take care, / Best wishes, / Love,) and your name.');
+  const bodyL=lines.slice(greet?1:0,signoff?(same?-1:-2):undefined),P=bodyL.filter(l=>wc(l)>=8).length,body=bodyL.join(' '),bt=lc_(body);
+  const first=lc_(sents2(body).slice(0,2).join(' '));
+  const intro=/\b(sorry|thanks|thank\s+you|lovely\s+to\s+(get|hear|see)|great\s+to\s+(get|hear|see)|good\s+to\s+(get|hear)|hope\s+(you|all|everything)|how\s+are\s+(you|things)|it's\s+been\s+(ages|a\s+long\s+time)|i've\s+been\s+(thinking|meaning)|long\s+time\s+no)\b/.test(first);
+  const trans=/\b(anyway|i\s+wanted\s+to\s+drop\s+you\s+a\s+line|drop\s+you\s+a\s+line|i'm\s+just\s+emailing|i\s+am\s+just\s+emailing|i\s+was\s+thinking\s+that\s+you\s+might|i\s+hope\s+you\s+don't\s+mind|i've\s+been\s+longing\s+to\s+tell\s+you|i'm\s+writing\s+to\s+tell\s+you|the\s+reason\s+i'm\s+writing|by\s+the\s+way|guess\s+what|i\s+have\s+(some|great)\s+news|i've\s+got\s+(some|great)\s+news)\b/.test(bt);
+  const co=new Set(t.match(new RegExp(CONTR.source,'g'))||[]),q=/\?/.test(body);
+  const reg=co.size>=2&&!REG_BAD.test(t)&&!EMOJI.test(r)&&!/\b(yours\s+faithfully|yours\s+sincerely|dear\s+sir|i\s+am\s+writing\s+to\s+inform)\b/.test(t);
+  if(REG_BAD.test(t)||EMOJI.test(r))errs.push('Informal but not careless: no text-speak (u, gonna, lol), emojis or !!');
+  if(/\b(yours\s+faithfully|yours\s+sincerely|dear\s+sir)\b/.test(t))errs.push('This is an email to a friend – no formal phrases (Dear Sir, Yours faithfully).');
+  return {r,t,bt,lines,greet,signoff,intro,trans,P,W:wc(r),co,q,reg,errs}}
+function chkMail(E,B,voc,vn){const items=[['Informal greeting with a name (Hi Sara, / Dear Cousin Marina,)',E.greet,1],
+   ['Introduction: a short friendly opening (Thanks for your email … / Sorry I haven’t written …)',E.intro,1],
+   ...B,
+   ['A transition into the body (Anyway, I wanted to drop you a line to … / I’m just emailing to …)',E.trans,1],
+   [`Paragraphs – introduction, body, conclusion (${E.P})`,E.P>=3,1],
+   ['Sign-off from F4 (Take care, / Best wishes, / Love,) and your name on the last line',E.signoff,1],
+   [`Informal register: contractions (${E.co.size}) – I’m, it’s, didn’t … – no slang or formal phrases`,E.reg,1],
+   [`Length 120–160 words (${E.W})`,E.W>=120&&E.W<=160,1],
+   [`Topic vocabulary – 3+ (${vn})`+(voc.length?': '+voc.slice(0,5).join(', '):''),vn>=3,1]];return items}
+const MEDV=/\b(emergenc(y|ies)|emergency\s+calls?|casualt(y|ies)|patients?|on\s+the\s+scene|scene|ambulances?|stretchers?|first\s+aid|cpr|defibrillators?|bandag\w*|injur(y|ies|ed)|accidents?|incidents?|treatment|specialist\s+care|take\s+care\s+of|assess\w*|oxygen|equipment|uniforms?|careers?|rely\s+on|work\s+closely|save\s+lives|saving\s+lives)\b/g;
+const vlist = (t,re) => [...new Set((t.match(re)||[]).map(x=>x.replace(/\s+/g,' ')))];
+
+/* ---------- Task 5: exam-style informal email – paramedics at a careers talk (p.206) ---------- */
+const F3G=['Dear Cousin','Dear Giannis','Dear my friend','Hello friend','Dear Cousin Marina','My dearest Christina','Dearest parents','Dear Mum and Dad','Dear Uncle Alvaro','Dear Elizabeth','Hi there'];
+const F3BAD=['Dear my friend','Hello friend'];
+function f3(){const s=togSet('t5g');if(!s.length)return E0;const wr=s.find(x=>!F3BAD.includes(x));if(wr)return {ok:false,msg:'“'+wr+'” is a natural informal greeting.'};if(s.length<2)return {ok:false,msg:'Correct so far – find one more.'};return {ok:true,msg:'Correct – Dear my friend is incorrect English, and Hello friend is unnatural: use a name.'}}
+function f4(k){const v=norm(A('t5f'+k)).trim();if(!v)return E0;if(/^bye[.!]?$/i.test(v))return {ok:false,msg:'Bye. alone is too short – see F8.'};
+  if(/\b(faithfully|sincerely|regards)\b/i.test(v))return {ok:false,msg:'That is a formal sign-off.'};
+  if(!SOFF.test(v))return {ok:false,msg:'Use a short informal sign-off: Take care, / Best wishes, / Love, …'};
+  if(wc(v)>5)return {ok:false,msg:'Keep the sign-off short – no new information.'};
+  if(R(0,k).some(j=>nrm(A('t5f'+j)).replace(/[,!]$/,'')===nrm(v).replace(/[,!]$/,'')))return {ok:false,msg:'Write a different sign-off.'};
+  return {ok:true,msg:'Good informal sign-off.'}}
+const P5_1=/\b(came|come|visited|visit|were\s+(there|at\s+our\s+school|invited)|talk|careers?\s+(talk|day|event|fair))\b/,P5_1b=/\b(to\s+(show|tell|explain|teach|make\s+us|help\s+us|give|inspire|encourage|talk)|because|so\s+that|the\s+(main\s+)?reason|aware|wanted\s+(us|to)|to\s+recruit|find\s+out\s+about)\b/;
+const P5_2=/\b(showed|shown|show|demonstrat\w*|taught\s+us|watched|saw\s+(them|how)|let\s+us\s+(try|see))\b/,P5_2b=/\b(equipment|stretchers?|cpr|defibrillators?|bandag\w*|first\s+aid|video|ambulance|oxygen|recovery\s+position|kit|lift\w*|carry\w*|splints?|blood\s+pressure|heart|breath\w*|injur\w*)\b/;
+const P5_3=/\b(becom\w*|be|join\w*|work\s+as|career|job)\s+(a\s+|the\s+)?paramedics?\b|\bparamedics?\b.*\b(career|job)\b/,P5_3b=/\b(i\s+(would|'d)\s+(\w+\s+)?(love|like|hate|never|enjoy)|i\s+(think|feel|believe|reckon|wonder|thought)|i('m|\s+am)\s+(\w+\s+)?(not\s+sure|sure|interested|thinking|considering|keen|excited|worried|scared|nervous|afraid|inspired|tempted)|i\s+(\w+\s+)?(want|don't\s+want|might|may|could)|not\s+for\s+me|perfect\s+(job|career)|my\s+dream)\b/;
+function chk5(){
+  const E=mail(A('t5txt')),t=E.bt,nf=R(0,3).filter(k=>f4(k).ok).length,voc=vlist(t,MEDV);
+  const b1=P5_1.test(t)&&P5_1b.test(t)&&/\bparamedics?\b/.test(t),b2=P5_2.test(t)&&P5_2b.test(t),b3=P5_3.test(t)&&P5_3b.test(t);
+  const B=[['Bullet 1: why the paramedics came to your school',b1,2,P5_1.test(t)&&/\bparamedics?\b/.test(t)?1:0],
+   ['Bullet 2: what the paramedics showed you – with details (equipment, CPR, a video …)',b2,2,P5_2.test(t)||P5_2b.test(t)?1:0],
+   ['Bullet 3: how you feel about becoming a paramedic',b3,2,P5_3.test(t)||/\bparamedics?\b/.test(t)&&P5_3b.test(t)?1:0]];
+  const items=[['F3a: the two greetings that are not suitable',f3().ok===true,1],[`F4: three informal sign-offs (${nf}/3)`,nf===3,1],
+   ...chkMail(E,B,voc,voc.length),['A question to your friend (What about you? Do you fancy …?)',E.q,1]];
+  return {items,score:sum(items),errs:E.errs};
+}
+const RUB5=[['c1','Content','I covered all three bullet points: why they came, what they showed, how I feel',2],['c2','Content','I developed each point with details and examples',2],['c3','Content','My email is friendly and suits a friend; the purpose is clear',2],
+ ['l1','Language','Clear format: greeting, introduction, transition, body, conclusion, sign-off',2],['l2','Language','I used a range of linking words and paragraphs',2],['l3','Language','I used a range of structures (including future in the past: I thought it would be …)',2],['l4','Language','I used topic vocabulary (emergency calls, casualty, on the scene …)',1],['l5','Language','My spelling, grammar and punctuation are accurate; about 120–160 words',2]];
+
+/* ---------- Task 6: exam-style informal email – the museum exhibition (p.212) ---------- */
+const HISTV=/\b(penicillin|x-?rays?|antiseptics?|stethoscopes?|bacteria|germs|vaccin\w*|antibiotics?|transplants?|hearing\s+aids?|contact\s+lens(es)?|blood\s+types?|vitamin\s+d|semmelweis|nightingale|handwashing|hygiene|surg(ery|eons?|ical)|instruments?|operations?|medicines?|discover(y|ies)|inventions?|procedures?|hospitals?|doctors?|nurses?|treatments?|herbal\s+remedies|remedies|microscopes?|laborator(y|ies)|centur(y|ies))\b/g;
+const P6_1=/\b(learn\w*|learnt|found\s+out|discover\w*|didn't\s+know|did\s+not\s+know|had\s+no\s+idea|was\s+surprised|amazed|fascinat\w*|interesting|i\s+saw|we\s+saw|there\s+(was|were))\b/;
+const P6_2=/\b(again|another\s+visit|second\s+time|go\s+back|return)\b/,P6_2b=/\b(because|as|since|so|the\s+reason|you('d|\s+would)\s+(love|like|enjoy|find)|you\s+(love|like|are\s+interested|want\s+to\s+be)|you're\s+(interested|into|studying)|didn't\s+have\s+time|did\s+not\s+have\s+time|missed|couldn't\s+see|could\s+not\s+see|new\s+(section|display|exhibit\w*)|with\s+you)\b/;
+const P6_3=/\b(after(wards)?|then|later|when\s+we('ve|\s+have)?\s+finished)\b/,P6_3b=/\b(we\s+(could|can|might|should)|let's|how\s+about|what\s+about|why\s+don't\s+we|shall\s+we|we'll|we\s+will|i\s+thought\s+we|would\s+you\s+like\s+to|fancy)\b/;
+function chk6(){
+  const E=mail(A('t6txt')),t=E.bt,voc=vlist(t,HISTV);
+  const b1=P6_1.test(t)&&voc.length>=2,b2=P6_2.test(t)&&P6_2b.test(t)&&/\b(you|we|together)\b/.test(t),b3=P6_3.test(t)&&P6_3b.test(t);
+  const B=[['Bullet 1: what you learnt from your visit – with facts about the history of medical care',b1,2,P6_1.test(t)?1:0],
+   ['Bullet 2: why you would like to go again with your friend',b2,2,P6_2.test(t)?1:0],
+   ['Bullet 3: what you and your friend can do after the visit',b3,2,P6_3.test(t)||P6_3b.test(t)?1:0]];
+  const items=[...chkMail(E,B,voc,voc.length),['Suggestions: we could / how about / why don’t we / let’s …',P6_3b.test(t),1]];
+  return {items,score:sum(items),errs:E.errs};
+}
+const RUB6=[['c1','Content','I covered all three bullet points: what I learnt, why go again, what we can do after',2],['c2','Content','I developed each point with details (facts from the exhibition, plans)',2],['c3','Content','My email is friendly and persuasive – my friend will want to come',2],
+ ['l1','Language','Clear format: greeting, introduction, transition, body, conclusion, sign-off',2],['l2','Language','I used a range of linking words and paragraphs',2],['l3','Language','I used a range of structures (past tenses, suggestions, future in the past)',2],['l4','Language','I used topic vocabulary (discovery, invention, penicillin, hygiene …)',1],['l5','Language','My spelling, grammar and punctuation are accurate; about 120–160 words',2]];
+function selfScore(RB,p){let c=0,l=0;RB.forEach(r=>{if(st.a[p+r[0]]){if(r[1]==='Content')c+=r[3];else l+=r[3]}});return [c,l]}
+const RBP={rub5_:RUB5,rub6_:RUB6};
+const WS = keys => keys.reduce((s,k)=>s+wc(A(k)),0);
+
+/* ---------- task definitions ---------- */
+const TASKS=[
+ {id:1,title:'Medical care and two careers',icon:'🩺',max:16,lesson:'Lessons 14.1–14.2 · B1–B6 & C1–C6: Speaking and vocabulary, Listening 1, Coursebook pp. 195–198',chk:chk1,
+  done:()=>R(0,6).filter(k=>A('t1p'+k).trim()).length>=4&&wc(A('t1txt'))>=50,
+  words:()=>WS([...R(0,6).map(k=>'t1p'+k),'t1txt']),
+  model:`<b>B1 (examples):</b> 1 In picture 1 a doctor is taking a patient’s blood pressure. · 2 Picture 2 shows herbal remedies – herbs, lemons and a bottle of natural medicine. · 3 In picture 3 a scientist is doing research in a laboratory with a pipette. · 4 In picture 4 surgeons are performing an operation with a robot. · 5 In picture 5 a nurse is giving a girl an injection (a vaccination). · 6 In picture 6 two paramedics are putting a patient on a stretcher into an ambulance.<br><b>C1 definitions:</b> patient – B (a person who is receiving medical care …) · casualty – A (a person injured or killed …) · accident – A (something bad … not expected or intended) · incident – B (an event that is unpleasant or unusual) · treatment – B (the use of drugs, exercises …) · care – A (the process of protecting someone …)<br><b>C1 sentences:</b> 1 patient · 2 casualties · 3 incident · 4 accidents · 5 treatment · 6 care<br><b>C4 (suggested – check with the audio):</b> a emergency calls · b casualty (situation) · c care · d provide · e build · f closely · g situation (casualty) · h support · i rely · j scene<br><b>Paragraph (example, 94 words):</b> A paramedic and a nurse both take care of patients, but their jobs are very different. Paramedics respond to emergency calls and are often the first professionals on the scene of an accident. They have to assess a situation quickly and rely on each other. Nurses, on the other hand, work in hospitals, where they provide specialist care over a longer time. They work closely with doctors and can build up a relationship with their patients. I would prefer to be a nurse because I enjoy getting to know people and helping them recover.`},
+ {id:2,title:'Inventions, discoveries and procedures',icon:'🔬',max:17,lesson:'Lesson 14.3 · D1–D6: Listening 2, Coursebook pp. 198–201',chk:chk2,
+  done:()=>R(0,8).filter(k=>A('t2c'+k)).length>=6&&wc(A('t2txt'))>=45,
+  words:()=>WS([...R(0,8).map(k=>'t2r'+k),'t2txt']),
+  model:`<b>D1:</b> invention – something new that a person designs or makes (e.g. the stethoscope) · discovery – finding something that already existed but was not known (e.g. penicillin, bacteria) · procedure – a way of doing something, especially a medical operation or treatment (e.g. a kidney transplant)<br><b>D2 (suggested):</b> b X-rays – discovery (X-rays already existed; X-ray machines are an invention) · c antiseptic – invention / discovery (accept procedure with a reason: antiseptic methods) · e bacteria – discovery · f stethoscope – invention · g kidney transplant – procedure · h electric hearing aid – invention · i blood types – discovery · j vitamin D – discovery<br><b>D3 (suggested – based on well-known dates; check with the audio and your teacher):</b> 1674 bacteria · 1819 stethoscope · 1865 antiseptic · 1887 glass contact lenses · 1895 X-rays · 1898 electric hearing aid · 1901 blood types · 1921 vitamin D · 1928 penicillin · 1952 kidney transplant<br><b>D4 (suggested):</b> b a reason – an illness or injury · c a person / a job · d an object – an invention · e a place or source (at school, on TV, in a book, online) · f an activity or a place<br><b>Paragraph (example, 84 words):</b> In my opinion, the most significant medical discovery is penicillin. It was discovered in 1928, and it was the first antibiotic. Before penicillin, people often died from simple infections, such as a small cut. As a result, it has saved millions of lives around the world. The stethoscope was also an important invention because doctors use it every day. However, I think penicillin is more important, since it actually cures illnesses. That is why I believe it changed medical care forever.`},
+ {id:3,title:'Handwashing – details, summary & poster',icon:'🧼',max:17,lesson:'Lessons 14.5 & 14.9 · E6 (Text 14.1 ‘How effective is handwashing?’) & Project: a marketing campaign poster, Coursebook pp. 204–205, 209',chk:chk3,
+  done:()=>R(0,8).filter(k=>A('t3e'+k).trim()).length>=6&&wc(A('t3txt'))>=45,
+  words:()=>WS([...R(0,8).map(k=>'t3e'+k),'t3txt','t3name','t3slog','t3s0','t3s1','t3s2']),
+  model:`<b>E6 (suggested sentences):</b> a Ignaz Semmelweis worked at Vienna General Hospital, one of the largest teaching hospitals in the world. · b People kept their windows shut because they believed that disease was spread by bad smells in the air. · c He asked doctors to wash their hands and their instruments with a chlorine solution, and infection rates fell from 18% to about 1%. · d The Vienna doctors thought of themselves as very clean people compared with the working-class poor. · e By the 1890s handwashing was something everybody was told to do; in the early 1900s vaccines and antibiotics were developed. · f Vaccines and antibiotics made death rates fall rapidly, so people became less concerned about personal hygiene. · g Washing your hands five to ten times more than usual reduces infection risk by 25%. · h Its goal is to increase understanding and highlight handwashing as an effective way to prevent disease.<br><b>Summary (example, 86 words):</b> In the 1840s, germs had not been discovered, and people believed that bad smells in the air spread disease. Then Ignaz Semmelweis showed that doctors who cleaned their hands with chlorine reduced infections from 18% to about 1%. However, most doctors were offended, because they thought they were very clean. Over the next forty years, scientists gradually understood germs, and by the 1890s everybody was told to wash their hands. Florence Nightingale also helped by improving hygiene in hospitals and making cleanliness at home popular.<br><b>Poster (example):</b> <i>PureHands</i> – liquid soap for households and families · Slogan: <i>Clean hands, healthy families!</i> · • Washing your hands five to ten times more than usual cuts infection risk by 25% · • Kills germs but stays gentle on your skin · • Smart pump bottle – one press is enough<br><span class="where">Present the poster in four minutes and evaluate it with the five criteria in the Project.</span>`},
+ {id:4,title:'Future in the past',icon:'⏳',max:18,lesson:'Lesson 14.6 · Language focus: Future in the past (Activities 1–3) & Language tip: Will and would, Coursebook pp. 205–206',chk:chk4,
+  done:()=>R(0,8).filter(k=>A('t4s'+k).trim()).length>=6&&wc(A('t4txt'))>=40,
+  words:()=>WS([...R(0,8).map(k=>'t4s'+k),...R(0,3).map(k=>'t4t'+k),'t4txt']),
+  model:`<b>Activity 1:</b> a the expectation / Semmelweis’s thinking happened first · b <i>it would be boring</i> / <i>he was going to be successful</i> move forward in past time<br><b>Activity 2:</b> (a) will · (b) past · (c) future · (d) correct · (e) past continuous<br><b>Choose the form:</b> 1 was going to be · 2 would be · 3 was to · 4 were about to · 5 was going · 6 were going to<br><b>Activity 3 (suggested):</b> a My parents were going to move to Australia, but they decided to stay in Bahrain. · b My sister thought she would become a doctor, but she changed her mind. · c I thought we were eating out tonight. / I thought we would eat out tonight. · d He believed he would pass all his exams. · e I knew you weren’t going to help him with his homework. / I knew you wouldn’t help him with his homework. · f Ali said Hamed was coming / would come with him, but he came alone. · g She promised she would text her parents as soon as she arrived. · h I had already told Sami that when he arrived we were going to go / would go to the cinema.<br><b>Language tip:</b> He was determined he wanted it and he <b>would</b> get it. · She looked at her watch. In about an hour she <b>would</b> be in London. · He was screaming and shouting, hoping someone <b>would</b> help him.<br><b>Paragraph (example, 72 words):</b> Last year I thought my science exam was going to be very difficult. I was sure I would fail, so I studied every evening for two weeks. On the morning of the exam, I was about to leave the house when my brother wished me luck. However, when I read the questions, I realised they were easier than I had expected. In fact, I got the highest mark in my class!`},
+ {id:5,title:'Exam-style email: The paramedics’ visit',icon:'🚑',max:17,lesson:'Lessons 14.7–14.8 · F1–F8: Writing an informal email (exam-style question), Coursebook pp. 206–208',chk:chk5,
+  done:()=>wc(A('t5txt'))>=80,words:()=>WS(['t5p0','t5p1','t5p2','t5txt']),
+  model:`<b>F3a:</b> not suitable – <i>Dear my friend</i> (incorrect English) and <i>Hello friend</i> (unnatural – use the person’s name). All the others are suitable.<br><b>F4 (suggested):</b> Love, / Lots of love, / Best wishes, / Take care, / See you soon, / Write soon, / All the best, / Bye for now, + your name<br><b>Email (example, 152 words):</b><br>Hi Omar,<br><br>Thanks for your email, and I’m sorry it’s taken me so long to reply – I’ve been really busy with exams.<br><br>Anyway, I wanted to drop you a line to tell you about the careers talk at school last week. Two paramedics came to make us more aware of what they do, because they’re looking for young people to join the ambulance service.<br><br>They showed us the equipment inside their ambulance and demonstrated how to lift a casualty onto a stretcher safely. Then they taught us basic CPR, and we practised on a dummy. It was really exciting!<br><br>I thought the talk would be boring, but now I’m seriously considering becoming a paramedic. I love science, and I’d like a job where I can save lives. There’s an open day next week – do you fancy coming with me?<br><br>Take care,<br>Khalid`},
+ {id:6,title:'Exam-style email: The museum exhibition',icon:'🏛',max:15,lesson:'Lesson 14.10 · Exam-style questions: Writing, informal writing, Coursebook p. 212',chk:chk6,
+  done:()=>wc(A('t6txt'))>=80,words:()=>WS(['t6p0','t6p1','t6p2','t6txt']),
+  model:`<b>Email (example, 155 words):</b><br>Hi Faisal,<br><br>How are you? I hope you enjoyed your holiday with your family.<br><br>I’m just emailing to tell you about the amazing exhibition on the history of medical care that I visited at the museum last weekend. I learnt that penicillin was discovered by accident in 1928, and I saw the first stethoscope from 1819. There was also a section about Ignaz Semmelweis, who showed that handwashing saves lives.<br><br>I’d really like to go again with you because you want to study medicine, so I’m sure you’d love it. Also, I didn’t have time to see the section on X-rays and robot surgery, and we could explore it together.<br><br>After the visit, we could have lunch in the museum café and then walk to the park. How about next Saturday? Let me know if you’re free!<br><br>Best wishes,<br>Yousef`}
+];
+
+/* ---------- task pages ---------- */
+function body(i){
+  const t=TASKS[i];
+  if(i===0){
+    let h=head(t,'<b>B1:</b> write one sentence describing each of the six pictures on p.196. <b>C1:</b> match the words to their definitions and complete the sentences. <b>C4:</b> complete the collocations. Then write a paragraph of <b>80–100 words</b> comparing the job of a nurse and the job of a paramedic (C2/C6), using <b>at least five</b> C4 collocations, and say which job you would prefer and why (B3).');
+    h+=subh('B1 – What can you see in each picture? (Coursebook p.196)')+`<div class="keybox"><span>📷 Word bank: blood pressure · check-up · herbal remedies · herbs · laboratory · scientist · research · pipette · surgeons · robot · operation · nurse · injection · vaccination · paramedics · ambulance · stretcher</span><span>Example: <i>In picture 1 a doctor is taking a patient’s blood pressure.</i></span></div>`;
+    R(0,6).forEach(k=>{h+=qk('t1p'+k,qn(k+1,'Picture '+(k+1),inp('t1p'+k,'In picture '+(k+1)+' …'),'[½]'))});
+    h+=subh('C1 – Word pairs: match each word to its definition');
+    h+=gridW(400,C1W.map((w,k)=>box('t1d'+k,'<b>'+w+'</b>',sel('t1d'+k,C1D,'— definition —'))).join(''));
+    h+=subh('C1 – Complete the sentences (use the correct form)');
+    C1S.forEach((x,k)=>{h+=qk('t1s'+k,qn(k+1,`<i>${esc(x[0])}</i> <span class="where">(${x[2]})</span>`,inp('t1s'+k,'word','max-width:240px'),'[⅓]'))});
+    h+=subh('C4 – Which word from the box goes in each gap?')+`<div class="keybox"><span>Box: <b>${C4BOX.join(' · ')}</b></span><span>🎧 In class, listen to José and Angela again to check (C5).</span></div>`;
+    h+=gridW(230,C4.map((x,k)=>box('t1c'+k,x[0]+' &nbsp;'+esc(x[1]),sel('t1c'+k,C4BOX,'— word —'))).join(''));
+    h+=`${subh('C2/C6 & B3 – My paragraph: a nurse or a paramedic?')}<div class="q"><label class="f">Compare the job of a nurse and the job of a paramedic. Use at least five collocations from C4, and say which job you would prefer and why. (80–100 words)</label>${ta('t1txt',8,'A paramedic and a nurse both … Paramedics respond to … whereas nurses … I would prefer to be a … because …')}<div class="wc" data-wc="t1txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===1){
+    let h=head(t,'<b>D1:</b> match each word to its meaning. <b>D2:</b> classify the eight items and give a one-line reason. <b>D3:</b> complete the timeline (your teacher will check the order in class). <b>D4:</b> say what type of answer each question needs. Then answer <b>D6b</b> in a paragraph of <b>70–90 words</b>.');
+    h+=subh('D1 – Invention, discovery or procedure?');
+    h+=gridW(260,D1.map((x,k)=>box('t2d'+k,x[0],sel('t2d'+k,[INV,DIS,PRO],'— choose —'))).join(''));
+    h+=subh('D2 – Classify each item and give a reason')+`<div class="keybox"><span>Examples: <b>a penicillin</b> – discovery · <b>d glass contact lenses</b> – invention</span></div>`;
+    D2.forEach((x,k)=>{h+=`<div class="q" data-q="t2c${k}"><div class="qh"><span class="num">${x[0]}</span><span class="qt"><b>${x[1]}</b></span><span class="qm">[⅝]</span></div><div class="body">${pick('t2c'+k,[INV,DIS,PRO],true)}${fbDiv('t2c'+k)}<div data-q="t2r${k}" style="margin-top:8px">${inp('t2r'+k,'Reason: It is a … because someone …')}${fbDiv('t2r'+k)}</div></div></div>`});
+    h+=subh('D3 – The timeline')+`<div class="keybox"><span>🗓 Put the six items in the order you think they happened. The checklist only checks that each item is used once – <b>your teacher will check the order in class</b> (and the listening may help).</span></div>`;
+    h+=`<div class="q"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px">${TL.map((x,i)=>`<div style="border:1.5px solid var(--line);border-radius:10px;padding:8px"><label class="f">${x[0]} · ${x[1]}</label>${x[2]?`<div style="font-weight:800;padding:8px 2px;color:var(--teal-d)">${x[2]}</div>`:sel('t2t'+i,TLO,'— item —')}</div>`).join('')}</div><div data-tl style="margin-top:10px"></div></div>`;
+    h+=subh('D4 – What type of answer does each question need?')+`<div class="keybox"><span>Example: <b>a</b> <i>Where</i> does the man think he lost his contact lenses? → a place (on the bus, in the supermarket)</span></div>`;
+    D4.forEach((x,k)=>{h+=qk('t2q'+k,qn(x[0],`<i>${esc(x[1])}</i>`,sel('t2q'+k,D4O,'— type of answer —','max-width:360px'),'[⅖]'))});
+    h+=`<div class="keybox"><span>🎧 D5 (six short recordings) is done in class with the audio – the answers are in the audioscript, Appendix 3.</span></div>`;
+    h+=`${subh('D6b – My paragraph')}<div class="q"><label class="f">Which medical discovery, invention or procedure do you think is the most significant, and why? Compare it with at least one other item. (70–90 words)</label>${ta('t2txt',8,'In my opinion, the most significant … is … It was discovered / invented in … because … However, …')}<div class="wc" data-wc="t2txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===2){
+    let h=head(t,'<b>E6:</b> write the details from Text 14.1 as <b>full sentences</b>. Then write a <b>summary (70–90 words)</b> of why it took so long for doctors to accept handwashing and how attitudes changed (paragraphs 1–6). Finally, write the text for your <b>Project poster</b>.');
+    h+=subh('E6 – Complete the details table (full sentences)');
+    E6.forEach((x,k)=>{h+=qk('t3e'+k,qn(x[0],x[1],inp('t3e'+k,'Full sentence …'),'[½]'))});
+    h+=`${subh('Summary – Why did it take so long to accept handwashing?')}<div class="q"><label class="f">Summarise why it took so long for doctors to accept handwashing and how attitudes changed (paragraphs 1–6). Use your own words and put the events in order. (70–90 words)</label>${ta('t3txt',8,'In the 1840s, people believed … Then Semmelweis … However, doctors … Over the next … By the 1890s …')}<div class="wc" data-wc="t3txt"></div><p class="where" style="margin:6px 0 0">The live checklist for this task is below the poster.</p></div>`;
+    h+=subh('Project – The text for your marketing campaign poster')+`<div class="keybox"><span>Create a new handwashing product. Include at least <b>one statistic from Text 14.1</b>, e.g. <i>Washing your hands five to ten times more than usual reduces infection risk by 25%.</i></span></div>`;
+    h+=`<div class="q"><div class="grid2"><div><label class="f">Who is going to use it?</label>${sel('t3u',USERS,'— users —')}<label class="f" style="margin-top:10px">How will it be sold?</label>${sel('t3f',FORMS,'— form —')}<div data-q="t3name" style="margin-top:10px"><label class="f">Product name</label>${inp('t3name','e.g. PureHands')}${fbDiv('t3name')}</div><div data-q="t3slog" style="margin-top:10px"><label class="f">Slogan</label>${inp('t3slog','e.g. Clean hands, healthy families!')}${fbDiv('t3slog')}</div>${R(0,3).map(j=>`<div data-q="t3s${j}" style="margin-top:10px"><label class="f">Selling point ${j+1}</label>${inp('t3s'+j,j===0?'A statistic from the article …':'• short selling point')}${fbDiv('t3s'+j)}</div>`).join('')}</div><div><label class="f">Poster preview</label><div class="slide" data-poster style="aspect-ratio:3/4;background:linear-gradient(160deg,#006064,#26A69A)"></div></div></div></div>`;
+    h+=`<div class="q"><b>Evaluation criteria</b> <span class="where">– tick when your group is ready to present (not marked; max. four minutes)</span><div class="rub">${['Communicate ideas/opinions clearly, accurately and effectively','Develop responses and link ideas using a range of linking devices','Use grammatical structures and vocabulary accurately and effectively','Show control of pronunciation and intonation patterns','Use plenty of visuals to support the written content'].map((x,k)=>`<label class="rb"><input type="checkbox" data-c11="ev_${k}" ${st.a['c11_ev_'+k]?'checked':''} ${st.submitted?'disabled':''}><span>${x}</span></label>`).join('')}</div></div>`;
+    h+=`<div class="q"><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===3){
+    let h=head(t,'Do <b>Activities 1–3</b> of the Language focus, choose the correct forms and correct the <b>Language tip</b> sentences. Then write a paragraph of <b>60–80 words</b> about a time when you expected something would happen but something different happened.');
+    h+=`<div class="keybox"><span><b>would</b> + infinitive: <i>The ambulance would be with us in five minutes.</i> (will → would)</span><span><b>was/were going to</b>: <i>She said she was going to take my temperature.</i></span><span><b>past continuous</b>: <i>He was leaving to go on holiday.</i></span><span><b>was/were to</b>: <i>the accommodation I was to live in</i></span><span><b>was/were about to</b> (very soon): <i>We were about to leave when the phone rang.</i></span></div>`;
+    h+=subh('Activity 1 – It was great, although the expectation was that it would be boring. · Semmelweis thought he was going to be successful.');
+    [['a','Which action happened first in the past?'],['b','Which action(s) moves forward in past time?']].forEach((x,k)=>{h+=qk('t4a'+k,qn(x[0],x[1],pick('t4a'+k,LF1O,true)))});
+    h+=subh('Activity 2 – Which words from the box go in gaps a–e?')+`<div class="keybox"><span>Box: ${LF2B.join(' · ')}</span></div>`;
+    LF2.forEach((x,k)=>{h+=qk('t4g'+k,qn(x[0],`<i>${esc(x[1])}</i>`,sel('t4g'+k,LF2B,'— word —','max-width:240px'),'[⅖]'))});
+    h+=subh('Choose the correct future-in-the-past form');
+    CH.forEach((x,k)=>{h+=qk('t4c'+k,qn(k+1,`<i>${esc(x[0])}</i>`,pick('t4c'+k,x[1],true),'[⅓]'))});
+    h+=subh('Activity 3 – Make complete sentences from the notes')+`<div class="keybox"><span>Use <b>all</b> the different forms: would · was/were going to · past continuous · was/were to. Change the verbs to the past.</span></div>`;
+    LF3.forEach((x,k)=>{h+=qk('t4s'+k,qn(x[0],`<i>${esc(x[1])}</i>`,inp('t4s'+k,'Write the complete sentence …'),'[½]'))});
+    h+=subh('Language tip – Will and would: correct each sentence');
+    TIP.forEach((x,k)=>{h+=qk('t4t'+k,qn(k+1,`✘ <i>${esc(x[0])}</i>`,inp('t4t'+k,'✔ rewrite the whole sentence correctly'),'[⅔]'))});
+    h+=`${subh('My paragraph – I thought it was going to …, but …')}<div class="q"><label class="f">Write about a time when you expected something would happen, but something different happened. Use at least two different future-in-the-past forms. (60–80 words)</label>${ta('t4txt',7,'I thought the test was going to be difficult, but … I was sure I would … However, …')}<div class="wc" data-wc="t4txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===4){
+    let h=head(t,'This is the Coursebook’s own exam-style question. Do <b>F3a</b> and <b>F4</b>, plan your answer, then write the email. Use the F3 format: greeting, introduction, transition, body, conclusion, sign-off – and avoid the weaknesses of the second student’s answer in F8.');
+    h+=examBox('EXAM-STYLE QUESTION · Writing, informal email (p.206)',['At a school careers talk you saw two paramedics demonstrating some of their skills.','<b>Write an email to a friend explaining what you saw.</b>','In your email you should:'],['• explain why the paramedics came to your school','• describe what the paramedics showed you','• say how you feel about becoming a paramedic.'],'<b>Write about 120 to 160 words.</b> <i>You will receive up to 6 marks for the content of your email, and up to 9 marks for the language used. [Total: 15]</i>');
+    h+=subh('F3a – Which two greetings are NOT suitable in an informal email?')+qk('t5g',tog('t5g',F3G));
+    h+=subh('F4 – Three ways of signing off an informal email');
+    h+=gridW(200,R(0,3).map(k=>box('t5f'+k,'Sign-off '+(k+1),inp('t5f'+k,['e.g. Take care,','…','…'][k]))).join(''));
+    h+=`<div class="keybox"><span>✍ Introduction: <i>Thanks very much for your email … / I’m sorry I haven’t emailed you for so long but …</i></span><span>Transition: <i>Anyway, I wanted to drop you a line to … / I’m just emailing to let you know that …</i></span><span>F8 – avoid: <i>Hello cousin, how’s things?</i> · vague ideas (<i>a lot of excitement and fun</i>) · <i>Bye.</i></span></div>
+      <div class="q"><b>Planner</b> <span class="where">(optional – not marked)</span><div style="display:grid;gap:8px;margin-top:8px">${[['Bullet 1 – Why did the paramedics come to your school?','e.g. to make us aware of what they do; careers talk'],['Bullet 2 – What did they show you?','e.g. equipment in the ambulance, lifting a casualty, CPR, a video'],['Bullet 3 – How do you feel about becoming a paramedic?','e.g. I thought it would be boring, but …; science subjects']].map((x,k)=>`<div><label class="f">${x[0]}</label>${inp('t5p'+k,x[1])}</div>`).join('')}</div></div>
+      <div class="q"><label class="f">Your email (greeting on the first line; leave a line between paragraphs; sign-off and your name on the last two lines)</label>${ta('t5txt',16,'Hi …,\n\nThanks for your email …\n\nAnyway, I wanted to drop you a line to … The paramedics came to …\n\nThey showed us …\n\nI thought …, but now I …\n\nTake care,\nYour name')}<div class="wc" data-wc="t5txt"></div><div data-live></div></div>`;
+    h+=rubBox(RUB5,'rub5_','email');
+    return h+modelBox(t);
+  }
+  if(i===5){
+    let h=head(t,'This is the Coursebook’s final exam-style writing question for Unit 14. Use what you learnt in this unit – inventions, discoveries and procedures (Section D), handwashing and Semmelweis (Text 14.1) – and the informal-email format from Section F.');
+    h+=examBox('EXAM-STYLE QUESTION · Writing, informal writing (p.212)',['You recently visited a museum exhibition about the history of medical care and you would like to visit the exhibition again with a friend.','<b>Write an email to a friend about visiting the exhibition.</b>','In your email you should:'],['• describe what you learnt from your visit','• explain why you would like to go again with your friend','• say what you and your friend can do after visiting the exhibition.'],'<b>Write about 120 to 160 words.</b> <i>You will receive up to 6 marks for the content of your email, and up to 9 marks for the language used. [Total: 15]</i>');
+    h+=`<div class="keybox"><span>✍ Writing tip: read the question carefully, cover <b>all three</b> bullet points, and develop each one with details. Write to a friend – friendly, informal, but accurate.</span></div>
+      <div class="q"><b>Planner</b> <span class="where">(optional – not marked)</span><div style="display:grid;gap:8px;margin-top:8px">${[['Bullet 1 – What did you learn?','e.g. penicillin discovered in 1928; Semmelweis and handwashing'],['Bullet 2 – Why go again with your friend?','e.g. you want to study medicine; I missed the section on …'],['Bullet 3 – What can you do afterwards?','e.g. lunch in the café, the park, the library']].map((x,k)=>`<div><label class="f">${x[0]}</label>${inp('t6p'+k,x[1])}</div>`).join('')}</div></div>
+      <div class="q"><label class="f">Your email (greeting on the first line; leave a line between paragraphs; sign-off and your name on the last two lines)</label>${ta('t6txt',16,'Hi …,\n\nHow are you? …\n\nI’m just emailing to tell you about … I learnt that …\n\nI’d really like to go again with you because …\n\nAfter the visit, we could …\n\nBest wishes,\nYour name')}<div class="wc" data-wc="t6txt"></div><div data-live></div></div>`;
+    h+=rubBox(RUB6,'rub6_','email');
+    return h+modelBox(t);
+  }
+}
+
+function setFb(k,r,qsel){const A_=$('#qArea'),e=A_.querySelector(`[data-fb="${k}"]`);if(!e)return;const q=qsel?A_.querySelector(qsel):null;
+  if(r.empty||r.ex){e.className='fb';e.innerHTML='';if(q&&q.classList.contains('q'))q.className='q';else if(q)q.style.borderColor='';return}
+  const cls=r.ok?(r.two?'part':'ok'):'bad';e.className='fb '+cls;e.innerHTML=(r.ok?'✔ ':'✘ ')+esc(r.msg);
+  if(q){if(q.classList.contains('q'))q.className='q '+cls;else q.style.borderColor=`var(--${cls==='ok'?'ok':cls==='part'?'part':'bad'})`}}
+const WR={t1txt:[80,100],t2txt:[70,90],t3txt:[70,90],t4txt:[60,80],t5txt:[120,160],t6txt:[120,160]};
+const FB=[()=>[...R(0,6).map(k=>['t1p'+k,b1(k)]),...R(0,6).map(k=>['t1d'+k,c1d(k)]),...R(0,6).map(k=>['t1s'+k,c1s(k)]),...R(0,10).map(k=>['t1c'+k,c4(k)])],
+ ()=>[...R(0,3).map(k=>['t2d'+k,d1(k)]),...R(0,8).map(k=>['t2c'+k,d2(k)]),...R(0,8).map(k=>['t2r'+k,d2r(k)]),...R(0,5).map(k=>['t2q'+k,d4(k)])],
+ ()=>[...R(0,8).map(k=>['t3e'+k,e6(k)]),['t3name',pname()],['t3slog',pslog()],...R(0,3).map(k=>['t3s'+k,psp(k)])],
+ ()=>[...R(0,2).map(k=>['t4a'+k,lf1(k)]),...R(0,5).map(k=>['t4g'+k,lf2(k)]),...R(0,6).map(k=>['t4c'+k,ch(k)]),...R(0,8).map(k=>['t4s'+k,lf3(k)]),...R(0,3).map(k=>['t4t'+k,tip(k)])],
+ ()=>[['t5g',f3()],...R(0,3).map(k=>['t5f'+k,f4(k)])],
+ ()=>[]];
+
+function live(i){
+  const A_=$('#qArea');
+  A_.querySelectorAll('[data-wc]').forEach(e=>{const k=e.dataset.wc,w=wc(A(k)),rng=WR[k];
+    e.textContent=w+' words (aim for '+rng[0]+'–'+rng[1]+')';e.classList.toggle('over',w>rng[1])});
+  FB[i]().forEach(([k,r])=>setFb(k,r,`[data-q="${k}"]`));
+  A_.querySelectorAll('[data-pk]').forEach(b=>b.classList.toggle('sel',A(b.dataset.pk)===b.dataset.pv));
+  A_.querySelectorAll('[data-tg]').forEach(b=>b.classList.toggle('sel',togSet(b.dataset.tg).includes(b.dataset.tv)));
+  if(i===1){const e=A_.querySelector('[data-tl]');if(e){const T=tlState();
+    e.innerHTML=`<div class="keybox" style="margin:0">${TL.map((x,j)=>`<span>${x[1]}: ${esc(x[2]||A('t2t'+j)||'…')}</span>`).join('')}</div>`+(T.dup?`<div class="warn">⚠ “${esc(T.dup)}” is used twice – use each item once.</div>`:T.complete?`<div class="fb ok">✔ Timeline complete – your teacher will check the order in class.</div>`:'')}}
+  if(i===2){const p=A_.querySelector('[data-poster]');if(p)p.innerHTML=prevPoster()}
+  const L=A_.querySelector('[data-live]');
+  if(L){const c=TASKS[i].chk();let h='<div class="livehd">Live checklist · '+c.score+'/'+TASKS[i].max+'</div>'+checklist(c.items);
+    if(c.errs&&c.errs.length)h+='<div class="warn">'+c.errs.map(x=>'⚠ '+esc(x)).join('<br>')+'</div>';L.innerHTML=h}
+  A_.querySelectorAll('[data-self]').forEach(e=>{const p=e.dataset.self,[c,l]=selfScore(RBP[p],p);e.innerHTML=`Your self-assessment: <b>Content ${c}/6 · Language ${l}/9 · Total ${c+l}/15</b>`});
+  updBar();
+}
+
+
+const TOTAL=TASKS.reduce((s,t)=>s+t.max,0);
+
+
+/* ---------- UI helpers ---------- */
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+function modal(title,body,{input=false,ok='OK',cancel=true}={}){return new Promise(res=>{
+  $('#mT').textContent=title;$('#mB').innerHTML=body;$('#mIn').value='';$('#mIn').classList.toggle('hidden',!input);
+  $('#mYes').textContent=ok;$('#mNo').classList.toggle('hidden',!cancel);$('#modal').classList.add('on');if(input)setTimeout(()=>$('#mIn').focus(),50);
+  const done=r=>{$('#modal').classList.remove('on');$('#mYes').onclick=$('#mNo').onclick=null;res(r)};
+  $('#mYes').onclick=()=>done(input?$('#mIn').value:true);$('#mNo').onclick=()=>done(false);})}
+function checklist(items){return '<ul class="chk">'+items.map(it=>{const part=!it[1]&&(typeof it[3]==='number'?it[3]>0:!!it[3]);const g=got(it);
+  return `<li class="${it[1]?'y':(part?'p':'n')}"><span class="ic">${it[1]?'✔':(part?'◐':'✘')}</span><span>${it[0]}</span>${it[2]?`<span class="pt">${g}/${it[2]}</span>`:''}</li>`}).join('')+'</ul>'}
+function ta(key,rows,ph,extra=''){return `<textarea data-k="${key}" rows="${rows}" placeholder="${esc(ph)}" ${st.submitted?'disabled':''} ${extra}>${esc(A(key))}</textarea>`}
+function inp(key,ph,style=''){return `<input type="text" data-k="${key}" value="${esc(A(key))}" placeholder="${esc(ph)}" ${st.submitted?'disabled':''} style="${style}" autocomplete="off">`}
+function sel(key,opts,ph,style=''){return `<select data-k="${key}" ${st.submitted?'disabled':''} style="${style}"><option value="">${ph}</option>${opts.map(o=>`<option ${A(key)===o?'selected':''}>${o}</option>`).join('')}</select>`}
+
+/* ---------- render ---------- */
+function renderTabs(){
+  $('#tabs').innerHTML=TASKS.map((t,i)=>`<button class="tab ${i===st.cur?'on':''}" data-i="${i}">${t.id}. ${esc(t.title)}<span class="d">${t.done()?'✓':''}</span></button>`).join('');
+  $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{renderTask(+b.dataset.i);scrollTo({top:0,behavior:'smooth'})});
+  updBar();
+}
+function updBar(){const d=TASKS.filter(t=>t.done()).length;$('#ptxt').textContent=d+'/6 tasks';$('#progI').style.width=(d/6*100)+'%';
+  $('#wtot').textContent='✍ '+TASKS.reduce((s,t)=>s+t.words(),0)+' words';
+  $('#tabs').querySelectorAll('.tab').forEach((b,i)=>{const e=b.querySelector('.d');if(e)e.textContent=TASKS[i].done()?'✓':''})}
+function head(t,instr){return `<div class="sec-h"><h2>${t.icon} Task ${t.id} – ${esc(t.title)}</h2><span class="mk">${t.max} marks</span></div><p class="sec-i">${t.lesson}. ${instr}</p>`}
+function modelBox(t){return st.submitted&&showModel?`<div class="ans"><b>Model answer:</b><br>${t.model}</div>`:''}
+const fbDiv=k=>`<div class="fb" data-fb="${k}"></div>`;
+
+
+function pick(key,opts,small=false){return `<div class="tfrow" data-pkw="${key}">${opts.map(o=>`<button type="button" class="tf ${A(key)===o?'sel':''}" data-pk="${key}" data-pv="${esc(o)}" ${st.submitted?'disabled':''} style="${small?'min-width:0;padding:7px 11px;font-size:14px':''}">${esc(o)}</button>`).join('')}</div>`}
+
+
+function tog(key,opts,allowed){const s=(A(key)||'').split('|');return `<div class="tfrow">${opts.map(o=>`<button type="button" class="tf ${s.includes(o)?'sel':''}" data-tg="${key}" data-tv="${esc(o)}" ${st.submitted?'disabled':''} style="min-width:0;padding:7px 11px;font-size:14px">${esc(o)}</button>`).join('')}</div>`}
+const subh = t => `<div class="sec-i" style="margin-top:18px;font-style:normal;font-weight:800;color:var(--teal-d)">${t}</div>`;
+function advert(title,lines,foot,col){return `<div class="q advert" style="border:2px solid ${col};background:${col}0d"><div style="font-weight:800;font-size:18px;color:${col};letter-spacing:.04em">${title}</div>${lines.map(l=>`<p style="margin:6px 0">${l}</p>`).join('')}<p class="where" style="margin:6px 0 0;font-style:italic">${foot}</p></div>`}
+function examBox(title,lines,bubbles,foot){return `<div class="q" style="border:2px solid var(--teal)"><div style="font-weight:800;color:var(--teal-d);letter-spacing:.04em;margin-bottom:6px">${title}</div>${lines.map(l=>`<p style="margin:6px 0">${l}</p>`).join('')}<div class="keybox" style="margin:8px 0">${bubbles.map(b=>`<span>${b}</span>`).join('')}</div><p style="margin:6px 0 0">${foot}</p></div>`}
+function rubBox(RB,p,what){return `<div class="q"><b>Self-assessment</b> <span class="where">– tick what is true about your ${what} (Content /6, Language /9)</span>
+      <div class="rub">${RB.map(r=>`<label class="rb"><input type="checkbox" data-rub="${p+r[0]}" ${st.a[p+r[0]]?'checked':''} ${st.submitted?'disabled':''}><span><b>${r[1]}</b> · ${r[2]} <span class="where">(${r[3]})</span></span></label>`).join('')}</div>
+      <div class="note" data-self="${p}"></div></div>`}
+const qk=(k,inner,extra='')=>`<div class="q" data-q="${k}" ${extra}>${inner}${fbDiv(k)}</div>`;
+const qn=(n,txt,inner,mk='')=>`<div class="qh"><span class="num">${n}</span><span class="qt">${txt}</span>${mk?`<span class="qm">${mk}</span>`:''}</div><div class="body">${inner}</div>`;
+const box = (k,label,inner) => `<div data-q="${k}" style="border:1.5px solid var(--line);border-radius:10px;padding:8px"><label class="f">${label}</label>${inner}${fbDiv(k)}</div>`;
+const gridW = (min,inner) => `<div class="q"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(${min}px,1fr));gap:8px">${inner}</div></div>`;
+
+function renderTask(i){
+  st.cur=i;save();renderTabs();
+  const last=i===TASKS.length-1;
+  let h=body(i);
+  h+=`<div class="nav"><button class="btn ghost" id="prevB" ${i===0?'style="visibility:hidden"':''}>← Previous</button>${st.submitted?`<button class="btn" id="toRes">Back to my result</button>`:''}${last?(st.submitted?'':`<button class="btn red" id="subB">Submit my writing ✓</button>`):`<button class="btn" id="nextB">Next task →</button>`}</div>`;
+  const A_=$('#qArea');A_.innerHTML=h;
+  A_.querySelectorAll('[data-k]').forEach(el=>{el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{st.a[el.dataset.k]=el.value;save();live(i)})});
+  A_.querySelectorAll('[data-pk]').forEach(b=>b.addEventListener('click',()=>{st.a[b.dataset.pk]=b.dataset.pv;save();live(i)}));
+  A_.querySelectorAll('[data-tg]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.tg,v=b.dataset.tv;let s=(A(k)||'').split('|').filter(Boolean);s=s.includes(v)?s.filter(x=>x!==v):[...s,v];st.a[k]=s.join('|');save();live(i)}));
+  A_.querySelectorAll('[data-c11]').forEach(el=>el.addEventListener('change',()=>{st.a['c11_'+el.dataset.c11]=el.checked;save()}));
+  A_.querySelectorAll('[data-rub]').forEach(el=>el.addEventListener('change',()=>{st.a[el.dataset.rub]=el.checked;save();live(i)}));
+  live(i);
+  if($('#prevB'))$('#prevB').onclick=()=>{renderTask(i-1);scrollTo({top:0,behavior:'smooth'})};
+  if($('#nextB'))$('#nextB').onclick=()=>{renderTask(i+1);scrollTo({top:0,behavior:'smooth'})};
+  if($('#subB'))$('#subB').onclick=()=>submit();
+  if($('#toRes'))$('#toRes').onclick=showResults;
+}
+/* ---------- flow ---------- */
+const prev=load();
+if(prev&&prev.name){st=prev;$('#nm').value=st.name;$('#cl').value=st.cls;
+  $('#resumeNote').textContent=st.submitted?'You have already submitted – press Start to see your result.':'Your saved writing will be restored.';}
+$('#startBtn').onclick=()=>{
+  const n=$('#nm').value.trim(),c=$('#cl').value.trim();
+  if(n.length<3){$('#startErr').textContent='Please write your full name.';return}
+  if(!c){$('#startErr').textContent='Please write your class or grade.';return}
+  if(st.name&&st.name!==n){st={name:'',cls:'',a:{},start:0,submitted:false,res:null,cur:0}}
+  st.name=n;st.cls=c;if(!st.start)st.start=Date.now();save();
+  $('#startScreen').classList.add('hidden');
+  if(st.submitted){showResults();return}
+  openTest();
+};
+function openTest(){$('#testScreen').classList.remove('hidden');$('#resScreen').classList.add('hidden');$('#who').textContent='👤 '+st.name+' · '+st.cls;renderTask(st.cur||0)}
+async function submit(){
+  const left=TASKS.filter(t=>!t.done()).length;
+  const ok=await modal('Submit your writing?',left?`You have <b>${left}</b> task${left>1?'s':''} not finished. You cannot change your writing after you submit.`:'You have completed every task. You cannot change your writing after you submit.',{ok:'Yes, submit'});
+  if(!ok)return;
+  st.submitted=true;
+  const secs=TASKS.map(t=>Math.min(t.max,t.chk().score));
+  st.res={total:secs.reduce((a,b)=>a+b,0),secs,time:Math.floor((Date.now()-st.start)/1000),at:new Date().toLocaleString()};
+  save();showResults();
+}
+function grade(p){return p>=85?'Excellent – your writing includes almost every required feature.':p>=70?'Very good. Check the red items in the checklist to improve further.':p>=50?'Good effort. Review each task’s checklist and add the missing features.':'Keep going! Read the checklist under each task and try again with your teacher’s help.'}
+function showResults(){
+  $('#testScreen').classList.add('hidden');$('#resScreen').classList.remove('hidden');$('#startScreen').classList.add('hidden');
+  const r=st.res,p=Math.round(r.total/TOTAL*100);
+  $('#resName').textContent=st.name+' · '+st.cls;$('#resScore').textContent=r.total;$('#resOut').textContent='out of '+TOTAL;$('#resGrade').textContent=p+'% of checklist features';$('#resMsg').textContent=grade(p);
+  setTimeout(()=>$('#ringC').style.strokeDashoffset=465-465*r.total/TOTAL,60);
+  $('#brk').innerHTML=TASKS.map((t,i)=>`<div class="br"><span>${t.id}. ${esc(t.title)}</span><span class="t"><i style="width:${r.secs[i]/t.max*100}%"></i></span><span class="s">${r.secs[i]}/${t.max}</span></div>`).join('');
+  $('#wcSum').innerHTML='<b>Words written:</b> '+TASKS.map(t=>`Task ${t.id}: ${t.words()}`).join(' · ')+' · <b>Total: '+TASKS.reduce((s,t)=>s+t.words(),0)+'</b>';
+  const [sc5,sl5]=selfScore(RUB5,'rub5_'),[sc6,sl6]=selfScore(RUB6,'rub6_');$('#selfBox').innerHTML=`<b>Self-assessment</b> – exam-style email, paramedics (Task 5): Content ${sc5}/6 · Language ${sl5}/9 · Total ${sc5+sl5}/15<br>Exam-style email, museum exhibition (Task 6): Content ${sc6}/6 · Language ${sl6}/9 · Total ${sc6+sl6}/15`;
+  scrollTo({top:0});
+}
+function resultText(){
+  const r=st.res,[sc5,sl5]=selfScore(RUB5,'rub5_'),[sc6,sl6]=selfScore(RUB6,'rub6_'),mm=Math.floor(r.time/60),tk=ok=>ok?'✓':'✗',v=k=>A(k).trim()||'—';
+  let s=`IGCSE ESL Writing Studio – Unit 14 (Medical care)\nName: ${st.name}\nClass: ${st.cls}\nChecklist score: ${r.total}/${TOTAL} (${Math.round(r.total/TOTAL*100)}%)\n`+
+   TASKS.map((t,i)=>`Task ${t.id} ${t.title}: ${r.secs[i]}/${t.max} (${t.words()} words)`).join('\n')+
+   `\nSelf-assessment – exam-style email (Task 5): Content ${sc5}/6, Language ${sl5}/9\nSelf-assessment – exam-style email (Task 6): Content ${sc6}/6, Language ${sl6}/9\nTime: ${mm} min · Submitted: ${r.at}\n`;
+  s+='\n— Task 1: Medical care and two careers —\nB1:\n'+R(0,6).map(k=>`${k+1}. ${v('t1p'+k)} ${tk(b1(k).ok)}`).join('\n')+
+   '\nC1 definitions: '+C1W.map((w,k)=>`${w} ${tk(c1d(k).ok)}`).join(' · ')+
+   '\nC1 sentences: '+R(0,6).map(k=>`${k+1} ${v('t1s'+k)} ${tk(c1s(k).ok)}`).join(' · ')+
+   '\nC4: '+C4.map((x,k)=>`${x[0]} ${A('t1c'+k)||'—'} ${tk(c4(k).ok)}`).join(' · ')+`\n\nParagraph (nurse / paramedic):\n${v('t1txt')}`;
+  s+='\n\n— Task 2: Inventions, discoveries and procedures —\nD1: '+D1.map((x,k)=>`${A('t2d'+k)||'—'} ${tk(d1(k).ok)}`).join(' · ')+
+   '\nD2:\n'+D2.map((x,k)=>`${x[0]} ${x[1]} – ${A('t2c'+k)||'—'} ${tk(d2(k).ok)} | ${v('t2r'+k)} ${tk(d2r(k).ok)}`).join('\n')+
+   '\nD3 timeline (check in class): '+TL.map((x,j)=>`${x[1]} ${x[2]||A('t2t'+j)||'—'}`).join(' · ')+
+   '\nD4: '+D4.map((x,k)=>`${x[0]} ${A('t2q'+k)||'—'} ${tk(d4(k).ok)}`).join(' · ')+`\n\nParagraph (D6b):\n${v('t2txt')}`;
+  s+='\n\n— Task 3: Handwashing – details, summary & poster —\nE6:\n'+E6.map((x,k)=>`${x[0]} ${v('t3e'+k)} ${tk(e6(k).ok)}`).join('\n')+`\n\nSummary:\n${v('t3txt')}`+
+   `\n\nPoster – users: ${A('t3u')||'—'} · form: ${A('t3f')||'—'}\nName: ${v('t3name')}\nSlogan: ${v('t3slog')}\n`+R(0,3).map(k=>`  • ${v('t3s'+k)} ${tk(psp(k).ok)}`).join('\n');
+  s+='\n\n— Task 4: Future in the past —\nActivity 1: '+R(0,2).map(k=>`${'ab'[k]} ${tk(lf1(k).ok)}`).join(' · ')+
+   ' · Activity 2: '+LF2.map((x,k)=>`${x[0]} ${A('t4g'+k)||'—'} ${tk(lf2(k).ok)}`).join(' · ')+
+   '\nChoose the form: '+CH.map((x,k)=>`${k+1} ${A('t4c'+k)||'—'} ${tk(ch(k).ok)}`).join(' · ')+
+   '\nActivity 3:\n'+LF3.map((x,k)=>`${x[0]} ${v('t4s'+k)} ${tk(lf3(k).ok)}`).join('\n')+
+   '\nLanguage tip:\n'+R(0,3).map(k=>`${k+1}. ${v('t4t'+k)} ${tk(tip(k).ok)}`).join('\n')+`\n\nParagraph:\n${v('t4txt')}`;
+  s+='\n\n— Task 5: Exam-style email: The paramedics’ visit —\nF3a not suitable: '+(togSet('t5g').join(', ')||'—')+' '+tk(f3().ok)+'\nF4: '+R(0,3).map(k=>`${v('t5f'+k)} ${tk(f4(k).ok)}`).join(' · ')+`\n\nEmail:\n${v('t5txt')}`;
+  s+=`\n\n— Task 6: Exam-style email: The museum exhibition —\n${v('t6txt')}`;
+  return s;
+}
+
+
+$('#copyBtn').onclick=async()=>{const t=resultText();const ta=$('#copyArea');ta.value=t;ta.classList.remove('hidden');
+  try{await navigator.clipboard.writeText(t);toast('Result copied – paste it into a message to your teacher.')}catch(e){ta.select();toast('Select the text below and copy it.')}};
+$('#reviewBtn').onclick=()=>{openTest();renderTask(0);scrollTo({top:0})};
+$('#retryBtn').onclick=async()=>{if(!await modal('Start again?','All your writing will be cleared.',{ok:'Yes, start again'}))return;
+  const n=st.name,c=st.cls;st={name:n,cls:c,a:{},start:Date.now(),submitted:false,res:null,cur:0};showModel=false;save();openTest();scrollTo({top:0})};
+async function hsh(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.trim().toLowerCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('#teachBtn').onclick=async()=>{const c=await modal('Teacher access','Enter the teacher code to show the model answers.',{input:true,ok:'Unlock'});if(!c)return;
+  let ok=false;try{ok=(await hsh(c))===TEACHER_HASH}catch(e){}
+  if(!ok){toast('Incorrect code.');return}showModel=true;toast('Model answers unlocked.');openTest();renderTask(0)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
+</script>
