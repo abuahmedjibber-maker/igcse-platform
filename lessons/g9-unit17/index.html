@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grade 9 · Unit 17: The environment</title>
+<meta name="description" content="Interactive lesson slides for Grade 9 · Unit 17: The environment – Cambridge IGCSE English as a Second Language (0510/0511).">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14213D;--navy2:#1D2F55;--red:#C8102E;--gold:#E9A23B;--green:#1E9E6A;--ink:#1B2236;--muted:#5C667A;--line:#DCE2EC;--bg:#0E1629;--acc:#E9A23B;--r:14px}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:15px/1.45 Figtree,system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+.app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);height:100vh;height:100dvh;width:100vw;overflow:hidden}
+.stage{min-width:0}
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:8px 14px;background:linear-gradient(90deg,#101a33,#16244a);border-bottom:1px solid rgba(255,255,255,.08)}
+.top img{width:38px;height:38px;border-radius:50%;background:#fff;padding:2px;flex:none}
+.ttl{min-width:0;flex:1}
+.ttl b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl span{display:block;font-size:12px;color:#AFC0DD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb{display:flex;gap:4px;flex-wrap:nowrap}
+.ib{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 11px;border-radius:10px;background:rgba(255,255,255,.07);font-weight:600;font-size:13px;white-space:nowrap;transition:background .15s}
+.ib:hover{background:rgba(255,255,255,.16)}.ib.on{background:var(--acc);color:#111}
+.ib svg{width:18px;height:18px;flex:none}
+.ib.hl{background:var(--gold);color:#1b1b1b}.ib.hl:hover{filter:brightness(1.07)}
+@media (max-width:980px){.ib .lb{display:none}.ib{padding:0 9px}}
+@media (max-width:700px){.top{flex-wrap:wrap;padding:6px 10px;gap:6px}.top img{width:32px;height:32px}.ttl{flex:1 1 calc(100% - 44px)}.ttl span{display:none}.tb{width:100%;overflow-x:auto;scrollbar-width:none;justify-content:space-between}.tb::-webkit-scrollbar{display:none}.ib{height:36px;flex:none}}
+/* stage */
+.stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:14px}
+.frame{position:relative;box-shadow:0 18px 50px rgba(0,0,0,.45);border-radius:6px;overflow:hidden;background:#fff;user-select:none}
+.frame img.sl{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.frame.fade img.sl{animation:fi .28s ease}
+@keyframes fi{from{opacity:.25}to{opacity:1}}
+.hot{position:absolute;border-radius:8px;cursor:pointer;outline:none}
+.hot .face{position:absolute;inset:0;border-radius:8px;transition:transform .45s cubic-bezier(.3,.9,.3,1),opacity .3s}
+.hot.q{animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(233,162,59,.0)}50%{box-shadow:0 0 0 5px rgba(233,162,59,.55)}}
+.hot img.ans{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;transform:rotateX(90deg);opacity:0;transition:transform .45s cubic-bezier(.3,.9,.3,1),opacity .2s}
+.hot.open img.ans{transform:none;opacity:1}.hot.open{animation:none}
+.hot .tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--gold);color:#1b1b1b;font-weight:700;font-size:clamp(9px,1.1vw,13px);padding:4px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:opacity .2s}
+.hot.open .tag{opacity:0;pointer-events:none}
+.hot:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--acc)}
+.lnk{position:absolute;border-radius:8px;display:block;outline:2px dashed transparent;transition:outline-color .2s,background .2s}
+.lnk:hover,.lnk:focus-visible{outline-color:var(--gold);background:rgba(233,162,59,.12)}
+.lnk em{position:absolute;right:-6px;top:-10px;background:var(--gold);color:#1b1b1b;font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px}
+.frame #layer{position:absolute;inset:0;z-index:2;pointer-events:none}.frame #layer>*{pointer-events:auto}
+.navz{position:absolute;top:0;bottom:0;width:14%;cursor:pointer;z-index:1}
+.navz.l{left:0}.navz.r{right:0}
+.nbtn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;z-index:3;transition:background .15s}
+.nbtn:hover{background:rgba(255,255,255,.25)}.nbtn.l{left:8px}.nbtn.r{right:8px}
+.nbtn svg{width:24px;height:24px}
+@media (max-width:700px){.nbtn{display:none}}
+.revall{position:absolute;right:22px;bottom:22px;z-index:4}
+/* bottom bar */
+.bot{display:flex;align-items:center;gap:12px;padding:8px 14px 10px;background:#0b1222;border-top:1px solid rgba(255,255,255,.06)}
+.cnt{font-variant-numeric:tabular-nums;font-weight:700;min-width:70px}
+.bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;cursor:pointer}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--gold))}
+.bar b{position:absolute;top:-3px;width:3px;height:14px;background:#AFC0DD;border-radius:2px;opacity:.7}
+.les{font-size:12px;color:#AFC0DD;max-width:34vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.credit{font-size:11px;color:#7f8fae;white-space:nowrap}
+@media (max-width:760px){.credit,.les{display:none}}
+/* panels */
+.scrim{position:fixed;inset:0;background:rgba(5,10,22,.6);backdrop-filter:blur(3px);z-index:20;display:none}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(380px,92vw);background:#fff;color:var(--ink);z-index:21;transform:translateX(-102%);transition:transform .3s cubic-bezier(.3,.9,.3,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{padding:18px 18px 10px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:18px;color:var(--navy)}.dh p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.dl{overflow:auto;padding:10px}
+.li{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;width:100%;text-align:left}
+.li:hover{background:#F1F4FA}.li.cur{background:#EAF0FB}
+.li .n{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--navy)}
+.li .n.a{background:var(--acc);color:#111}
+.li small{display:block;color:var(--muted);font-size:12px}
+.li b{display:block;font-size:14px}
+.sect{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin:14px 10px 4px}
+.modal{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.box{background:#fff;color:var(--ink);border-radius:18px;width:min(860px,100%);max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative}
+.box header{position:sticky;top:0;background:#fff;z-index:2;display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.box header h2{margin:0;font-size:19px;color:var(--navy);flex:1}
+.x{width:38px;height:38px;border-radius:10px;background:#F1F4FA;display:grid;place-items:center}
+.x svg{width:20px;height:20px}
+.bd{padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.th{border-radius:10px;overflow:hidden;border:2px solid transparent;background:#F1F4FA;position:relative;text-align:left}
+.th img{display:block;width:100%;aspect-ratio:var(--ar);object-fit:cover}
+.th span{position:absolute;left:6px;top:6px;background:rgba(20,33,61,.85);color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px}
+.th.cur{border-color:var(--acc)}.th:hover{border-color:#9fb3d6}
+.notes{position:fixed;right:14px;bottom:70px;width:min(420px,calc(100vw - 28px));max-height:46vh;overflow:auto;background:#fffdf5;color:#2b2b2b;border-radius:14px;padding:14px 16px;z-index:15;box-shadow:0 18px 50px rgba(0,0,0,.45);display:none;font-size:14px;white-space:pre-wrap}
+.notes.on{display:block}.notes h3{margin:0 0 6px;font-size:13px;letter-spacing:.06em;color:#8a6d1f}
+/* timer */
+.tm{text-align:center}.tm .big{font-size:clamp(70px,16vw,150px);font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy);line-height:1}
+.tm .big.end{color:var(--red);animation:blink .6s 6}
+@keyframes blink{50%{opacity:.25}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.chip{padding:9px 16px;border-radius:999px;background:#EEF2F9;font-weight:700}
+.chip.on,.chip:hover{background:var(--navy);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700}
+.btn.alt{background:#EEF2F9;color:var(--navy)}.btn.go{background:var(--green)}.btn:disabled{opacity:.45;cursor:default}
+/* word lab */
+.tabs{display:flex;gap:6px;background:#EEF2F9;padding:5px;border-radius:12px;margin-bottom:16px}
+.tabs button{flex:1;padding:9px;border-radius:9px;font-weight:700;color:var(--muted)}
+.tabs button.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(20,33,61,.12)}
+.fc{perspective:1400px;height:250px;margin:4px 0 14px}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.9,.3,1);transform-style:preserve-3d;cursor:pointer}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px}
+.fc .f{background:linear-gradient(135deg,#F4F7FC,#E6EDF8);border:1px solid var(--line)}
+.fc .b{background:linear-gradient(135deg,var(--navy),#2b4a8a);color:#fff;transform:rotateY(180deg)}
+.fc .w{font-size:clamp(26px,5vw,40px);font-weight:800;color:var(--navy)}
+.fc .p{color:var(--muted);font-style:italic;margin-top:4px}
+.fc .d{font-size:20px;font-weight:600}.fc .e{margin-top:12px;font-style:italic;opacity:.85}
+.hint{font-size:12px;color:var(--muted);text-align:center}
+.row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.qq{font-size:20px;font-weight:700;color:var(--navy);margin:6px 0 14px;line-height:1.35}
+.qk{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--acc2,#7a5b00);text-transform:uppercase}
+.opts{display:grid;gap:9px}
+.op{display:flex;gap:12px;align-items:center;text-align:left;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:600;font-size:16px;transition:border-color .15s,background .15s}
+.op:hover:not(:disabled){border-color:#9fb3d6;background:#F6F8FC}
+.op .k{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#EEF2F9;font-weight:800;color:var(--navy)}
+.op.ok{border-color:var(--green);background:#E8F7F0}.op.ok .k{background:var(--green);color:#fff}
+.op.no{border-color:var(--red);background:#FCECEE}.op.no .k{background:var(--red);color:#fff}
+.op:disabled{cursor:default}
+.prog{height:8px;border-radius:99px;background:#EEF2F9;overflow:hidden;margin:4px 0 14px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#53c79b);transition:width .3s}
+.fb{margin-top:12px;padding:11px 14px;border-radius:12px;font-weight:600;display:none}
+.fb.ok{display:block;background:#E8F7F0;color:#0f6b46}.fb.no{display:block;background:#FCECEE;color:#9b0f24}
+.score{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:700}
+.res{text-align:center;padding:10px}
+.res .stars{font-size:44px;letter-spacing:6px;color:var(--gold)}
+.res .pc{font-size:64px;font-weight:800;color:var(--navy);line-height:1}
+.cert{border:3px double var(--gold);border-radius:16px;padding:18px;margin:14px auto 6px;max-width:520px;background:linear-gradient(135deg,#fffdf6,#fff)}
+.cert h3{margin:0;color:var(--navy);font-size:20px}.cert .nm{font-size:26px;font-weight:800;margin:6px 0;color:var(--ink)}
+input.tx{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);font:inherit;font-size:17px}
+input.tx:focus{outline:none;border-color:var(--acc)}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pc2{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:#fff;transition:transform .15s,box-shadow .15s}
+.pc2:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,33,61,.12)}
+.pc2 .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:20px}
+.pc2 b{display:block;color:var(--navy)}.pc2 small{color:var(--muted)}
+.kbd{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.kbd kbd{background:#EEF2F9;border-radius:6px;padding:2px 8px;font-weight:700;font-family:inherit;text-align:center}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);background:#111a2e;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:all .25s;z-index:40;pointer-events:none;font-weight:600}
+.toast.on{opacity:1;transform:translateX(-50%)}
+:fullscreen .top{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <img src="../logo.png" alt="London International Schools logo">
+  <div class="ttl"><b id="hT"></b><span id="hS"></span></div>
+  <div class="tb">
+   <button class="ib" id="bMenu" title="Lessons (M)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="lb">Lessons</span></button>
+   <button class="ib opt" id="bGrid" title="All slides (G)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="lb">Slides</span></button>
+   <button class="ib hl" id="bWords" title="Word Lab (W)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span class="lb">Word Lab</span></button>
+   <button class="ib hl" id="bQuiz" title="Unit Challenge (Q)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span class="lb">Challenge</span></button>
+   <button class="ib" id="bPrac" title="Practise online (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lb">Practise</span></button>
+   <button class="ib opt" id="bTimer" title="Timer (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span class="lb">Timer</span></button>
+   <button class="ib opt" id="bNotes" title="Teacher notes (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span class="lb">Notes</span></button>
+   <button class="ib" id="bFull" title="Full screen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+   <button class="ib opt" id="bHelp" title="Keyboard shortcuts (?)">?</button>
+  </div>
+ </header>
+ <main class="stage" id="stage">
+  <button class="nbtn l" id="pv" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="frame" id="frame"><img class="sl" id="slide" alt=""><div class="navz l" id="zl"></div><div class="navz r" id="zr"></div><div id="layer"></div></div>
+  <button class="nbtn r" id="nx" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="ib hl revall" id="bRev" style="display:none" title="Reveal all answers (R)">👁 <span class="lb">Reveal all</span></button>
+ </main>
+ <footer class="bot">
+  <span class="cnt" id="cnt">1 / 1</span>
+  <div class="bar" id="bar"><i id="barI"></i></div>
+  <span class="les" id="les"></span>
+  <span class="credit">Mr. Jibber Ahmed Mohammed · B.Ed, M.A, TKT &amp; TESOL certified</span>
+ </footer>
+</div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="Lessons"><div class="dh"><h2 id="dT"></h2><p>Jump to any lesson or activity</p></div><div class="dl" id="dl"></div></nav>
+<div class="notes" id="notes"><h3>TEACHER NOTES · SLIDE <span id="nN"></span></h3><div id="nB"></div></div>
+<div class="modal" id="modal"><div class="box" role="dialog" aria-modal="true"><header><h2 id="mT"></h2><button class="x" id="mX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></button></header><div class="bd" id="mB"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const D={"slug": "g9-unit17", "title": "Grade 9 · Unit 17: The environment", "sub": "Cambridge IGCSE™ English as a Second Language (0510/0511) · Interactive lesson", "short": "Unit 17 – The environment", "aspect": 1.7777777777777777, "count": 43, "map": 3, "lessons": [{"n": 1, "slide": 5, "title": "Our planet in danger"}, {"n": 2, "slide": 11, "title": "A global promise"}, {"n": 3, "slide": 18, "title": "Linking ideas"}, {"n": 4, "slide": 24, "title": "Our beaches are alive!"}, {"n": 5, "slide": 30, "title": "Scooters: green or not?"}, {"n": 6, "slide": 35, "title": "Make a difference"}], "slides": [{"notes": "Unit 17 of the Cambridge IGCSE ESL Coursebook (6th edition) – The environment.", "reveal": [], "links": []}, {"notes": "Saudi link: the Saudi Green Initiative (2021) aims to plant billions of trees across the Kingdom to fight desertification.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Exam focus: note-taking (Reading Exercise 4 style) and formal writing.", "reveal": [], "links": [{"box": [92.25, 94.0, 4.125, 4.0], "goto": 18}, {"box": [6.375, 29.333, 18.0, 18.667], "goto": 5}, {"box": [3.375, 50.667, 15.75, 14.665999999999997], "goto": 5}, {"box": [21.975, 29.333, 18.0, 18.667], "goto": 11}, {"box": [18.975, 50.667, 15.75, 14.665999999999997], "goto": 11}, {"box": [37.575, 29.333, 18.0, 18.667], "goto": 18}, {"box": [34.575, 50.667, 15.75, 14.665999999999997], "goto": 18}, {"box": [53.175, 29.333, 18.0, 18.667], "goto": 24}, {"box": [50.175, 50.667, 15.75, 14.665999999999997], "goto": 24}, {"box": [68.775, 29.333, 18.0, 18.667], "goto": 30}, {"box": [65.775, 50.667, 15.75, 14.665999999999997], "goto": 30}, {"box": [84.375, 29.333, 10.5, 18.667], "goto": 35}, {"box": [81.375, 50.667, 15.75, 14.665999999999997], "goto": 35}]}, {"notes": "Read the can-do statements. Students score themselves at the end of the unit.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": []}, {"notes": "Word families: pollute – pollution – polluted; sustain – sustainable – sustainability.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Model sentence: Burning fossil fuels leads to global warming. As a result, we should switch to renewable energy.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Push for cause and effect language.", "reveal": [{"type": "model", "pbox": [10.15, 35.378, 37.45, 17.911], "img": "r/08_0.webp", "answer": ""}, {"type": "model", "pbox": [56.65, 35.378, 37.45, 17.911], "img": "r/08_1.webp", "answer": ""}, {"type": "model", "pbox": [10.15, 69.378, 37.45, 17.911], "img": "r/08_2.webp", "answer": ""}, {"type": "model", "pbox": [56.65, 69.378, 37.45, 17.911], "img": "r/08_3.webp", "answer": ""}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "ANSWERS: 1) renewable  |  2) desertification  |  3) biodiversity  |  4) fossil fuels\nThe answers appear on the next slide.", "reveal": [{"type": "mystery", "pbox": [6.025, 67.378, 17.95, 7.911], "img": "r/09_0.webp", "answer": "renewable"}, {"type": "mystery", "pbox": [29.275, 67.378, 17.95, 7.911], "img": "r/09_1.webp", "answer": "desertification"}, {"type": "mystery", "pbox": [52.525, 67.378, 17.95, 7.911], "img": "r/09_2.webp", "answer": "biodiversity"}, {"type": "mystery", "pbox": [75.775, 67.378, 17.95, 7.911], "img": "r/09_3.webp", "answer": "fossil fuels"}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": []}, {"notes": "These are the Coursebook Unit 17 key words (also: state, region, continent, country, purchasing). Note: bloc (group of countries) ≠ block.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "The Paris Agreement was adopted at COP21 in December 2015. Its goal: well below 2°C, pursuing 1.5°C.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Ask: Why are small island states especially worried? What makes experts optimistic?", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Students answer in notebooks, then compare.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "ANSWERS: 1) false – each sets its own  |  2) true  |  3) false – a small share  |  4) true\nThe answers appear on the next slide.", "reveal": [{"type": "mystery", "pbox": [6.025, 67.378, 17.95, 7.911], "img": "r/16_0.webp", "answer": "false – each sets its own"}, {"type": "mystery", "pbox": [29.275, 67.378, 17.95, 7.911], "img": "r/16_1.webp", "answer": "true"}, {"type": "mystery", "pbox": [52.525, 67.378, 17.95, 7.911], "img": "r/16_2.webp", "answer": "false – a small share"}, {"type": "mystery", "pbox": [75.775, 67.378, 17.95, 7.911], "img": "r/16_3.webp", "answer": "true"}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": []}, {"notes": "The Coursebook language focus asks students to identify what pronouns, adjectives and demonstratives refer back to.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Exam tip: reference questions (“What does ‘it’ refer to?”) are common in reading papers. Read the sentence BEFORE the word.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Warn students: a reference word must be CLEAR. If there are two possible nouns, repeat the noun instead.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "ANSWERS: 1) turtles  |  2) scooters  |  3) in Paris  |  4) wind\nThe answers appear on the next slide.", "reveal": [{"type": "mystery", "pbox": [6.025, 67.378, 17.95, 7.911], "img": "r/22_0.webp", "answer": "turtles"}, {"type": "mystery", "pbox": [29.275, 67.378, 17.95, 7.911], "img": "r/22_1.webp", "answer": "scooters"}, {"type": "mystery", "pbox": [52.525, 67.378, 17.95, 7.911], "img": "r/22_2.webp", "answer": "in Paris"}, {"type": "mystery", "pbox": [75.775, 67.378, 17.95, 7.911], "img": "r/22_3.webp", "answer": "wind"}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": []}, {"notes": "Original leaflet. The Coursebook reading uses the slogan “Our beaches are alive!”. Turtles mistaking bags for jellyfish is well documented.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Students will use these techniques in the Lesson 6 letter.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Students answer in notebooks, then compare.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "ANSWERS: 1) rhetorical question  |  2) imperative  |  3) inclusive “we”  |  4) facts & numbers\nThe answers appear on the next slide.", "reveal": [{"type": "mystery", "pbox": [6.025, 67.378, 17.95, 7.911], "img": "r/28_0.webp", "answer": "rhetorical question"}, {"type": "mystery", "pbox": [29.275, 67.378, 17.95, 7.911], "img": "r/28_1.webp", "answer": "imperative"}, {"type": "mystery", "pbox": [52.525, 67.378, 17.95, 7.911], "img": "r/28_2.webp", "answer": "inclusive “we”"}, {"type": "mystery", "pbox": [75.775, 67.378, 17.95, 7.911], "img": "r/28_3.webp", "answer": "facts & numbers"}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": []}, {"notes": "The Coursebook exam-style note-taking task is about micromobility: advantages (less traffic, affordable, easy maintenance) and problems (abandoned vehicles, safety, lack of infrastructure).", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Cover the answers. In the exam, the number of bullet points tells you how many notes to write.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "ANSWERS: 1) advantage  |  2) problem  |  3) advantage  |  4) problem\nThe answers appear on the next slide.", "reveal": [{"type": "mystery", "pbox": [6.025, 67.378, 17.95, 7.911], "img": "r/33_0.webp", "answer": "advantage"}, {"type": "mystery", "pbox": [29.275, 67.378, 17.95, 7.911], "img": "r/33_1.webp", "answer": "problem"}, {"type": "mystery", "pbox": [52.525, 67.378, 17.95, 7.911], "img": "r/33_2.webp", "answer": "advantage"}, {"type": "mystery", "pbox": [75.775, 67.378, 17.95, 7.911], "img": "r/33_3.webp", "answer": "problem"}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": []}, {"notes": "“Yours faithfully” after “Dear Sir or Madam”; “Yours sincerely” when you use a name.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Reference words: This, there, These simple steps. Persuasion: rhetorical question, benefits, emotive adjectives (ugly, dangerous).", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "ANSWERS: 1) no – informal  |  2) yes – formal  |  3) yes  |  4) no – too informal\nThe answers appear on the next slide.", "reveal": [{"type": "mystery", "pbox": [6.025, 67.378, 17.95, 7.911], "img": "r/38_0.webp", "answer": "no – informal"}, {"type": "mystery", "pbox": [29.275, 67.378, 17.95, 7.911], "img": "r/38_1.webp", "answer": "yes – formal"}, {"type": "mystery", "pbox": [52.525, 67.378, 17.95, 7.911], "img": "r/38_2.webp", "answer": "yes"}, {"type": "mystery", "pbox": [75.775, 67.378, 17.95, 7.911], "img": "r/38_3.webp", "answer": "no – too informal"}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Students who give themselves 1 star should repeat that lesson’s live worksheet.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "No login needed. The PowerPoint can also be downloaded from the worksheet site.", "reveal": [], "links": [{"box": [36.0, 77.333, 37.5, 8.0], "url": "https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/g9-unit17/"}, {"box": [77.625, 29.333, 17.625, 31.333], "url": "https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/g9-unit17/"}, {"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": [{"box": [38.251, 32.667, 31.875999999999998, 14.399999999999999], "url": "https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/g9-unit17/"}, {"box": [4.5, 50.001, 31.876000000000005, 14.399999999999999], "url": "https://abuahmedjibber-maker.github.io/igcse-platform/listening/g9-unit17/"}, {"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Collect exit tickets.", "reveal": [], "links": []}], "vocab": [{"word": "emissions", "pos": "n.", "def": "gases sent into the air", "ex": "carbon emissions"}, {"word": "greenhouse gases", "pos": "n.", "def": "gases that trap heat around the Earth", "ex": "CO₂ is a greenhouse gas."}, {"word": "global warming", "pos": "n.", "def": "the rise in the Earth’s temperature", "ex": "the effects of global warming"}, {"word": "renewable", "pos": "adj.", "def": "that will not run out (sun, wind)", "ex": "renewable energy"}, {"word": "fossil fuels", "pos": "n.", "def": "coal, oil and gas", "ex": "burning fossil fuels"}, {"word": "carbon footprint", "pos": "n.", "def": "the CO₂ your activities produce", "ex": "reduce your carbon footprint"}, {"word": "deforestation", "pos": "n.", "def": "cutting down forests", "ex": "Deforestation destroys habitats."}, {"word": "desertification", "pos": "n.", "def": "land slowly becoming desert", "ex": "fighting desertification"}, {"word": "biodiversity", "pos": "n.", "def": "the variety of plants and animals", "ex": "protect biodiversity"}, {"word": "sustainable", "pos": "adj.", "def": "that can continue without harming nature", "ex": "sustainable farming"}, {"word": "recycle", "pos": "v.", "def": "use materials again", "ex": "recycle plastic bottles"}, {"word": "conserve", "pos": "v.", "def": "protect and not waste", "ex": "conserve water"}, {"word": "virtually", "pos": "adv.", "def": "almost completely", "ex": "virtually every country"}, {"word": "assembled", "pos": "v.", "def": "came together in one place", "ex": "leaders assembled in Paris"}, {"word": "ambitious", "pos": "adj.", "def": "needing a lot of effort to achieve", "ex": "an ambitious goal"}, {"word": "commitments", "pos": "n.", "def": "promises to do something", "ex": "climate commitments"}, {"word": "curtail", "pos": "v.", "def": "reduce or limit", "ex": "curtail emissions"}, {"word": "bloc", "pos": "n.", "def": "a group of countries acting together", "ex": "the EU as a bloc"}, {"word": "ensure", "pos": "v.", "def": "make certain that something happens", "ex": "ensure everyone takes part"}, {"word": "vulnerable", "pos": "adj.", "def": "easily harmed", "ex": "vulnerable island states"}, {"word": "impact", "pos": "n.", "def": "a strong effect", "ex": "the impact of droughts"}, {"word": "vegetation", "pos": "n.", "def": "plants in an area", "ex": "natural vegetation"}, {"word": "capacity", "pos": "n.", "def": "the amount something can produce", "ex": "solar power capacity"}, {"word": "optimistic", "pos": "adj.", "def": "hopeful about the future", "ex": "Experts are optimistic."}], "quiz": [{"kind": "Mystery clue · Which word?", "q": "Energy from the sun or wind that will never run out.", "choices": ["renewable", "desertification", "biodiversity", "fossil fuels"], "a": "renewable", "shuffle": true}, {"kind": "Mystery clue · Which word?", "q": "Land slowly turning into desert.", "choices": ["desertification", "renewable", "biodiversity", "fossil fuels"], "a": "desertification", "shuffle": true}, {"kind": "Mystery clue · Which word?", "q": "The variety of plants and animals in a place.", "choices": ["biodiversity", "renewable", "desertification", "fossil fuels"], "a": "biodiversity", "shuffle": true}, {"kind": "Mystery clue · Which word?", "q": "Coal, oil and gas.", "choices": ["fossil fuels", "renewable", "desertification", "biodiversity"], "a": "fossil fuels", "shuffle": true}, {"kind": "Mystery clue · True or false?", "q": "Every country has the same target.", "choices": ["false – each sets its own", "true", "false – a small share"], "a": "false – each sets its own", "shuffle": true}, {"kind": "Mystery clue · True or false?", "q": "The EU presents one shared plan.", "choices": ["true", "false – each sets its own", "false – a small share"], "a": "true", "shuffle": true}, {"kind": "Mystery clue · True or false?", "q": "Africa produces most of the world’s emissions.", "choices": ["false – a small share", "false – each sets its own", "true"], "a": "false – a small share", "shuffle": true}, {"kind": "Mystery clue · True or false?", "q": "Renewable energy has become cheaper.", "choices": ["true", "false – each sets its own", "false – a small share"], "a": "true", "shuffle": true}, {"kind": "Mystery clue · What does it refer to?", "q": "“Turtles eat bags. This can kill them.” – them?", "choices": ["turtles", "scooters", "in Paris", "wind"], "a": "turtles", "shuffle": true}, {"kind": "Mystery clue · What does it refer to?", "q": "“Scooters are cheap. They are also easy to fix.” – They?", "choices": ["scooters", "turtles", "in Paris", "wind"], "a": "scooters", "shuffle": true}, {"kind": "Mystery clue · What does it refer to?", "q": "“We met in Paris. There, we agreed …” – There?", "choices": ["in Paris", "turtles", "scooters", "wind"], "a": "in Paris", "shuffle": true}, {"kind": "Mystery clue · What does it refer to?", "q": "“Solar and wind: the latter is …” – the latter?", "choices": ["wind", "turtles", "scooters", "in Paris"], "a": "wind", "shuffle": true}, {"kind": "Mystery clue · Name the technique", "q": "“Why should we care?”", "choices": ["rhetorical question", "imperative", "inclusive “we”", "facts & numbers"], "a": "rhetorical question", "shuffle": true}, {"kind": "Mystery clue · Name the technique", "q": "“Pick up three pieces of litter today!”", "choices": ["imperative", "rhetorical question", "inclusive “we”", "facts & numbers"], "a": "imperative", "shuffle": true}, {"kind": "Mystery clue · Name the technique", "q": "“Together we can save our seas.”", "choices": ["inclusive “we”", "rhetorical question", "imperative", "facts & numbers"], "a": "inclusive “we”", "shuffle": true}, {"kind": "Mystery clue · Name the technique", "q": "“8 out of 10 beaches are polluted.”", "choices": ["facts & numbers", "rhetorical question", "imperative", "inclusive “we”"], "a": "facts & numbers", "shuffle": true}, {"kind": "Mystery clue · Formal or not?", "q": "“I would like to propose …”", "choices": ["yes – formal", "no – informal", "yes", "no – too informal"], "a": "yes – formal", "shuffle": true}, {"kind": "Mystery clue · Formal or not?", "q": "“Yours faithfully,” after “Dear Sir or Madam,”", "choices": ["yes", "no – informal", "yes – formal", "no – too informal"], "a": "yes", "shuffle": true}, {"kind": "Mystery clue · Formal or not?", "q": "“The beach is gross!!!”", "choices": ["no – too informal", "no – informal", "yes – formal", "yes"], "a": "no – too informal", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “gases sent into the air”?", "choices": ["emissions", "greenhouse gases", "global warming", "ensure"], "a": "emissions", "shuffle": true, "why": "Example: carbon emissions"}, {"kind": "Complete the sentence", "q": "carbon _____", "choices": ["emissions", "renewable", "bloc", "recycle"], "a": "emissions", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “gases that trap heat around the Earth”?", "choices": ["greenhouse gases", "biodiversity", "deforestation", "global warming"], "a": "greenhouse gases", "shuffle": true, "why": "Example: CO₂ is a greenhouse gas."}, {"kind": "Vocabulary", "q": "Which word means: “the rise in the Earth’s temperature”?", "choices": ["global warming", "fossil fuels", "emissions", "impact"], "a": "global warming", "shuffle": true, "why": "Example: the effects of global warming"}, {"kind": "Vocabulary", "q": "Which word means: “that will not run out (sun, wind)”?", "choices": ["renewable", "ensure", "capacity", "desertification"], "a": "renewable", "shuffle": true, "why": "Example: renewable energy"}, {"kind": "Complete the sentence", "q": "_____ energy", "choices": ["renewable", "sustainable", "ensure", "conserve"], "a": "renewable", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “coal, oil and gas”?", "choices": ["fossil fuels", "bloc", "impact", "vegetation"], "a": "fossil fuels", "shuffle": true, "why": "Example: burning fossil fuels"}, {"kind": "Vocabulary", "q": "Which word means: “the CO₂ your activities produce”?", "choices": ["carbon footprint", "bloc", "vegetation", "ambitious"], "a": "carbon footprint", "shuffle": true, "why": "Example: reduce your carbon footprint"}, {"kind": "Vocabulary", "q": "Which word means: “cutting down forests”?", "choices": ["deforestation", "impact", "carbon footprint", "bloc"], "a": "deforestation", "shuffle": true, "why": "Example: Deforestation destroys habitats."}, {"kind": "Complete the sentence", "q": "_____ destroys habitats.", "choices": ["Deforestation", "ambitious", "desertification", "optimistic"], "a": "Deforestation", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “land slowly becoming desert”?", "choices": ["desertification", "vegetation", "greenhouse gases", "curtail"], "a": "desertification", "shuffle": true, "why": "Example: fighting desertification"}, {"kind": "Complete the sentence", "q": "fighting _____", "choices": ["desertification", "capacity", "emissions", "bloc"], "a": "desertification", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “the variety of plants and animals”?", "choices": ["biodiversity", "ambitious", "commitments", "global warming"], "a": "biodiversity", "shuffle": true, "why": "Example: protect biodiversity"}, {"kind": "Complete the sentence", "q": "protect _____", "choices": ["biodiversity", "vulnerable", "recycle", "virtually"], "a": "biodiversity", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “that can continue without harming nature”?", "choices": ["sustainable", "renewable", "biodiversity", "desertification"], "a": "sustainable", "shuffle": true, "why": "Example: sustainable farming"}, {"kind": "Complete the sentence", "q": "_____ farming", "choices": ["sustainable", "renewable", "desertification", "commitments"], "a": "sustainable", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “use materials again”?", "choices": ["recycle", "optimistic", "biodiversity", "greenhouse gases"], "a": "recycle", "shuffle": true, "why": "Example: recycle plastic bottles"}, {"kind": "Complete the sentence", "q": "_____ plastic bottles", "choices": ["recycle", "assembled", "capacity", "ensure"], "a": "recycle", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “protect and not waste”?", "choices": ["conserve", "capacity", "bloc", "biodiversity"], "a": "conserve", "shuffle": true, "why": "Example: conserve water"}, {"kind": "Complete the sentence", "q": "_____ water", "choices": ["conserve", "ambitious", "recycle", "deforestation"], "a": "conserve", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “almost completely”?", "choices": ["virtually", "bloc", "emissions", "carbon footprint"], "a": "virtually", "shuffle": true, "why": "Example: virtually every country"}, {"kind": "Complete the sentence", "q": "_____ every country", "choices": ["virtually", "assembled", "conserve", "recycle"], "a": "virtually", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “came together in one place”?", "choices": ["assembled", "carbon footprint", "recycle", "deforestation"], "a": "assembled", "shuffle": true, "why": "Example: leaders assembled in Paris"}, {"kind": "Complete the sentence", "q": "leaders _____ in Paris", "choices": ["assembled", "bloc", "commitments", "conserve"], "a": "assembled", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “needing a lot of effort to achieve”?", "choices": ["ambitious", "virtually", "vegetation", "optimistic"], "a": "ambitious", "shuffle": true, "why": "Example: an ambitious goal"}, {"kind": "Complete the sentence", "q": "an _____ goal", "choices": ["ambitious", "capacity", "impact", "optimistic"], "a": "ambitious", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “promises to do something”?", "choices": ["commitments", "bloc", "optimistic", "emissions"], "a": "commitments", "shuffle": true, "why": "Example: climate commitments"}, {"kind": "Complete the sentence", "q": "climate _____", "choices": ["commitments", "emissions", "ensure", "conserve"], "a": "commitments", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “reduce or limit”?", "choices": ["curtail", "vulnerable", "sustainable", "deforestation"], "a": "curtail", "shuffle": true, "why": "Example: curtail emissions"}, {"kind": "Complete the sentence", "q": "_____ emissions", "choices": ["curtail", "bloc", "deforestation", "sustainable"], "a": "curtail", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “a group of countries acting together”?", "choices": ["bloc", "fossil fuels", "greenhouse gases", "emissions"], "a": "bloc", "shuffle": true, "why": "Example: the EU as a bloc"}, {"kind": "Complete the sentence", "q": "the EU as a _____", "choices": ["bloc", "desertification", "optimistic", "sustainable"], "a": "bloc", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “make certain that something happens”?", "choices": ["ensure", "conserve", "fossil fuels", "optimistic"], "a": "ensure", "shuffle": true, "why": "Example: ensure everyone takes part"}, {"kind": "Complete the sentence", "q": "_____ everyone takes part", "choices": ["ensure", "emissions", "optimistic", "renewable"], "a": "ensure", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “easily harmed”?", "choices": ["vulnerable", "fossil fuels", "optimistic", "vegetation"], "a": "vulnerable", "shuffle": true, "why": "Example: vulnerable island states"}, {"kind": "Complete the sentence", "q": "_____ island states", "choices": ["vulnerable", "renewable", "deforestation", "optimistic"], "a": "vulnerable", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “a strong effect”?", "choices": ["impact", "global warming", "ensure", "conserve"], "a": "impact", "shuffle": true, "why": "Example: the impact of droughts"}, {"kind": "Complete the sentence", "q": "the _____ of droughts", "choices": ["impact", "recycle", "capacity", "deforestation"], "a": "impact", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “plants in an area”?", "choices": ["vegetation", "optimistic", "virtually", "renewable"], "a": "vegetation", "shuffle": true, "why": "Example: natural vegetation"}, {"kind": "Complete the sentence", "q": "natural _____", "choices": ["vegetation", "conserve", "recycle", "capacity"], "a": "vegetation", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “the amount something can produce”?", "choices": ["capacity", "renewable", "greenhouse gases", "impact"], "a": "capacity", "shuffle": true, "why": "Example: solar power capacity"}, {"kind": "Complete the sentence", "q": "solar power _____", "choices": ["capacity", "deforestation", "assembled", "vulnerable"], "a": "capacity", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “hopeful about the future”?", "choices": ["optimistic", "renewable", "fossil fuels", "impact"], "a": "optimistic", "shuffle": true, "why": "Example: Experts are optimistic."}, {"kind": "Complete the sentence", "q": "Experts are _____.", "choices": ["optimistic", "recycle", "assembled", "ambitious"], "a": "optimistic", "shuffle": true}], "practice": [{"kind": "sheet", "title": "Live worksheets", "sub": "Six lesson worksheets with medals & certificate", "url": "https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/g9-unit17/"}, {"kind": "listen", "title": "Listening & speaking test", "sub": "Live audio test with speaking practice", "url": "https://abuahmedjibber-maker.github.io/igcse-platform/listening/g9-unit17/"}, {"kind": "dl", "title": "Download the PowerPoint", "sub": "Interactive slides for the classroom (.pptx)", "url": "Unit-17-The-Environment-Grade-9-IGCSE-ESL.pptx"}]};
+const $=s=>document.getElementById(s);
+const pad=n=>String(n).padStart(2,'0');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const KEY='lis-lesson-'+D.slug;
+let cur=1, notesOn=false;
+document.documentElement.style.setProperty('--ar',D.aspect);
+$('hT').textContent=D.title; $('hS').textContent=D.sub; $('dT').textContent=D.title;
+// preload helper
+const cache={};function pre(n){if(n<1||n>D.count||cache[n])return;const i=new Image();i.src='s/'+pad(n)+'.webp';cache[n]=i}
+function lessonOf(n){let L=null;for(const l of D.lessons){if(l.slide<=n)L=l}return L}
+function fit(){const st=$('stage'),f=$('frame');const W=st.clientWidth-28,H=st.clientHeight-28;let w=W,h=W/D.aspect;if(h>H){h=H;w=H*D.aspect}f.style.width=w+'px';f.style.height=h+'px'}
+addEventListener('resize',fit);
+function go(n,anim=true){n=Math.max(1,Math.min(D.count,n));const ch=n!==cur;cur=n;const f=$('frame');
+ $('slide').src='s/'+pad(n)+'.webp';$('slide').alt='Slide '+n+' of '+D.count;
+ if(ch&&anim){f.classList.remove('fade');void f.offsetWidth;f.classList.add('fade')}
+ $('cnt').textContent=n+' / '+D.count;$('barI').style.width=(n/D.count*100)+'%';
+ const L=lessonOf(n);$('les').textContent=L?('Lesson '+L.n+' · '+L.title):'Unit overview';
+ build();pre(n+1);pre(n+2);pre(n-1);store.set(KEY,n);
+ history.replaceState(null,'','#'+n);
+ const s=D.slides[n-1];$('nN').textContent=n;$('nB').textContent=s.notes||'No notes for this slide.';
+ document.querySelectorAll('.li').forEach(e=>e.classList.toggle('cur',+e.dataset.s===(L?L.slide:-1)));
+}
+function build(){const s=D.slides[cur-1],ly=$('layer');ly.innerHTML='';
+ (s.reveal||[]).forEach((r,k)=>{const h=document.createElement('div');h.className='hot q';h.tabIndex=0;h.setAttribute('role','button');
+  const b=r.pbox;Object.assign(h.style,{left:b[0]+'%',top:b[1]+'%',width:b[2]+'%',height:b[3]+'%'});
+  const lab={mystery:'Tap to reveal',model:'👁 Show model answer',letter:'',row:''}[r.type];
+  h.setAttribute('aria-label',r.type==='model'?'Show model answer':'Reveal answer');
+  const im=new Image();im.className='ans';im.alt=r.answer||'Answer';im.src=r.img;h.appendChild(im);
+  const t=document.createElement('span');t.className='tag';t.textContent=lab;if(r.type==='letter'||r.type==='row'){t.style.display='none'}if(r.type==='row'){h.classList.remove('q')}if(r.type==='mystery'){t.style.opacity='0'}h.appendChild(t);
+  h.onclick=e=>{e.stopPropagation();h.classList.toggle('open');};h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}};
+  ly.appendChild(h)});
+ (s.links||[]).forEach(l=>{const a=document.createElement('a');a.className='lnk';const b=l.box;Object.assign(a.style,{left:b[0]+'%',top:b[1]+'%',width:b[2]+'%',height:b[3]+'%'});
+  if(l.goto){a.href='#'+l.goto;a.title=l.goto===D.map?'Back to the unit map':'Go to slide '+l.goto;a.onclick=e=>{e.preventDefault();e.stopPropagation();go(l.goto)}}
+  else{a.href=l.url;a.target='_blank';a.rel='noopener';a.title='Open '+l.url;a.innerHTML='<em>Open ↗</em>';a.onclick=e=>e.stopPropagation()}
+  ly.appendChild(a)});
+ $('bRev').style.display=(s.reveal&&s.reveal.length>1)?'':'none';
+}
+function revealAll(){const hs=[...document.querySelectorAll('.hot')];const all=hs.every(h=>h.classList.contains('open'));hs.forEach((h,i)=>setTimeout(()=>h.classList.toggle('open',!all),i*90))}
+$('bRev').onclick=revealAll;
+$('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);$('zl').onclick=()=>go(cur-1);$('zr').onclick=()=>go(cur+1);
+$('bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();go(Math.ceil((e.clientX-r.left)/r.width*D.count))};
+D.lessons.forEach(l=>{const m=document.createElement('b');m.style.left=((l.slide-1)/D.count*100)+'%';m.title='Lesson '+l.n;$('bar').appendChild(m)});
+// swipe
+let tx=null;$('stage').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('stage').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));tx=null});
+// drawer
+function drawer(on){$('drawer').classList.toggle('on',on);$('scrim').classList.toggle('on',on)}
+$('bMenu').onclick=()=>drawer(true);$('scrim').onclick=()=>{drawer(false)};
+(function(){const dl=$('dl');const add=(html,fn,cls='')=>{const b=document.createElement('button');b.className='li '+cls;b.innerHTML=html;b.onclick=()=>{fn();drawer(false)};dl.appendChild(b);return b};
+ dl.insertAdjacentHTML('beforeend','<div class="sect">UNIT</div>');
+ add('<span class="n a">★</span><span><b>Unit cover</b><small>Start from the beginning</small></span>',()=>go(1));
+ if(D.map)add('<span class="n a">⌂</span><span><b>Unit map</b><small>Your journey through the unit</small></span>',()=>go(D.map));
+ dl.insertAdjacentHTML('beforeend','<div class="sect">LESSONS</div>');
+ D.lessons.forEach(l=>{const b=add('<span class="n">'+l.n+'</span><span><b>'+esc(l.title)+'</b><small>Lesson '+l.n+' · slide '+l.slide+'</small></span>',()=>go(l.slide));b.dataset.s=l.slide});
+ dl.insertAdjacentHTML('beforeend','<div class="sect">PRACTICE</div>');
+ add('<span class="n" style="background:#E9A23B;color:#111">W</span><span><b>Word Lab</b><small>Flashcards, meaning match &amp; spelling</small></span>',openWords);
+ add('<span class="n" style="background:#1E9E6A">Q</span><span><b>Unit Challenge</b><small>Auto-marked quiz with certificate</small></span>',openQuiz);
+ add('<span class="n" style="background:#C8102E">P</span><span><b>Practise online</b><small>Live listening, reading &amp; writing</small></span>',openPrac);
+})();
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+// modal
+let onClose=null;
+function modal(title,html,cb){$('mT').textContent=title;$('mB').innerHTML=html;$('modal').classList.add('on');$('scrim').classList.add('on');onClose=cb||null}
+function closeModal(){$('modal').classList.remove('on');$('scrim').classList.remove('on');if(onClose)onClose();onClose=null}
+$('mX').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
+// grid
+$('bGrid').onclick=()=>{let h='<div class="grid">';for(let i=1;i<=D.count;i++)h+='<button class="th'+(i===cur?' cur':'')+'" data-n="'+i+'"><img loading="lazy" src="t/'+pad(i)+'.webp" alt="Slide '+i+'"><span>'+i+'</span></button>';h+='</div>';modal('All slides',h);
+ document.querySelectorAll('.th').forEach(b=>b.onclick=()=>{closeModal();go(+b.dataset.n)});const c=document.querySelector('.th.cur');if(c)c.scrollIntoView({block:'center'})};
+// notes
+$('bNotes').onclick=()=>{notesOn=!notesOn;$('notes').classList.toggle('on',notesOn);$('bNotes').classList.toggle('on',notesOn)};
+// fullscreen
+$('bFull').onclick=()=>{try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen()}catch(e){}};
+document.addEventListener('fullscreenchange',()=>setTimeout(fit,60));
+// toast
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+// timer
+let tmI=null,tmLeft=0;
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.3);o.start(a.currentTime+t);o.stop(a.currentTime+t+.3)})}catch(e){}}
+$('bTimer').onclick=()=>{modal('Classroom timer','<div class="tm"><div class="big" id="tmB">2:00</div><div class="chips" id="tmC">'+[30,60,120,180,300,600].map(s=>'<button class="chip'+(s===120?' on':'')+'" data-s="'+s+'">'+(s<60?s+' sec':s/60+' min')+'</button>').join('')+'</div><div class="row"><button class="btn go" id="tmS">▶ Start</button><button class="btn alt" id="tmR">Reset</button></div></div>',()=>{clearInterval(tmI);tmI=null});
+ let base=120;tmLeft=base;const show=()=>{$('tmB').textContent=Math.floor(tmLeft/60)+':'+pad(tmLeft%60)};show();
+ document.querySelectorAll('#tmC .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#tmC .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');base=+c.dataset.s;tmLeft=base;clearInterval(tmI);tmI=null;$('tmS').textContent='▶ Start';$('tmB').classList.remove('end');show()});
+ $('tmS').onclick=()=>{if(tmI){clearInterval(tmI);tmI=null;$('tmS').textContent='▶ Start';return}if(tmLeft<=0)tmLeft=base;$('tmB').classList.remove('end');$('tmS').textContent='⏸ Pause';tmI=setInterval(()=>{tmLeft--;show();if(tmLeft<=0){clearInterval(tmI);tmI=null;$('tmS').textContent='▶ Start';$('tmB').classList.add('end');beep()}},1000)};
+ $('tmR').onclick=()=>{clearInterval(tmI);tmI=null;tmLeft=base;$('tmS').textContent='▶ Start';$('tmB').classList.remove('end');show()};
+};
+// help
+$('bHelp').onclick=()=>modal('Keyboard shortcuts','<div class="kbd"><kbd>→ / Space</kbd><span>Next slide</span><kbd>←</kbd><span>Previous slide</span><kbd>R</kbd><span>Reveal all answers on this slide</span><kbd>M</kbd><span>Lessons menu</span><kbd>G</kbd><span>All slides</span><kbd>W</kbd><span>Word Lab</span><kbd>Q</kbd><span>Unit Challenge quiz</span><kbd>P</kbd><span>Practise online</span><kbd>T</kbd><span>Classroom timer</span><kbd>N</kbd><span>Teacher notes</span><kbd>F</kbd><span>Full screen</span><kbd>Home / End</kbd><span>First / last slide</span></div><p style="color:#5C667A;margin-top:16px">Tip: click the gold <b>?</b> boxes and the “Show model answer” buttons to reveal answers one by one. On phones and tablets, swipe left or right to change slides.</p>');
+// practise
+function openPrac(){let h='<p style="margin-top:0;color:#5C667A">Live pages for this unit. They open in a new tab and work on any phone, tablet or computer – no login needed.</p><div class="pcards">';
+ const ic={dl:['⬇','#14213D'],listen:['🎧','#6B2F8F'],read:['📖','#C8102E'],write:['✍️','#1E9E6A'],sheet:['🏅','#E9A23B'],grammar:['🧩','#2E7FD6']};
+ D.practice.forEach(p=>{const c=ic[p.kind]||ic.read;h+='<a class="pc2" href="'+p.url+'" target="_blank" rel="noopener"><span class="ic" style="background:'+c[1]+'">'+c[0]+'</span><span><b>'+esc(p.title)+'</b><small>'+esc(p.sub)+'</small></span></a>'});
+ h+='</div>';modal('Practise online – '+D.short,h)}
+$('bPrac').onclick=openPrac;
+// ---------- Word Lab ----------
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function openWords(){if(!D.vocab.length){modal('Word Lab','<p>This unit has no word list.</p>');return}
+ modal('Word Lab – '+D.vocab.length+' key words','<div class="tabs"><button class="on" data-t="cards">Flashcards</button><button data-t="match">Meaning match</button><button data-t="spell">Spell it</button></div><div id="wl"></div>');
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');({cards:wCards,match:wMatch,spell:wSpell})[b.dataset.t]()});wCards()}
+$('bWords').onclick=openWords;
+function wCards(){let L=D.vocab.slice(),i=0,known=new Set(store.get(KEY+'-known',[]));const wl=$('wl');
+ const draw=()=>{const v=L[i];wl.innerHTML='<div class="score"><span>Card '+(i+1)+' of '+L.length+'</span><span>✓ I know '+known.size+' / '+D.vocab.length+'</span></div><div class="fc" id="fc"><div class="in"><div class="f"><div class="w">'+esc(v.word)+'</div><div class="p">'+esc(v.pos)+'</div><div class="hint" style="margin-top:18px">Tap the card to see the meaning</div></div><div class="b"><div class="d">'+esc(v.def)+'</div>'+(v.ex?'<div class="e">“'+esc(v.ex)+'”</div>':'')+'</div></div></div><div class="row"><button class="btn alt" id="fp">← Back</button><button class="btn alt" id="fs">🔀 Shuffle</button><button class="btn alt" id="fsay">🔊 Listen</button><button class="btn '+(known.has(v.word)?'go':'alt')+'" id="fk">'+(known.has(v.word)?'✓ Known':'I know it')+'</button><button class="btn" id="fn">Next →</button></div>';
+  $('fc').onclick=()=>$('fc').classList.toggle('flip');$('fp').onclick=()=>{i=(i-1+L.length)%L.length;draw()};$('fn').onclick=()=>{i=(i+1)%L.length;draw()};$('fs').onclick=()=>{L=shuffle(L);i=0;draw();toast('Cards shuffled')};
+  $('fk').onclick=()=>{known.has(v.word)?known.delete(v.word):known.add(v.word);store.set(KEY+'-known',[...known]);draw()};
+  $('fsay').onclick=()=>{try{const u=new SpeechSynthesisUtterance(v.word+'. '+v.def);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Speech is not available on this device')}}};draw()}
+function wMatch(){const L=shuffle(D.vocab).slice(0,Math.min(10,D.vocab.length));let i=0,sc=0;const wl=$('wl');
+ const draw=()=>{if(!wl.isConnected)return;if(i>=L.length){wl.innerHTML=result(sc,L.length,'Meaning match');$('again').onclick=wMatch;return}const v=L[i];const ops=shuffle([v,...shuffle(D.vocab.filter(x=>x.word!==v.word)).slice(0,3)]);
+  wl.innerHTML='<div class="score"><span>Question '+(i+1)+' of '+L.length+'</span><span>Score '+sc+'</span></div><div class="prog"><i style="width:'+(i/L.length*100)+'%"></i></div><div class="qk">Which word means…</div><div class="qq">'+esc(v.def)+'</div><div class="opts">'+ops.map((o,k)=>'<button class="op" data-w="'+esc(o.word)+'"><span class="k">'+'ABCD'[k]+'</span>'+esc(o.word)+'</button>').join('')+'</div><div class="fb" id="fb"></div>';
+  wl.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const ok=b.dataset.w===v.word;if(ok)sc++;wl.querySelectorAll('.op').forEach(x=>{x.disabled=true;if(x.dataset.w===v.word)x.classList.add('ok')});if(!ok)b.classList.add('no');
+   const fb=$('fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'✓ Correct!'+(v.ex?' “'+v.ex+'”':''):'✗ The answer is “'+v.word+'”.'+(v.ex?' “'+v.ex+'”':'');setTimeout(()=>{i++;draw()},ok?1300:2300)})};draw()}
+function wSpell(){const L=shuffle(D.vocab).slice(0,Math.min(8,D.vocab.length));let i=0,sc=0;const wl=$('wl');
+ const draw=()=>{if(!wl.isConnected)return;if(i>=L.length){wl.innerHTML=result(sc,L.length,'Spell it');$('again').onclick=wSpell;return}const v=L[i];const first=v.word[0];
+  wl.innerHTML='<div class="score"><span>Word '+(i+1)+' of '+L.length+'</span><span>Score '+sc+'</span></div><div class="prog"><i style="width:'+(i/L.length*100)+'%"></i></div><div class="qk">Type the word ('+esc(v.pos)+') – it starts with “'+esc(first)+'” and has '+v.word.replace(/[^A-Za-z]/g,'').length+' letters</div><div class="qq">'+esc(v.def)+'</div><input class="tx" id="sp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here and press Enter"><div class="row" style="margin-top:12px"><button class="btn alt" id="hn">💡 Hint</button><button class="btn" id="ck">Check</button></div><div class="fb" id="fb"></div>';
+  const inp=$('sp');inp.focus();let hint=1;
+  $('hn').onclick=()=>{hint=Math.min(v.word.length-1,hint+1);inp.value=v.word.slice(0,hint);inp.focus()};
+  const check=()=>{const ok=inp.value.trim().toLowerCase()===v.word.toLowerCase();if(ok)sc++;const fb=$('fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'✓ Perfect spelling!':'✗ It is spelled: '+v.word;inp.disabled=true;$('ck').disabled=true;setTimeout(()=>{i++;draw()},ok?1100:2200)};
+  $('ck').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()}};draw()}
+function result(sc,n,what){const pc=Math.round(sc/n*100),st=pc>=90?3:pc>=60?2:pc>=30?1:0;
+ return '<div class="res"><div class="stars">'+'★'.repeat(st)+'<span style="color:#DCE2EC">'+'★'.repeat(3-st)+'</span></div><div class="pc">'+pc+'%</div><p>'+sc+' out of '+n+' in '+what+'. '+(pc>=90?'Outstanding!':pc>=60?'Well done – keep practising!':'Good try – review the words and try again.')+'</p><button class="btn" id="again">↻ Try again</button></div>'}
+// ---------- Unit Challenge ----------
+function openQuiz(){if(!D.quiz.length){modal('Unit Challenge','<p>No quiz for this unit.</p>');return}
+ const nm=store.get('lis-student-name','');
+ modal('Unit Challenge – '+D.short,'<div id="qz"><p style="margin-top:0">Answer <b>'+Math.min(15,D.quiz.length)+' questions</b> picked at random from this unit: vocabulary, mystery clues and exam practice. Get <b>80%</b> or more to earn your certificate.</p><label style="font-weight:700;color:#14213D">Your name</label><input class="tx" id="qn" maxlength="40" value="'+esc(nm)+'" placeholder="Write your full name" style="margin:6px 0 14px"><div class="row"><button class="btn go" id="qs">Start the challenge →</button></div></div>');
+ $('qs').onclick=()=>{const n=$('qn').value.trim();if(!n){$('qn').focus();toast('Please write your name first');return}store.set('lis-student-name',n);runQuiz(n)}}
+$('bQuiz').onclick=openQuiz;
+function runQuiz(name){const Q=shuffle(D.quiz).slice(0,Math.min(15,D.quiz.length));let i=0,sc=0;const box=$('qz');const t0=Date.now();
+ const draw=()=>{if(!box.isConnected)return;if(i>=Q.length){fin();return}const q=Q[i];const ops=q.shuffle?shuffle(q.choices):q.choices;
+  box.innerHTML='<div class="score"><span>Question '+(i+1)+' of '+Q.length+'</span><span>Score '+sc+'</span></div><div class="prog"><i style="width:'+(i/Q.length*100)+'%"></i></div><div class="qk">'+esc(q.kind)+'</div><div class="qq">'+esc(q.q)+'</div><div class="opts">'+ops.map((o,k)=>'<button class="op" data-v="'+esc(o)+'"><span class="k">'+'ABCD'[k]+'</span>'+esc(o)+'</button>').join('')+'</div><div class="fb" id="fb"></div>';
+  box.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===q.a;if(ok)sc++;box.querySelectorAll('.op').forEach(x=>{x.disabled=true;if(x.dataset.v===q.a)x.classList.add('ok')});if(!ok)b.classList.add('no');
+   const fb=$('fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Correct! ':'✗ Correct answer: '+q.a+'. ')+(q.why||'');setTimeout(()=>{i++;draw()},ok?1300:2600)})};
+ const fin=()=>{const pc=Math.round(sc/Q.length*100),st=pc>=90?3:pc>=60?2:pc>=30?1:0;const mins=Math.max(1,Math.round((Date.now()-t0)/60000));const date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const best=Math.max(pc,store.get(KEY+'-best',0));store.set(KEY+'-best',best);
+  box.innerHTML='<div class="res"><div class="stars">'+'★'.repeat(st)+'<span style="color:#DCE2EC">'+'★'.repeat(3-st)+'</span></div><div class="pc">'+pc+'%</div><p>'+sc+' / '+Q.length+' correct · '+mins+' min · best score '+best+'%</p>'+
+  (pc>=80?'<div class="cert" id="cert"><div style="font-size:12px;letter-spacing:.12em;font-weight:800;color:#C8102E">LONDON INTERNATIONAL SCHOOLS · IGCSE SECTION</div><h3>Certificate of Achievement</h3><div>This certifies that</div><div class="nm">'+esc(name)+'</div><div>completed the <b>'+esc(D.short)+'</b> Unit Challenge with a score of <b>'+pc+'%</b>.</div><div style="margin-top:10px;font-size:13px;color:#5C667A">'+date+' · Mr. Jibber Ahmed Mohammed, English teacher</div></div><p style="font-size:13px;color:#5C667A">Take a screenshot of your certificate to show your teacher.</p>':'<p>You need <b>80%</b> for the certificate. Review the Word Lab and try again!</p>')+
+  '<div class="row"><button class="btn" id="qa">↻ New challenge</button>'+(pc>=80?'<button class="btn alt" id="qp">🖨 Print</button>':'')+'</div></div>';
+  $('qa').onclick=()=>runQuiz(name);if($('qp'))$('qp').onclick=()=>window.print()};draw()}
+// keyboard
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const m=$('modal').classList.contains('on');
+ if(e.key==='Escape'){if(m)closeModal();drawer(false);return}if(m)return;
+ const k=e.key.toLowerCase();
+ if(['arrowright','pagedown',' '].includes(k)||e.key===' '){e.preventDefault();go(cur+1)}else if(['arrowleft','pageup'].includes(k)){e.preventDefault();go(cur-1)}
+ else if(k==='home')go(1);else if(k==='end')go(D.count);else if(k==='r')revealAll();else if(k==='m')drawer(!$('drawer').classList.contains('on'));
+ else if(k==='g')$('bGrid').click();else if(k==='w')openWords();else if(k==='q')openQuiz();else if(k==='p')openPrac();else if(k==='t')$('bTimer').click();else if(k==='n')$('bNotes').click();else if(k==='f')$('bFull').click();else if(k==='?')$('bHelp').click()});
+// start
+const h=parseInt(location.hash.slice(1));fit();
+if(innerWidth<600&&innerHeight>innerWidth)setTimeout(()=>toast('Tip: turn your phone sideways for bigger slides'),900);go(h>0?h:store.get(KEY,1),false);
+window.addEventListener('load',fit);
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n&&n!==cur)go(n)});
+</script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grade 8 · Unit 5: Holidays</title>
+<meta name="description" content="Interactive lesson slides for Grade 8 · Unit 5: Holidays – Cambridge IGCSE English as a Second Language (0510/0511).">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14213D;--navy2:#1D2F55;--red:#C8102E;--gold:#E9A23B;--green:#1E9E6A;--ink:#1B2236;--muted:#5C667A;--line:#DCE2EC;--bg:#0E1629;--acc:#FF8A3D;--r:14px}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:15px/1.45 Figtree,system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+.app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);height:100vh;height:100dvh;width:100vw;overflow:hidden}
+.stage{min-width:0}
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:8px 14px;background:linear-gradient(90deg,#101a33,#16244a);border-bottom:1px solid rgba(255,255,255,.08)}
+.top img{width:38px;height:38px;border-radius:50%;background:#fff;padding:2px;flex:none}
+.ttl{min-width:0;flex:1}
+.ttl b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl span{display:block;font-size:12px;color:#AFC0DD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb{display:flex;gap:4px;flex-wrap:nowrap}
+.ib{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 11px;border-radius:10px;background:rgba(255,255,255,.07);font-weight:600;font-size:13px;white-space:nowrap;transition:background .15s}
+.ib:hover{background:rgba(255,255,255,.16)}.ib.on{background:var(--acc);color:#111}
+.ib svg{width:18px;height:18px;flex:none}
+.ib.hl{background:var(--gold);color:#1b1b1b}.ib.hl:hover{filter:brightness(1.07)}
+@media (max-width:980px){.ib .lb{display:none}.ib{padding:0 9px}}
+@media (max-width:700px){.top{flex-wrap:wrap;padding:6px 10px;gap:6px}.top img{width:32px;height:32px}.ttl{flex:1 1 calc(100% - 44px)}.ttl span{display:none}.tb{width:100%;overflow-x:auto;scrollbar-width:none;justify-content:space-between}.tb::-webkit-scrollbar{display:none}.ib{height:36px;flex:none}}
+/* stage */
+.stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:14px}
+.frame{position:relative;box-shadow:0 18px 50px rgba(0,0,0,.45);border-radius:6px;overflow:hidden;background:#fff;user-select:none}
+.frame img.sl{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.frame.fade img.sl{animation:fi .28s ease}
+@keyframes fi{from{opacity:.25}to{opacity:1}}
+.hot{position:absolute;border-radius:8px;cursor:pointer;outline:none}
+.hot .face{position:absolute;inset:0;border-radius:8px;transition:transform .45s cubic-bezier(.3,.9,.3,1),opacity .3s}
+.hot.q{animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(233,162,59,.0)}50%{box-shadow:0 0 0 5px rgba(233,162,59,.55)}}
+.hot img.ans{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;transform:rotateX(90deg);opacity:0;transition:transform .45s cubic-bezier(.3,.9,.3,1),opacity .2s}
+.hot.open img.ans{transform:none;opacity:1}.hot.open{animation:none}
+.hot .tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--gold);color:#1b1b1b;font-weight:700;font-size:clamp(9px,1.1vw,13px);padding:4px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:opacity .2s}
+.hot.open .tag{opacity:0;pointer-events:none}
+.hot:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--acc)}
+.lnk{position:absolute;border-radius:8px;display:block;outline:2px dashed transparent;transition:outline-color .2s,background .2s}
+.lnk:hover,.lnk:focus-visible{outline-color:var(--gold);background:rgba(233,162,59,.12)}
+.lnk em{position:absolute;right:-6px;top:-10px;background:var(--gold);color:#1b1b1b;font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px}
+.frame #layer{position:absolute;inset:0;z-index:2;pointer-events:none}.frame #layer>*{pointer-events:auto}
+.navz{position:absolute;top:0;bottom:0;width:14%;cursor:pointer;z-index:1}
+.navz.l{left:0}.navz.r{right:0}
+.nbtn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;z-index:3;transition:background .15s}
+.nbtn:hover{background:rgba(255,255,255,.25)}.nbtn.l{left:8px}.nbtn.r{right:8px}
+.nbtn svg{width:24px;height:24px}
+@media (max-width:700px){.nbtn{display:none}}
+.revall{position:absolute;right:22px;bottom:22px;z-index:4}
+/* bottom bar */
+.bot{display:flex;align-items:center;gap:12px;padding:8px 14px 10px;background:#0b1222;border-top:1px solid rgba(255,255,255,.06)}
+.cnt{font-variant-numeric:tabular-nums;font-weight:700;min-width:70px}
+.bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;cursor:pointer}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--gold))}
+.bar b{position:absolute;top:-3px;width:3px;height:14px;background:#AFC0DD;border-radius:2px;opacity:.7}
+.les{font-size:12px;color:#AFC0DD;max-width:34vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.credit{font-size:11px;color:#7f8fae;white-space:nowrap}
+@media (max-width:760px){.credit,.les{display:none}}
+/* panels */
+.scrim{position:fixed;inset:0;background:rgba(5,10,22,.6);backdrop-filter:blur(3px);z-index:20;display:none}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(380px,92vw);background:#fff;color:var(--ink);z-index:21;transform:translateX(-102%);transition:transform .3s cubic-bezier(.3,.9,.3,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{padding:18px 18px 10px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:18px;color:var(--navy)}.dh p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.dl{overflow:auto;padding:10px}
+.li{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;width:100%;text-align:left}
+.li:hover{background:#F1F4FA}.li.cur{background:#EAF0FB}
+.li .n{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--navy)}
+.li .n.a{background:var(--acc);color:#111}
+.li small{display:block;color:var(--muted);font-size:12px}
+.li b{display:block;font-size:14px}
+.sect{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin:14px 10px 4px}
+.modal{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.box{background:#fff;color:var(--ink);border-radius:18px;width:min(860px,100%);max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative}
+.box header{position:sticky;top:0;background:#fff;z-index:2;display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.box header h2{margin:0;font-size:19px;color:var(--navy);flex:1}
+.x{width:38px;height:38px;border-radius:10px;background:#F1F4FA;display:grid;place-items:center}
+.x svg{width:20px;height:20px}
+.bd{padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.th{border-radius:10px;overflow:hidden;border:2px solid transparent;background:#F1F4FA;position:relative;text-align:left}
+.th img{display:block;width:100%;aspect-ratio:var(--ar);object-fit:cover}
+.th span{position:absolute;left:6px;top:6px;background:rgba(20,33,61,.85);color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px}
+.th.cur{border-color:var(--acc)}.th:hover{border-color:#9fb3d6}
+.notes{position:fixed;right:14px;bottom:70px;width:min(420px,calc(100vw - 28px));max-height:46vh;overflow:auto;background:#fffdf5;color:#2b2b2b;border-radius:14px;padding:14px 16px;z-index:15;box-shadow:0 18px 50px rgba(0,0,0,.45);display:none;font-size:14px;white-space:pre-wrap}
+.notes.on{display:block}.notes h3{margin:0 0 6px;font-size:13px;letter-spacing:.06em;color:#8a6d1f}
+/* timer */
+.tm{text-align:center}.tm .big{font-size:clamp(70px,16vw,150px);font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy);line-height:1}
+.tm .big.end{color:var(--red);animation:blink .6s 6}
+@keyframes blink{50%{opacity:.25}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.chip{padding:9px 16px;border-radius:999px;background:#EEF2F9;font-weight:700}
+.chip.on,.chip:hover{background:var(--navy);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700}
+.btn.alt{background:#EEF2F9;color:var(--navy)}.btn.go{background:var(--green)}.btn:disabled{opacity:.45;cursor:default}
+/* word lab */
+.tabs{display:flex;gap:6px;background:#EEF2F9;padding:5px;border-radius:12px;margin-bottom:16px}
+.tabs button{flex:1;padding:9px;border-radius:9px;font-weight:700;color:var(--muted)}
+.tabs button.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(20,33,61,.12)}
+.fc{perspective:1400px;height:250px;margin:4px 0 14px}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.9,.3,1);transform-style:preserve-3d;cursor:pointer}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px}
+.fc .f{background:linear-gradient(135deg,#F4F7FC,#E6EDF8);border:1px solid var(--line)}
+.fc .b{background:linear-gradient(135deg,var(--navy),#2b4a8a);color:#fff;transform:rotateY(180deg)}
+.fc .w{font-size:clamp(26px,5vw,40px);font-weight:800;color:var(--navy)}
+.fc .p{color:var(--muted);font-style:italic;margin-top:4px}
+.fc .d{font-size:20px;font-weight:600}.fc .e{margin-top:12px;font-style:italic;opacity:.85}
+.hint{font-size:12px;color:var(--muted);text-align:center}
+.row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.qq{font-size:20px;font-weight:700;color:var(--navy);margin:6px 0 14px;line-height:1.35}
+.qk{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--acc2,#7a5b00);text-transform:uppercase}
+.opts{display:grid;gap:9px}
+.op{display:flex;gap:12px;align-items:center;text-align:left;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:600;font-size:16px;transition:border-color .15s,background .15s}
+.op:hover:not(:disabled){border-color:#9fb3d6;background:#F6F8FC}
+.op .k{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#EEF2F9;font-weight:800;color:var(--navy)}
+.op.ok{border-color:var(--green);background:#E8F7F0}.op.ok .k{background:var(--green);color:#fff}
+.op.no{border-color:var(--red);background:#FCECEE}.op.no .k{background:var(--red);color:#fff}
+.op:disabled{cursor:default}
+.prog{height:8px;border-radius:99px;background:#EEF2F9;overflow:hidden;margin:4px 0 14px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#53c79b);transition:width .3s}
+.fb{margin-top:12px;padding:11px 14px;border-radius:12px;font-weight:600;display:none}
+.fb.ok{display:block;background:#E8F7F0;color:#0f6b46}.fb.no{display:block;background:#FCECEE;color:#9b0f24}
+.score{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:700}
+.res{text-align:center;padding:10px}
+.res .stars{font-size:44px;letter-spacing:6px;color:var(--gold)}
+.res .pc{font-size:64px;font-weight:800;color:var(--navy);line-height:1}
+.cert{border:3px double var(--gold);border-radius:16px;padding:18px;margin:14px auto 6px;max-width:520px;background:linear-gradient(135deg,#fffdf6,#fff)}
+.cert h3{margin:0;color:var(--navy);font-size:20px}.cert .nm{font-size:26px;font-weight:800;margin:6px 0;color:var(--ink)}
+input.tx{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);font:inherit;font-size:17px}
+input.tx:focus{outline:none;border-color:var(--acc)}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pc2{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:#fff;transition:transform .15s,box-shadow .15s}
+.pc2:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,33,61,.12)}
+.pc2 .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:20px}
+.pc2 b{display:block;color:var(--navy)}.pc2 small{color:var(--muted)}
+.kbd{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.kbd kbd{background:#EEF2F9;border-radius:6px;padding:2px 8px;font-weight:700;font-family:inherit;text-align:center}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);background:#111a2e;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:all .25s;z-index:40;pointer-events:none;font-weight:600}
+.toast.on{opacity:1;transform:translateX(-50%)}
+:fullscreen .top{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <img src="../logo.png" alt="London International Schools logo">
+  <div class="ttl"><b id="hT"></b><span id="hS"></span></div>
+  <div class="tb">
+   <button class="ib" id="bMenu" title="Lessons (M)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="lb">Lessons</span></button>
+   <button class="ib opt" id="bGrid" title="All slides (G)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="lb">Slides</span></button>
+   <button class="ib hl" id="bWords" title="Word Lab (W)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span class="lb">Word Lab</span></button>
+   <button class="ib hl" id="bQuiz" title="Unit Challenge (Q)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span class="lb">Challenge</span></button>
+   <button class="ib" id="bPrac" title="Practise online (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lb">Practise</span></button>
+   <button class="ib opt" id="bTimer" title="Timer (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span class="lb">Timer</span></button>
+   <button class="ib opt" id="bNotes" title="Teacher notes (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span class="lb">Notes</span></button>
+   <button class="ib" id="bFull" title="Full screen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+   <button class="ib opt" id="bHelp" title="Keyboard shortcuts (?)">?</button>
+  </div>
+ </header>
+ <main class="stage" id="stage">
+  <button class="nbtn l" id="pv" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="frame" id="frame"><img class="sl" id="slide" alt=""><div class="navz l" id="zl"></div><div class="navz r" id="zr"></div><div id="layer"></div></div>
+  <button class="nbtn r" id="nx" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="ib hl revall" id="bRev" style="display:none" title="Reveal all answers (R)">👁 <span class="lb">Reveal all</span></button>
+ </main>
+ <footer class="bot">
+  <span class="cnt" id="cnt">1 / 1</span>
+  <div class="bar" id="bar"><i id="barI"></i></div>
+  <span class="les" id="les"></span>
+  <span class="credit">Mr. Jibber Ahmed Mohammed · B.Ed, M.A, TKT &amp; TESOL certified</span>
+ </footer>
+</div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="Lessons"><div class="dh"><h2 id="dT"></h2><p>Jump to any lesson or activity</p></div><div class="dl" id="dl"></div></nav>
+<div class="notes" id="notes"><h3>TEACHER NOTES · SLIDE <span id="nN"></span></h3><div id="nB"></div></div>
+<div class="modal" id="modal"><div class="box" role="dialog" aria-modal="true"><header><h2 id="mT"></h2><button class="x" id="mX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></button></header><div class="bd" id="mB"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const D={"slug": "g8-unit5", "title": "Grade 8 · Unit 5: Holidays", "sub": "Cambridge IGCSE™ English as a Second Language (0510/0511) · Interactive lesson", "short": "Unit 5 – Holidays", "aspect": 1.7777777777777777, "count": 45, "map": 2, "lessons": [{"n": 1, "slide": 5, "title": "Holidays with a difference"}, {"n": 2, "slide": 11, "title": "The view from above"}, {"n": 3, "slide": 18, "title": "Words ending in -ing"}, {"n": 4, "slide": 24, "title": "Holiday stories"}, {"n": 5, "slide": 31, "title": "Talk about it!"}, {"n": 6, "slide": 37, "title": "On top of a volcano"}], "slides": [{"notes": "Unit 5 of the Cambridge IGCSE ESL Coursebook (6th edition) – Holidays. Photos: Unsplash.", "reveal": [], "links": []}, {"notes": "This is a listening and speaking unit. The live worksheets read the recordings aloud.", "reveal": [], "links": [{"box": [92.25, 94.0, 4.125, 4.0], "goto": 11}, {"box": [6.375, 29.333, 18.0, 18.667], "goto": 5}, {"box": [3.375, 50.667, 15.75, 14.665999999999997], "goto": 5}, {"box": [21.975, 29.333, 18.0, 18.667], "goto": 11}, {"box": [18.975, 50.667, 15.75, 14.665999999999997], "goto": 11}, {"box": [37.575, 29.333, 18.0, 18.667], "goto": 18}, {"box": [34.575, 50.667, 15.75, 14.665999999999997], "goto": 18}, {"box": [53.175, 29.333, 18.0, 18.667], "goto": 24}, {"box": [50.175, 50.667, 15.75, 14.665999999999997], "goto": 24}, {"box": [68.775, 29.333, 18.0, 18.667], "goto": 31}, {"box": [65.775, 50.667, 15.75, 14.665999999999997], "goto": 31}, {"box": [84.375, 29.333, 10.5, 18.667], "goto": 37}, {"box": [81.375, 50.667, 15.75, 14.665999999999997], "goto": 37}]}, {"notes": "Read the can-do statements. Students score themselves at the end of the unit.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "A volcano climbing, B eagle hunting, C a cheese festival, D a yoga holiday (the Coursebook shows a yoga cruise), E underwater photography, F sand-dune racing / sandboarding. Aerial tourism (flying over a landscape) comes in Lesson 2.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "", "reveal": [], "links": []}, {"notes": "Ask: Which type of holiday is the best for you? Which is the most eco-friendly?", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "Students tell the story of a holiday using at least five collocations: “We booked a flight, packed our suitcases …”", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "Notice the -ing words in the model answers (relaxing, hiking, snorkelling, amazing, interesting) – they prepare for Lesson 3.", "reveal": [{"type": "model", "pbox": [10.15, 34.711, 37.45, 18.577], "img": "r/08_0.webp", "answer": ""}, {"type": "model", "pbox": [56.65, 34.711, 37.45, 18.577], "img": "r/08_1.webp", "answer": ""}, {"type": "model", "pbox": [10.15, 68.711, 37.45, 18.577], "img": "r/08_2.webp", "answer": ""}, {"type": "model", "pbox": [56.65, 68.711, 37.45, 18.577], "img": "r/08_3.webp", "answer": ""}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "ANSWERS: 1) a cruise  |  2) a safari  |  3) a staycation  |  4) backpacking\nThe answers appear on the next slide.", "reveal": [{"type": "mystery", "pbox": [6.025, 67.378, 17.95, 7.911], "img": "r/09_0.webp", "answer": "a cruise"}, {"type": "mystery", "pbox": [29.275, 67.378, 17.95, 7.911], "img": "r/09_1.webp", "answer": "a safari"}, {"type": "mystery", "pbox": [52.525, 67.378, 17.95, 7.911], "img": "r/09_2.webp", "answer": "a staycation"}, {"type": "mystery", "pbox": [75.775, 67.378, 17.95, 7.911], "img": "r/09_3.webp", "answer": "backpacking"}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "", "reveal": [], "links": []}, {"notes": "These adjectives come from the Coursebook listening about aerial tourism. Collocations: stunning scenery, breathtaking view, panoramic view.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "Prediction: What can you see from a plane that you can’t see from the ground? The Coursebook listening interviews a pilot in Guilin; this unit uses an original recording on the same topic.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "Original script. Read twice at natural speed.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "Students write answers while listening, then compare. Play twice.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "ANSWERS: 1) panoramic  |  2) heritage  |  3) rolling hills  |  4) sightseeing\nThe answers appear on the next slide.", "reveal": [{"type": "mystery", "pbox": [6.025, 67.378, 17.95, 7.911], "img": "r/16_0.webp", "answer": "panoramic"}, {"type": "mystery", "pbox": [29.275, 67.378, 17.95, 7.911], "img": "r/16_1.webp", "answer": "heritage"}, {"type": "mystery", "pbox": [52.525, 67.378, 17.95, 7.911], "img": "r/16_2.webp", "answer": "rolling hills"}, {"type": "mystery", "pbox": [75.775, 67.378, 17.95, 7.911], "img": "r/16_3.webp", "answer": "sightseeing"}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "", "reveal": [], "links": []}, {"notes": "Coursebook language focus: words ending in -ing – nouns (seeing) vs adjectives (amazing). Test: if you can put “the activity of” in front, it is a gerund.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "Classic error: “I am boring” = I make other people bored! Students should say “I am bored”.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "Extension: students write three sentences about a holiday, each using -ing in a different job.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "ANSWERS: 1) interested  |  2) boring  |  3) amazed  |  4) frightening\nThe answers appear on the next slide.", "reveal": [{"type": "mystery", "pbox": [6.025, 67.378, 17.95, 7.911], "img": "r/22_0.webp", "answer": "interested"}, {"type": "mystery", "pbox": [29.275, 67.378, 17.95, 7.911], "img": "r/22_1.webp", "answer": "boring"}, {"type": "mystery", "pbox": [52.525, 67.378, 17.95, 7.911], "img": "r/22_2.webp", "answer": "amazed"}, {"type": "mystery", "pbox": [75.775, 67.378, 17.95, 7.911], "img": "r/22_3.webp", "answer": "frightening"}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "", "reveal": [], "links": []}, {"notes": "The Coursebook Listening 2 has five speakers on similar topics (beach/snorkelling, documentary filming, passwords and cards, wildlife, a chef). These are original recordings.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "Read at natural speed. Play twice.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "Read at natural speed. Play twice.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "Discuss why F is tempting: Speaker 3 describes something going wrong on a trip.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "ANSWERS: 1) Speaker 1  |  2) Speaker 4  |  3) Speaker 3  |  4) Speaker 5\nThe answers appear on the next slide.", "reveal": [{"type": "mystery", "pbox": [6.025, 67.378, 17.95, 7.911], "img": "r/29_0.webp", "answer": "Speaker 1"}, {"type": "mystery", "pbox": [29.275, 67.378, 17.95, 7.911], "img": "r/29_1.webp", "answer": "Speaker 4"}, {"type": "mystery", "pbox": [52.525, 67.378, 17.95, 7.911], "img": "r/29_2.webp", "answer": "Speaker 3"}, {"type": "mystery", "pbox": [75.775, 67.378, 17.95, 7.911], "img": "r/29_3.webp", "answer": "Speaker 5"}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "", "reveal": [], "links": []}, {"notes": "These fillers are from the Coursebook speaking section (Actually, Well, To be honest, Hmm). Warn students: don’t use them in every sentence!", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "Show a short answer (“The mountains.”) and compare with the full ARE answer. Which would get more marks?", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "Monitor for fillers, reasons and examples. Give feedback on one strong answer.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "ANSWERS: 1) gives your real opinion  |  2) gives you time  |  3) a surprising answer  |  4) shows you’re not 100% sure\nThe answers appear on the next slide.", "reveal": [{"type": "mystery", "pbox": [6.025, 67.378, 17.95, 7.911], "img": "r/35_0.webp", "answer": "gives your real opinion"}, {"type": "mystery", "pbox": [29.275, 67.378, 17.95, 7.911], "img": "r/35_1.webp", "answer": "gives you time"}, {"type": "mystery", "pbox": [52.525, 67.378, 17.95, 7.911], "img": "r/35_2.webp", "answer": "a surprising answer"}, {"type": "mystery", "pbox": [75.775, 67.378, 17.95, 7.911], "img": "r/35_3.webp", "answer": "shows you’re not 100% sure"}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "", "reveal": [], "links": []}, {"notes": "Original script written for this unit. Maria Santos is an invented guide.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "Cover the answers. The Coursebook exam-style question for this unit is a 10-question multiple-choice task. Distractors: “two” is heard for the way down (Q6), “four hours” for the climb.", "reveal": [{"type": "letter", "pbox": [43.525, 25.245, 4.45, 7.111], "img": "r/39_0.webp", "answer": ""}, {"type": "letter", "pbox": [90.025, 25.245, 4.45, 7.111], "img": "r/39_1.webp", "answer": ""}, {"type": "letter", "pbox": [43.525, 38.978, 4.45, 7.111], "img": "r/39_2.webp", "answer": ""}, {"type": "letter", "pbox": [90.025, 38.978, 4.45, 7.111], "img": "r/39_3.webp", "answer": ""}, {"type": "letter", "pbox": [43.525, 52.711, 4.45, 7.111], "img": "r/39_4.webp", "answer": ""}, {"type": "letter", "pbox": [90.025, 52.711, 4.45, 7.111], "img": "r/39_5.webp", "answer": ""}, {"type": "letter", "pbox": [43.525, 66.445, 4.45, 7.111], "img": "r/39_6.webp", "answer": ""}, {"type": "letter", "pbox": [90.025, 66.445, 4.45, 7.111], "img": "r/39_7.webp", "answer": ""}, {"type": "letter", "pbox": [43.525, 80.178, 4.45, 7.111], "img": "r/39_8.webp", "answer": ""}, {"type": "letter", "pbox": [90.025, 80.178, 4.45, 7.111], "img": "r/39_9.webp", "answer": ""}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "ANSWERS: 1) 4 hours  |  2) 3 a.m.  |  3) silence  |  4) scientists\nThe answers appear on the next slide.", "reveal": [{"type": "mystery", "pbox": [6.025, 67.378, 17.95, 7.911], "img": "r/40_0.webp", "answer": "4 hours"}, {"type": "mystery", "pbox": [29.275, 67.378, 17.95, 7.911], "img": "r/40_1.webp", "answer": "3 a.m."}, {"type": "mystery", "pbox": [52.525, 67.378, 17.95, 7.911], "img": "r/40_2.webp", "answer": "silence"}, {"type": "mystery", "pbox": [75.775, 67.378, 17.95, 7.911], "img": "r/40_3.webp", "answer": "scientists"}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "Students who give themselves 1 star should repeat that lesson’s live worksheet.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "No login needed. Students should use headphones for the listening tasks.", "reveal": [], "links": [{"box": [36.0, 77.333, 37.5, 8.0], "url": "https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/g8-unit5/"}, {"box": [77.625, 29.333, 17.625, 31.333], "url": "https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/g8-unit5/"}, {"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "", "reveal": [], "links": [{"box": [38.251, 32.667, 31.875999999999998, 14.399999999999999], "url": "https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/g8-unit5/"}, {"box": [4.5, 50.001, 31.876000000000005, 14.399999999999999], "url": "https://abuahmedjibber-maker.github.io/igcse-platform/listening/g8-unit5/"}, {"box": [38.251, 50.001, 31.875999999999998, 14.399999999999999], "url": "https://abuahmedjibber-maker.github.io/igcse-platform/reading-tests/unit05-underwater-tourism-australia/"}, {"box": [4.5, 67.335, 31.876000000000005, 14.400000000000006], "url": "https://abuahmedjibber-maker.github.io/igcse-platform/writing-tasks/unit05-holidays/"}, {"box": [92.8, 1.867, 5.85, 3.733], "goto": 2}]}, {"notes": "Collect exit tickets. Photos: Unsplash (free licence).", "reveal": [], "links": []}], "vocab": [{"word": "beach holiday", "pos": "n.", "def": "relaxing by the sea, swimming and sunbathing", "ex": "a week-long beach holiday"}, {"word": "city break", "pos": "n.", "def": "a short trip to visit a city", "ex": "a weekend city break in Rome"}, {"word": "adventure holiday", "pos": "n.", "def": "exciting, sometimes risky activities", "ex": "rafting on an adventure holiday"}, {"word": "cultural trip", "pos": "n.", "def": "visiting museums, monuments and festivals", "ex": "a cultural trip to Egypt"}, {"word": "eco-tourism", "pos": "n.", "def": "travel that protects nature and local people", "ex": "eco-tourism in the rainforest"}, {"word": "cruise", "pos": "n.", "def": "a holiday on a large ship", "ex": "a Mediterranean cruise"}, {"word": "backpacking", "pos": "n.", "def": "cheap travel with a backpack, staying in hostels", "ex": "backpacking around Asia"}, {"word": "safari", "pos": "n.", "def": "a trip to see wild animals in their natural home", "ex": "a safari in Kenya"}, {"word": "staycation", "pos": "n.", "def": "a holiday at home or near home", "ex": "a staycation this summer"}, {"word": "stunning", "pos": "adj.", "def": "extremely beautiful", "ex": "stunning scenery"}, {"word": "breathtaking", "pos": "adj.", "def": "so beautiful it surprises you", "ex": "a breathtaking view"}, {"word": "spectacular", "pos": "adj.", "def": "very impressive to look at", "ex": "spectacular mountains"}, {"word": "dramatic", "pos": "adj.", "def": "sudden, striking and exciting to look at", "ex": "dramatic cliffs"}, {"word": "panoramic", "pos": "adj.", "def": "showing a very wide area", "ex": "a panoramic view"}, {"word": "rolling hills", "pos": "n.", "def": "gentle hills that go up and down", "ex": "green rolling hills"}, {"word": "heritage", "pos": "n.", "def": "important history and culture of a place", "ex": "a World Heritage Site"}, {"word": "sightseeing", "pos": "n.", "def": "visiting famous places as a tourist", "ex": "go sightseeing"}, {"word": "scenery", "pos": "n.", "def": "the natural features of a place", "ex": "mountain scenery"}], "quiz": [{"kind": "Mystery clue · Holiday riddles", "q": "You sleep on a huge ship and visit a new port every day.", "choices": ["a cruise", "a safari", "a staycation", "backpacking"], "a": "a cruise", "shuffle": true}, {"kind": "Mystery clue · Holiday riddles", "q": "You see lions and elephants from a jeep.", "choices": ["a safari", "a cruise", "a staycation", "backpacking"], "a": "a safari", "shuffle": true}, {"kind": "Mystery clue · Holiday riddles", "q": "You stay at home but visit places nearby.", "choices": ["a staycation", "a cruise", "a safari", "backpacking"], "a": "a staycation", "shuffle": true}, {"kind": "Mystery clue · Holiday riddles", "q": "You carry everything on your back and sleep in hostels.", "choices": ["backpacking", "a cruise", "a safari", "a staycation"], "a": "backpacking", "shuffle": true}, {"kind": "Mystery clue · Which WOW word?", "q": "A view that shows the whole valley from left to right is …", "choices": ["panoramic", "heritage", "rolling hills", "sightseeing"], "a": "panoramic", "shuffle": true}, {"kind": "Mystery clue · Which WOW word?", "q": "A place with important history and culture has …", "choices": ["heritage", "panoramic", "rolling hills", "sightseeing"], "a": "heritage", "shuffle": true}, {"kind": "Mystery clue · Which WOW word?", "q": "Gentle green hills that go up and down are …", "choices": ["rolling hills", "panoramic", "heritage", "sightseeing"], "a": "rolling hills", "shuffle": true}, {"kind": "Mystery clue · Which WOW word?", "q": "Visiting famous places as a tourist is …", "choices": ["sightseeing", "panoramic", "heritage", "rolling hills"], "a": "sightseeing", "shuffle": true}, {"kind": "Mystery clue · Bored or boring?", "q": "I was very interesting in the tour.", "choices": ["interested", "boring", "amazed", "frightening"], "a": "interested", "shuffle": true}, {"kind": "Mystery clue · Bored or boring?", "q": "The 10-hour flight was so bored.", "choices": ["boring", "interested", "amazed", "frightening"], "a": "boring", "shuffle": true}, {"kind": "Mystery clue · Bored or boring?", "q": "We were amazing by the view.", "choices": ["amazed", "interested", "boring", "frightening"], "a": "amazed", "shuffle": true}, {"kind": "Mystery clue · Bored or boring?", "q": "The roller coaster was frightened!", "choices": ["frightening", "interested", "boring", "amazed"], "a": "frightening", "shuffle": true}, {"kind": "Mystery clue · Who said it?", "q": "“I even saw a turtle!”", "choices": ["Speaker 1", "Speaker 4", "Speaker 3", "Speaker 5"], "a": "Speaker 1", "shuffle": true}, {"kind": "Mystery clue · Who said it?", "q": "“we sat in silence”", "choices": ["Speaker 4", "Speaker 1", "Speaker 3", "Speaker 5"], "a": "Speaker 4", "shuffle": true}, {"kind": "Mystery clue · Who said it?", "q": "“we never use public computers”", "choices": ["Speaker 3", "Speaker 1", "Speaker 4", "Speaker 5"], "a": "Speaker 3", "shuffle": true}, {"kind": "Mystery clue · Who said it?", "q": "“Eating everything at the end!”", "choices": ["Speaker 5", "Speaker 1", "Speaker 4", "Speaker 3"], "a": "Speaker 5", "shuffle": true}, {"kind": "Mystery clue · What does the filler do?", "q": "“To be honest, …”", "choices": ["gives your real opinion", "gives you time", "a surprising answer", "shows you’re not 100% sure"], "a": "gives your real opinion", "shuffle": true}, {"kind": "Mystery clue · What does the filler do?", "q": "“Hmm, let me think …”", "choices": ["gives you time", "gives your real opinion", "a surprising answer", "shows you’re not 100% sure"], "a": "gives you time", "shuffle": true}, {"kind": "Mystery clue · What does the filler do?", "q": "“Actually, …”", "choices": ["a surprising answer", "gives your real opinion", "gives you time", "shows you’re not 100% sure"], "a": "a surprising answer", "shuffle": true}, {"kind": "Mystery clue · What does the filler do?", "q": "“I suppose …”", "choices": ["shows you’re not 100% sure", "gives your real opinion", "gives you time", "a surprising answer"], "a": "shows you’re not 100% sure", "shuffle": true}, {"kind": "Mystery clue · Spot the distractor", "q": "Time to go UP: 4 hours or 2 hours?", "choices": ["4 hours", "3 a.m.", "silence", "scientists"], "a": "4 hours", "shuffle": true}, {"kind": "Mystery clue · Spot the distractor", "q": "Start time: 3 a.m. or sunrise?", "choices": ["3 a.m.", "4 hours", "silence", "scientists"], "a": "3 a.m.", "shuffle": true}, {"kind": "Mystery clue · Spot the distractor", "q": "Clients expect noise – what do they find?", "choices": ["silence", "4 hours", "3 a.m.", "scientists"], "a": "silence", "shuffle": true}, {"kind": "Mystery clue · Spot the distractor", "q": "Who watches the volcano 24 hours a day?", "choices": ["scientists", "4 hours", "3 a.m.", "silence"], "a": "scientists", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “relaxing by the sea, swimming and sunbathing”?", "choices": ["beach holiday", "stunning", "panoramic", "cultural trip"], "a": "beach holiday", "shuffle": true, "why": "Example: a week-long beach holiday"}, {"kind": "Vocabulary", "q": "Which word means: “a short trip to visit a city”?", "choices": ["city break", "scenery", "sightseeing", "dramatic"], "a": "city break", "shuffle": true, "why": "Example: a weekend city break in Rome"}, {"kind": "Vocabulary", "q": "Which word means: “exciting, sometimes risky activities”?", "choices": ["adventure holiday", "spectacular", "cultural trip", "cruise"], "a": "adventure holiday", "shuffle": true, "why": "Example: rafting on an adventure holiday"}, {"kind": "Vocabulary", "q": "Which word means: “visiting museums, monuments and festivals”?", "choices": ["cultural trip", "city break", "backpacking", "safari"], "a": "cultural trip", "shuffle": true, "why": "Example: a cultural trip to Egypt"}, {"kind": "Vocabulary", "q": "Which word means: “travel that protects nature and local people”?", "choices": ["eco-tourism", "adventure holiday", "stunning", "beach holiday"], "a": "eco-tourism", "shuffle": true, "why": "Example: eco-tourism in the rainforest"}, {"kind": "Complete the sentence", "q": "_____ in the rainforest", "choices": ["eco-tourism", "sightseeing", "backpacking", "stunning"], "a": "eco-tourism", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “a holiday on a large ship”?", "choices": ["cruise", "adventure holiday", "staycation", "city break"], "a": "cruise", "shuffle": true, "why": "Example: a Mediterranean cruise"}, {"kind": "Complete the sentence", "q": "a Mediterranean _____", "choices": ["cruise", "stunning", "backpacking", "dramatic"], "a": "cruise", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “cheap travel with a backpack, staying in hostels”?", "choices": ["backpacking", "beach holiday", "spectacular", "stunning"], "a": "backpacking", "shuffle": true, "why": "Example: backpacking around Asia"}, {"kind": "Complete the sentence", "q": "_____ around Asia", "choices": ["backpacking", "spectacular", "stunning", "heritage"], "a": "backpacking", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “a trip to see wild animals in their natural home”?", "choices": ["safari", "eco-tourism", "city break", "stunning"], "a": "safari", "shuffle": true, "why": "Example: a safari in Kenya"}, {"kind": "Complete the sentence", "q": "a _____ in Kenya", "choices": ["safari", "scenery", "staycation", "cruise"], "a": "safari", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “a holiday at home or near home”?", "choices": ["staycation", "cruise", "stunning", "beach holiday"], "a": "staycation", "shuffle": true, "why": "Example: a staycation this summer"}, {"kind": "Complete the sentence", "q": "a _____ this summer", "choices": ["staycation", "backpacking", "safari", "stunning"], "a": "staycation", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “extremely beautiful”?", "choices": ["stunning", "breathtaking", "backpacking", "eco-tourism"], "a": "stunning", "shuffle": true, "why": "Example: stunning scenery"}, {"kind": "Complete the sentence", "q": "_____ scenery", "choices": ["stunning", "dramatic", "panoramic", "backpacking"], "a": "stunning", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “so beautiful it surprises you”?", "choices": ["breathtaking", "staycation", "dramatic", "panoramic"], "a": "breathtaking", "shuffle": true, "why": "Example: a breathtaking view"}, {"kind": "Complete the sentence", "q": "a _____ view", "choices": ["breathtaking", "eco-tourism", "staycation", "scenery"], "a": "breathtaking", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “very impressive to look at”?", "choices": ["spectacular", "beach holiday", "scenery", "dramatic"], "a": "spectacular", "shuffle": true, "why": "Example: spectacular mountains"}, {"kind": "Complete the sentence", "q": "_____ mountains", "choices": ["spectacular", "panoramic", "scenery", "safari"], "a": "spectacular", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “sudden, striking and exciting to look at”?", "choices": ["dramatic", "scenery", "sightseeing", "cultural trip"], "a": "dramatic", "shuffle": true, "why": "Example: dramatic cliffs"}, {"kind": "Complete the sentence", "q": "_____ cliffs", "choices": ["dramatic", "spectacular", "cruise", "breathtaking"], "a": "dramatic", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “showing a very wide area”?", "choices": ["panoramic", "sightseeing", "dramatic", "staycation"], "a": "panoramic", "shuffle": true, "why": "Example: a panoramic view"}, {"kind": "Complete the sentence", "q": "a _____ view", "choices": ["panoramic", "staycation", "safari", "sightseeing"], "a": "panoramic", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “gentle hills that go up and down”?", "choices": ["rolling hills", "breathtaking", "backpacking", "panoramic"], "a": "rolling hills", "shuffle": true, "why": "Example: green rolling hills"}, {"kind": "Vocabulary", "q": "Which word means: “important history and culture of a place”?", "choices": ["heritage", "eco-tourism", "dramatic", "cruise"], "a": "heritage", "shuffle": true, "why": "Example: a World Heritage Site"}, {"kind": "Complete the sentence", "q": "a World _____ Site", "choices": ["Heritage", "eco-tourism", "backpacking", "scenery"], "a": "Heritage", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “visiting famous places as a tourist”?", "choices": ["sightseeing", "adventure holiday", "staycation", "backpacking"], "a": "sightseeing", "shuffle": true, "why": "Example: go sightseeing"}, {"kind": "Complete the sentence", "q": "go _____", "choices": ["sightseeing", "backpacking", "eco-tourism", "cruise"], "a": "sightseeing", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “the natural features of a place”?", "choices": ["scenery", "dramatic", "stunning", "heritage"], "a": "scenery", "shuffle": true, "why": "Example: mountain scenery"}, {"kind": "Complete the sentence", "q": "mountain _____", "choices": ["scenery", "safari", "staycation", "eco-tourism"], "a": "scenery", "shuffle": true}], "practice": [{"kind": "sheet", "title": "Live worksheets", "sub": "Six lesson worksheets with medals & certificate", "url": "https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/g8-unit5/"}, {"kind": "listen", "title": "Listening & speaking test", "sub": "Live audio test with speaking practice", "url": "https://abuahmedjibber-maker.github.io/igcse-platform/listening/g8-unit5/"}, {"kind": "read", "title": "Reading: Underwater Tourism", "sub": "Interactive practice with instant marking", "url": "https://abuahmedjibber-maker.github.io/igcse-platform/reading-tests/unit05-underwater-tourism-australia/"}, {"kind": "write", "title": "Writing Studio", "sub": "Plan, write and check your writing", "url": "https://abuahmedjibber-maker.github.io/igcse-platform/writing-tasks/unit05-holidays/"}, {"kind": "dl", "title": "Download the PowerPoint", "sub": "Interactive slides for the classroom (.pptx)", "url": "Unit-05-Holidays-Grade-8-IGCSE-ESL.pptx"}]};
+const $=s=>document.getElementById(s);
+const pad=n=>String(n).padStart(2,'0');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const KEY='lis-lesson-'+D.slug;
+let cur=1, notesOn=false;
+document.documentElement.style.setProperty('--ar',D.aspect);
+$('hT').textContent=D.title; $('hS').textContent=D.sub; $('dT').textContent=D.title;
+// preload helper
+const cache={};function pre(n){if(n<1||n>D.count||cache[n])return;const i=new Image();i.src='s/'+pad(n)+'.webp';cache[n]=i}
+function lessonOf(n){let L=null;for(const l of D.lessons){if(l.slide<=n)L=l}return L}
+function fit(){const st=$('stage'),f=$('frame');const W=st.clientWidth-28,H=st.clientHeight-28;let w=W,h=W/D.aspect;if(h>H){h=H;w=H*D.aspect}f.style.width=w+'px';f.style.height=h+'px'}
+addEventListener('resize',fit);
+function go(n,anim=true){n=Math.max(1,Math.min(D.count,n));const ch=n!==cur;cur=n;const f=$('frame');
+ $('slide').src='s/'+pad(n)+'.webp';$('slide').alt='Slide '+n+' of '+D.count;
+ if(ch&&anim){f.classList.remove('fade');void f.offsetWidth;f.classList.add('fade')}
+ $('cnt').textContent=n+' / '+D.count;$('barI').style.width=(n/D.count*100)+'%';
+ const L=lessonOf(n);$('les').textContent=L?('Lesson '+L.n+' · '+L.title):'Unit overview';
+ build();pre(n+1);pre(n+2);pre(n-1);store.set(KEY,n);
+ history.replaceState(null,'','#'+n);
+ const s=D.slides[n-1];$('nN').textContent=n;$('nB').textContent=s.notes||'No notes for this slide.';
+ document.querySelectorAll('.li').forEach(e=>e.classList.toggle('cur',+e.dataset.s===(L?L.slide:-1)));
+}
+function build(){const s=D.slides[cur-1],ly=$('layer');ly.innerHTML='';
+ (s.reveal||[]).forEach((r,k)=>{const h=document.createElement('div');h.className='hot q';h.tabIndex=0;h.setAttribute('role','button');
+  const b=r.pbox;Object.assign(h.style,{left:b[0]+'%',top:b[1]+'%',width:b[2]+'%',height:b[3]+'%'});
+  const lab={mystery:'Tap to reveal',model:'👁 Show model answer',letter:'',row:''}[r.type];
+  h.setAttribute('aria-label',r.type==='model'?'Show model answer':'Reveal answer');
+  const im=new Image();im.className='ans';im.alt=r.answer||'Answer';im.src=r.img;h.appendChild(im);
+  const t=document.createElement('span');t.className='tag';t.textContent=lab;if(r.type==='letter'||r.type==='row'){t.style.display='none'}if(r.type==='row'){h.classList.remove('q')}if(r.type==='mystery'){t.style.opacity='0'}h.appendChild(t);
+  h.onclick=e=>{e.stopPropagation();h.classList.toggle('open');};h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}};
+  ly.appendChild(h)});
+ (s.links||[]).forEach(l=>{const a=document.createElement('a');a.className='lnk';const b=l.box;Object.assign(a.style,{left:b[0]+'%',top:b[1]+'%',width:b[2]+'%',height:b[3]+'%'});
+  if(l.goto){a.href='#'+l.goto;a.title=l.goto===D.map?'Back to the unit map':'Go to slide '+l.goto;a.onclick=e=>{e.preventDefault();e.stopPropagation();go(l.goto)}}
+  else{a.href=l.url;a.target='_blank';a.rel='noopener';a.title='Open '+l.url;a.innerHTML='<em>Open ↗</em>';a.onclick=e=>e.stopPropagation()}
+  ly.appendChild(a)});
+ $('bRev').style.display=(s.reveal&&s.reveal.length>1)?'':'none';
+}
+function revealAll(){const hs=[...document.querySelectorAll('.hot')];const all=hs.every(h=>h.classList.contains('open'));hs.forEach((h,i)=>setTimeout(()=>h.classList.toggle('open',!all),i*90))}
+$('bRev').onclick=revealAll;
+$('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);$('zl').onclick=()=>go(cur-1);$('zr').onclick=()=>go(cur+1);
+$('bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();go(Math.ceil((e.clientX-r.left)/r.width*D.count))};
+D.lessons.forEach(l=>{const m=document.createElement('b');m.style.left=((l.slide-1)/D.count*100)+'%';m.title='Lesson '+l.n;$('bar').appendChild(m)});
+// swipe
+let tx=null;$('stage').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('stage').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));tx=null});
+// drawer
+function drawer(on){$('drawer').classList.toggle('on',on);$('scrim').classList.toggle('on',on)}
+$('bMenu').onclick=()=>drawer(true);$('scrim').onclick=()=>{drawer(false)};
+(function(){const dl=$('dl');const add=(html,fn,cls='')=>{const b=document.createElement('button');b.className='li '+cls;b.innerHTML=html;b.onclick=()=>{fn();drawer(false)};dl.appendChild(b);return b};
+ dl.insertAdjacentHTML('beforeend','<div class="sect">UNIT</div>');
+ add('<span class="n a">★</span><span><b>Unit cover</b><small>Start from the beginning</small></span>',()=>go(1));
+ if(D.map)add('<span class="n a">⌂</span><span><b>Unit map</b><small>Your journey through the unit</small></span>',()=>go(D.map));
+ dl.insertAdjacentHTML('beforeend','<div class="sect">LESSONS</div>');
+ D.lessons.forEach(l=>{const b=add('<span class="n">'+l.n+'</span><span><b>'+esc(l.title)+'</b><small>Lesson '+l.n+' · slide '+l.slide+'</small></span>',()=>go(l.slide));b.dataset.s=l.slide});
+ dl.insertAdjacentHTML('beforeend','<div class="sect">PRACTICE</div>');
+ add('<span class="n" style="background:#E9A23B;color:#111">W</span><span><b>Word Lab</b><small>Flashcards, meaning match &amp; spelling</small></span>',openWords);
+ add('<span class="n" style="background:#1E9E6A">Q</span><span><b>Unit Challenge</b><small>Auto-marked quiz with certificate</small></span>',openQuiz);
+ add('<span class="n" style="background:#C8102E">P</span><span><b>Practise online</b><small>Live listening, reading &amp; writing</small></span>',openPrac);
+})();
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+// modal
+let onClose=null;
+function modal(title,html,cb){$('mT').textContent=title;$('mB').innerHTML=html;$('modal').classList.add('on');$('scrim').classList.add('on');onClose=cb||null}
+function closeModal(){$('modal').classList.remove('on');$('scrim').classList.remove('on');if(onClose)onClose();onClose=null}
+$('mX').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
+// grid
+$('bGrid').onclick=()=>{let h='<div class="grid">';for(let i=1;i<=D.count;i++)h+='<button class="th'+(i===cur?' cur':'')+'" data-n="'+i+'"><img loading="lazy" src="t/'+pad(i)+'.webp" alt="Slide '+i+'"><span>'+i+'</span></button>';h+='</div>';modal('All slides',h);
+ document.querySelectorAll('.th').forEach(b=>b.onclick=()=>{closeModal();go(+b.dataset.n)});const c=document.querySelector('.th.cur');if(c)c.scrollIntoView({block:'center'})};
+// notes
+$('bNotes').onclick=()=>{notesOn=!notesOn;$('notes').classList.toggle('on',notesOn);$('bNotes').classList.toggle('on',notesOn)};
+// fullscreen
+$('bFull').onclick=()=>{try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen()}catch(e){}};
+document.addEventListener('fullscreenchange',()=>setTimeout(fit,60));
+// toast
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+// timer
+let tmI=null,tmLeft=0;
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.3);o.start(a.currentTime+t);o.stop(a.currentTime+t+.3)})}catch(e){}}
+$('bTimer').onclick=()=>{modal('Classroom timer','<div class="tm"><div class="big" id="tmB">2:00</div><div class="chips" id="tmC">'+[30,60,120,180,300,600].map(s=>'<button class="chip'+(s===120?' on':'')+'" data-s="'+s+'">'+(s<60?s+' sec':s/60+' min')+'</button>').join('')+'</div><div class="row"><button class="btn go" id="tmS">▶ Start</button><button class="btn alt" id="tmR">Reset</button></div></div>',()=>{clearInterval(tmI);tmI=null});
+ let base=120;tmLeft=base;const show=()=>{$('tmB').textContent=Math.floor(tmLeft/60)+':'+pad(tmLeft%60)};show();
+ document.querySelectorAll('#tmC .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#tmC .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');base=+c.dataset.s;tmLeft=base;clearInterval(tmI);tmI=null;$('tmS').textContent='▶ Start';$('tmB').classList.remove('end');show()});
+ $('tmS').onclick=()=>{if(tmI){clearInterval(tmI);tmI=null;$('tmS').textContent='▶ Start';return}if(tmLeft<=0)tmLeft=base;$('tmB').classList.remove('end');$('tmS').textContent='⏸ Pause';tmI=setInterval(()=>{tmLeft--;show();if(tmLeft<=0){clearInterval(tmI);tmI=null;$('tmS').textContent='▶ Start';$('tmB').classList.add('end');beep()}},1000)};
+ $('tmR').onclick=()=>{clearInterval(tmI);tmI=null;tmLeft=base;$('tmS').textContent='▶ Start';$('tmB').classList.remove('end');show()};
+};
+// help
+$('bHelp').onclick=()=>modal('Keyboard shortcuts','<div class="kbd"><kbd>→ / Space</kbd><span>Next slide</span><kbd>←</kbd><span>Previous slide</span><kbd>R</kbd><span>Reveal all answers on this slide</span><kbd>M</kbd><span>Lessons menu</span><kbd>G</kbd><span>All slides</span><kbd>W</kbd><span>Word Lab</span><kbd>Q</kbd><span>Unit Challenge quiz</span><kbd>P</kbd><span>Practise online</span><kbd>T</kbd><span>Classroom timer</span><kbd>N</kbd><span>Teacher notes</span><kbd>F</kbd><span>Full screen</span><kbd>Home / End</kbd><span>First / last slide</span></div><p style="color:#5C667A;margin-top:16px">Tip: click the gold <b>?</b> boxes and the “Show model answer” buttons to reveal answers one by one. On phones and tablets, swipe left or right to change slides.</p>');
+// practise
+function openPrac(){let h='<p style="margin-top:0;color:#5C667A">Live pages for this unit. They open in a new tab and work on any phone, tablet or computer – no login needed.</p><div class="pcards">';
+ const ic={dl:['⬇','#14213D'],listen:['🎧','#6B2F8F'],read:['📖','#C8102E'],write:['✍️','#1E9E6A'],sheet:['🏅','#E9A23B'],grammar:['🧩','#2E7FD6']};
+ D.practice.forEach(p=>{const c=ic[p.kind]||ic.read;h+='<a class="pc2" href="'+p.url+'" target="_blank" rel="noopener"><span class="ic" style="background:'+c[1]+'">'+c[0]+'</span><span><b>'+esc(p.title)+'</b><small>'+esc(p.sub)+'</small></span></a>'});
+ h+='</div>';modal('Practise online – '+D.short,h)}
+$('bPrac').onclick=openPrac;
+// ---------- Word Lab ----------
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function openWords(){if(!D.vocab.length){modal('Word Lab','<p>This unit has no word list.</p>');return}
+ modal('Word Lab – '+D.vocab.length+' key words','<div class="tabs"><button class="on" data-t="cards">Flashcards</button><button data-t="match">Meaning match</button><button data-t="spell">Spell it</button></div><div id="wl"></div>');
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');({cards:wCards,match:wMatch,spell:wSpell})[b.dataset.t]()});wCards()}
+$('bWords').onclick=openWords;
+function wCards(){let L=D.vocab.slice(),i=0,known=new Set(store.get(KEY+'-known',[]));const wl=$('wl');
+ const draw=()=>{const v=L[i];wl.innerHTML='<div class="score"><span>Card '+(i+1)+' of '+L.length+'</span><span>✓ I know '+known.size+' / '+D.vocab.length+'</span></div><div class="fc" id="fc"><div class="in"><div class="f"><div class="w">'+esc(v.word)+'</div><div class="p">'+esc(v.pos)+'</div><div class="hint" style="margin-top:18px">Tap the card to see the meaning</div></div><div class="b"><div class="d">'+esc(v.def)+'</div>'+(v.ex?'<div class="e">“'+esc(v.ex)+'”</div>':'')+'</div></div></div><div class="row"><button class="btn alt" id="fp">← Back</button><button class="btn alt" id="fs">🔀 Shuffle</button><button class="btn alt" id="fsay">🔊 Listen</button><button class="btn '+(known.has(v.word)?'go':'alt')+'" id="fk">'+(known.has(v.word)?'✓ Known':'I know it')+'</button><button class="btn" id="fn">Next →</button></div>';
+  $('fc').onclick=()=>$('fc').classList.toggle('flip');$('fp').onclick=()=>{i=(i-1+L.length)%L.length;draw()};$('fn').onclick=()=>{i=(i+1)%L.length;draw()};$('fs').onclick=()=>{L=shuffle(L);i=0;draw();toast('Cards shuffled')};
+  $('fk').onclick=()=>{known.has(v.word)?known.delete(v.word):known.add(v.word);store.set(KEY+'-known',[...known]);draw()};
+  $('fsay').onclick=()=>{try{const u=new SpeechSynthesisUtterance(v.word+'. '+v.def);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Speech is not available on this device')}}};draw()}
+function wMatch(){const L=shuffle(D.vocab).slice(0,Math.min(10,D.vocab.length));let i=0,sc=0;const wl=$('wl');
+ const draw=()=>{if(!wl.isConnected)return;if(i>=L.length){wl.innerHTML=result(sc,L.length,'Meaning match');$('again').onclick=wMatch;return}const v=L[i];const ops=shuffle([v,...shuffle(D.vocab.filter(x=>x.word!==v.word)).slice(0,3)]);
+  wl.innerHTML='<div class="score"><span>Question '+(i+1)+' of '+L.length+'</span><span>Score '+sc+'</span></div><div class="prog"><i style="width:'+(i/L.length*100)+'%"></i></div><div class="qk">Which word means…</div><div class="qq">'+esc(v.def)+'</div><div class="opts">'+ops.map((o,k)=>'<button class="op" data-w="'+esc(o.word)+'"><span class="k">'+'ABCD'[k]+'</span>'+esc(o.word)+'</button>').join('')+'</div><div class="fb" id="fb"></div>';
+  wl.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const ok=b.dataset.w===v.word;if(ok)sc++;wl.querySelectorAll('.op').forEach(x=>{x.disabled=true;if(x.dataset.w===v.word)x.classList.add('ok')});if(!ok)b.classList.add('no');
+   const fb=$('fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'✓ Correct!'+(v.ex?' “'+v.ex+'”':''):'✗ The answer is “'+v.word+'”.'+(v.ex?' “'+v.ex+'”':'');setTimeout(()=>{i++;draw()},ok?1300:2300)})};draw()}
+function wSpell(){const L=shuffle(D.vocab).slice(0,Math.min(8,D.vocab.length));let i=0,sc=0;const wl=$('wl');
+ const draw=()=>{if(!wl.isConnected)return;if(i>=L.length){wl.innerHTML=result(sc,L.length,'Spell it');$('again').onclick=wSpell;return}const v=L[i];const first=v.word[0];
+  wl.innerHTML='<div class="score"><span>Word '+(i+1)+' of '+L.length+'</span><span>Score '+sc+'</span></div><div class="prog"><i style="width:'+(i/L.length*100)+'%"></i></div><div class="qk">Type the word ('+esc(v.pos)+') – it starts with “'+esc(first)+'” and has '+v.word.replace(/[^A-Za-z]/g,'').length+' letters</div><div class="qq">'+esc(v.def)+'</div><input class="tx" id="sp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here and press Enter"><div class="row" style="margin-top:12px"><button class="btn alt" id="hn">💡 Hint</button><button class="btn" id="ck">Check</button></div><div class="fb" id="fb"></div>';
+  const inp=$('sp');inp.focus();let hint=1;
+  $('hn').onclick=()=>{hint=Math.min(v.word.length-1,hint+1);inp.value=v.word.slice(0,hint);inp.focus()};
+  const check=()=>{const ok=inp.value.trim().toLowerCase()===v.word.toLowerCase();if(ok)sc++;const fb=$('fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'✓ Perfect spelling!':'✗ It is spelled: '+v.word;inp.disabled=true;$('ck').disabled=true;setTimeout(()=>{i++;draw()},ok?1100:2200)};
+  $('ck').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()}};draw()}
+function result(sc,n,what){const pc=Math.round(sc/n*100),st=pc>=90?3:pc>=60?2:pc>=30?1:0;
+ return '<div class="res"><div class="stars">'+'★'.repeat(st)+'<span style="color:#DCE2EC">'+'★'.repeat(3-st)+'</span></div><div class="pc">'+pc+'%</div><p>'+sc+' out of '+n+' in '+what+'. '+(pc>=90?'Outstanding!':pc>=60?'Well done – keep practising!':'Good try – review the words and try again.')+'</p><button class="btn" id="again">↻ Try again</button></div>'}
+// ---------- Unit Challenge ----------
+function openQuiz(){if(!D.quiz.length){modal('Unit Challenge','<p>No quiz for this unit.</p>');return}
+ const nm=store.get('lis-student-name','');
+ modal('Unit Challenge – '+D.short,'<div id="qz"><p style="margin-top:0">Answer <b>'+Math.min(15,D.quiz.length)+' questions</b> picked at random from this unit: vocabulary, mystery clues and exam practice. Get <b>80%</b> or more to earn your certificate.</p><label style="font-weight:700;color:#14213D">Your name</label><input class="tx" id="qn" maxlength="40" value="'+esc(nm)+'" placeholder="Write your full name" style="margin:6px 0 14px"><div class="row"><button class="btn go" id="qs">Start the challenge →</button></div></div>');
+ $('qs').onclick=()=>{const n=$('qn').value.trim();if(!n){$('qn').focus();toast('Please write your name first');return}store.set('lis-student-name',n);runQuiz(n)}}
+$('bQuiz').onclick=openQuiz;
+function runQuiz(name){const Q=shuffle(D.quiz).slice(0,Math.min(15,D.quiz.length));let i=0,sc=0;const box=$('qz');const t0=Date.now();
+ const draw=()=>{if(!box.isConnected)return;if(i>=Q.length){fin();return}const q=Q[i];const ops=q.shuffle?shuffle(q.choices):q.choices;
+  box.innerHTML='<div class="score"><span>Question '+(i+1)+' of '+Q.length+'</span><span>Score '+sc+'</span></div><div class="prog"><i style="width:'+(i/Q.length*100)+'%"></i></div><div class="qk">'+esc(q.kind)+'</div><div class="qq">'+esc(q.q)+'</div><div class="opts">'+ops.map((o,k)=>'<button class="op" data-v="'+esc(o)+'"><span class="k">'+'ABCD'[k]+'</span>'+esc(o)+'</button>').join('')+'</div><div class="fb" id="fb"></div>';
+  box.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===q.a;if(ok)sc++;box.querySelectorAll('.op').forEach(x=>{x.disabled=true;if(x.dataset.v===q.a)x.classList.add('ok')});if(!ok)b.classList.add('no');
+   const fb=$('fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Correct! ':'✗ Correct answer: '+q.a+'. ')+(q.why||'');setTimeout(()=>{i++;draw()},ok?1300:2600)})};
+ const fin=()=>{const pc=Math.round(sc/Q.length*100),st=pc>=90?3:pc>=60?2:pc>=30?1:0;const mins=Math.max(1,Math.round((Date.now()-t0)/60000));const date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const best=Math.max(pc,store.get(KEY+'-best',0));store.set(KEY+'-best',best);
+  box.innerHTML='<div class="res"><div class="stars">'+'★'.repeat(st)+'<span style="color:#DCE2EC">'+'★'.repeat(3-st)+'</span></div><div class="pc">'+pc+'%</div><p>'+sc+' / '+Q.length+' correct · '+mins+' min · best score '+best+'%</p>'+
+  (pc>=80?'<div class="cert" id="cert"><div style="font-size:12px;letter-spacing:.12em;font-weight:800;color:#C8102E">LONDON INTERNATIONAL SCHOOLS · IGCSE SECTION</div><h3>Certificate of Achievement</h3><div>This certifies that</div><div class="nm">'+esc(name)+'</div><div>completed the <b>'+esc(D.short)+'</b> Unit Challenge with a score of <b>'+pc+'%</b>.</div><div style="margin-top:10px;font-size:13px;color:#5C667A">'+date+' · Mr. Jibber Ahmed Mohammed, English teacher</div></div><p style="font-size:13px;color:#5C667A">Take a screenshot of your certificate to show your teacher.</p>':'<p>You need <b>80%</b> for the certificate. Review the Word Lab and try again!</p>')+
+  '<div class="row"><button class="btn" id="qa">↻ New challenge</button>'+(pc>=80?'<button class="btn alt" id="qp">🖨 Print</button>':'')+'</div></div>';
+  $('qa').onclick=()=>runQuiz(name);if($('qp'))$('qp').onclick=()=>window.print()};draw()}
+// keyboard
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const m=$('modal').classList.contains('on');
+ if(e.key==='Escape'){if(m)closeModal();drawer(false);return}if(m)return;
+ const k=e.key.toLowerCase();
+ if(['arrowright','pagedown',' '].includes(k)||e.key===' '){e.preventDefault();go(cur+1)}else if(['arrowleft','pageup'].includes(k)){e.preventDefault();go(cur-1)}
+ else if(k==='home')go(1);else if(k==='end')go(D.count);else if(k==='r')revealAll();else if(k==='m')drawer(!$('drawer').classList.contains('on'));
+ else if(k==='g')$('bGrid').click();else if(k==='w')openWords();else if(k==='q')openQuiz();else if(k==='p')openPrac();else if(k==='t')$('bTimer').click();else if(k==='n')$('bNotes').click();else if(k==='f')$('bFull').click();else if(k==='?')$('bHelp').click()});
+// start
+const h=parseInt(location.hash.slice(1));fit();
+if(innerWidth<600&&innerHeight>innerWidth)setTimeout(()=>toast('Tip: turn your phone sideways for bigger slides'),900);go(h>0?h:store.get(KEY,1),false);
+window.addEventListener('load',fit);
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n&&n!==cur)go(n)});
+</script>
+</body>
+</html>

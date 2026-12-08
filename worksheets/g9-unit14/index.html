@@ -1,0 +1,694 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Unit 14 Medical Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;125,800;125,900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: a sports "arena" hub (podium of six medals) → one task card at a time, game-style, with a medal ceremony at the end */
+:root{
+  --bg:#F2F4F9; --surface:#FFFFFF; --surface2:#F7F8FC; --ink:#141B2E; --muted:#596379; --line:#DCE1EC;
+  --gold:#E8A100; --gold-ink:#9A6400; --coral:#E63946; --blue:#2E7FD6; --purple:#7B2CBF; --teal:#12907E; --navy:#1B2A4E;
+  --ok:#1E9E4A; --ok-bg:#E3F6EA; --bad:#D62828; --bad-bg:#FCE6E6; --hint-bg:#FFF4D9;
+  --silver:#9AA4B5; --bronze:#C0773A;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif; --body:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;
+  --r:14px; --shadow:0 1px 2px rgba(20,27,46,.06),0 6px 20px rgba(20,27,46,.07);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C1220; --surface:#161F34; --surface2:#1C2640; --ink:#EAF0FB; --muted:#9AA6BF; --line:#2B3654;
+  --gold:#FFB81F; --gold-ink:#FFC94D; --coral:#FF5C68; --blue:#5AA2F0; --purple:#B07CE8; --teal:#2EC4AC; --navy:#8FA6D9;
+  --ok:#3DD47A; --ok-bg:#12341F; --bad:#FF6B6B; --bad-bg:#3A1A1E; --hint-bg:#3A2F10; --silver:#B8C1D1; --bronze:#E09257;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1220; --surface:#161F34; --surface2:#1C2640; --ink:#EAF0FB; --muted:#9AA6BF; --line:#2B3654;
+  --gold:#FFB81F; --gold-ink:#FFC94D; --coral:#FF5C68; --blue:#5AA2F0; --purple:#B07CE8; --teal:#2EC4AC; --navy:#8FA6D9;
+  --ok:#3DD47A; --ok-bg:#12341F; --bad:#FF6B6B; --bad-bg:#3A1A1E; --hint-bg:#3A2F10; --silver:#B8C1D1; --bronze:#E09257;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding-inline:16px;padding-block:12px 64px}
+h1,h2,h3{font-family:var(--display);font-stretch:125%;line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.lc-gold{--lc:var(--gold);--lc-ink:var(--gold-ink)} .lc-coral{--lc:var(--coral);--lc-ink:var(--coral)} .lc-blue{--lc:var(--blue);--lc-ink:var(--blue)}
+.lc-purple{--lc:var(--purple);--lc-ink:var(--purple)} .lc-teal{--lc:var(--teal);--lc-ink:var(--teal)} .lc-navy{--lc:var(--navy);--lc-ink:var(--navy)}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center}
+.brand{white-space:nowrap;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:15px;letter-spacing:.02em;display:flex;gap:8px;align-items:center;margin-right:auto;min-width:0}
+.brand .dot{width:26px;height:26px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#1B2A4E;font-size:13px;flex:none}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.chip.xp b{color:var(--gold-ink);font-variant-numeric:tabular-nums}
+@media (max-width:460px){#nameChip{display:none}}
+.iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;width:36px;height:36px;display:grid;place-items:center;flex:none}
+
+/* hero */
+.hero{padding-block:28px 8px;display:grid;gap:14px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(34px,7vw,58px);font-weight:900}
+.hero h1 span{color:var(--gold-ink)}
+.hero p{margin:0;max-width:60ch;color:var(--muted)}
+.namebox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow)}
+.namebox label{font-weight:700}
+.namebox input{flex:1 1 180px;min-width:0;font:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--surface2);color:var(--ink)}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:700;background:var(--ink);color:var(--bg);display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:transform .12s}
+.btn:active{transform:scale(.97)} .btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.lc{background:var(--lc);color:#fff} .lc-gold .btn.lc{color:#1B2A4E}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+
+/* podium */
+.podium{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;margin-block:18px 6px}
+.slot{display:grid;justify-items:center;gap:6px}
+.medal{width:min(54px,12vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:18px;border:3px dashed var(--line);color:var(--muted);background:var(--surface)}
+.medal.m-gold{background:radial-gradient(circle at 35% 30%,#FFE58A,var(--gold) 60%,#B87400);border:0;color:#5A3A00;box-shadow:0 4px 12px rgba(232,161,0,.45)}
+.medal.m-silver{background:radial-gradient(circle at 35% 30%,#FFFFFF,var(--silver) 60%,#6E7787);border:0;color:#2D3340}
+.medal.m-bronze{background:radial-gradient(circle at 35% 30%,#FFD2A8,var(--bronze) 60%,#7A4317);border:0;color:#3A1D05}
+.step{width:100%;border-radius:8px 8px 0 0;background:var(--lc);opacity:.9}
+.slot small{font-size:12px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+
+/* lesson cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:22px}
+.lcard{position:relative;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:18px;display:grid;gap:8px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s;min-width:0}
+.lcard:hover{transform:translateY(-3px);border-color:var(--lc)}
+.lcard .num{width:42px;height:42px;border-radius:12px;background:var(--lc);color:#fff;font-family:var(--display);font-weight:900;font-size:22px;display:grid;place-items:center}
+.lc-gold .lcard .num,.lcard.lc-gold .num{color:#1B2A4E}
+.lcard h3{font-size:19px;font-weight:800}
+.lcard p{margin:0;color:var(--muted);font-size:15px}
+.lcard .meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
+.meter{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--lc);border-radius:99px;transition:width .6s}
+.lcard .mini{position:absolute;top:14px;right:14px;width:34px}
+.foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}
+
+/* lesson view */
+.lhead{display:grid;gap:10px;padding-block:18px 12px}
+.lhead .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{background:var(--lc);color:#fff;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.lc-gold .tag{color:#1B2A4E}
+.lhead h1{font-size:clamp(26px,5vw,38px);font-weight:900}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:30px;height:8px;border-radius:99px;background:var(--line)}
+.dots i.done{background:var(--lc)} .dots i.now{background:var(--lc);opacity:.45}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(16px,3vw,26px);display:grid;gap:16px;min-width:0}
+.card h2{font-size:22px;font-weight:800;display:flex;gap:10px;align-items:center}
+.card h2 .tn{font-size:13px;font-family:var(--body);font-weight:700;color:var(--lc-ink);border:2px solid var(--lc);border-radius:99px;padding:1px 9px;font-stretch:100%}
+.instr{margin:0;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px dashed var(--line);padding-top:14px}
+.actions .sp{margin-right:auto;font-weight:700;font-size:15px}
+.fb-ok{color:var(--ok)} .fb-bad{color:var(--bad)}
+
+/* items */
+.items{display:grid;gap:12px}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:10px;background:var(--surface2);min-width:0}
+.q .qt{font-weight:700}
+.q .qt b{color:var(--lc-ink);text-decoration:underline;text-decoration-thickness:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;text-align:left;min-width:0;max-width:100%}
+.opt:hover:not([disabled]){border-color:var(--lc)}
+.opt.sel{border-color:var(--lc);background:color-mix(in srgb,var(--lc) 14%,var(--surface));font-weight:700}
+.opt[disabled]{cursor:default}
+.q.ok{border-color:var(--ok);background:var(--ok-bg)} .q.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg);font-weight:700}
+.opt.wrong{border-color:var(--bad);text-decoration:line-through}
+.why{font-size:15px;color:var(--muted);border-left:3px solid var(--lc);padding-left:10px}
+.compact .q{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+@media (max-width:640px){.compact .q{grid-template-columns:1fr}}
+.compact .opt{padding:6px 11px;font-size:15px}
+.qn{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--lc);color:#fff;font-size:13px;font-weight:700;margin-right:8px;padding:0 6px}
+.lc-gold .qn{color:#1B2A4E}
+
+.sent{line-height:2.3}
+.sent input{font:inherit;font-weight:700;width:min(11em,60vw);padding:3px 8px;border:0;border-bottom:3px solid var(--lc);background:var(--surface);border-radius:6px 6px 0 0;color:var(--ink)}
+.sent .base{color:var(--muted);font-style:italic}
+.ans{font-size:15px;color:var(--ok);font-weight:700}
+.gap{display:inline-block;min-width:7em;padding:2px 10px;border:2px dashed var(--lc);border-radius:8px;background:var(--surface);font-weight:700;line-height:1.5;vertical-align:middle;text-align:center}
+.gap.active{border-style:solid;box-shadow:0 0 0 3px color-mix(in srgb,var(--lc) 30%,transparent)}
+.gap.filled{border-style:solid}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--lc) 10%,var(--surface));position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:2}
+.wchip{border:2px solid var(--lc);background:var(--surface);border-radius:99px;padding:5px 13px;font-weight:700}
+.wchip.used{opacity:.3;text-decoration:line-through}
+
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+@media (max-width:560px){.match{gap:8px}.match .opt{font-size:14px;padding:8px 9px}}
+.match .col{display:grid;gap:8px;align-content:start;min-width:0}
+.match .opt{width:100%;position:relative;padding-right:34px}
+.badge{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.opt.okp{border-color:var(--ok);background:var(--ok-bg)} .opt.badp{border-color:var(--bad);background:var(--bad-bg)}
+.answer-line{font-size:14px;color:var(--ok);font-weight:700;margin-top:4px}
+
+.order{display:grid;gap:12px}
+.slots{display:grid;gap:8px;counter-reset:s}
+.slotrow{display:flex;gap:10px;align-items:center;border:2px dashed var(--line);border-radius:10px;padding:8px 12px;min-height:46px;background:var(--surface2)}
+.slotrow::before{counter-increment:s;content:counter(s);font-family:var(--display);font-weight:900;color:var(--lc-ink);min-width:20px}
+.slotrow.filled{border-style:solid;border-color:var(--lc);cursor:pointer;background:var(--surface)}
+.slotrow.ok{border-color:var(--ok);background:var(--ok-bg)} .slotrow.bad{border-color:var(--bad);background:var(--bad-bg)}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.build .line{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;padding:8px;border-radius:10px;border:2px dashed var(--lc);background:var(--surface)}
+
+.write textarea{width:100%;min-height:200px;font:inherit;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--surface2);color:var(--ink);resize:vertical}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.check{display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:10px;border:1px solid var(--line);font-size:15px}
+.check i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none}
+.check.on{border-color:var(--ok);background:var(--ok-bg)} .check.on i{background:var(--ok);border-color:var(--ok)}
+.counter{font-family:var(--display);font-weight:900;font-size:28px;font-variant-numeric:tabular-nums}
+.starters{display:flex;flex-wrap:wrap;gap:6px}
+.timer{font-family:var(--display);font-weight:800;font-variant-numeric:tabular-nums;font-size:18px;color:var(--lc-ink)}
+.timer.low{color:var(--bad)}
+
+/* finish + report */
+.finish{text-align:center;justify-items:center}
+.finish .medal{width:120px;font-size:34px}
+.finish h2{justify-content:center;font-size:30px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px 16px;background:var(--surface2);min-width:110px}
+.stat b{display:block;font-family:var(--display);font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.cert{border:3px double var(--gold);border-radius:18px;padding:clamp(18px,4vw,36px);background:var(--surface);display:grid;gap:14px;text-align:center;box-shadow:var(--shadow)}
+.cert h1{font-size:clamp(26px,5vw,40px)}
+.cert .who{font-family:var(--display);font-size:clamp(24px,5vw,34px);font-weight:800;color:var(--gold-ink)}
+.ctable{width:100%;border-collapse:collapse;font-size:15px}
+.ctable td,.ctable th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.ctable td:last-child,.ctable th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.12em;background:var(--surface2);border:1px dashed var(--line);border-radius:8px;padding:6px 12px;display:inline-block}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(120%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;transition:transform .3s;z-index:20;max-width:calc(100% - 32px);text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+
+<div class="bar"><div class="in">
+  <a class="brand" href="#home" style="color:inherit;text-decoration:none"><span class="dot" aria-hidden="true">★</span><span>UNIT 14 QUEST</span></a>
+  <span class="chip" id="nameChip" hidden></span>
+  <span class="chip xp" title="Experience points">XP <b id="xp">0</b></span>
+  <button class="iconbtn" id="snd" aria-label="Sound on" title="Sound">♪</button>
+</div></div>
+<main class="wrap" id="app"></main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const META = { key: 'u14quest', unit: 'Unit 14', title: 'Medical Care', hero: 'Medical <span>Care</span>', code: 'U14', brand: 'UNIT 14 QUEST', pageTitle: 'Unit 14 Medical Quest' };
+const LESSONS = [
+{ id: 'l1', num: 1, col: 'gold', title: 'Medical Care', sub: 'Speaking & vocabulary', tasks: [
+  { type: 'sort', title: 'The world of medical care', instr: 'Put each word in the right group.', bins: ['People', 'Places', 'Equipment', 'Actions'], items: [
+    ['surgeon', 0], ['pharmacist', 0], ['paramedic', 0], ['ward', 1], ['operating theatre', 1], ['clinic', 1],
+    ['stethoscope', 2], ['syringe', 2], ['stretcher', 2], ['diagnose', 3], ['prescribe', 3], ['recover', 3]] },
+  { type: 'match', title: 'What can you see? (B1)', instr: 'Match each picture description to the medical idea.', pairs: [
+    ['a cuff around the arm with a dial', 'taking blood pressure'], ['plants, lemons and bottles on a table', 'herbal remedies'], ['a scientist with a pipette', 'laboratory research'],
+    ['a machine with arms in an operating theatre', 'robot-assisted surgery'], ['a nurse with a needle and a girl’s arm', 'giving a vaccination'], ['a patient on a stretcher next to a van', 'paramedics at work']] },
+  { type: 'match', title: 'Illnesses and treatments (B4)', instr: 'Match each problem to a sensible treatment.', pairs: [
+    ['a broken bone', 'an X-ray, a plaster cast and crutches'], ['flu', 'rest, lots of water and medicine'], ['toothache', 'a visit to the dentist'], ['a bacterial infection', 'antibiotics'], ['a small cut', 'clean it and put on a plaster'], ['a fever', 'rest and something to lower your temperature']] },
+  { type: 'mcq', title: 'Robot surgeons? (B5)', instr: 'Choose the best answer.', items: [
+    ['Which is an argument FOR robot surgery?', ['Robots never get tired.', 'Machines can break down.', 'Patients need human kindness.'], 0, ''],
+    ['Which is an argument AGAINST robot surgery?', ['Smaller cuts', 'Very precise movements', 'A human must make the decisions.'], 2, ''],
+    ['“Herbs are used as **remedies** for ailments.” remedies =', ['illnesses', 'treatments', 'doctors'], 1, 'A remedy is something that cures or helps an illness; an ailment is a (minor) illness.'],
+    ['Which word is NOT a medical job?', ['surgeon', 'pharmacist', 'stretcher'], 2, 'A stretcher is equipment used to carry a patient.']] },
+]},
+{ id: 'l2', num: 2, col: 'coral', title: 'Paramedic or Nurse?', sub: 'Listening 1 · José and Angela', tasks: [
+  { type: 'bank', title: 'Confusing word pairs (C1)', instr: 'Tap a gap, then tap the correct word.', words: ['patient', 'casualties', 'incident', 'accidents', 'treatment', 'care'], items: [
+    ['I’m Dr Santi’s', '. Please can I make an appointment for tomorrow?', 'patient'],
+    ['Despite the collapse of the bridge, there were no', ', according to the police.', 'casualties'],
+    ['Nobody was hurt during the', 'at the weekend.', 'incident'],
+    ['The two different car', 'meant that the road was closed for several hours.', 'accidents'],
+    ['Perhaps we should try an alternative type of', '.', 'treatment'],
+    ['The standard of', 'provided by the nurses was extremely high.', 'care']] },
+  { type: 'bank', title: 'Job collocations (C4)', instr: 'Which word completes each phrase from the listening?', words: ['emergency calls', 'casualty', 'care', 'provide', 'build', 'closely', 'situation', 'support', 'rely', 'scene'], items: [
+    ['respond to', '', 'emergency calls'], ['assessing a', '', 'casualty'], ['take', 'of patients', 'care'], ['', 'specialist care', 'provide'], ['', 'up a relationship', 'build'],
+    ['work', 'with someone', 'closely'], ['deal with a', '', 'situation'], ['network of', '', 'support'], ['', 'on each other', 'rely'], ['first professional on the', '', 'scene']] },
+  { type: 'mcq', title: 'Listen for opinions (C3)', instr: 'Use the recording or the audioscript (Appendix 3).', items: [
+    ['Which speaker is more interested in being a nurse?', ['Angela', 'José', 'both of them'], 1, '“I think I’d be more comfortable working as a nurse as part of a larger team.”'],
+    ['What do the speakers agree about?', ['Nursing is better paid.', 'Both jobs seem very attractive.', 'Paramedics should work alone.'], 1, 'José: “both jobs seem very attractive.” Angela: “Yes, José, I agree.”'],
+    ['Why does José NOT want to be a paramedic?', ['the pressure and excitement', 'the long training', 'he can’t drive'], 0, '“I’m not sure that I could handle all the pressure and excitement!”'],
+    ['What attracts José to nursing?', ['working alone', 'a network of support', 'driving an ambulance'], 1, '“Having a network of support is really attractive for me.”'],
+    ['What does Angela NOT want to do?', ['work with another crew member', 'respond to emergency calls', 'work alone'], 2, '“Some … paramedics work alone, but I wouldn’t want that.”']] },
+  { type: 'sort', title: 'Paramedic, nurse or both?', instr: 'Who usually does this? (C2 & C6)', bins: ['Paramedic', 'Nurse', 'Both'], items: [
+    ['responds to emergency calls', 0], ['is the first professional on the scene', 0], ['works in an ambulance crew', 0],
+    ['works on a hospital ward', 1], ['cares for patients while they recover', 1], ['works as part of a large hospital team', 1],
+    ['helps people who are ill or injured', 2], ['needs medical training', 2]] },
+]},
+{ id: 'l3', num: 3, col: 'blue', title: 'Medical Milestones', sub: 'Listening 2 · inventions & discoveries', tasks: [
+  { type: 'sort', title: 'Invention, discovery or procedure? (D2)', instr: 'Classify each milestone.', bins: ['Invention', 'Discovery', 'Procedure'], items: [
+    ['stethoscope', 0], ['glass contact lenses', 0], ['electric hearing aid', 0], ['penicillin', 1], ['X-rays', 1], ['bacteria', 1], ['blood types', 1], ['vitamin D', 1], ['kidney transplant', 2], ['antiseptic surgery', 2]] },
+  { type: 'order', title: 'Timeline (D3)', instr: 'Put the milestones in time order – oldest first.', items: ['bacteria (1674)', 'stethoscope (1819)', 'antiseptic (1865)', 'glass contact lenses (1887)', 'X-rays (1895)', 'blood types (1901)', 'penicillin (1928)', 'kidney transplant (1952)'] },
+  { type: 'match', title: 'What type of answer? (D4)', instr: 'Match each question to the type of answer you need.', pairs: [
+    ['Where does the man think he lost his contact lenses?', 'a place'], ['Why is the girl going to the doctor?', 'a part of the body'], ['Who is going to give the first talk?', 'a person'],
+    ['Which medical invention is the most important?', 'an object'], ['Where did the boy first find out about the discovery?', 'a source of information']] },
+  { type: 'mcq', title: 'Six recordings (D5)', instr: 'Use the recording or the audioscript (Appendix 3).', items: [
+    ['Where does the man think he lost his contact lenses?', ['at the gym', 'in the office', 'on the train', 'at the post office'], 2, '“They must have fallen out of my jacket on the train coming home.”'],
+    ['Why is the girl going to the doctor?', ['her stomach', 'her ear', 'her hand', 'her teeth'], 1, 'Her ear was painful again – it was the BOY who had a stomach problem.'],
+    ['Who is going to give the first talk at the school?', ['the school nurse', 'the sports instructor', 'a research scientist', 'a news reporter'], 2, '“To start the day we have a research scientist from the local laboratory.”'],
+    ['Which medical invention does the girl think is the most important?', ['glasses', 'hearing aids', 'the stethoscope', 'surgical masks'], 2, 'She agrees with the boy (stethoscope); masks are only “a close second”.'],
+    ['Where did the boy first find out about the discovery?', ['in a science lesson', 'on a TV documentary', 'in a book', 'online'], 1, '“I was introduced to these germs … while watching a science documentary.”'],
+    ['What did the girl enjoy most on her day trip?', ['the research laboratory', 'the computer centre', 'the museum', 'the bus ride'], 2, 'The museum of medical discoveries and inventions was “the highlight of the day”.']] },
+]},
+{ id: 'l4', num: 4, col: 'purple', title: 'How Effective Is Handwashing?', sub: 'Reading · Text 14.1', tasks: [
+  { type: 'bank', title: 'Key words (E4)', instr: 'Tap a gap, then the correct word. Some forms have changed!', words: ['observed', 'rapid', 'households', 'offended', 'firmly', 'breakthrough', 'era', 'spread'], items: [
+    ['Every year, a day to honour her achievements has been', '.', 'observed'],
+    ['In the late 20th century there were', 'advances in medical technology.', 'rapid'],
+    ['Many', 'at that time did not have a fresh water supply.', 'households'],
+    ['Many employees were', 'by the content of the manager’s email.', 'offended'],
+    ['Remember to fasten your seatbelt', '.', 'firmly'],
+    ['Scientists are hoping for a', 'in the search for a cure for cancer.', 'breakthrough'],
+    ['She was one of the most interesting doctors of her', '.', 'era'],
+    ['The fire', 'very quickly because the trees were so dry.', 'spread']] },
+  { type: 'order', title: 'Paragraph topics (E5)', instr: 'Put the main ideas in the order of paragraphs 1–8.', items: ['Lack of knowledge about handwashing until mid-19th century', 'Bad smells spread disease', 'Introduction of handwashing', 'Doctors upset about causing infections', 'More understanding about germs', 'Handwashing became more common', 'Reducing infection risks', 'Global Handwashing Day'] },
+  { type: 'mcq', title: 'Read for detail (E6)', instr: 'Choose the correct answer from Text 14.1.', items: [
+    ['Where did Ignaz Semmelweis work?', ['London School of Hygiene', 'Vienna General Hospital', 'a military hospital'], 1, ''],
+    ['Why did people keep their windows firmly shut?', ['to keep out the cold', 'they thought bad smells in the air spread disease', 'to keep out insects'], 1, ''],
+    ['How did Semmelweis test his theory?', ['doctors washed hands and instruments in chlorine', 'he opened all the windows', 'he stopped all operations'], 0, ''],
+    ['What happened to the infection rate?', ['18% → 10%', '25% → 18%', '18% → about 1%'], 2, ''],
+    ['Why were the Vienna doctors offended?', ['They thought they were very clean people.', 'They were not paid enough.', 'They did not like chlorine.'], 0, ''],
+    ['Why did the hygiene-centric era not last?', ['soap became expensive', 'vaccines and antibiotics reduced deaths, so people worried less', 'Florence Nightingale died'], 1, ''],
+    ['How much can washing your hands 5–10 times more reduce infection risk?', ['5%', '10%', '25%'], 2, 'Petra Klepac, London School of Hygiene and Tropical Medicine.'],
+    ['When is Global Handwashing Day?', ['15 October', '5 May', '1 December'], 0, '']] },
+  { type: 'match', title: 'Glossary', instr: 'Match each word to its meaning.', pairs: [
+    ['germs', 'tiny organisms that cause disease'], ['infected', 'gave someone a disease'], ['hygiene', 'keeping yourself and your environment clean'], ['vaccines', 'substances taken to prevent diseases'], ['antibiotics', 'medicines that destroy harmful bacteria']] },
+]},
+{ id: 'l5', num: 5, col: 'teal', title: 'The Future in the Past', sub: 'Grammar · would, was going to', tasks: [
+  { type: 'mcq', title: 'Choose the correct form', instr: 'Only one option is correct in a past story.', items: [
+    ['Semmelweis thought he ___ successful.', ['will be', 'was going to be', 'is going to be'], 1, 'Past form of “is going to” → was going to.'],
+    ['The emergency services said the ambulance ___ with us in five minutes.', ['would be', 'will be', 'is'], 0, 'will → would.'],
+    ['When I saw the doctor last week, he ___ to go on holiday.', ['leaves', 'is leaving', 'was leaving'], 2, 'Past continuous for a planned future at that time.'],
+    ['She looked at her watch. In about an hour she ___ in London.', ['will be', 'would be', 'is'], 1, 'Language tip: always use WOULD, not will, in a past story.'],
+    ['I saw the accommodation that I ___ live in while I was training.', ['was to', 'am to', 'will'], 0, 'am to → was to (formal arrangement).'],
+    ['He was screaming, hoping someone ___ help him.', ['will', 'would', 'is going to'], 1, '']] },
+  { type: 'bank', title: 'Complete the rule (LF2)', instr: 'Tap a gap, then the correct word.', words: ['will', 'past', 'future', 'correct', 'past continuous'], items: [
+    ['This use of would (as the past tense of', ') is called “future in the past”.', 'will'],
+    ['It expresses the idea that in the', 'you thought something would happen …', 'past'],
+    ['… in the', '.', 'future'],
+    ['It does not matter if you are', 'or not.', 'correct'],
+    ['Both was/were going to and the', 'can also be used.', 'past continuous']] },
+  { type: 'build', title: 'Sentence builder (LF3)', instr: 'Tap the words in the correct order.', items: [
+    ['My', 'parents', 'were', 'going', 'to', 'move', 'to', 'Australia.'],
+    ['My', 'sister', 'thought', 'she', 'would', 'become', 'a', 'doctor.'],
+    ['He', 'believed', 'he', 'would', 'pass', 'all', 'his', 'exams.'],
+    ['I', 'knew', 'you', 'wouldn’t', 'help', 'him.'],
+    ['She', 'promised', 'she', 'would', 'text', 'her', 'parents.']] },
+  { type: 'type', title: 'Correct the mistake', instr: 'Write the ONE word that should replace “will”.', items: [
+    ['He was determined he wanted it and he', '', 'get it.', ['would']],
+    ['Ali said Hamed', '', 'come with him, but he came alone.', ['would']],
+    ['I thought we', '', 'eat out tonight, but we stayed at home.', ['would']],
+    ['I knew you', '', 'help him with his homework. (negative)', ['wouldn’t', "wouldn't", 'would not']]] },
+]},
+{ id: 'l6', num: 6, col: 'navy', title: 'Informal Email', sub: 'Writing + exam practice', tasks: [
+  { type: 'order', title: 'Email format (F3)', instr: 'Put the six parts of an informal email in order.', items: ['Greeting', 'Introduction', 'Transition', 'Body', 'Conclusion', 'Sign-off'] },
+  { type: 'sort', title: 'Good greeting or avoid? (F3a)', instr: 'Which greetings work well in an informal email?', bins: ['Good ✔', 'Avoid ✘'], items: [
+    ['Dear Giannis,', 0], ['Dear Cousin Marina,', 0], ['Dear Mum and Dad,', 0], ['Dear Uncle Alvaro,', 0], ['My dearest Christina,', 0],
+    ['Dear my friend,', 1], ['Hello friend,', 1], ['Dear Sir or Madam,', 1], ['To whom it may concern,', 1]] },
+  { type: 'sort', title: 'Which part of the email?', instr: 'Where does each phrase belong?', bins: ['Introduction', 'Transition', 'Sign-off'], items: [
+    ['Thanks very much for your email.', 0], ['I’m sorry I haven’t emailed you for so long.', 0], ['It was really lovely to get your news.', 0],
+    ['Anyway, I wanted to drop you a line to …', 1], ['I’ve been longing to tell you about …', 1], ['I was thinking that you might be interested in …', 1],
+    ['Best wishes,', 2], ['Take care,', 2], ['See you soon,', 2]] },
+  { type: 'order', title: 'Paragraph order (F6)', instr: 'Put the body paragraphs in the best order.', items: ['C – The main reason the paramedics visited us was …', 'A – The visitors showed us some of the equipment …', 'B – I learnt so much that really interested me …'] },
+  { type: 'mcq', title: 'Exam practice: listening', instr: 'Use the audioscript (Appendix 3) or the recording. [8 marks]', timer: 480, items: [
+    ['1 What health issue will the patient receive specialist care for?', ['ear', 'throat', 'stomach', 'tongue'], 2, '“This may have something to do with the stomach.”'],
+    ['2 Where did the boy see the ambulance?', ['at the pool', 'on the coast path', 'in the town centre', 'at school'], 1, 'The path “along the cliff”.'],
+    ['3 Which exhibition did the girl most enjoy?', ['the medicine bottles', 'the robotic nurse', 'the nurses’ uniforms', 'old photos'], 2, '“I found the nurses’ uniforms far more interesting than anything else.”'],
+    ['4 Which activity can the patient do more of?', ['walking', 'yoga', 'tennis', 'sleeping'], 1, '“You could do a bit more yoga if you’re very careful.”'],
+    ['5 Where did the girl first learn about the breakthrough?', ['in science class', 'on the news', 'on an app', 'from her grandma'], 2, '“… like I did, on an app.”'],
+    ['6 Which part of the body have both classmates enjoyed studying?', ['bones', 'the heart', 'the brain', 'eyes'], 2, 'Both can’t wait to cover the brain more.'],
+    ['7 Which well-being activity has the girl found especially interesting?', ['healthy diet group', 'meditation', 'running', 'reading'], 1, '“I never thought I’d say this, but I’m totally into it.”'],
+    ['8 What did both friends dislike about the TV episode?', ['the surgeries', 'the nurses', 'the ambulance drivers', 'the paramedics'], 1, '“I can’t say the same about the nurses.” – “I know what you mean.”']] },
+  { type: 'write', title: 'Email studio', instr: 'Exam task: You recently visited a museum exhibition about the history of medical care. Write an email to a friend about visiting it again together. • describe what you learnt • explain why you would like to go again with your friend • say what you can do after the visit. Write 120–160 words. Press Enter between paragraphs.', min: 120, max: 160, minLinks: 3,
+    placeholder: 'Dear Sara,\nThanks very much for your email …', plan: 'Plan: Greeting → Introduction (1 sentence) → Transition → ¶ what I learnt → ¶ why go again with you → ¶ what we can do afterwards → Conclusion → Sign-off.',
+    starters: ['Dear ', 'Thanks very much for your email. ', 'Anyway, I’ve been longing to tell you about ', 'I thought it would be ', 'I learnt that ', 'I’d love to go again with you because ', 'Afterwards, we could ', 'Hope to see you soon!\n', 'Best wishes,\n'],
+    checks: ['count', 'greeting', 'signoff', 'paras3', 'informal', 'futurepast', 'link'] },
+]},
+];
+
+</script>
+<script>
+(function(){
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => String(s).toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+const PAIRCOL = ['#E63946', '#2E7FD6', '#12907E', '#7B2CBF', '#E8A100', '#C0773A', '#D6336C', '#0B7285', '#5F3DC4', '#2B8A3E'];
+
+/* ---------- storage (per-viewer convenience) ---------- */
+const KEY = META.key + '.v1';
+let S = { name: '', xp: 0, best: {}, sound: true };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ---------- sound ---------- */
+let AC = null;
+function tone(seq) {
+  if (!S.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    let t = AC.currentTime;
+    for (const [f, d, type] of seq) {
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = type || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(.18, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02); t += d * .8;
+    }
+  } catch (e) {}
+}
+const sfx = { ok: () => tone([[660, .12], [880, .18]]), bad: () => tone([[220, .2, 'triangle']]), tap: () => tone([[520, .05]]), win: () => tone([[523, .14], [659, .14], [784, .14], [1047, .35]]) };
+function setSnd() { const b = $('#snd'); b.textContent = S.sound ? '♪' : '×'; b.setAttribute('aria-label', S.sound ? 'Sound on' : 'Sound off'); }
+$('#snd').onclick = () => { S.sound = !S.sound; save(); setSnd(); if (S.sound) sfx.tap(); };
+
+/* ---------- confetti ---------- */
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = $('#fx'), x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  const cols = ['#E8A100', '#E63946', '#2E7FD6', '#7B2CBF', '#12907E', '#FFD166'];
+  const P = Array.from({ length: 160 }, () => ({ x: c.width / 2, y: c.height * .35, vx: (Math.random() - .5) * 14, vy: Math.random() * -12 - 4, s: Math.random() * 6 + 4, r: Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)] }));
+  let f = 0;
+  (function loop() {
+    x.clearRect(0, 0, c.width, c.height);
+    for (const p of P) { p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += .1; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }
+    if (++f < 150) requestAnimationFrame(loop); else x.clearRect(0, 0, c.width, c.height);
+  })();
+}
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('show'), 1800); }
+function addXP(n) { S.xp = Math.round((S.xp + n) * 10) / 10; save(); $('#xp').textContent = Math.round(S.xp); }
+
+const medalOf = p => p >= 90 ? 'gold' : p >= 75 ? 'silver' : p >= 50 ? 'bronze' : '';
+const medalName = { gold: 'Gold', silver: 'Silver', bronze: 'Bronze', '': 'Keep training' };
+
+/* ---------- HOME ---------- */
+function home() {
+  const app = $('#app'); app.innerHTML = '';
+  const total = LESSONS.length, done = LESSONS.filter(l => S.best[l.id]).length;
+  const hero = el('section', 'hero');
+  hero.innerHTML = `<div class="eyebrow">Grade 9 · Cambridge IGCSE ESL · Mr. Jibber Ahmed Mohammed</div>
+    <h1>${META.hero}</h1>
+    <p>Six live worksheets – one for every lesson of ${META.unit}. Win a medal in each lesson: <b>Gold 90%+</b>, <b>Silver 75%+</b>, <b>Bronze 50%+</b>. Collect all six and print-screen your certificate for your teacher.</p>`;
+  const nb = el('form', 'namebox');
+  nb.innerHTML = `<label for="nm">Your name</label><input id="nm" autocomplete="name" maxlength="40" placeholder="First and last name" value="${esc(S.name)}"><button class="btn" type="submit">${S.name ? 'Update' : 'Start'}</button>`;
+  nb.onsubmit = e => { e.preventDefault(); S.name = $('#nm').value.trim(); save(); renderName(); toast(S.name ? 'Welcome, ' + S.name + '!' : 'Name cleared'); sfx.tap(); };
+  hero.append(nb);
+  const pod = el('div', 'podium'); pod.setAttribute('aria-label', `Medals: ${done} of ${total}`);
+  const hs = [70, 52, 86, 40, 62, 46];
+  LESSONS.forEach((l, i) => {
+    const b = S.best[l.id], m = b ? medalOf(b.pct) : '';
+    const s = el('div', 'slot lc-' + l.col);
+    s.innerHTML = `<div class="medal ${m ? 'm-' + m : ''}">${l.num}</div><small>${b ? b.pct + '%' : '–'}</small><div class="step" style="height:${hs[i]}px"></div>`;
+    pod.append(s);
+  });
+  hero.append(pod);
+  app.append(hero);
+  const g = el('section', 'grid');
+  LESSONS.forEach(l => {
+    const b = S.best[l.id], m = b ? medalOf(b.pct) : '';
+    const c = el('button', 'lcard lc-' + l.col);
+    c.innerHTML = `<div class="num">${l.num}</div>${m ? `<div class="medal mini m-${m}" aria-hidden="true"></div>` : ''}
+      <h3>${esc(l.title)}</h3><p>${esc(l.sub)} · ${l.tasks.length} tasks</p>
+      <div class="meter"><i style="width:${b ? b.pct : 0}%"></i></div>
+      <div class="meta"><span>${b ? 'Best: ' + b.pct + '%' : 'Not started'}</span><span style="color:var(--lc-ink)">${b ? medalName[m] : 'Play →'}</span></div>`;
+    c.onclick = () => { location.hash = l.id; };
+    g.append(c);
+  });
+  app.append(g);
+  const f = el('div', 'foot');
+  f.innerHTML = `<span>${done} of ${total} lessons completed · ${Math.round(S.xp)} XP</span>`;
+  const rb = el('button', 'btn', 'My certificate →'); rb.onclick = () => { location.hash = 'report'; };
+  f.append(rb); app.append(f);
+}
+function renderName() { const c = $('#nameChip'); c.hidden = !S.name; c.textContent = S.name; $('#xp').textContent = Math.round(S.xp); }
+
+/* ---------- LESSON ENGINE ---------- */
+let RUN = null;
+function lesson(id) {
+  const L = LESSONS.find(l => l.id === id); if (!L) return home();
+  RUN = { L, ti: 0, pts: 0, max: 0, firstTry: 0, items: 0 };
+  drawTask();
+}
+function drawTask() {
+  const { L, ti } = RUN, T = L.tasks[ti], app = $('#app');
+  app.innerHTML = ''; app.className = 'wrap lc-' + L.col; scrollTo(0, 0);
+  const h = el('header', 'lhead');
+  h.innerHTML = `<div class="row"><a href="#home" class="chip" style="color:inherit;text-decoration:none">← All lessons</a><span class="tag">Lesson ${L.num}</span></div>
+    <h1>${esc(L.title)}</h1><div class="dots" aria-label="Task ${ti + 1} of ${L.tasks.length}">${L.tasks.map((t, i) => `<i class="${i < ti ? 'done' : i === ti ? 'now' : ''}"></i>`).join('')}</div>`;
+  app.append(h);
+  const card = el('section', 'card pop');
+  card.innerHTML = `<h2><span class="tn">${ti + 1}/${L.tasks.length}</span>${esc(T.title)}</h2><p class="instr">${esc(T.instr)}</p>`;
+  const body = el('div'); card.append(body);
+  const acts = el('div', 'actions'); const msg = el('span', 'sp'); msg.setAttribute('role', 'status');
+  const bCheck = el('button', 'btn lc', 'Check answers'), bNext = el('button', 'btn', ti < L.tasks.length - 1 ? 'Next task →' : 'Finish lesson ★');
+  bNext.hidden = true; acts.append(msg, bCheck, bNext); card.append(acts);
+  app.append(card);
+  const W = WIDGETS[T.type](T, body, card);
+  let attempt = 0, got = 0;
+  const n = W.count; RUN.max += T.type === 'write' ? W.nchecks : n;
+  bCheck.onclick = () => {
+    if (T.type === 'write') { const s = W.score(); got = s; RUN.pts += s; addXP(s * 5); msg.innerHTML = `<span class="fb-ok">${s}/${W.nchecks} checklist points</span>`; bCheck.hidden = true; bNext.hidden = false; s >= W.nchecks - 1 ? sfx.ok() : sfx.bad(); return; }
+    if (!W.ready()) { toast('Answer every question first'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); return; }
+    attempt++;
+    const res = W.grade(); let ok = 0;
+    res.forEach((r, i) => { if (r && !W.locked[i]) { W.locked[i] = true; ok++; const v = attempt === 1 ? 1 : .5; got += v; if (attempt === 1) RUN.firstTry++; } });
+    const wrong = res.filter(r => !r).length;
+    addXP(ok * (attempt === 1 ? 10 : 5));
+    if (wrong === 0) { sfx.ok(); msg.innerHTML = `<span class="fb-ok">${attempt === 1 ? 'Perfect! All correct.' : 'All correct now!'}</span>`; finishTask(); }
+    else if (attempt === 1) { sfx.bad(); msg.innerHTML = `<span class="fb-bad">${wrong} to fix.</span> Try again for half points.`; bCheck.textContent = 'Check again'; W.retry(); }
+    else { sfx.bad(); msg.innerHTML = `<span class="fb-bad">${wrong} still wrong</span> – the correct answers are shown in green.`; W.reveal(); finishTask(); }
+  };
+  function finishTask() { RUN.pts += got; RUN.items += n; bCheck.hidden = true; bNext.hidden = false; W.lockAll(); bNext.focus(); }
+  bNext.onclick = () => { if (W.stop) W.stop(); sfx.tap(); if (RUN.ti < L.tasks.length - 1) { RUN.ti++; drawTask(); } else finishLesson(); };
+}
+function finishLesson() {
+  const { L } = RUN, pct = Math.round(RUN.pts / RUN.max * 100), m = medalOf(pct);
+  const prev = S.best[L.id]; if (!prev || pct > prev.pct) S.best[L.id] = { pct, date: new Date().toISOString().slice(0, 10) }; save();
+  const app = $('#app'); app.innerHTML = ''; scrollTo(0, 0);
+  const c = el('section', 'card finish pop');
+  const next = LESSONS[LESSONS.indexOf(L) + 1];
+  c.innerHTML = `<span class="tag">Lesson ${L.num} complete</span><div class="medal ${m ? 'm-' + m : ''}">${m ? '★' : L.num}</div>
+    <h2>${m ? medalName[m] + ' medal!' : 'Keep training!'}</h2>
+    <p class="instr">${m === 'gold' ? 'World-record performance. You are a role model!' : m ? 'Great effort. Play again to upgrade your medal.' : 'Every champion starts somewhere. Review the slides and try again.'}</p>
+    <div class="stats"><div class="stat"><b>${pct}%</b><span>score</span></div><div class="stat"><b>${RUN.firstTry}</b><span>right first time</span></div><div class="stat"><b>${Math.round(S.xp)}</b><span>total XP</span></div></div>
+    <div class="actions" style="justify-content:center;border:0"></div>`;
+  const a = $('.actions', c);
+  const b1 = el('button', 'btn ghost', 'Play again'); b1.onclick = () => lesson(L.id);
+  const b2 = el('button', 'btn lc', next ? 'Next: Lesson ' + next.num + ' →' : 'My certificate →'); b2.onclick = () => { location.hash = next ? next.id : 'report'; };
+  const b3 = el('button', 'btn ghost', 'All lessons'); b3.onclick = () => { location.hash = 'home'; };
+  a.append(b1, b2, b3); app.append(c);
+  if (m) { sfx.win(); confetti(); }
+}
+
+/* ---------- WIDGETS ---------- */
+const WIDGETS = {};
+function base(n) { return { count: n, locked: Array(n).fill(false), stop: null }; }
+
+/* multiple choice + sort (shared options) */
+WIDGETS.mcq = WIDGETS.sort = (T, body, card) => {
+  const isSort = T.type === 'sort';
+  const items = isSort ? T.items.map(([t, a]) => [t, T.bins, a, '']) : T.items;
+  const W = base(items.length), sel = Array(items.length).fill(null), rows = [];
+  const wrap = el('div', 'items' + (isSort ? ' compact' : ''));
+  if (T.timer) { W.stop = timer(T.timer, card); }
+  items.forEach((it, i) => {
+    const q = el('div', 'q'); const qt = el('div', 'qt', `<span class="qn">${isSort ? i + 1 : String.fromCharCode(97 + i)}</span>${md(it[0])}`);
+    const o = el('div', 'opts'); const btns = it[1].map((t, k) => { const b = el('button', 'opt', esc(t)); b.type = 'button'; b.onclick = () => { if (W.locked[i]) return; sel[i] = k; btns.forEach(x => x.classList.toggle('sel', x === b)); q.classList.remove('bad'); sfx.tap(); }; o.append(b); return b; });
+    q.append(qt, o); wrap.append(q); rows.push({ q, btns, it });
+  });
+  body.append(wrap);
+  W.ready = () => sel.every((s, i) => s !== null || W.locked[i]);
+  W.grade = () => rows.map((r, i) => { if (W.locked[i]) return true; const ok = sel[i] === r.it[2]; r.q.classList.add(ok ? 'ok' : 'bad'); r.q.classList.remove(ok ? 'bad' : 'ok'); if (ok) why(r); return ok; });
+  W.retry = () => rows.forEach((r, i) => { if (!W.locked[i]) { sel[i] = null; r.btns.forEach(b => b.classList.remove('sel')); } });
+  W.reveal = () => rows.forEach((r, i) => { if (!W.locked[i]) { r.btns[r.it[2]].classList.add('right'); if (sel[i] !== null && sel[i] !== r.it[2]) r.btns[sel[i]].classList.add('wrong'); why(r); } });
+  W.lockAll = () => rows.forEach(r => r.btns.forEach(b => b.disabled = true));
+  function why(r) { if (r.it[3] && !r.q.querySelector('.why')) r.q.append(el('div', 'why', esc(r.it[3]))); }
+  return W;
+};
+function timer(sec, card) {
+  const t = el('span', 'timer'); card.querySelector('h2').append(t);
+  let left = sec; const fmt = () => { t.textContent = '⏱ ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); t.classList.toggle('low', left <= 60); };
+  fmt(); const id = setInterval(() => { left--; fmt(); if (left <= 0) { clearInterval(id); t.textContent = '⏱ Time’s up!'; toast('Time’s up! Finish and check your answers.'); } }, 1000);
+  return () => clearInterval(id);
+}
+
+/* typed gaps */
+WIDGETS.type = (T, body) => {
+  const W = base(T.items.length), rows = [];
+  const wrap = el('div', 'items');
+  T.items.forEach((it, i) => {
+    const q = el('div', 'q sent'); const id = 'g' + RUN.ti + '_' + i;
+    q.innerHTML = `<div><span class="qn">${i + 1}</span>${esc(it[0])} <label class="sr" for="${id}">answer ${i + 1}</label><input id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false"> ${it[1] ? `<span class="base">(${esc(it[1])})</span> ` : ''}${esc(it[2])}</div>`;
+    const inp = $('input', q); inp.addEventListener('keydown', e => { if (e.key === 'Enter') { const nx = wrap.querySelectorAll('input')[i + 1]; if (nx) nx.focus(); } });
+    inp.addEventListener('input', () => q.classList.remove('bad'));
+    wrap.append(q); rows.push({ q, inp, it });
+  });
+  body.append(wrap);
+  W.ready = () => rows.every((r, i) => W.locked[i] || r.inp.value.trim());
+  W.grade = () => rows.map((r, i) => { if (W.locked[i]) return true; const ok = r.it[3].some(a => norm(a) === norm(r.inp.value)); r.q.classList.toggle('ok', ok); r.q.classList.toggle('bad', !ok); return ok; });
+  W.retry = () => rows.forEach((r, i) => { if (!W.locked[i]) r.inp.select && r.inp.select(); });
+  W.reveal = () => rows.forEach((r, i) => { if (!W.locked[i]) r.q.append(el('div', 'ans', '✓ ' + esc(r.it[3][0]))); });
+  W.lockAll = () => rows.forEach(r => r.inp.disabled = true);
+  return W;
+};
+
+/* word bank */
+WIDGETS.bank = (T, body) => {
+  const W = base(T.items.length), fill = Array(T.items.length).fill(null), gaps = [], rows = [];
+  let active = 0;
+  const bank = el('div', 'bank'); const chips = shuffle(T.words).map(w => { const b = el('button', 'wchip', esc(w)); b.type = 'button'; b.onclick = () => place(w); bank.append(b); return { w, b }; });
+  const wrap = el('div', 'items');
+  T.items.forEach((it, i) => {
+    const q = el('div', 'q sent'); const g = el('button', 'gap', '&nbsp;'); g.type = 'button'; g.setAttribute('aria-label', 'gap ' + (i + 1));
+    g.onclick = () => { if (W.locked[i]) return; if (fill[i]) { fill[i] = null; g.innerHTML = '&nbsp;'; g.classList.remove('filled'); sync(); } setActive(i); };
+    const d = el('div'); d.innerHTML = `<span class="qn">${i + 1}</span>${esc(it[0])} `; d.append(g); d.append(document.createTextNode(' ' + it[1]));
+    q.append(d); wrap.append(q); gaps.push(g); rows.push({ q, it });
+  });
+  body.append(bank, wrap);
+  function setActive(i) { active = i; gaps.forEach((g, k) => g.classList.toggle('active', k === i)); }
+  function sync() { chips.forEach(c => c.b.classList.toggle('used', fill.includes(c.w))); }
+  function place(w) {
+    if (fill.includes(w)) { toast('Already used – tap its gap to remove it'); return; }
+    if (active == null || W.locked[active]) { active = fill.findIndex((f, i) => !f && !W.locked[i]); if (active < 0) return; }
+    fill[active] = w; gaps[active].textContent = w; gaps[active].classList.add('filled'); rows[active].q.classList.remove('bad'); sfx.tap(); sync();
+    const nx = fill.findIndex((f, i) => !f && !W.locked[i]); setActive(nx < 0 ? null : nx);
+  }
+  setActive(0);
+  W.ready = () => fill.every((f, i) => f || W.locked[i]);
+  W.grade = () => rows.map((r, i) => { if (W.locked[i]) return true; const ok = fill[i] === r.it[2]; r.q.classList.toggle('ok', ok); r.q.classList.toggle('bad', !ok); return ok; });
+  W.retry = () => { rows.forEach((r, i) => { if (!W.locked[i]) { fill[i] = null; gaps[i].innerHTML = '&nbsp;'; gaps[i].classList.remove('filled'); } }); sync(); setActive(fill.findIndex((f, i) => !f && !W.locked[i])); };
+  W.reveal = () => rows.forEach((r, i) => { if (!W.locked[i]) r.q.append(el('div', 'ans', '✓ ' + esc(r.it[2]))); });
+  W.lockAll = () => { gaps.forEach(g => { g.disabled = true; g.classList.remove('active'); }); chips.forEach(c => c.b.disabled = true); };
+  return W;
+};
+
+/* matching */
+WIDGETS.match = (T, body) => {
+  const n = T.pairs.length, W = base(n), pairOf = Array(n).fill(null);
+  const order = shuffle([...Array(n).keys()]);
+  const m = el('div', 'match'), L = el('div', 'col'), R = el('div', 'col');
+  let pick = null;
+  const lb = T.pairs.map((p, i) => { const b = el('button', 'opt', esc(p[0])); b.type = 'button'; b.onclick = () => { if (W.locked[i]) return; if (pairOf[i] !== null) { pairOf[i] = null; paint(); } pick = i; paint(); sfx.tap(); }; L.append(b); return b; });
+  const rb = []; order.forEach(k => { const b = el('button', 'opt', esc(T.pairs[k][1])); b.type = 'button'; b.onclick = () => { if (pick === null) { toast('First tap an item on the left'); return; } const owner = pairOf.indexOf(k); if (owner >= 0 && W.locked[owner]) return; if (owner >= 0) pairOf[owner] = null; pairOf[pick] = k; pick = nextFree(); paint(); sfx.tap(); }; rb[k] = b; R.append(b); });
+  m.append(L, R); body.append(m);
+  function nextFree() { const f = pairOf.findIndex((p, i) => p === null && !W.locked[i]); return f < 0 ? null : f; }
+  function paint() {
+    lb.forEach((b, i) => { b.classList.toggle('sel', pick === i); b.querySelector('.badge')?.remove(); b.classList.remove('badp'); if (pairOf[i] !== null) { const bd = el('span', 'badge', i + 1); bd.style.background = PAIRCOL[i % PAIRCOL.length]; b.append(bd); } });
+    rb.forEach((b, k) => { b.querySelector('.badge')?.remove(); b.classList.remove('badp'); const o = pairOf.indexOf(k); b.classList.toggle('sel', o >= 0); if (o >= 0) { const bd = el('span', 'badge', o + 1); bd.style.background = PAIRCOL[o % PAIRCOL.length]; b.append(bd); } });
+  }
+  pick = 0; paint();
+  W.ready = () => pairOf.every(p => p !== null);
+  W.grade = () => pairOf.map((k, i) => { if (W.locked[i]) return true; const ok = k === i; lb[i].classList.toggle('okp', ok); rb[k].classList.toggle('okp', ok); if (!ok) { lb[i].classList.add('badp'); rb[k].classList.add('badp'); } return ok; });
+  W.retry = () => { pairOf.forEach((k, i) => { if (!W.locked[i]) pairOf[i] = null; }); pick = nextFree(); paint(); lb.forEach((b, i) => { if (W.locked[i]) { b.classList.add('okp'); rb[i].classList.add('okp'); } }); };
+  W.reveal = () => lb.forEach((b, i) => { if (!W.locked[i]) b.append(el('div', 'answer-line', '✓ ' + esc(T.pairs[i][1]))); });
+  W.lockAll = () => { lb.concat(rb).forEach(b => { b.disabled = true; b.classList.remove('sel'); }); };
+  return W;
+};
+
+/* ordering */
+WIDGETS.order = (T, body) => {
+  const n = T.items.length, W = base(n), seq = Array(n).fill(null);
+  const box = el('div', 'order'); const slots = el('div', 'slots'); const pool = el('div', 'pool');
+  const sl = [...Array(n)].map((_, p) => { const r = el('div', 'slotrow'); r.tabIndex = 0; r.onclick = () => { if (W.locked[p] || seq[p] === null) return; seq[p] = null; draw(); }; slots.append(r); return r; });
+  const chips = shuffle([...Array(n).keys()]).map(k => { const b = el('button', 'opt', esc(T.items[k])); b.type = 'button'; b.onclick = () => { const p = seq.indexOf(null); if (p < 0) return; seq[p] = k; sfx.tap(); draw(); }; return { k, b }; });
+  box.append(el('div', 'eyebrow', 'Tap to add · tap a row to remove'), slots, el('div', 'eyebrow', 'Choose from'), pool); body.append(box);
+  function draw() { sl.forEach((r, p) => { r.classList.toggle('filled', seq[p] !== null); r.innerHTML = seq[p] !== null ? `<span>${esc(T.items[seq[p]])}${W.locked[p] && T.reveal ? ` <b style="color:var(--lc-ink)">· ${esc(T.reveal[p])}</b>` : ''}</span>` : '<span style="color:var(--muted)">…</span>'; }); pool.innerHTML = ''; chips.forEach(c => { if (!seq.includes(c.k)) pool.append(c.b); }); }
+  draw();
+  W.ready = () => seq.every(s => s !== null);
+  W.grade = () => seq.map((k, p) => { if (W.locked[p]) return true; const ok = k === p; sl[p].classList.toggle('ok', ok); sl[p].classList.toggle('bad', !ok); return ok; });
+  W.retry = () => { seq.forEach((k, p) => { if (!W.locked[p]) { seq[p] = null; sl[p].classList.remove('bad'); } }); draw(); };
+  W.reveal = () => { seq.forEach((k, p) => { if (!W.locked[p]) { seq[p] = p; sl[p].classList.remove('bad'); sl[p].classList.add('ok'); } W.locked[p] = true; }); draw(); };
+  W.lockAll = () => { seq.forEach((_, p) => W.locked[p] = true); draw(); chips.forEach(c => c.b.disabled = true); };
+  return W;
+};
+
+/* sentence builder */
+WIDGETS.build = (T, body) => {
+  const n = T.items.length, W = base(n), rows = [];
+  const wrap = el('div', 'items build');
+  T.items.forEach((words, i) => {
+    const q = el('div', 'q'); const line = el('div', 'line'); const pool = el('div', 'pool'); const st = { picked: [], words };
+    const chips = shuffle([...words.keys()]).map(k => { const b = el('button', 'opt', esc(words[k])); b.type = 'button'; b.onclick = () => { if (W.locked[i]) return; st.picked.push(k); sfx.tap(); q.classList.remove('bad'); draw(); }; return { k, b }; });
+    function draw() { line.innerHTML = ''; st.picked.forEach((k, j) => { const b = el('button', 'opt sel', esc(words[k])); b.type = 'button'; b.onclick = () => { if (W.locked[i]) return; st.picked.splice(j, 1); draw(); }; line.append(b); }); pool.innerHTML = ''; chips.forEach(c => { if (!st.picked.includes(c.k)) pool.append(c.b); }); }
+    q.append(el('div', 'qt', `<span class="qn">${i + 1}</span>Build the sentence`), line, pool); wrap.append(q); draw();
+    rows.push({ q, st, draw, chips });
+  });
+  body.append(wrap);
+  W.ready = () => rows.every((r, i) => W.locked[i] || r.st.picked.length === r.st.words.length);
+  W.grade = () => rows.map((r, i) => { if (W.locked[i]) return true; const ok = r.st.picked.map(k => r.st.words[k]).join(' ') === r.st.words.join(' '); r.q.classList.toggle('ok', ok); r.q.classList.toggle('bad', !ok); return ok; });
+  W.retry = () => rows.forEach((r, i) => { if (!W.locked[i]) { r.st.picked = []; r.draw(); } });
+  W.reveal = () => rows.forEach((r, i) => { if (!W.locked[i]) r.q.append(el('div', 'ans', '✓ ' + esc(r.st.words.join(' ')))); });
+  W.lockAll = () => rows.forEach(r => { r.q.querySelectorAll('button').forEach(b => b.disabled = true); });
+  return W;
+};
+
+/* writing studio */
+WIDGETS.write = (T, body) => {
+  const W = base(1);
+  const min = T.min || 70, max = T.max || 100;
+  const box = el('div', 'write items');
+  box.innerHTML = `<div class="eyebrow">Sentence starters – tap to add</div><div class="starters"></div>
+    <label class="sr" for="wr">Your writing</label><textarea id="wr" placeholder="${esc(T.placeholder || 'For me, … is a hero because …')}"></textarea>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><span class="counter" id="wc">0</span> <span class="instr">words (target ${min}–${max})</span></div><button class="btn ghost" type="button" id="cp">Copy my writing</button></div>
+    <div class="checks"></div>
+    <div class="why">${esc(T.plan || 'Plan: 1 topic sentence → 2 what they achieved → 3 what they gave up → 4 challenges → 5 why they inspire you.')}</div>`;
+  body.append(box);
+  const ta = $('#wr', box); const key = META.key + 'write'; try { ta.value = localStorage.getItem(key) || ''; } catch (e) {}
+  (T.starters || ['For me, ', 'I really think ', 'is a true role model because ', 'Before that, ', 'had been ', 'However, ', 'As a result, ', 'This inspires me to ']).forEach(s => { const b = el('button', 'wchip', esc(s.trim())); b.type = 'button'; b.onclick = () => { ta.value += (ta.value && !/\s$/.test(ta.value) ? ' ' : '') + s; ta.focus(); upd(); }; $('.starters', box).append(b); });
+  const LIB = {
+    count: [min + '–' + max + ' words', t => { const n = wc(t); return n >= min && n <= max; }],
+    topic: ['A clear topic sentence (hero / role model)', t => /\b(hero|role model)\b/i.test(t.split(/[.!?]/)[0] || '')],
+    pastperfect: ['At least one past perfect (had + V3 / had been + -ing)', t => /\bhad(n['’]t| not)?\s+(been\s+\w+ing|\w+(ed|en|wn|ne|un|ught|ought|lt|pt|st|t|d))\b/i.test(t)],
+    link: ['Linking words (however, furthermore, as a result …)', t => (t.match(/\b(because|however|although|as a result|so|also|despite|before|after|while|furthermore|moreover|nevertheless|therefore|firstly|secondly|on the other hand|in addition)\b/gi) || []).length >= (T.minLinks || 2)],
+    paras: ['At least 4 paragraphs (press Enter between them)', t => t.split(/\n+/).filter(p => p.trim().split(/\s+/).length >= 8).length >= 4],
+    opinion: ['Your opinion (In my opinion / I believe / Personally …)', t => /\b(in my opinion|i believe|i strongly believe|personally|from my point of view|i think)\b/i.test(t)],
+    relative: ['A non-defining relative clause (, who / , which / , where …)', t => /,\s*(who|which|whose|where|when)\b/i.test(t)],
+    conclusion: ['A conclusion (In conclusion / To sum up / Overall)', t => /\b(in conclusion|to sum up|overall|in summary)\b/i.test(t)],
+    greeting: ['A friendly greeting with a name (Dear Sara, / Hi Omar,)', t => /^\s*([Dd]ear|[Hh]i|[Hh]ello|[Mm]y [Dd]earest|[Dd]earest)\s+(?!my\b|[Ff]riend\b|there\b)[A-Z][a-z]+/.test(t.split('\n')[0] || '')],
+    signoff: ['A short informal sign-off (Best wishes, / Take care, / See you soon,)', t => /\b(best wishes|take care|see you soon|love|all the best|speak soon|cheers)\s*,?\s*\n?\s*\w*\s*$/i.test(t.trim())],
+    futurepast: ['The future in the past (I thought I would … / was going to …)', t => /\b(would|wouldn['’]t|was going to|were going to)\b/i.test(t)],
+    informal: ['Informal style: at least 3 contractions (I’m, it’s, didn’t …)', t => (t.match(/\b\w+['’](m|s|re|ve|ll|d|t)\b/gi) || []).length >= 3],
+    paras3: ['At least 3 paragraphs (press Enter between them)', t => t.split(/\n+/).filter(p => p.trim().split(/\s+/).length >= 8).length >= 3],
+  };
+  const C = (T.checks || ['count', 'topic', 'pastperfect', 'link']).map(k => LIB[k]);
+  W.nchecks = C.length;
+  const cks = C.map(c => { const d = el('div', 'check', `<i></i><span>${esc(c[0])}</span>`); $('.checks', box).append(d); return d; });
+  function wc(t) { return (t.trim().match(/\S+/g) || []).length; }
+  function upd() { const t = ta.value; $('#wc', box).textContent = wc(t); C.forEach((c, i) => cks[i].classList.toggle('on', c[1](t))); try { localStorage.setItem(key, t); } catch (e) {} }
+  ta.addEventListener('input', upd); upd();
+  $('#cp', box).onclick = async () => { try { await navigator.clipboard.writeText(ta.value); toast('Copied – paste it into your notebook or Teams'); } catch (e) { ta.select(); toast('Selected – press Ctrl+C to copy'); } };
+  W.score = () => { ta.readOnly = true; return C.filter(c => c[1](ta.value)).length; };
+  W.lockAll = () => {};
+  return W;
+};
+
+/* ---------- REPORT ---------- */
+function report() {
+  const app = $('#app'); app.innerHTML = ''; app.className = 'wrap'; scrollTo(0, 0);
+  const rows = LESSONS.map(l => { const b = S.best[l.id]; return { l, pct: b ? b.pct : null, m: b ? medalOf(b.pct) : '' }; });
+  const done = rows.filter(r => r.pct !== null), avg = done.length ? Math.round(done.reduce((a, r) => a + r.pct, 0) / done.length) : 0;
+  const code = (() => { const s = (S.name || 'student') + '|' + rows.map(r => r.pct ?? '-').join(','); let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return META.code + '-' + (h >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 6); })();
+  const c = el('section', 'cert pop');
+  c.innerHTML = `<div class="eyebrow">Certificate of achievement · ${META.unit}</div><h1>${META.title}</h1>
+    <div class="who">${esc(S.name || 'Add your name on the home page')}</div>
+    <p class="instr">${done.length === 6 ? `has completed all six live worksheets of ${META.unit}.` : `has completed ${done.length} of 6 worksheets so far.`}</p>
+    <div class="podium" style="margin:0 auto;max-width:420px">${rows.map(r => `<div class="slot lc-${r.l.col}"><div class="medal ${r.m ? 'm-' + r.m : ''}">${r.l.num}</div></div>`).join('')}</div>
+    <div style="overflow-x:auto"><table class="ctable"><thead><tr><th>Lesson</th><th>Medal</th><th>Best score</th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td>${r.l.num}. ${esc(r.l.title)}</td><td>${r.pct === null ? '–' : medalName[r.m]}</td><td>${r.pct === null ? '–' : r.pct + '%'}</td></tr>`).join('')}
+    <tr><th>Average (completed lessons)</th><th>${Math.round(S.xp)} XP</th><th>${avg}%</th></tr></tbody></table></div>
+    <div>Check code: <span class="code">${code}</span></div>
+    <p class="instr" style="font-size:14px">Take a screenshot of this certificate and send it to Mr. Jibber Ahmed Mohammed. Date: ${new Date().toLocaleDateString('en-GB')}</p>`;
+  const a = el('div', 'actions'); a.style.justifyContent = 'center'; a.style.border = '0';
+  const b = el('button', 'btn', '← All lessons'); b.onclick = () => { location.hash = 'home'; };
+  const r = el('button', 'btn ghost', 'Reset my progress'); let armed = false;
+  r.onclick = () => { if (!armed) { armed = true; r.textContent = 'Tap again to confirm reset'; return; } S.best = {}; S.xp = 0; save(); renderName(); report(); toast('Progress reset'); };
+  a.append(b, r); c.append(a); app.append(c);
+  if (done.length === 6) confetti();
+}
+
+/* ---------- ROUTER ---------- */
+function route() {
+  const h = location.hash.replace('#', '');
+  if (h === 'report') return report();
+  if (LESSONS.some(l => l.id === h)) return lesson(h);
+  $('#app').className = 'wrap'; home();
+}
+window.addEventListener('hashchange', route);
+setSnd(); renderName(); route();
+})();
+</script>
+</body></html>

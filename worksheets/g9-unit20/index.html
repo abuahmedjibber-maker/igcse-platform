@@ -1,0 +1,703 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Unit 20 Technology Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;125,800;125,900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: a sports "arena" hub (podium of six medals) → one task card at a time, game-style, with a medal ceremony at the end */
+:root{
+  --bg:#F2F4F9; --surface:#FFFFFF; --surface2:#F7F8FC; --ink:#141B2E; --muted:#596379; --line:#DCE1EC;
+  --gold:#E8A100; --gold-ink:#9A6400; --coral:#E63946; --blue:#2E7FD6; --purple:#7B2CBF; --teal:#12907E; --navy:#1B2A4E;
+  --ok:#1E9E4A; --ok-bg:#E3F6EA; --bad:#D62828; --bad-bg:#FCE6E6; --hint-bg:#FFF4D9;
+  --silver:#9AA4B5; --bronze:#C0773A;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif; --body:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;
+  --r:14px; --shadow:0 1px 2px rgba(20,27,46,.06),0 6px 20px rgba(20,27,46,.07);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C1220; --surface:#161F34; --surface2:#1C2640; --ink:#EAF0FB; --muted:#9AA6BF; --line:#2B3654;
+  --gold:#FFB81F; --gold-ink:#FFC94D; --coral:#FF5C68; --blue:#5AA2F0; --purple:#B07CE8; --teal:#2EC4AC; --navy:#8FA6D9;
+  --ok:#3DD47A; --ok-bg:#12341F; --bad:#FF6B6B; --bad-bg:#3A1A1E; --hint-bg:#3A2F10; --silver:#B8C1D1; --bronze:#E09257;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1220; --surface:#161F34; --surface2:#1C2640; --ink:#EAF0FB; --muted:#9AA6BF; --line:#2B3654;
+  --gold:#FFB81F; --gold-ink:#FFC94D; --coral:#FF5C68; --blue:#5AA2F0; --purple:#B07CE8; --teal:#2EC4AC; --navy:#8FA6D9;
+  --ok:#3DD47A; --ok-bg:#12341F; --bad:#FF6B6B; --bad-bg:#3A1A1E; --hint-bg:#3A2F10; --silver:#B8C1D1; --bronze:#E09257;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding-inline:16px;padding-block:12px 64px}
+h1,h2,h3{font-family:var(--display);font-stretch:125%;line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.lc-gold{--lc:var(--gold);--lc-ink:var(--gold-ink)} .lc-coral{--lc:var(--coral);--lc-ink:var(--coral)} .lc-blue{--lc:var(--blue);--lc-ink:var(--blue)}
+.lc-purple{--lc:var(--purple);--lc-ink:var(--purple)} .lc-teal{--lc:var(--teal);--lc-ink:var(--teal)} .lc-navy{--lc:var(--navy);--lc-ink:var(--navy)}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center}
+.brand{white-space:nowrap;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:15px;letter-spacing:.02em;display:flex;gap:8px;align-items:center;margin-right:auto;min-width:0}
+.brand .dot{width:26px;height:26px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#1B2A4E;font-size:13px;flex:none}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.chip.xp b{color:var(--gold-ink);font-variant-numeric:tabular-nums}
+@media (max-width:460px){#nameChip{display:none}}
+.iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;width:36px;height:36px;display:grid;place-items:center;flex:none}
+
+/* hero */
+.hero{padding-block:28px 8px;display:grid;gap:14px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(34px,7vw,58px);font-weight:900}
+.hero h1 span{color:var(--gold-ink)}
+.hero p{margin:0;max-width:60ch;color:var(--muted)}
+.namebox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow)}
+.namebox label{font-weight:700}
+.namebox input{flex:1 1 180px;min-width:0;font:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--surface2);color:var(--ink)}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:700;background:var(--ink);color:var(--bg);display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:transform .12s}
+.btn:active{transform:scale(.97)} .btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.lc{background:var(--lc);color:#fff} .lc-gold .btn.lc{color:#1B2A4E}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+
+/* podium */
+.podium{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;margin-block:18px 6px}
+.slot{display:grid;justify-items:center;gap:6px}
+.medal{width:min(54px,12vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:18px;border:3px dashed var(--line);color:var(--muted);background:var(--surface)}
+.medal.m-gold{background:radial-gradient(circle at 35% 30%,#FFE58A,var(--gold) 60%,#B87400);border:0;color:#5A3A00;box-shadow:0 4px 12px rgba(232,161,0,.45)}
+.medal.m-silver{background:radial-gradient(circle at 35% 30%,#FFFFFF,var(--silver) 60%,#6E7787);border:0;color:#2D3340}
+.medal.m-bronze{background:radial-gradient(circle at 35% 30%,#FFD2A8,var(--bronze) 60%,#7A4317);border:0;color:#3A1D05}
+.step{width:100%;border-radius:8px 8px 0 0;background:var(--lc);opacity:.9}
+.slot small{font-size:12px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+
+/* lesson cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:22px}
+.lcard{position:relative;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:18px;display:grid;gap:8px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s;min-width:0}
+.lcard:hover{transform:translateY(-3px);border-color:var(--lc)}
+.lcard .num{width:42px;height:42px;border-radius:12px;background:var(--lc);color:#fff;font-family:var(--display);font-weight:900;font-size:22px;display:grid;place-items:center}
+.lc-gold .lcard .num,.lcard.lc-gold .num{color:#1B2A4E}
+.lcard h3{font-size:19px;font-weight:800}
+.lcard p{margin:0;color:var(--muted);font-size:15px}
+.lcard .meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
+.meter{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--lc);border-radius:99px;transition:width .6s}
+.lcard .mini{position:absolute;top:14px;right:14px;width:34px}
+.foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}
+
+/* lesson view */
+.lhead{display:grid;gap:10px;padding-block:18px 12px}
+.lhead .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{background:var(--lc);color:#fff;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.lc-gold .tag{color:#1B2A4E}
+.lhead h1{font-size:clamp(26px,5vw,38px);font-weight:900}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:30px;height:8px;border-radius:99px;background:var(--line)}
+.dots i.done{background:var(--lc)} .dots i.now{background:var(--lc);opacity:.45}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(16px,3vw,26px);display:grid;gap:16px;min-width:0}
+.card h2{font-size:22px;font-weight:800;display:flex;gap:10px;align-items:center}
+.card h2 .tn{font-size:13px;font-family:var(--body);font-weight:700;color:var(--lc-ink);border:2px solid var(--lc);border-radius:99px;padding:1px 9px;font-stretch:100%}
+.instr{margin:0;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px dashed var(--line);padding-top:14px}
+.actions .sp{margin-right:auto;font-weight:700;font-size:15px}
+.fb-ok{color:var(--ok)} .fb-bad{color:var(--bad)}
+
+/* items */
+.items{display:grid;gap:12px}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:10px;background:var(--surface2);min-width:0}
+.q .qt{font-weight:700}
+.q .qt b{color:var(--lc-ink);text-decoration:underline;text-decoration-thickness:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;text-align:left;min-width:0;max-width:100%}
+.opt:hover:not([disabled]){border-color:var(--lc)}
+.opt.sel{border-color:var(--lc);background:color-mix(in srgb,var(--lc) 14%,var(--surface));font-weight:700}
+.opt[disabled]{cursor:default}
+.q.ok{border-color:var(--ok);background:var(--ok-bg)} .q.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg);font-weight:700}
+.opt.wrong{border-color:var(--bad);text-decoration:line-through}
+.why{font-size:15px;color:var(--muted);border-left:3px solid var(--lc);padding-left:10px}
+.compact .q{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+@media (max-width:640px){.compact .q{grid-template-columns:1fr}}
+.compact .opt{padding:6px 11px;font-size:15px}
+.qn{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--lc);color:#fff;font-size:13px;font-weight:700;margin-right:8px;padding:0 6px}
+.lc-gold .qn{color:#1B2A4E}
+
+.sent{line-height:2.3}
+.sent input{font:inherit;font-weight:700;width:min(11em,60vw);padding:3px 8px;border:0;border-bottom:3px solid var(--lc);background:var(--surface);border-radius:6px 6px 0 0;color:var(--ink)}
+.sent .base{color:var(--muted);font-style:italic}
+.ans{font-size:15px;color:var(--ok);font-weight:700}
+.gap{display:inline-block;min-width:7em;padding:2px 10px;border:2px dashed var(--lc);border-radius:8px;background:var(--surface);font-weight:700;line-height:1.5;vertical-align:middle;text-align:center}
+.gap.active{border-style:solid;box-shadow:0 0 0 3px color-mix(in srgb,var(--lc) 30%,transparent)}
+.gap.filled{border-style:solid}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--lc) 10%,var(--surface));position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:2}
+.wchip{border:2px solid var(--lc);background:var(--surface);border-radius:99px;padding:5px 13px;font-weight:700}
+.wchip.used{opacity:.3;text-decoration:line-through}
+
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+@media (max-width:560px){.match{gap:8px}.match .opt{font-size:14px;padding:8px 9px}}
+.match .col{display:grid;gap:8px;align-content:start;min-width:0}
+.match .opt{width:100%;position:relative;padding-right:34px}
+.badge{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.opt.okp{border-color:var(--ok);background:var(--ok-bg)} .opt.badp{border-color:var(--bad);background:var(--bad-bg)}
+.answer-line{font-size:14px;color:var(--ok);font-weight:700;margin-top:4px}
+
+.order{display:grid;gap:12px}
+.slots{display:grid;gap:8px;counter-reset:s}
+.slotrow{display:flex;gap:10px;align-items:center;border:2px dashed var(--line);border-radius:10px;padding:8px 12px;min-height:46px;background:var(--surface2)}
+.slotrow::before{counter-increment:s;content:counter(s);font-family:var(--display);font-weight:900;color:var(--lc-ink);min-width:20px}
+.slotrow.filled{border-style:solid;border-color:var(--lc);cursor:pointer;background:var(--surface)}
+.slotrow.ok{border-color:var(--ok);background:var(--ok-bg)} .slotrow.bad{border-color:var(--bad);background:var(--bad-bg)}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.build .line{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;padding:8px;border-radius:10px;border:2px dashed var(--lc);background:var(--surface)}
+
+.write textarea{width:100%;min-height:200px;font:inherit;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--surface2);color:var(--ink);resize:vertical}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.check{display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:10px;border:1px solid var(--line);font-size:15px}
+.check i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none}
+.check.on{border-color:var(--ok);background:var(--ok-bg)} .check.on i{background:var(--ok);border-color:var(--ok)}
+.counter{font-family:var(--display);font-weight:900;font-size:28px;font-variant-numeric:tabular-nums}
+.starters{display:flex;flex-wrap:wrap;gap:6px}
+.timer{font-family:var(--display);font-weight:800;font-variant-numeric:tabular-nums;font-size:18px;color:var(--lc-ink)}
+.timer.low{color:var(--bad)}
+
+/* finish + report */
+.finish{text-align:center;justify-items:center}
+.finish .medal{width:120px;font-size:34px}
+.finish h2{justify-content:center;font-size:30px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px 16px;background:var(--surface2);min-width:110px}
+.stat b{display:block;font-family:var(--display);font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.cert{border:3px double var(--gold);border-radius:18px;padding:clamp(18px,4vw,36px);background:var(--surface);display:grid;gap:14px;text-align:center;box-shadow:var(--shadow)}
+.cert h1{font-size:clamp(26px,5vw,40px)}
+.cert .who{font-family:var(--display);font-size:clamp(24px,5vw,34px);font-weight:800;color:var(--gold-ink)}
+.ctable{width:100%;border-collapse:collapse;font-size:15px}
+.ctable td,.ctable th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.ctable td:last-child,.ctable th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.12em;background:var(--surface2);border:1px dashed var(--line);border-radius:8px;padding:6px 12px;display:inline-block}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(120%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;transition:transform .3s;z-index:20;max-width:calc(100% - 32px);text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tfig{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface2)}
+.tfig img{display:block;width:100%;max-height:260px;object-fit:cover}
+.tfig figcaption{font-size:13px;color:var(--muted);padding:6px 12px}
+.passage{border:2px solid var(--lc);border-radius:14px;background:color-mix(in srgb,var(--lc) 6%,var(--surface));padding:4px 16px 8px}
+.passage summary{cursor:pointer;font-weight:700;padding:8px 0;color:var(--lc-ink);font-family:var(--display);font-stretch:112%}
+.passage p{margin:8px 0;line-height:1.65}
+.passage .pl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lc);color:#fff;font-size:12px;margin-right:8px}
+.btn.dl{justify-self:start;text-decoration:none;background:var(--blue);color:#fff}
+.audiobox{display:grid;gap:10px;border:2px dashed var(--lc);border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--lc) 6%,var(--surface))}
+.arow{display:flex;flex-wrap:wrap;gap:8px}
+.abtn{padding:10px 16px}
+.abtn.playing{box-shadow:0 0 0 4px color-mix(in srgb,var(--lc) 35%,transparent);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.tipbox{background:var(--hint-bg);border-radius:12px;padding:10px 14px;font-size:15px}
+</style>
+
+<div class="bar"><div class="in">
+  <a class="brand" href="#home" style="color:inherit;text-decoration:none"><span class="dot" aria-hidden="true">★</span><span>UNIT 20 QUEST</span></a>
+  <span class="chip" id="nameChip" hidden></span>
+  <span class="chip xp" title="Experience points">XP <b id="xp">0</b></span>
+  <button class="iconbtn" id="snd" aria-label="Sound on" title="Sound">♪</button>
+</div></div>
+<main class="wrap" id="app"></main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const U = id => 'https://images.unsplash.com/' + id + '?w=900&q=70&auto=format&fit=crop';
+const AI = [
+  'Artificial intelligence, or AI, is no longer science fiction. When your phone unlocks by recognising your face, when a streaming app suggests a film you might like, or when a map app finds the fastest route home, AI is at work. In simple terms, AI is software that learns from large amounts of data so that it can recognise patterns and make predictions.',
+  'Supporters say AI could transform our lives for the better. In hospitals, AI systems can already help doctors to detect some diseases earlier by analysing medical scans. In farming, sensors and AI can tell farmers exactly when and where to water their crops, saving huge amounts of water. Students can use AI tutors that explain difficult topics step by step, at any time of day.',
+  'However, critics warn that AI also brings serious risks. Some jobs, especially routine office and factory tasks, may be automated, and workers will need to learn new skills. AI can also make mistakes or repeat unfair biases found in the data it learned from. And because AI can now create realistic fake images, videos and voices, it is becoming harder to know what is real online.',
+  'So is AI a friend or a threat? Most experts agree that the answer depends on us. AI is a tool, and like any tool it can be used well or badly. Clear laws, careful testing and good education will be essential. For young people, the message is clear: learn how AI works, use it responsibly, and remember that critical thinking is a skill no machine can replace.'];
+const INV = [
+  'Lama, 16: Lama noticed that her grandmother often forgot to take her medicine, so she designed a small smart box that lights up and plays a message at the right time. If the box is not opened, it sends a text to a family member. Lama built the first model in her school’s science club, and it won a national competition.',
+  'Ethan, 17: After a flood near his town, Ethan built a cheap sensor that measures river levels and sends warnings to people’s phones. He used parts that cost less than 50 dollars in total. Local officials have now installed ten of his sensors, and he is learning to programme a better version.',
+  'Priya, 15: Priya was frustrated by plastic waste in her school canteen. She experimented for months in her kitchen and finally created a packaging material made from banana leaves and natural glue. It breaks down in a few weeks. She admits that many early attempts failed: “I lost count of my mistakes!”',
+  'Omar, 17: Omar, who uses a wheelchair, designed an app that maps step-free routes around his city. Users add photos of ramps, lifts and accessible entrances. The app now has thousands of users, and Omar works with a team of volunteer programmers who help him update it every week.'];
+const HOME = [['Talk: living in a smart home (play twice)', 'Hello, I’m Khalid, and two years ago my family moved into a smart home. Today we have over thirty smart devices, from lights and door locks to the fridge. The most useful one is the air-conditioning. It learns our family’s routine, so it cools the house just before we come home and switches off when we leave. Since we moved, our energy bills have fallen by about twenty-five per cent. The fridge is fun too: it tells us when the milk runs out and adds it to our shopping list. With one button on my phone, I can turn everything off in ten seconds when we go on holiday. But it isn’t perfect. The biggest problem is when the internet goes down – suddenly nothing works properly, and once we couldn’t even open the front door! I also worry about privacy, because these devices collect a lot of information about us. So my advice is simple: if you have smart devices, change your passwords regularly and always install the latest updates. Thank you for listening.']];
+const META = { slides: '../../lessons/g9-unit20/Unit-20-Technology-Grade-9-IGCSE-ESL.pptx', key: 'g9u20quest', unit: 'Unit 20', grade: 'Grade 9', title: 'Technology', hero: 'Tech<span>nology</span>', code: 'U20', brand: 'UNIT 20 QUEST', pageTitle: 'Unit 20 Technology Quest' };
+const LESSONS = [
+{ id: 'l1', num: 1, col: 'gold', title: 'Tech and Me', sub: 'Speaking & vocabulary', tasks: [
+  { type: 'match', title: 'Technology words', instr: 'Match each word to its meaning.', img: U('photo-1597933471507-1ca5765185d8'), alt: 'Technology is everywhere', pairs: [['device', 'a machine or tool, e.g. a phone'], ['update', 'a newer version of software'], ['wireless', 'working without cables'], ['automate', 'make a machine do a person’s job'], ['innovation', 'a new idea or invention'], ['cutting-edge', 'the newest and most advanced'], ['obsolete', 'no longer used'], ['user-friendly', 'easy to use']] },
+  { type: 'sort', title: 'Cutting-edge or obsolete?', instr: 'Sort the technology (today).', bins: ['Cutting-edge 🚀', 'Almost obsolete 📼'], items: [['AI assistants', 0], ['driverless cars', 0], ['virtual reality', 0], ['smart watches', 0], ['DVDs', 1], ['fax machines', 1], ['cassette tapes', 1], ['pagers', 1]] },
+  { type: 'bank', title: 'Complete the sentences', instr: 'Tap a gap, then the correct word.', words: ['privacy', 'screen time', 'app', 'update', 'device'], items: [
+    ['Download the', 'to order food.', 'app'], ['Install the latest', 'to fix the bug.', 'update'], ['I want to reduce my', 'to three hours a day.', 'screen time'],
+    ['Social media can be a risk to your', '.', 'privacy'], ['A smartwatch is a wearable', '.', 'device']] },
+]},
+{ id: 'l2', num: 2, col: 'coral', title: 'AI: Friend or Threat?', sub: 'Reading 1 · artificial intelligence', tasks: [
+  { type: 'match', title: 'Key words', instr: 'Match each word to its meaning.', pairs: [['recognise', 'know who or what something is'], ['data', 'facts and information'], ['pattern', 'something that repeats regularly'], ['detect', 'find or notice'], ['sensor', 'a device that measures something'], ['bias', 'unfair preference'], ['realistic', 'looking real'], ['responsibly', 'in a sensible, careful way']] },
+  { type: 'type', title: 'Scan the article', instr: 'Answer in ONE to THREE words.', ptitle: 'AI: friend or threat?', passage: AI, items: [
+    ['AI learns from large amounts of', '', '.', ['data']], ['AI helps doctors by analysing medical', '', '.', ['scans']], ['AI and sensors help farmers save', '', '.', ['water']],
+    ['Routine office and factory tasks may be', '', '.', ['automated']], ['AI can repeat unfair', '', '.', ['biases']], ['No machine can replace critical', '', '.', ['thinking']]] },
+  { type: 'mcq', title: 'Check your understanding', instr: 'Read again and choose the correct answer.', ptitle: 'AI: friend or threat?', passage: AI, items: [
+    ['What is the main idea of paragraph B?', ['the benefits of AI', 'the dangers of AI', 'the history of AI'], 0, ''], ['Why is it harder to know what is real online?', ['the internet is slower', 'AI creates realistic fakes', 'there are fewer websites'], 1, ''],
+    ['According to most experts, whether AI is good or bad depends on …', ['the machines', 'how people use it', 'the price'], 1, ''], ['The writer’s attitude is …', ['completely negative', 'balanced', 'completely positive'], 1, '']] },
+]},
+{ id: 'l3', num: 3, col: 'blue', title: 'By 2050 …', sub: 'Grammar · future continuous & perfect', tasks: [
+  { type: 'sort', title: 'Which future form?', instr: 'Sort the sentences.', tip: '**will be + -ing** = in progress at a future time · **will have + past participle** = completed BEFORE a future time', bins: ['Future continuous', 'Future perfect'], items: [['This time tomorrow, I’ll be flying to Riyadh.', 0], ['In 2040, people will be travelling in driverless cars.', 0], ['At 8 p.m. I’ll be studying.', 0], ['By 2040, cars will have become electric.', 1], ['By Friday, I will have finished my project.', 1], ['By the time you arrive, the film will have started.', 1]] },
+  { type: 'type', title: 'Predictions about 2050', instr: 'Complete with the future continuous or future perfect.', items: [
+    ['By 2050, scientists', 'find', 'a cure for many diseases.', ['will have found']], ['In 2050, many people', 'work', 'from home.', ['will be working']],
+    ['This time next year, I', 'study', 'for my exams.', ['will be studying']], ['By the end of this unit, we', 'finish', 'the course.', ['will have finished']], ['Don’t call at 9 – I', 'sleep', '.', ['will be sleeping']]] },
+  { type: 'build', title: 'Build the sentences', instr: 'Tap the words in the correct order.', items: [
+    ['By', '2040,', 'cars', 'will', 'have', 'become', 'electric.'], ['This', 'time', 'tomorrow,', 'I', 'will', 'be', 'flying.'], ['By', 'Friday,', 'I', 'will', 'have', 'finished.']] },
+]},
+{ id: 'l4', num: 4, col: 'purple', title: 'Teen Inventors', sub: 'Exam practice · multiple matching', tasks: [
+  { type: 'sort', title: 'Exam practice: which inventor?', instr: 'Read the four texts. Which inventor (A–D) … ? Each letter is used twice.', timer: 600, ptitle: 'Four teen inventors', passage: INV, bins: ['A Lama', 'B Ethan', 'C Priya', 'D Omar'], items: [
+    ['… was inspired by an older relative?', 0], ['… has won a prize?', 0], ['… used very low-cost materials?', 1], ['… invented something to protect people from a natural disaster?', 1],
+    ['… failed many times before succeeding?', 2], ['… made something environmentally friendly?', 2], ['… gets help from others to improve the invention?', 3], ['… created something based on personal experience of a problem?', 3]] },
+  { type: 'match', title: 'Paraphrase hunt', instr: 'Match the words in the questions to the words in the texts.', pairs: [['an older relative', 'her grandmother'], ['won a prize', 'won a national competition'], ['low-cost', 'less than 50 dollars'], ['a natural disaster', 'a flood'], ['failed many times', 'I lost count of my mistakes'], ['help from others', 'a team of volunteer programmers']] },
+]},
+{ id: 'l5', num: 5, col: 'teal', title: 'The Smart Home', sub: 'Listening · a talk', tasks: [
+  { type: 'type', title: 'Listen and complete the notes', instr: 'Listen to the talk (twice). Write ONE or TWO words or a number.', audio: HOME, items: [
+    ['They moved into the smart home', '', 'years ago.', ['two', '2']], ['Number of smart devices: over', '', '', ['30', 'thirty']], ['The air-conditioning learns the family’s', '', '.', ['routine']],
+    ['Energy bills fell by about', '', 'per cent.', ['25', 'twenty-five']], ['The fridge says when the', '', 'runs out.', ['milk']], ['Advice: change your', '', 'regularly.', ['passwords']]] },
+  { type: 'mcq', title: 'Listen for detail', instr: 'Listen again and choose the correct answer.', audio: HOME, items: [
+    ['How long does it take to turn everything off?', ['ten seconds', 'one minute', 'ten minutes'], 0, ''], ['What is the biggest problem?', ['high prices', 'the internet goes down', 'noisy devices'], 1, ''],
+    ['What happened once?', ['the fridge broke', 'they couldn’t open the front door', 'the lights flashed'], 1, ''], ['Why is Khalid worried about privacy?', ['devices collect information', 'neighbours can see in', 'he lost his phone'], 0, '']] },
+]},
+{ id: 'l6', num: 6, col: 'navy', title: 'Write a Review', sub: 'Writing · a product review', tasks: [
+  { type: 'sort', title: 'Review language', instr: 'Sort the phrases.', bins: ['Good point', 'Bad point', 'Recommendation'], items: [['What I like most is …', 0], ['It is really user-friendly.', 0], ['One drawback is …', 1], ['It sometimes crashes.', 1], ['I’d highly recommend it to …', 2], ['I’d give it four stars out of five.', 2]] },
+  { type: 'write', title: 'Write your review', instr: 'Write a review of a gadget or app you use for your school website (120–160 words). Introduce it, describe good points with examples, mention at least one bad point, and give a recommendation. Use 3–4 paragraphs.', min: 120, max: 160, minLinks: 2,
+    placeholder: 'Review: …\n\nIf you …', plan: 'Plan: title → what it is and who it is for → good points (+ example) → However, bad points → Overall, recommendation + rating.',
+    starters: ['Review: ', 'What I like most is ', 'For example, ', 'However, ', 'One drawback is ', 'Overall, ', 'I would highly recommend it to ', 'stars out of five'],
+    checks: ['count', 'opinion2', 'contrast2', 'examples', 'recommend', 'link', 'paras3'] },
+]},
+];
+
+</script>
+<script>
+(function(){
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => String(s).toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+const PAIRCOL = ['#E63946', '#2E7FD6', '#12907E', '#7B2CBF', '#E8A100', '#C0773A', '#D6336C', '#0B7285', '#5F3DC4', '#2B8A3E'];
+
+/* ---------- storage (per-viewer convenience) ---------- */
+const KEY = META.key + '.v1';
+let S = { name: '', xp: 0, best: {}, sound: true };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ---------- sound ---------- */
+let AC = null;
+function tone(seq) {
+  if (!S.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    let t = AC.currentTime;
+    for (const [f, d, type] of seq) {
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = type || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(.18, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02); t += d * .8;
+    }
+  } catch (e) {}
+}
+const sfx = { ok: () => tone([[660, .12], [880, .18]]), bad: () => tone([[220, .2, 'triangle']]), tap: () => tone([[520, .05]]), win: () => tone([[523, .14], [659, .14], [784, .14], [1047, .35]]) };
+function setSnd() { const b = $('#snd'); b.textContent = S.sound ? '♪' : '×'; b.setAttribute('aria-label', S.sound ? 'Sound on' : 'Sound off'); }
+$('#snd').onclick = () => { S.sound = !S.sound; save(); setSnd(); if (S.sound) sfx.tap(); };
+
+/* ---------- confetti ---------- */
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = $('#fx'), x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  const cols = ['#E8A100', '#E63946', '#2E7FD6', '#7B2CBF', '#12907E', '#FFD166'];
+  const P = Array.from({ length: 160 }, () => ({ x: c.width / 2, y: c.height * .35, vx: (Math.random() - .5) * 14, vy: Math.random() * -12 - 4, s: Math.random() * 6 + 4, r: Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)] }));
+  let f = 0;
+  (function loop() {
+    x.clearRect(0, 0, c.width, c.height);
+    for (const p of P) { p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += .1; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }
+    if (++f < 150) requestAnimationFrame(loop); else x.clearRect(0, 0, c.width, c.height);
+  })();
+}
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('show'), 1800); }
+function addXP(n) { S.xp = Math.round((S.xp + n) * 10) / 10; save(); $('#xp').textContent = Math.round(S.xp); }
+
+const medalOf = p => p >= 90 ? 'gold' : p >= 75 ? 'silver' : p >= 50 ? 'bronze' : '';
+const medalName = { gold: 'Gold', silver: 'Silver', bronze: 'Bronze', '': 'Keep training' };
+
+/* ---------- HOME ---------- */
+function home() {
+  const app = $('#app'); app.innerHTML = '';
+  const total = LESSONS.length, done = LESSONS.filter(l => S.best[l.id]).length;
+  const hero = el('section', 'hero');
+  hero.innerHTML = `<div class="eyebrow">${META.grade} · Cambridge IGCSE ESL · Mr. Jibber Ahmed Mohammed</div>
+    <h1>${META.hero}</h1>
+    <p>Six live worksheets – one for every lesson of ${META.unit}. Win a medal in each lesson: <b>Gold 90%+</b>, <b>Silver 75%+</b>, <b>Bronze 50%+</b>. Collect all six and print-screen your certificate for your teacher.</p>${META.slides ? `<a class="btn dl" href="${META.slides}" download>⬇ Download the lesson slides (PowerPoint)</a>` : ''}`;
+  const nb = el('form', 'namebox');
+  nb.innerHTML = `<label for="nm">Your name</label><input id="nm" autocomplete="name" maxlength="40" placeholder="First and last name" value="${esc(S.name)}"><button class="btn" type="submit">${S.name ? 'Update' : 'Start'}</button>`;
+  nb.onsubmit = e => { e.preventDefault(); S.name = $('#nm').value.trim(); save(); renderName(); toast(S.name ? 'Welcome, ' + S.name + '!' : 'Name cleared'); sfx.tap(); };
+  hero.append(nb);
+  const pod = el('div', 'podium'); pod.setAttribute('aria-label', `Medals: ${done} of ${total}`);
+  const hs = [70, 52, 86, 40, 62, 46];
+  LESSONS.forEach((l, i) => {
+    const b = S.best[l.id], m = b ? medalOf(b.pct) : '';
+    const s = el('div', 'slot lc-' + l.col);
+    s.innerHTML = `<div class="medal ${m ? 'm-' + m : ''}">${l.num}</div><small>${b ? b.pct + '%' : '–'}</small><div class="step" style="height:${hs[i]}px"></div>`;
+    pod.append(s);
+  });
+  hero.append(pod);
+  app.append(hero);
+  const g = el('section', 'grid');
+  LESSONS.forEach(l => {
+    const b = S.best[l.id], m = b ? medalOf(b.pct) : '';
+    const c = el('button', 'lcard lc-' + l.col);
+    c.innerHTML = `<div class="num">${l.num}</div>${m ? `<div class="medal mini m-${m}" aria-hidden="true"></div>` : ''}
+      <h3>${esc(l.title)}</h3><p>${esc(l.sub)} · ${l.tasks.length} tasks</p>
+      <div class="meter"><i style="width:${b ? b.pct : 0}%"></i></div>
+      <div class="meta"><span>${b ? 'Best: ' + b.pct + '%' : 'Not started'}</span><span style="color:var(--lc-ink)">${b ? medalName[m] : 'Play →'}</span></div>`;
+    c.onclick = () => { location.hash = l.id; };
+    g.append(c);
+  });
+  app.append(g);
+  const f = el('div', 'foot');
+  f.innerHTML = `<span>${done} of ${total} lessons completed · ${Math.round(S.xp)} XP</span>`;
+  const rb = el('button', 'btn', 'My certificate →'); rb.onclick = () => { location.hash = 'report'; };
+  f.append(rb); app.append(f);
+}
+function renderName() { const c = $('#nameChip'); c.hidden = !S.name; c.textContent = S.name; $('#xp').textContent = Math.round(S.xp); }
+
+/* ---------- LESSON ENGINE ---------- */
+let RUN = null;
+function lesson(id) {
+  const L = LESSONS.find(l => l.id === id); if (!L) return home();
+  RUN = { L, ti: 0, pts: 0, max: 0, firstTry: 0, items: 0 };
+  drawTask();
+}
+function drawTask() {
+  const { L, ti } = RUN, T = L.tasks[ti], app = $('#app');
+  app.innerHTML = ''; app.className = 'wrap lc-' + L.col; scrollTo(0, 0);
+  const h = el('header', 'lhead');
+  h.innerHTML = `<div class="row"><a href="#home" class="chip" style="color:inherit;text-decoration:none">← All lessons</a><span class="tag">Lesson ${L.num}</span></div>
+    <h1>${esc(L.title)}</h1><div class="dots" aria-label="Task ${ti + 1} of ${L.tasks.length}">${L.tasks.map((t, i) => `<i class="${i < ti ? 'done' : i === ti ? 'now' : ''}"></i>`).join('')}</div>`;
+  app.append(h);
+  const card = el('section', 'card pop');
+  card.innerHTML = `<h2><span class="tn">${ti + 1}/${L.tasks.length}</span>${esc(T.title)}</h2><p class="instr">${esc(T.instr)}</p>`;
+  if (T.img) { const fi = el('figure', 'tfig'); fi.innerHTML = `<img src="${esc(T.img)}" alt="${esc(T.alt || '')}" loading="lazy">${T.alt ? `<figcaption>${esc(T.alt)}</figcaption>` : ''}`; card.append(fi); }
+  if (T.passage) { const d = el('details', 'passage'); d.open = true; d.innerHTML = `<summary>📖 ${esc(T.ptitle || 'Read the text')}</summary>` + T.passage.map((p, k) => `<p><b class="pl">${'ABCDEFGH'[k]}</b>${md(p.replace(/^[A-H]\s{2}/, ''))}</p>`).join(''); card.append(d); }
+  if (T.audio) {
+    const box = el('div', 'audiobox');
+    box.innerHTML = `<div class="eyebrow">🎧 Listen (use headphones) – you can play each recording twice, like in the exam</div>`;
+    const row = el('div', 'arow');
+    T.audio.forEach(a => {
+      const b = el('button', 'btn lc abtn', '▶ ' + esc(a[0])); b.type = 'button'; let plays = 0;
+      b.onclick = () => {
+        if (!('speechSynthesis' in window)) { toast('Your browser cannot read aloud – open the transcript.'); return; }
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(a[1]); u.lang = 'en-GB'; u.rate = 0.92;
+        const v = speechSynthesis.getVoices().find(v => /en-GB/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^en/i.test(v.lang)); if (v) u.voice = v;
+        u.onend = () => { b.classList.remove('playing'); }; b.classList.add('playing');
+        speechSynthesis.speak(u); plays++; b.textContent = (plays >= 2 ? '↻ ' : '▶ ') + a[0] + (plays ? ` (${plays})` : '');
+      };
+      row.append(b);
+    });
+    const st = el('button', 'btn ghost abtn', '■ Stop'); st.type = 'button'; st.onclick = () => { try { speechSynthesis.cancel(); } catch (e) {} row.querySelectorAll('.playing').forEach(x => x.classList.remove('playing')); };
+    row.append(st); box.append(row);
+    const d = el('details', 'passage'); d.innerHTML = '<summary>📄 Show the transcript (try without it first!)</summary>' + T.audio.map(a => `<p><b>${esc(a[0])}:</b> ${md(a[1])}</p>`).join('');
+    box.append(d); card.append(box);
+  }
+  if (T.tip) card.append(el('div', 'tipbox', '💡 ' + md(T.tip)));
+  const body = el('div'); card.append(body);
+  const acts = el('div', 'actions'); const msg = el('span', 'sp'); msg.setAttribute('role', 'status');
+  const bCheck = el('button', 'btn lc', 'Check answers'), bNext = el('button', 'btn', ti < L.tasks.length - 1 ? 'Next task →' : 'Finish lesson ★');
+  bNext.hidden = true; acts.append(msg, bCheck, bNext); card.append(acts);
+  app.append(card);
+  const W = WIDGETS[T.type](T, body, card);
+  let attempt = 0, got = 0;
+  const n = W.count; RUN.max += T.type === 'write' ? W.nchecks : n;
+  bCheck.onclick = () => {
+    if (T.type === 'write') { const s = W.score(); got = s; RUN.pts += s; addXP(s * 5); msg.innerHTML = `<span class="fb-ok">${s}/${W.nchecks} checklist points</span>`; bCheck.hidden = true; bNext.hidden = false; s >= W.nchecks - 1 ? sfx.ok() : sfx.bad(); return; }
+    if (!W.ready()) { toast('Answer every question first'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); return; }
+    attempt++;
+    const res = W.grade(); let ok = 0;
+    res.forEach((r, i) => { if (r && !W.locked[i]) { W.locked[i] = true; ok++; const v = attempt === 1 ? 1 : .5; got += v; if (attempt === 1) RUN.firstTry++; } });
+    const wrong = res.filter(r => !r).length;
+    addXP(ok * (attempt === 1 ? 10 : 5));
+    if (wrong === 0) { sfx.ok(); msg.innerHTML = `<span class="fb-ok">${attempt === 1 ? 'Perfect! All correct.' : 'All correct now!'}</span>`; finishTask(); }
+    else if (attempt === 1) { sfx.bad(); msg.innerHTML = `<span class="fb-bad">${wrong} to fix.</span> Try again for half points.`; bCheck.textContent = 'Check again'; W.retry(); }
+    else { sfx.bad(); msg.innerHTML = `<span class="fb-bad">${wrong} still wrong</span> – the correct answers are shown in green.`; W.reveal(); finishTask(); }
+  };
+  function finishTask() { RUN.pts += got; RUN.items += n; bCheck.hidden = true; bNext.hidden = false; W.lockAll(); bNext.focus(); }
+  bNext.onclick = () => { try { speechSynthesis.cancel(); } catch (e) {} if (W.stop) W.stop(); sfx.tap(); if (RUN.ti < L.tasks.length - 1) { RUN.ti++; drawTask(); } else finishLesson(); };
+}
+function finishLesson() {
+  const { L } = RUN, pct = Math.round(RUN.pts / RUN.max * 100), m = medalOf(pct);
+  const prev = S.best[L.id]; if (!prev || pct > prev.pct) S.best[L.id] = { pct, date: new Date().toISOString().slice(0, 10) }; save();
+  const app = $('#app'); app.innerHTML = ''; scrollTo(0, 0);
+  const c = el('section', 'card finish pop');
+  const next = LESSONS[LESSONS.indexOf(L) + 1];
+  c.innerHTML = `<span class="tag">Lesson ${L.num} complete</span><div class="medal ${m ? 'm-' + m : ''}">${m ? '★' : L.num}</div>
+    <h2>${m ? medalName[m] + ' medal!' : 'Keep training!'}</h2>
+    <p class="instr">${m === 'gold' ? 'World-record performance. You are a role model!' : m ? 'Great effort. Play again to upgrade your medal.' : 'Every champion starts somewhere. Review the slides and try again.'}</p>
+    <div class="stats"><div class="stat"><b>${pct}%</b><span>score</span></div><div class="stat"><b>${RUN.firstTry}</b><span>right first time</span></div><div class="stat"><b>${Math.round(S.xp)}</b><span>total XP</span></div></div>
+    <div class="actions" style="justify-content:center;border:0"></div>`;
+  const a = $('.actions', c);
+  const b1 = el('button', 'btn ghost', 'Play again'); b1.onclick = () => lesson(L.id);
+  const b2 = el('button', 'btn lc', next ? 'Next: Lesson ' + next.num + ' →' : 'My certificate →'); b2.onclick = () => { location.hash = next ? next.id : 'report'; };
+  const b3 = el('button', 'btn ghost', 'All lessons'); b3.onclick = () => { location.hash = 'home'; };
+  a.append(b1, b2, b3); app.append(c);
+  if (m) { sfx.win(); confetti(); }
+}
+
+/* ---------- WIDGETS ---------- */
+const WIDGETS = {};
+function base(n) { return { count: n, locked: Array(n).fill(false), stop: null }; }
+
+/* multiple choice + sort (shared options) */
+WIDGETS.mcq = WIDGETS.sort = (T, body, card) => {
+  const isSort = T.type === 'sort';
+  const items = isSort ? T.items.map(([t, a]) => [t, T.bins, a, '']) : T.items;
+  const W = base(items.length), sel = Array(items.length).fill(null), rows = [];
+  const wrap = el('div', 'items' + (isSort ? ' compact' : ''));
+  if (T.timer) { W.stop = timer(T.timer, card); }
+  items.forEach((it, i) => {
+    const q = el('div', 'q'); const qt = el('div', 'qt', `<span class="qn">${isSort ? i + 1 : String.fromCharCode(97 + i)}</span>${md(it[0])}`);
+    const o = el('div', 'opts'); const btns = it[1].map((t, k) => { const b = el('button', 'opt', esc(t)); b.type = 'button'; b.onclick = () => { if (W.locked[i]) return; sel[i] = k; btns.forEach(x => x.classList.toggle('sel', x === b)); q.classList.remove('bad'); sfx.tap(); }; o.append(b); return b; });
+    q.append(qt, o); wrap.append(q); rows.push({ q, btns, it });
+  });
+  body.append(wrap);
+  W.ready = () => sel.every((s, i) => s !== null || W.locked[i]);
+  W.grade = () => rows.map((r, i) => { if (W.locked[i]) return true; const ok = sel[i] === r.it[2]; r.q.classList.add(ok ? 'ok' : 'bad'); r.q.classList.remove(ok ? 'bad' : 'ok'); if (ok) why(r); return ok; });
+  W.retry = () => rows.forEach((r, i) => { if (!W.locked[i]) { sel[i] = null; r.btns.forEach(b => b.classList.remove('sel')); } });
+  W.reveal = () => rows.forEach((r, i) => { if (!W.locked[i]) { r.btns[r.it[2]].classList.add('right'); if (sel[i] !== null && sel[i] !== r.it[2]) r.btns[sel[i]].classList.add('wrong'); why(r); } });
+  W.lockAll = () => rows.forEach(r => r.btns.forEach(b => b.disabled = true));
+  function why(r) { if (r.it[3] && !r.q.querySelector('.why')) r.q.append(el('div', 'why', esc(r.it[3]))); }
+  return W;
+};
+function timer(sec, card) {
+  const t = el('span', 'timer'); card.querySelector('h2').append(t);
+  let left = sec; const fmt = () => { t.textContent = '⏱ ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); t.classList.toggle('low', left <= 60); };
+  fmt(); const id = setInterval(() => { left--; fmt(); if (left <= 0) { clearInterval(id); t.textContent = '⏱ Time’s up!'; toast('Time’s up! Finish and check your answers.'); } }, 1000);
+  return () => clearInterval(id);
+}
+
+/* typed gaps */
+WIDGETS.type = (T, body) => {
+  const W = base(T.items.length), rows = [];
+  const wrap = el('div', 'items');
+  T.items.forEach((it, i) => {
+    const q = el('div', 'q sent'); const id = 'g' + RUN.ti + '_' + i;
+    q.innerHTML = `<div><span class="qn">${i + 1}</span>${esc(it[0])} <label class="sr" for="${id}">answer ${i + 1}</label><input id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false"> ${it[1] ? `<span class="base">(${esc(it[1])})</span> ` : ''}${esc(it[2])}</div>`;
+    const inp = $('input', q); inp.addEventListener('keydown', e => { if (e.key === 'Enter') { const nx = wrap.querySelectorAll('input')[i + 1]; if (nx) nx.focus(); } });
+    inp.addEventListener('input', () => q.classList.remove('bad'));
+    wrap.append(q); rows.push({ q, inp, it });
+  });
+  body.append(wrap);
+  W.ready = () => rows.every((r, i) => W.locked[i] || r.inp.value.trim());
+  W.grade = () => rows.map((r, i) => { if (W.locked[i]) return true; const ok = r.it[3].some(a => norm(a) === norm(r.inp.value)); r.q.classList.toggle('ok', ok); r.q.classList.toggle('bad', !ok); return ok; });
+  W.retry = () => rows.forEach((r, i) => { if (!W.locked[i]) r.inp.select && r.inp.select(); });
+  W.reveal = () => rows.forEach((r, i) => { if (!W.locked[i]) r.q.append(el('div', 'ans', '✓ ' + esc(r.it[3][0]))); });
+  W.lockAll = () => rows.forEach(r => r.inp.disabled = true);
+  return W;
+};
+
+/* word bank */
+WIDGETS.bank = (T, body) => {
+  const W = base(T.items.length), fill = Array(T.items.length).fill(null), gaps = [], rows = [];
+  let active = 0;
+  const bank = el('div', 'bank'); const chips = shuffle(T.words).map(w => { const b = el('button', 'wchip', esc(w)); b.type = 'button'; b.onclick = () => place(w); bank.append(b); return { w, b }; });
+  const wrap = el('div', 'items');
+  T.items.forEach((it, i) => {
+    const q = el('div', 'q sent'); const g = el('button', 'gap', '&nbsp;'); g.type = 'button'; g.setAttribute('aria-label', 'gap ' + (i + 1));
+    g.onclick = () => { if (W.locked[i]) return; if (fill[i]) { fill[i] = null; g.innerHTML = '&nbsp;'; g.classList.remove('filled'); sync(); } setActive(i); };
+    const d = el('div'); d.innerHTML = `<span class="qn">${i + 1}</span>${esc(it[0])} `; d.append(g); d.append(document.createTextNode(' ' + it[1]));
+    q.append(d); wrap.append(q); gaps.push(g); rows.push({ q, it });
+  });
+  body.append(bank, wrap);
+  function setActive(i) { active = i; gaps.forEach((g, k) => g.classList.toggle('active', k === i)); }
+  function sync() { chips.forEach(c => c.b.classList.toggle('used', fill.includes(c.w))); }
+  function place(w) {
+    if (fill.includes(w)) { toast('Already used – tap its gap to remove it'); return; }
+    if (active == null || W.locked[active]) { active = fill.findIndex((f, i) => !f && !W.locked[i]); if (active < 0) return; }
+    fill[active] = w; gaps[active].textContent = w; gaps[active].classList.add('filled'); rows[active].q.classList.remove('bad'); sfx.tap(); sync();
+    const nx = fill.findIndex((f, i) => !f && !W.locked[i]); setActive(nx < 0 ? null : nx);
+  }
+  setActive(0);
+  W.ready = () => fill.every((f, i) => f || W.locked[i]);
+  W.grade = () => rows.map((r, i) => { if (W.locked[i]) return true; const ok = fill[i] === r.it[2]; r.q.classList.toggle('ok', ok); r.q.classList.toggle('bad', !ok); return ok; });
+  W.retry = () => { rows.forEach((r, i) => { if (!W.locked[i]) { fill[i] = null; gaps[i].innerHTML = '&nbsp;'; gaps[i].classList.remove('filled'); } }); sync(); setActive(fill.findIndex((f, i) => !f && !W.locked[i])); };
+  W.reveal = () => rows.forEach((r, i) => { if (!W.locked[i]) r.q.append(el('div', 'ans', '✓ ' + esc(r.it[2]))); });
+  W.lockAll = () => { gaps.forEach(g => { g.disabled = true; g.classList.remove('active'); }); chips.forEach(c => c.b.disabled = true); };
+  return W;
+};
+
+/* matching */
+WIDGETS.match = (T, body) => {
+  const n = T.pairs.length, W = base(n), pairOf = Array(n).fill(null);
+  const order = shuffle([...Array(n).keys()]);
+  const m = el('div', 'match'), L = el('div', 'col'), R = el('div', 'col');
+  let pick = null;
+  const lb = T.pairs.map((p, i) => { const b = el('button', 'opt', esc(p[0])); b.type = 'button'; b.onclick = () => { if (W.locked[i]) return; if (pairOf[i] !== null) { pairOf[i] = null; paint(); } pick = i; paint(); sfx.tap(); }; L.append(b); return b; });
+  const rb = []; order.forEach(k => { const b = el('button', 'opt', esc(T.pairs[k][1])); b.type = 'button'; b.onclick = () => { if (pick === null) { toast('First tap an item on the left'); return; } const owner = pairOf.indexOf(k); if (owner >= 0 && W.locked[owner]) return; if (owner >= 0) pairOf[owner] = null; pairOf[pick] = k; pick = nextFree(); paint(); sfx.tap(); }; rb[k] = b; R.append(b); });
+  m.append(L, R); body.append(m);
+  function nextFree() { const f = pairOf.findIndex((p, i) => p === null && !W.locked[i]); return f < 0 ? null : f; }
+  function paint() {
+    lb.forEach((b, i) => { b.classList.toggle('sel', pick === i); b.querySelector('.badge')?.remove(); b.classList.remove('badp'); if (pairOf[i] !== null) { const bd = el('span', 'badge', i + 1); bd.style.background = PAIRCOL[i % PAIRCOL.length]; b.append(bd); } });
+    rb.forEach((b, k) => { b.querySelector('.badge')?.remove(); b.classList.remove('badp'); const o = pairOf.indexOf(k); b.classList.toggle('sel', o >= 0); if (o >= 0) { const bd = el('span', 'badge', o + 1); bd.style.background = PAIRCOL[o % PAIRCOL.length]; b.append(bd); } });
+  }
+  pick = 0; paint();
+  W.ready = () => pairOf.every(p => p !== null);
+  W.grade = () => pairOf.map((k, i) => { if (W.locked[i]) return true; const ok = k === i; lb[i].classList.toggle('okp', ok); rb[k].classList.toggle('okp', ok); if (!ok) { lb[i].classList.add('badp'); rb[k].classList.add('badp'); } return ok; });
+  W.retry = () => { pairOf.forEach((k, i) => { if (!W.locked[i]) pairOf[i] = null; }); pick = nextFree(); paint(); lb.forEach((b, i) => { if (W.locked[i]) { b.classList.add('okp'); rb[i].classList.add('okp'); } }); };
+  W.reveal = () => lb.forEach((b, i) => { if (!W.locked[i]) b.append(el('div', 'answer-line', '✓ ' + esc(T.pairs[i][1]))); });
+  W.lockAll = () => { lb.concat(rb).forEach(b => { b.disabled = true; b.classList.remove('sel'); }); };
+  return W;
+};
+
+/* ordering */
+WIDGETS.order = (T, body) => {
+  const n = T.items.length, W = base(n), seq = Array(n).fill(null);
+  const box = el('div', 'order'); const slots = el('div', 'slots'); const pool = el('div', 'pool');
+  const sl = [...Array(n)].map((_, p) => { const r = el('div', 'slotrow'); r.tabIndex = 0; r.onclick = () => { if (W.locked[p] || seq[p] === null) return; seq[p] = null; draw(); }; slots.append(r); return r; });
+  const chips = shuffle([...Array(n).keys()]).map(k => { const b = el('button', 'opt', esc(T.items[k])); b.type = 'button'; b.onclick = () => { const p = seq.indexOf(null); if (p < 0) return; seq[p] = k; sfx.tap(); draw(); }; return { k, b }; });
+  box.append(el('div', 'eyebrow', 'Tap to add · tap a row to remove'), slots, el('div', 'eyebrow', 'Choose from'), pool); body.append(box);
+  function draw() { sl.forEach((r, p) => { r.classList.toggle('filled', seq[p] !== null); r.innerHTML = seq[p] !== null ? `<span>${esc(T.items[seq[p]])}${W.locked[p] && T.reveal ? ` <b style="color:var(--lc-ink)">· ${esc(T.reveal[p])}</b>` : ''}</span>` : '<span style="color:var(--muted)">…</span>'; }); pool.innerHTML = ''; chips.forEach(c => { if (!seq.includes(c.k)) pool.append(c.b); }); }
+  draw();
+  W.ready = () => seq.every(s => s !== null);
+  W.grade = () => seq.map((k, p) => { if (W.locked[p]) return true; const ok = k === p; sl[p].classList.toggle('ok', ok); sl[p].classList.toggle('bad', !ok); return ok; });
+  W.retry = () => { seq.forEach((k, p) => { if (!W.locked[p]) { seq[p] = null; sl[p].classList.remove('bad'); } }); draw(); };
+  W.reveal = () => { seq.forEach((k, p) => { if (!W.locked[p]) { seq[p] = p; sl[p].classList.remove('bad'); sl[p].classList.add('ok'); } W.locked[p] = true; }); draw(); };
+  W.lockAll = () => { seq.forEach((_, p) => W.locked[p] = true); draw(); chips.forEach(c => c.b.disabled = true); };
+  return W;
+};
+
+/* sentence builder */
+WIDGETS.build = (T, body) => {
+  const n = T.items.length, W = base(n), rows = [];
+  const wrap = el('div', 'items build');
+  T.items.forEach((words, i) => {
+    const q = el('div', 'q'); const line = el('div', 'line'); const pool = el('div', 'pool'); const st = { picked: [], words };
+    const chips = shuffle([...words.keys()]).map(k => { const b = el('button', 'opt', esc(words[k])); b.type = 'button'; b.onclick = () => { if (W.locked[i]) return; st.picked.push(k); sfx.tap(); q.classList.remove('bad'); draw(); }; return { k, b }; });
+    function draw() { line.innerHTML = ''; st.picked.forEach((k, j) => { const b = el('button', 'opt sel', esc(words[k])); b.type = 'button'; b.onclick = () => { if (W.locked[i]) return; st.picked.splice(j, 1); draw(); }; line.append(b); }); pool.innerHTML = ''; chips.forEach(c => { if (!st.picked.includes(c.k)) pool.append(c.b); }); }
+    q.append(el('div', 'qt', `<span class="qn">${i + 1}</span>Build the sentence`), line, pool); wrap.append(q); draw();
+    rows.push({ q, st, draw, chips });
+  });
+  body.append(wrap);
+  W.ready = () => rows.every((r, i) => W.locked[i] || r.st.picked.length === r.st.words.length);
+  W.grade = () => rows.map((r, i) => { if (W.locked[i]) return true; const ok = r.st.picked.map(k => r.st.words[k]).join(' ') === r.st.words.join(' '); r.q.classList.toggle('ok', ok); r.q.classList.toggle('bad', !ok); return ok; });
+  W.retry = () => rows.forEach((r, i) => { if (!W.locked[i]) { r.st.picked = []; r.draw(); } });
+  W.reveal = () => rows.forEach((r, i) => { if (!W.locked[i]) r.q.append(el('div', 'ans', '✓ ' + esc(r.st.words.join(' ')))); });
+  W.lockAll = () => rows.forEach(r => { r.q.querySelectorAll('button').forEach(b => b.disabled = true); });
+  return W;
+};
+
+/* writing studio */
+WIDGETS.write = (T, body) => {
+  const W = base(1);
+  const min = T.min || 70, max = T.max || 100;
+  const box = el('div', 'write items');
+  box.innerHTML = `<div class="eyebrow">Sentence starters – tap to add</div><div class="starters"></div>
+    <label class="sr" for="wr">Your writing</label><textarea id="wr" placeholder="${esc(T.placeholder || 'For me, … is a hero because …')}"></textarea>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><span class="counter" id="wc">0</span> <span class="instr">words (target ${min}–${max})</span></div><button class="btn ghost" type="button" id="cp">Copy my writing</button></div>
+    <div class="checks"></div>
+    <div class="why">${esc(T.plan || 'Plan: 1 topic sentence → 2 what they achieved → 3 what they gave up → 4 challenges → 5 why they inspire you.')}</div>`;
+  body.append(box);
+  const ta = $('#wr', box); const key = META.key + 'write'; try { ta.value = localStorage.getItem(key) || ''; } catch (e) {}
+  (T.starters || ['For me, ', 'I really think ', 'is a true role model because ', 'Before that, ', 'had been ', 'However, ', 'As a result, ', 'This inspires me to ']).forEach(s => { const b = el('button', 'wchip', esc(s.trim())); b.type = 'button'; b.onclick = () => { ta.value += (ta.value && !/\s$/.test(ta.value) ? ' ' : '') + s; ta.focus(); upd(); }; $('.starters', box).append(b); });
+  const LIB = {
+    count: [min + '–' + max + ' words', t => { const n = wc(t); return n >= min && n <= max; }],
+    topic: ['A clear topic sentence (hero / role model)', t => /\b(hero|role model)\b/i.test(t.split(/[.!?]/)[0] || '')],
+    pastperfect: ['At least one past perfect (had + V3 / had been + -ing)', t => /\bhad(n['’]t| not)?\s+(been\s+\w+ing|\w+(ed|en|wn|ne|un|ught|ought|lt|pt|st|t|d))\b/i.test(t)],
+    link: ['Linking words (however, furthermore, as a result …)', t => (t.match(/\b(because|however|although|as a result|so|also|despite|before|after|while|furthermore|moreover|nevertheless|therefore|firstly|secondly|on the other hand|in addition)\b/gi) || []).length >= (T.minLinks || 2)],
+    paras: ['At least 4 paragraphs (press Enter between them)', t => t.split(/\n+/).filter(p => p.trim().split(/\s+/).length >= 8).length >= 4],
+    opinion: ['Your opinion (In my opinion / I believe / Personally …)', t => /\b(in my opinion|i believe|i strongly believe|personally|from my point of view|i think)\b/i.test(t)],
+    relative: ['A non-defining relative clause (, who / , which / , where …)', t => /,\s*(who|which|whose|where|when)\b/i.test(t)],
+    conclusion: ['A conclusion (In conclusion / To sum up / Overall)', t => /\b(in conclusion|to sum up|overall|in summary)\b/i.test(t)],
+    greeting: ['A friendly greeting with a name (Dear Sara, / Hi Omar,)', t => /^\s*([Dd]ear|[Hh]i|[Hh]ello|[Mm]y [Dd]earest|[Dd]earest)\s+(?!my\b|[Ff]riend\b|there\b)[A-Z][a-z]+/.test(t.split('\n')[0] || '')],
+    signoff: ['A short informal sign-off (Best wishes, / Take care, / See you soon,)', t => /\b(best wishes|take care|see you soon|love|all the best|speak soon|cheers)\s*,?\s*\n?\s*\w*\s*$/i.test(t.trim())],
+    futurepast: ['The future in the past (I thought I would … / was going to …)', t => /\b(would|wouldn['’]t|was going to|were going to)\b/i.test(t)],
+    informal: ['Informal style: at least 3 contractions (I’m, it’s, didn’t …)', t => (t.match(/\b\w+['’](m|s|re|ve|ll|d|t)\b/gi) || []).length >= 3],
+    prefer: ['Say which option you prefer (I would prefer … / I’d rather …)', t => /\b(i would prefer|i'd prefer|i’d prefer|i prefer|i would rather|i'd rather|i’d rather|my choice would be)\b/i.test(t)],
+    examples: ['A personal example (For example … / In fact, … happened to me)', t => /\b(for example|for instance|in fact|happened to me|in my case)\b/i.test(t)],
+    contrast: ['Contrast linkers (however / on the other hand / but)', t => (t.match(/\b(however|on the other hand|but|although|having said that|whereas)\b/gi) || []).length >= 2],
+    suggest: ['A suggestion (Why don’t you … / How about …-ing / Let’s …)', t => /\b(why don['’]t (you|we)|how about \w+ing|what about \w+ing|let['’]s|shall we|would you like to|you should (definitely )?try)\b/i.test(t)],
+    verbpat: ['A verb pattern (enjoy / love + -ing or want / decide + to)', t => /\b(enjoy|enjoyed|love|loved|like|liked|finish|practise|practice|keep|imagine|mind|avoid)\s+\w+ing\b|\b(want|wanted|decide|decided|hope|plan|planned|learn|learned|learnt|promise|need|would like|'d like|’d like)\s+to\s+\w+/i.test(t)],
+    past: ['Past simple for how you started (took, went, started …)', t => /\b(took|went|started|began|joined|tried|decided|saw|met|was|were|learned|learnt|bought)\b/i.test(t)],
+    adverbs: ['At least 4 adverbs (really, extremely, quickly …)', t => (t.match(/\b\w{3,}ly\b/gi) || []).filter(w => !/^(only|family|friendly|lovely|lonely|ugly|silly|daily|early|likely|reply|apply|supply|holy|jelly|belly|rally|bully|July|Italy)$/i.test(w)).length >= 4],
+    contrast2: ['A dislike with a contrast word (However / but / Unfortunately)', t => /\b(however|but|unfortunately|the only problem|although|on the other hand)\b/i.test(t)],
+    recommend: ['A recommendation (I’d recommend it to … / It’s perfect for …)', t => /\b(recommend|perfect for|great for|ideal for|you should (definitely )?(try|download))\b/i.test(t)],
+    restadj: ['At least 4 restaurant adjectives (delicious, fresh, reasonable …)', t => (t.match(/\b(delicious|fresh|stale|reasonable|overpriced|cheap|expensive|friendly|rude|helpful|cosy|comfortable|crowded|noisy|loud|quiet|convenient|inconvenient|attractive|ugly|healthy|unhealthy|disgusting|satisfying|boring|tasty|tasteless|spicy|generous|greasy|quick|slow)\b/gi) || []).length >= 4],
+    opinion2: ['An opinion phrase (If you ask me / In my opinion / To my mind)', t => /\b(if you ask me|in my opinion|to my mind|personally|i think|i believe)\b/i.test(t)],
+    filler: ['A filler (Well, / To be honest, / Actually, / Hmm …)', t => /\b(well,|to be honest|actually|hmm|let me think|i suppose)\b/i.test(t)],
+    wow: ['A WOW adjective (stunning, breathtaking, spectacular …)', t => /\b(stunning|breathtaking|spectacular|dramatic|panoramic|amazing|incredible|magnificent)\b/i.test(t)],
+    sympathy: ['Show you understand (I’m sorry … / Don’t worry …)', t => /\b(i['’]m (so |really )?sorry|don['’]t worry|that sounds|i know how|i understand)\b/i.test(t)],
+    advice3: ['At least 3 pieces of advice (you should / why don’t you / if I were you / try …-ing)', t => (t.match(/\b(you should|you shouldn['’]t|why don['’]t you|if i were you|it['’]s a good idea|try \w+ing|you could|make sure)\b/gi) || []).length >= 3],
+    cond1: ['A first conditional (If you …, you’ll / you will …)', t => /\b(if|unless)\b[^.!?]{2,80}\b(will|won['’]t|['’]ll)\b/i.test(t)],
+    goodbye: ['A friendly ending (Good luck! / Best wishes, / Take care,)', t => /\b(good luck|best wishes|take care|see you soon|all the best|speak soon|love)\b/i.test(t.split('\n').slice(-3).join(' '))],
+    intro: ['Introduce yourself (I am … / I’m a … student)', t => /\b(i am|i['’]m)\s+(a|an|\d+|fourteen|thirteen|fifteen|sixteen|seventeen)\b/i.test(t)],
+    hobbies: ['Your leisure activities (In my free time … / I enjoy …)', t => /\b(leisure|free time|hobby|hobbies|i enjoy|i love|i like)\b/i.test(t)],
+    reason: ['Why you want to do it (I would like to … because …)', t => /\b(i would like to|i['’]d like to|i want to|i['’]d love to|i would love to)\b/i.test(t) && /\bbecause\b/i.test(t)],
+    vocab7: ['At least 2 unit words (voluntary, willing, experience, skills, confident …)', t => (t.match(/\b(voluntary|volunteer\w*|willing|experience\w*|skills?|confident|punctual|patient|proficien\w*|demonstrate\w*|strengths?|leisure)\b/gi) || []).length >= 2],
+    topic8: ['A topic sentence about open-plan offices', t => /open[- ]plan/i.test(t.split(/[.!?]/)[0] || '')],
+    both8: ['At least one advantage AND one disadvantage', t => /\b(cheap|cost|money|space|teamwork|team|ideas|approachable)\b/i.test(t) && /\b(concentrat|noise|noisy|privacy|private|ill|colds?|sick)\w*/i.test(t)],
+    noop: ['No personal opinion (no I think / in my opinion)', t => t.trim().length > 20 && !/\b(i think|in my opinion|i believe|personally|i feel)\b/i.test(t)],
+    title9: ['A title on the first line (short, no full stop)', t => { const f = (t.trim().split('\n')[0] || '').trim(); return f.length > 2 && f.split(/\s+/).length <= 8 && !/\.$/.test(f); }],
+    question9: ['A question to the reader (Have you ever …? / Do you …?)', t => /\?/.test(t) && /\b(you|your)\b/i.test(t)],
+    body9: ['At least 3 body-language words (eye contact, posture, nod, smile, folded, slumped …)', t => (t.match(/\b(eye contact|posture|nod\w*|smil\w*|folded|slumped|genuine|facial|lean\w*|cues?|gestures?|body language)\b/gi) || []).length >= 3],
+    advice9: ['Advice with an imperative (Put … / Look … / Don’t …)', t => /(^|[.!?]\s+|\n)(put|look|try|don['’]t|remember|smile|listen|keep|sit|nod|avoid|turn)\b/i.test(t)],
+    formalend: ['A formal sign-off (Yours sincerely, / Yours faithfully, / Kind regards,)', t => /\b(yours sincerely|yours faithfully|kind regards|best regards)\b/i.test(t)],
+    nocontr: ['Formal style: no contractions (I am, not I’m)', t => t.trim().length > 20 && !/\b\w+['’](m|re|ve|ll|d|t)\b/i.test(t) && !/\b(it|that|there|what|he|she)['’]s\b/i.test(t)],
+    propose: ['A polite suggestion (We would like to propose / We suggest / I recommend)', t => /\b(would like to (propose|suggest)|we suggest|i suggest|we propose|i propose|recommend)\b/i.test(t)],
+    nouns10: ['At least 2 nouns from Lesson 3 (improvement, participation, difference …)', t => (t.match(/\b(achievement|improvement|participation|difference|discussion|education|enthusiasm|excitement|involvement|knowledge|inclusion|disappointment|government|establishment|pleasure|correction|decision)\b/gi) || []).length >= 2],
+    adj16: ['At least 5 descriptive adjectives (beautiful, huge, graceful, endangered …)', t => (t.match(/\b(beautiful|graceful|huge|tiny|small|large|enormous|long|short|white|black|grey|brown|golden|bright|dark|wild|rare|endangered|nocturnal|endemic|amazing|remarkable|strange|unusual|harsh|hot|sandy|dry|thick|sharp|powerful|gentle|shy|clever|intelligent|colourful|adorable|inquisitive|elegant|fierce|dangerous|venomous|fast|slow|majestic|stunning|tropical|rocky|green|spotted|striped|delicate|precious|unique|magnificent|fascinating)\b/gi) || []).length >= 5],
+    help16: ['What people can do to help (should / can / never / protect / support)', t => /\b(should|can help|we can|you can|never|protect|support|donate|stop|avoid|stay on)\b/i.test(t)],
+    ref17: ['At least 2 reference words to avoid repetition (This / These / It / They / there)', t => (t.match(/(^|[.!?]\s+)(this|these|it|they|such|there)\b/gim) || []).length >= 2],
+    benefit17: ['Explain the benefits (would + verb)', t => (t.match(/\bwould\s+(make|help|reduce|improve|protect|attract|save|encourage|create|allow|give|be)\b/gi) || []).length >= 1],
+    heads18: ['At least 3 headings (Introduction / Findings / Recommendations / Conclusion)', t => (t.match(/^\s*(introduction|the problem|findings|reasons|recommendations?|conclusion|background|suggestions)\b/gim) || []).length >= 3],
+    purpose18: ['Purpose or result language (so that / in order to / so … that / as a result)', t => /\b(so that|in order to|so as to|as a result|therefore|such an? \w+ \w+ that|so \w+ that)\b/i.test(t)],
+    recommend18: ['A recommendation (I would recommend / should)', t => /\b(i would recommend|i recommend|should|it is recommended)\b/i.test(t)],
+    paras3: ['At least 3 paragraphs (press Enter between them)', t => t.split(/\n+/).filter(p => p.trim().split(/\s+/).length >= 8).length >= 3],
+  };
+  const C = (T.checks || ['count', 'topic', 'pastperfect', 'link']).map(k => LIB[k]);
+  W.nchecks = C.length;
+  const cks = C.map(c => { const d = el('div', 'check', `<i></i><span>${esc(c[0])}</span>`); $('.checks', box).append(d); return d; });
+  function wc(t) { return (t.trim().match(/\S+/g) || []).length; }
+  function upd() { const t = ta.value; $('#wc', box).textContent = wc(t); C.forEach((c, i) => cks[i].classList.toggle('on', c[1](t))); try { localStorage.setItem(key, t); } catch (e) {} }
+  ta.addEventListener('input', upd); upd();
+  $('#cp', box).onclick = async () => { try { await navigator.clipboard.writeText(ta.value); toast('Copied – paste it into your notebook or Teams'); } catch (e) { ta.select(); toast('Selected – press Ctrl+C to copy'); } };
+  W.score = () => { ta.readOnly = true; return C.filter(c => c[1](ta.value)).length; };
+  W.lockAll = () => {};
+  return W;
+};
+
+/* ---------- REPORT ---------- */
+function report() {
+  const app = $('#app'); app.innerHTML = ''; app.className = 'wrap'; scrollTo(0, 0);
+  const rows = LESSONS.map(l => { const b = S.best[l.id]; return { l, pct: b ? b.pct : null, m: b ? medalOf(b.pct) : '' }; });
+  const done = rows.filter(r => r.pct !== null), avg = done.length ? Math.round(done.reduce((a, r) => a + r.pct, 0) / done.length) : 0;
+  const code = (() => { const s = (S.name || 'student') + '|' + rows.map(r => r.pct ?? '-').join(','); let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return META.code + '-' + (h >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 6); })();
+  const c = el('section', 'cert pop');
+  c.innerHTML = `<div class="eyebrow">Certificate of achievement · ${META.unit}</div><h1>${META.title}</h1>
+    <div class="who">${esc(S.name || 'Add your name on the home page')}</div>
+    <p class="instr">${done.length === 6 ? `has completed all six live worksheets of ${META.unit}.` : `has completed ${done.length} of 6 worksheets so far.`}</p>
+    <div class="podium" style="margin:0 auto;max-width:420px">${rows.map(r => `<div class="slot lc-${r.l.col}"><div class="medal ${r.m ? 'm-' + r.m : ''}">${r.l.num}</div></div>`).join('')}</div>
+    <div style="overflow-x:auto"><table class="ctable"><thead><tr><th>Lesson</th><th>Medal</th><th>Best score</th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td>${r.l.num}. ${esc(r.l.title)}</td><td>${r.pct === null ? '–' : medalName[r.m]}</td><td>${r.pct === null ? '–' : r.pct + '%'}</td></tr>`).join('')}
+    <tr><th>Average (completed lessons)</th><th>${Math.round(S.xp)} XP</th><th>${avg}%</th></tr></tbody></table></div>
+    <div>Check code: <span class="code">${code}</span></div>
+    <p class="instr" style="font-size:14px">Take a screenshot of this certificate and send it to Mr. Jibber Ahmed Mohammed. Date: ${new Date().toLocaleDateString('en-GB')}</p>`;
+  const a = el('div', 'actions'); a.style.justifyContent = 'center'; a.style.border = '0';
+  const b = el('button', 'btn', '← All lessons'); b.onclick = () => { location.hash = 'home'; };
+  const r = el('button', 'btn ghost', 'Reset my progress'); let armed = false;
+  r.onclick = () => { if (!armed) { armed = true; r.textContent = 'Tap again to confirm reset'; return; } S.best = {}; S.xp = 0; save(); renderName(); report(); toast('Progress reset'); };
+  a.append(b, r); c.append(a); app.append(c);
+  if (done.length === 6) confetti();
+}
+
+/* ---------- ROUTER ---------- */
+function route() {
+  const h = location.hash.replace('#', '');
+  if (h === 'report') return report();
+  if (LESSONS.some(l => l.id === h)) return lesson(h);
+  $('#app').className = 'wrap'; home();
+}
+window.addEventListener('hashchange', route);
+setSnd(); renderName(); route();
+})();
+</script>
+</body></html>

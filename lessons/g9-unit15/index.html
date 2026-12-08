@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grade 9 · Unit 15: Healthy lifestyles</title>
+<meta name="description" content="Interactive lesson slides for Grade 9 · Unit 15: Healthy lifestyles – Cambridge IGCSE English as a Second Language (0510/0511).">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14213D;--navy2:#1D2F55;--red:#C8102E;--gold:#E9A23B;--green:#1E9E6A;--ink:#1B2236;--muted:#5C667A;--line:#DCE2EC;--bg:#0E1629;--acc:#E9A23B;--r:14px}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:15px/1.45 Figtree,system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+.app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);height:100vh;height:100dvh;width:100vw;overflow:hidden}
+.stage{min-width:0}
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:8px 14px;background:linear-gradient(90deg,#101a33,#16244a);border-bottom:1px solid rgba(255,255,255,.08)}
+.top img{width:38px;height:38px;border-radius:50%;background:#fff;padding:2px;flex:none}
+.ttl{min-width:0;flex:1}
+.ttl b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl span{display:block;font-size:12px;color:#AFC0DD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb{display:flex;gap:4px;flex-wrap:nowrap}
+.ib{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 11px;border-radius:10px;background:rgba(255,255,255,.07);font-weight:600;font-size:13px;white-space:nowrap;transition:background .15s}
+.ib:hover{background:rgba(255,255,255,.16)}.ib.on{background:var(--acc);color:#111}
+.ib svg{width:18px;height:18px;flex:none}
+.ib.hl{background:var(--gold);color:#1b1b1b}.ib.hl:hover{filter:brightness(1.07)}
+@media (max-width:980px){.ib .lb{display:none}.ib{padding:0 9px}}
+@media (max-width:700px){.top{flex-wrap:wrap;padding:6px 10px;gap:6px}.top img{width:32px;height:32px}.ttl{flex:1 1 calc(100% - 44px)}.ttl span{display:none}.tb{width:100%;overflow-x:auto;scrollbar-width:none;justify-content:space-between}.tb::-webkit-scrollbar{display:none}.ib{height:36px;flex:none}}
+/* stage */
+.stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:14px}
+.frame{position:relative;box-shadow:0 18px 50px rgba(0,0,0,.45);border-radius:6px;overflow:hidden;background:#fff;user-select:none}
+.frame img.sl{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.frame.fade img.sl{animation:fi .28s ease}
+@keyframes fi{from{opacity:.25}to{opacity:1}}
+.hot{position:absolute;border-radius:8px;cursor:pointer;outline:none}
+.hot .face{position:absolute;inset:0;border-radius:8px;transition:transform .45s cubic-bezier(.3,.9,.3,1),opacity .3s}
+.hot.q{animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(233,162,59,.0)}50%{box-shadow:0 0 0 5px rgba(233,162,59,.55)}}
+.hot img.ans{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;transform:rotateX(90deg);opacity:0;transition:transform .45s cubic-bezier(.3,.9,.3,1),opacity .2s}
+.hot.open img.ans{transform:none;opacity:1}.hot.open{animation:none}
+.hot .tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--gold);color:#1b1b1b;font-weight:700;font-size:clamp(9px,1.1vw,13px);padding:4px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:opacity .2s}
+.hot.open .tag{opacity:0;pointer-events:none}
+.hot:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--acc)}
+.lnk{position:absolute;border-radius:8px;display:block;outline:2px dashed transparent;transition:outline-color .2s,background .2s}
+.lnk:hover,.lnk:focus-visible{outline-color:var(--gold);background:rgba(233,162,59,.12)}
+.lnk em{position:absolute;right:-6px;top:-10px;background:var(--gold);color:#1b1b1b;font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px}
+.frame #layer{position:absolute;inset:0;z-index:2;pointer-events:none}.frame #layer>*{pointer-events:auto}
+.navz{position:absolute;top:0;bottom:0;width:14%;cursor:pointer;z-index:1}
+.navz.l{left:0}.navz.r{right:0}
+.nbtn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;z-index:3;transition:background .15s}
+.nbtn:hover{background:rgba(255,255,255,.25)}.nbtn.l{left:8px}.nbtn.r{right:8px}
+.nbtn svg{width:24px;height:24px}
+@media (max-width:700px){.nbtn{display:none}}
+.revall{position:absolute;right:22px;bottom:22px;z-index:4}
+/* bottom bar */
+.bot{display:flex;align-items:center;gap:12px;padding:8px 14px 10px;background:#0b1222;border-top:1px solid rgba(255,255,255,.06)}
+.cnt{font-variant-numeric:tabular-nums;font-weight:700;min-width:70px}
+.bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;cursor:pointer}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--gold))}
+.bar b{position:absolute;top:-3px;width:3px;height:14px;background:#AFC0DD;border-radius:2px;opacity:.7}
+.les{font-size:12px;color:#AFC0DD;max-width:34vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.credit{font-size:11px;color:#7f8fae;white-space:nowrap}
+@media (max-width:760px){.credit,.les{display:none}}
+/* panels */
+.scrim{position:fixed;inset:0;background:rgba(5,10,22,.6);backdrop-filter:blur(3px);z-index:20;display:none}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(380px,92vw);background:#fff;color:var(--ink);z-index:21;transform:translateX(-102%);transition:transform .3s cubic-bezier(.3,.9,.3,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{padding:18px 18px 10px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:18px;color:var(--navy)}.dh p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.dl{overflow:auto;padding:10px}
+.li{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;width:100%;text-align:left}
+.li:hover{background:#F1F4FA}.li.cur{background:#EAF0FB}
+.li .n{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--navy)}
+.li .n.a{background:var(--acc);color:#111}
+.li small{display:block;color:var(--muted);font-size:12px}
+.li b{display:block;font-size:14px}
+.sect{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin:14px 10px 4px}
+.modal{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.box{background:#fff;color:var(--ink);border-radius:18px;width:min(860px,100%);max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative}
+.box header{position:sticky;top:0;background:#fff;z-index:2;display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.box header h2{margin:0;font-size:19px;color:var(--navy);flex:1}
+.x{width:38px;height:38px;border-radius:10px;background:#F1F4FA;display:grid;place-items:center}
+.x svg{width:20px;height:20px}
+.bd{padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.th{border-radius:10px;overflow:hidden;border:2px solid transparent;background:#F1F4FA;position:relative;text-align:left}
+.th img{display:block;width:100%;aspect-ratio:var(--ar);object-fit:cover}
+.th span{position:absolute;left:6px;top:6px;background:rgba(20,33,61,.85);color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px}
+.th.cur{border-color:var(--acc)}.th:hover{border-color:#9fb3d6}
+.notes{position:fixed;right:14px;bottom:70px;width:min(420px,calc(100vw - 28px));max-height:46vh;overflow:auto;background:#fffdf5;color:#2b2b2b;border-radius:14px;padding:14px 16px;z-index:15;box-shadow:0 18px 50px rgba(0,0,0,.45);display:none;font-size:14px;white-space:pre-wrap}
+.notes.on{display:block}.notes h3{margin:0 0 6px;font-size:13px;letter-spacing:.06em;color:#8a6d1f}
+/* timer */
+.tm{text-align:center}.tm .big{font-size:clamp(70px,16vw,150px);font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy);line-height:1}
+.tm .big.end{color:var(--red);animation:blink .6s 6}
+@keyframes blink{50%{opacity:.25}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.chip{padding:9px 16px;border-radius:999px;background:#EEF2F9;font-weight:700}
+.chip.on,.chip:hover{background:var(--navy);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700}
+.btn.alt{background:#EEF2F9;color:var(--navy)}.btn.go{background:var(--green)}.btn:disabled{opacity:.45;cursor:default}
+/* word lab */
+.tabs{display:flex;gap:6px;background:#EEF2F9;padding:5px;border-radius:12px;margin-bottom:16px}
+.tabs button{flex:1;padding:9px;border-radius:9px;font-weight:700;color:var(--muted)}
+.tabs button.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(20,33,61,.12)}
+.fc{perspective:1400px;height:250px;margin:4px 0 14px}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.9,.3,1);transform-style:preserve-3d;cursor:pointer}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px}
+.fc .f{background:linear-gradient(135deg,#F4F7FC,#E6EDF8);border:1px solid var(--line)}
+.fc .b{background:linear-gradient(135deg,var(--navy),#2b4a8a);color:#fff;transform:rotateY(180deg)}
+.fc .w{font-size:clamp(26px,5vw,40px);font-weight:800;color:var(--navy)}
+.fc .p{color:var(--muted);font-style:italic;margin-top:4px}
+.fc .d{font-size:20px;font-weight:600}.fc .e{margin-top:12px;font-style:italic;opacity:.85}
+.hint{font-size:12px;color:var(--muted);text-align:center}
+.row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.qq{font-size:20px;font-weight:700;color:var(--navy);margin:6px 0 14px;line-height:1.35}
+.qk{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--acc2,#7a5b00);text-transform:uppercase}
+.opts{display:grid;gap:9px}
+.op{display:flex;gap:12px;align-items:center;text-align:left;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:600;font-size:16px;transition:border-color .15s,background .15s}
+.op:hover:not(:disabled){border-color:#9fb3d6;background:#F6F8FC}
+.op .k{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#EEF2F9;font-weight:800;color:var(--navy)}
+.op.ok{border-color:var(--green);background:#E8F7F0}.op.ok .k{background:var(--green);color:#fff}
+.op.no{border-color:var(--red);background:#FCECEE}.op.no .k{background:var(--red);color:#fff}
+.op:disabled{cursor:default}
+.prog{height:8px;border-radius:99px;background:#EEF2F9;overflow:hidden;margin:4px 0 14px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#53c79b);transition:width .3s}
+.fb{margin-top:12px;padding:11px 14px;border-radius:12px;font-weight:600;display:none}
+.fb.ok{display:block;background:#E8F7F0;color:#0f6b46}.fb.no{display:block;background:#FCECEE;color:#9b0f24}
+.score{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:700}
+.res{text-align:center;padding:10px}
+.res .stars{font-size:44px;letter-spacing:6px;color:var(--gold)}
+.res .pc{font-size:64px;font-weight:800;color:var(--navy);line-height:1}
+.cert{border:3px double var(--gold);border-radius:16px;padding:18px;margin:14px auto 6px;max-width:520px;background:linear-gradient(135deg,#fffdf6,#fff)}
+.cert h3{margin:0;color:var(--navy);font-size:20px}.cert .nm{font-size:26px;font-weight:800;margin:6px 0;color:var(--ink)}
+input.tx{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);font:inherit;font-size:17px}
+input.tx:focus{outline:none;border-color:var(--acc)}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pc2{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:#fff;transition:transform .15s,box-shadow .15s}
+.pc2:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,33,61,.12)}
+.pc2 .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:20px}
+.pc2 b{display:block;color:var(--navy)}.pc2 small{color:var(--muted)}
+.kbd{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.kbd kbd{background:#EEF2F9;border-radius:6px;padding:2px 8px;font-weight:700;font-family:inherit;text-align:center}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);background:#111a2e;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:all .25s;z-index:40;pointer-events:none;font-weight:600}
+.toast.on{opacity:1;transform:translateX(-50%)}
+:fullscreen .top{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <img src="../logo.png" alt="London International Schools logo">
+  <div class="ttl"><b id="hT"></b><span id="hS"></span></div>
+  <div class="tb">
+   <button class="ib" id="bMenu" title="Lessons (M)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="lb">Lessons</span></button>
+   <button class="ib opt" id="bGrid" title="All slides (G)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="lb">Slides</span></button>
+   <button class="ib hl" id="bWords" title="Word Lab (W)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span class="lb">Word Lab</span></button>
+   <button class="ib hl" id="bQuiz" title="Unit Challenge (Q)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span class="lb">Challenge</span></button>
+   <button class="ib" id="bPrac" title="Practise online (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lb">Practise</span></button>
+   <button class="ib opt" id="bTimer" title="Timer (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span class="lb">Timer</span></button>
+   <button class="ib opt" id="bNotes" title="Teacher notes (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span class="lb">Notes</span></button>
+   <button class="ib" id="bFull" title="Full screen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+   <button class="ib opt" id="bHelp" title="Keyboard shortcuts (?)">?</button>
+  </div>
+ </header>
+ <main class="stage" id="stage">
+  <button class="nbtn l" id="pv" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="frame" id="frame"><img class="sl" id="slide" alt=""><div class="navz l" id="zl"></div><div class="navz r" id="zr"></div><div id="layer"></div></div>
+  <button class="nbtn r" id="nx" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="ib hl revall" id="bRev" style="display:none" title="Reveal all answers (R)">👁 <span class="lb">Reveal all</span></button>
+ </main>
+ <footer class="bot">
+  <span class="cnt" id="cnt">1 / 1</span>
+  <div class="bar" id="bar"><i id="barI"></i></div>
+  <span class="les" id="les"></span>
+  <span class="credit">Mr. Jibber Ahmed Mohammed · B.Ed, M.A, TKT &amp; TESOL certified</span>
+ </footer>
+</div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="Lessons"><div class="dh"><h2 id="dT"></h2><p>Jump to any lesson or activity</p></div><div class="dl" id="dl"></div></nav>
+<div class="notes" id="notes"><h3>TEACHER NOTES · SLIDE <span id="nN"></span></h3><div id="nB"></div></div>
+<div class="modal" id="modal"><div class="box" role="dialog" aria-modal="true"><header><h2 id="mT"></h2><button class="x" id="mX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></button></header><div class="bd" id="mB"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const D={"slug": "g9-unit15", "title": "Grade 9 · Unit 15: Healthy lifestyles", "sub": "Cambridge IGCSE™ English as a Second Language (0510/0511) · Interactive lesson", "short": "Unit 15 – Healthy lifestyles", "aspect": 1.7777777777777777, "count": 49, "map": 3, "lessons": [{"n": 1, "slide": 6, "title": "Healthy Living"}, {"n": 2, "slide": 10, "title": "Ginger & Honey"}, {"n": 3, "slide": 17, "title": "Healthy-Living Talk"}, {"n": 4, "slide": 22, "title": "How Much? How Many?"}, {"n": 5, "slide": 29, "title": "Giving a Short Talk"}, {"n": 6, "slide": 37, "title": "Glass Half Full?"}], "slides": [{"notes": "Unit 15 – skills focus: SPEAKING (a short talk on a speaking card) and READING (short-answer questions). Ask: What is she doing? Why? How often do YOU exercise?", "reveal": [], "links": []}, {"notes": "Warm-up. Questions 2 and 3 preview ideas from the listening lessons (Hana: \"a healthy lifestyle can also be expensive\"; Miska: obsession can be stressful and dangerous).", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Each lesson has its own colour and its own live online worksheet.", "reveal": [], "links": [{"box": [7.0, 25.778, 11.8, 22.222], "goto": 6}, {"box": [5.0, 51.556, 15.5, 13.333], "goto": 6}, {"box": [22.5, 25.778, 11.799999999999997, 22.222], "goto": 10}, {"box": [20.5, 51.556, 15.5, 13.333], "goto": 10}, {"box": [38.0, 25.778, 11.799999999999997, 22.222], "goto": 17}, {"box": [36.0, 51.556, 15.5, 13.333], "goto": 17}, {"box": [53.5, 25.778, 11.799999999999997, 22.222], "goto": 22}, {"box": [51.5, 51.556, 15.5, 13.333], "goto": 22}, {"box": [69.0, 25.778, 11.799999999999997, 22.222], "goto": 29}, {"box": [67.0, 51.556, 15.5, 13.333], "goto": 29}, {"box": [84.5, 25.778, 11.799999999999997, 22.222], "goto": 37}, {"box": [82.5, 51.556, 15.5, 13.333], "goto": 37}]}, {"notes": "Learning intentions, p.213. Return to this slide at the end of the unit.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Pronunciation: im-MUNE, in-flam-MA-tion, mod-e-RA-tion, nu-TRI-tion, fa-TIGUE (/fəˈtiːɡ/), op-ti-MIS-tic, REM-e-dy.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": []}, {"notes": "Activity B1. Pairs: are these good ways to promote a healthy lifestyle? What else can people do? (drink water, avoid sugar, walk to school, limit screen time, wash hands…)", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "B2. There is no single correct answer; the discussion is the point. Example reasons: sleep (5) strengthens the immune system; sunlight (3) gives vitamin D, which also helps bones.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Activity B3. Encourage balanced answers: benefits AND risks (this prepares for the speaking card in Lesson 5).", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": []}, {"notes": "Activity C1. Ask about local dishes or drinks with ginger or honey (e.g. ginger tea, honey with bread, honey and lemon for a sore throat).", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "C2 answers: aesthetic i, afield a, alleviated g, boost f, clusters e, fatigue c, delicacy j, harvest h, wither b, principal d.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "C3: students predict and give reasons BEFORE reading; check in C4b. Note (a) – honey also has a long history, but the exact sentence is from the ginger text.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Texts in Appendix 2 (pp.318–322). Ginger text adapted from Horus, EgyptAir’s in-flight magazine.", "reveal": [{"type": "row", "pbox": [35.15, 32.267, 13.7, 11.199], "img": "r/14_0.webp", "answer": "delicacy"}, {"type": "row", "pbox": [35.15, 43.645, 13.7, 11.199], "img": "r/14_1.webp", "answer": "clusters"}, {"type": "row", "pbox": [35.15, 55.022, 13.7, 11.199], "img": "r/14_2.webp", "answer": "aesthetic"}, {"type": "row", "pbox": [35.15, 66.4, 13.7, 11.199], "img": "r/14_3.webp", "answer": "wither"}, {"type": "row", "pbox": [35.15, 77.778, 13.7, 11.199], "img": "r/14_4.webp", "answer": "alleviated"}, {"type": "row", "pbox": [81.15, 32.267, 13.7, 11.199], "img": "r/14_5.webp", "answer": "harvest"}, {"type": "row", "pbox": [81.15, 43.645, 13.7, 11.199], "img": "r/14_6.webp", "answer": "principal"}, {"type": "row", "pbox": [81.15, 55.022, 13.7, 11.199], "img": "r/14_7.webp", "answer": "afield"}, {"type": "row", "pbox": [81.15, 66.4, 13.7, 11.199], "img": "r/14_8.webp", "answer": "boost"}, {"type": "row", "pbox": [81.15, 77.778, 13.7, 11.199], "img": "r/14_9.webp", "answer": "fatigue"}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "C4c note-taking: at least three history facts, four locations, the production process, four uses and one surprising fact. C5: students share their notes with their partner – no reading aloud from the text!", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "C5 (info gap): each student tells their partner about their food. C6: discussion. Many cultures use honey for sore throats and ginger for nausea.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": []}, {"notes": "Activity D1. The book gives (a i) as an example: \"Need to listen for a time of day, or other information about when.\"", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Audioscript D2 in Appendix 3. Recording 4: the shop has sold out of smaller sizes in the first style; he tries 42, which is tight, asks for 42½ in red, but they only have it in blue.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Activity D3. Then students add one more thing each speaker said (e.g. Speaker 1: sunlight boosts the immune system and it is free; Speaker 2: she has stopped going to the gym; Speaker 3: eat fewer sugary treats, eat fruit instead).", "reveal": [{"type": "row", "pbox": [79.15, 25.334, 15.2, 6.932], "img": "r/20_0.webp", "answer": "Speaker 2"}, {"type": "row", "pbox": [79.15, 36.0, 15.2, 6.932], "img": "r/20_1.webp", "answer": "Speaker 1"}, {"type": "row", "pbox": [79.15, 46.667, 15.2, 6.932], "img": "r/20_2.webp", "answer": "Speaker 3"}, {"type": "row", "pbox": [79.15, 57.334, 15.2, 6.932], "img": "r/20_3.webp", "answer": "Speaker 2"}, {"type": "row", "pbox": [79.15, 68.0, 15.2, 6.932], "img": "r/20_4.webp", "answer": "Speaker 3"}, {"type": "row", "pbox": [79.15, 78.667, 15.2, 6.932], "img": "r/20_5.webp", "answer": "Speaker 1"}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Summary of recordings 1 and 3. Ask: Which tip is the easiest for you to follow? Which is the hardest?", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": []}, {"notes": "Teacher note: the coursebook example (p.218) contains a mistake – \"A few different fruit and nuts is ideal\". The audioscript (Recording 3) says \"A mix of different fruit and nuts is ideal\", where singular \"is\" agrees with \"a mix\". Use this as a noticing activity.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "LF2 answers from the ginger and honey texts (Appendix 2). LF3 examples from Recordings 3 and 4 (Appendix 3).", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Extension of the Language Focus. Quick quiz: ___ water (much / a lot of); ___ studies (many / a large number of).", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "LF4: plural-only nouns – jeans, trousers, shorts, pyjamas, glasses, sunglasses, scissors, headphones, tights. (Shoes and gloves are not plural-only, but we also say \"a pair of\".) LF5: brainstorm containers and portions.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "LF6. Accept any phrase that is grammatical and logical. \"20 hours of exercise a week\" contradicts \"less really be more\".", "reveal": [{"type": "row", "pbox": [10.15, 66.934, 84.7, 8.71], "img": "r/27_0.webp", "answer": "also possible: a variety of · a majority of"}, {"type": "row", "pbox": [10.15, 74.934, 84.7, 8.71], "img": "r/27_1.webp", "answer": "also possible: a large number of · a majority of · a mix of"}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Language tip p.219. Money and time look plural but are uncountable → much. In positive sentences, \"a lot of\" often sounds more natural: \"We spent a lot of money.\"", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": []}, {"notes": "Activity E1. Prompts usually move from personal (easy) to abstract (challenging) – just like in the IGCSE speaking test.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "E2: Layla → 1, Sara → 2, Hana → 3, Miska → 4, Adam → 5; Mustafa does not fit. E3: the italic phrases are the extra sentences a–e; phrase f does not fit.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Activity E4 – check with the audioscript in Appendix 3. Point out the linking words the students use: furthermore, in addition, having said that, firstly, secondly.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Language tip p.220. Linking words are just as important in speaking as in writing – the examiner listens for them under \"development and organisation\".", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Activity E6. Pairs: one prepares each option for two minutes, then they discuss and each says which they prefer and why. Use ideas from the listening.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Exam-style question p.225 and Speaking tip. Students take turns: A talks (about 2 minutes), B listens and gives feedback, then swap.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Model talk (about 1.5 minutes). Highlight: evaluates BOTH options, positive and negative, personal example, clear preference with reasons, linking words (firstly, on the other hand, however, in fact, overall).", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": []}, {"notes": "G1: the question asks whether you are an optimist or a pessimist. G2 answers: a v, b iii, c ii, d i, e iv.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "G3: a-ii, b-i, c-iv, d-iii, e-v. Ask students to give a grammatical or logical reason for each match (e.g. \"even though\" introduces a contrast in b).", "reveal": [{"type": "row", "pbox": [54.65, 23.556, 40.2, 12.976], "img": "r/39_0.webp", "answer": "ii helping people to recover more quickly."}, {"type": "row", "pbox": [54.65, 36.711, 40.2, 12.976], "img": "r/39_1.webp", "answer": "i even though it sounds incredibly simple."}, {"type": "row", "pbox": [54.65, 49.867, 40.2, 12.976], "img": "r/39_2.webp", "answer": "iv will begin to happen automatically."}, {"type": "row", "pbox": [54.65, 63.022, 40.2, 12.976], "img": "r/39_3.webp", "answer": "iii we need to recognise and accept that fact."}, {"type": "row", "pbox": [54.65, 76.178, 40.2, 12.976], "img": "r/39_4.webp", "answer": "v you can train yourself to become better."}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Summary of Text 15.1 (pp.222–223). Writer’s purpose: to persuade and encourage readers that they can LEARN to be more positive. Tone: friendly, encouraging, direct (\"Give it a try!\").", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "G5. Students must correct the false statements using words from the text.", "reveal": [{"type": "row", "pbox": [52.65, 23.556, 42.2, 10.487], "img": "r/41_0.webp", "answer": "FALSE We do not really understand why this happens."}, {"type": "row", "pbox": [52.65, 34.222, 42.2, 10.487], "img": "r/41_1.webp", "answer": "FALSE It does not mean the future is bleak."}, {"type": "row", "pbox": [52.65, 44.889, 42.2, 10.487], "img": "r/41_2.webp", "answer": "TRUE Smile more often and feel your mood improve."}, {"type": "row", "pbox": [52.65, 55.556, 42.2, 10.487], "img": "r/41_3.webp", "answer": "TRUE It will begin to happen automatically."}, {"type": "row", "pbox": [52.65, 66.222, 42.2, 10.487], "img": "r/41_4.webp", "answer": "FALSE Nobody’s life is always 100% ‘glass full’."}, {"type": "row", "pbox": [52.65, 76.889, 42.2, 10.487], "img": "r/41_5.webp", "answer": "FALSE Acknowledge the weakness, then decide on a strategy to overcome it."}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Activity G6 and Reflection box (p.223).", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Text 15.2 pp.226–227. Exam trap in Q1: the question asks about the PRESENT total – 1.5 million – not 750 000 (only aged 15–34) or 2 million (people who intend to convert).", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Exam-style reading questions, Total 8. Q6 needs three separate ideas for three marks.", "reveal": [{"type": "row", "pbox": [45.65, 23.556, 48.7, 10.487], "img": "r/44_0.webp", "answer": "1.5 million [1]"}, {"type": "row", "pbox": [45.65, 34.222, 48.7, 10.487], "img": "r/44_1.webp", "answer": "it would increase his risk of a bone injury (medical condition) [1]"}, {"type": "row", "pbox": [45.65, 44.889, 48.7, 10.487], "img": "r/44_2.webp", "answer": "at a summer camp for teenage vegans [1]"}, {"type": "row", "pbox": [45.65, 55.556, 48.7, 10.487], "img": "r/44_3.webp", "answer": "on family holidays (few vegan options) [1]"}, {"type": "row", "pbox": [45.65, 66.222, 48.7, 10.487], "img": "r/44_4.webp", "answer": "anything made of leather [1]"}, {"type": "row", "pbox": [45.65, 76.889, 48.7, 10.487], "img": "r/44_5.webp", "answer": "choices are limited · it is unnatural · it lacks certain nutrients · it is expensive [3]"}], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Project p.224 (groups of four, max. 5 minutes). Episode ideas: sleep, healthy snacks, exercise at home, positive thinking. Students Speak video: reasons for taking care of our health.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Check your progress p.227.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Quick-fire review.", "reveal": [], "links": [{"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "", "reveal": [], "links": [{"box": [38.251, 32.667, 31.875999999999998, 14.399999999999999], "url": "https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/g9-unit15/"}, {"box": [4.5, 50.001, 31.876000000000005, 14.399999999999999], "url": "https://abuahmedjibber-maker.github.io/igcse-platform/listening/g9-unit15/"}, {"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}, {"notes": "Collect exit tickets. Homework: the live worksheets.", "reveal": [], "links": [{"box": [68.0, 19.556, 24.0, 42.667], "url": "https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/g9-unit15/"}, {"box": [92.8, 1.867, 5.85, 3.733], "goto": 3}]}], "vocab": [{"word": "immune system", "pos": "n.", "def": "the body’s defence against illness", "ex": "Sleep strengthens it."}, {"word": "inflammation", "pos": "n.", "def": "swelling and pain in part of the body", "ex": "muscle inflammation"}, {"word": "moderation", "pos": "n.", "def": "not too much, not too little", "ex": "Eat sweets in moderation."}, {"word": "nutrition", "pos": "n.", "def": "the food you need to be healthy", "ex": "good nutrition"}, {"word": "fatigue", "pos": "n.", "def": "extreme tiredness", "ex": "Honey prevents fatigue."}, {"word": "boost", "pos": "n.", "def": "an improvement or increase", "ex": "an energy boost"}, {"word": "optimistic", "pos": "adj.", "def": "expecting good things to happen", "ex": "Stay optimistic!"}, {"word": "remedy", "pos": "n.", "def": "a treatment for an illness", "ex": "a natural remedy"}, {"word": "aesthetic", "pos": "adj.", "def": "alleviated  v.", "ex": ""}, {"word": "alleviated", "pos": "v.", "def": "clusters  n.", "ex": ""}, {"word": "clusters", "pos": "n.", "def": "delicacy  n.", "ex": ""}, {"word": "delicacy", "pos": "n.", "def": "wither  v.", "ex": ""}, {"word": "afield", "pos": "adv.", "def": "boost  n.", "ex": ""}, {"word": "harvest", "pos": "v.", "def": "principal  adj.", "ex": ""}], "quiz": [{"kind": "Vocabulary", "q": "Which word means: “the body’s defence against illness”?", "choices": ["immune system", "boost", "nutrition", "delicacy"], "a": "immune system", "shuffle": true, "why": "Example: Sleep strengthens it."}, {"kind": "Vocabulary", "q": "Which word means: “swelling and pain in part of the body”?", "choices": ["inflammation", "harvest", "afield", "fatigue"], "a": "inflammation", "shuffle": true, "why": "Example: muscle inflammation"}, {"kind": "Complete the sentence", "q": "muscle _____", "choices": ["inflammation", "nutrition", "remedy", "delicacy"], "a": "inflammation", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “not too much, not too little”?", "choices": ["moderation", "harvest", "boost", "nutrition"], "a": "moderation", "shuffle": true, "why": "Example: Eat sweets in moderation."}, {"kind": "Complete the sentence", "q": "Eat sweets in _____.", "choices": ["moderation", "remedy", "delicacy", "optimistic"], "a": "moderation", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “the food you need to be healthy”?", "choices": ["nutrition", "aesthetic", "moderation", "boost"], "a": "nutrition", "shuffle": true, "why": "Example: good nutrition"}, {"kind": "Complete the sentence", "q": "good _____", "choices": ["nutrition", "clusters", "alleviated", "boost"], "a": "nutrition", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “extreme tiredness”?", "choices": ["fatigue", "clusters", "boost", "harvest"], "a": "fatigue", "shuffle": true, "why": "Example: Honey prevents fatigue."}, {"kind": "Complete the sentence", "q": "Honey prevents _____.", "choices": ["fatigue", "clusters", "boost", "remedy"], "a": "fatigue", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “an improvement or increase”?", "choices": ["boost", "optimistic", "immune system", "nutrition"], "a": "boost", "shuffle": true, "why": "Example: an energy boost"}, {"kind": "Complete the sentence", "q": "an energy _____", "choices": ["boost", "nutrition", "aesthetic", "harvest"], "a": "boost", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “expecting good things to happen”?", "choices": ["optimistic", "delicacy", "fatigue", "harvest"], "a": "optimistic", "shuffle": true, "why": "Example: Stay optimistic!"}, {"kind": "Complete the sentence", "q": "Stay _____!", "choices": ["optimistic", "remedy", "aesthetic", "nutrition"], "a": "optimistic", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “a treatment for an illness”?", "choices": ["remedy", "harvest", "fatigue", "inflammation"], "a": "remedy", "shuffle": true, "why": "Example: a natural remedy"}, {"kind": "Complete the sentence", "q": "a natural _____", "choices": ["remedy", "clusters", "inflammation", "optimistic"], "a": "remedy", "shuffle": true}, {"kind": "Vocabulary", "q": "Which word means: “alleviated  v.”?", "choices": ["aesthetic", "remedy", "alleviated", "afield"], "a": "aesthetic", "shuffle": true, "why": ""}, {"kind": "Vocabulary", "q": "Which word means: “clusters  n.”?", "choices": ["alleviated", "clusters", "afield", "inflammation"], "a": "alleviated", "shuffle": true, "why": ""}, {"kind": "Vocabulary", "q": "Which word means: “delicacy  n.”?", "choices": ["clusters", "fatigue", "aesthetic", "delicacy"], "a": "clusters", "shuffle": true, "why": ""}, {"kind": "Vocabulary", "q": "Which word means: “wither  v.”?", "choices": ["delicacy", "optimistic", "afield", "boost"], "a": "delicacy", "shuffle": true, "why": ""}, {"kind": "Vocabulary", "q": "Which word means: “boost  n.”?", "choices": ["afield", "fatigue", "optimistic", "boost"], "a": "afield", "shuffle": true, "why": ""}, {"kind": "Vocabulary", "q": "Which word means: “principal  adj.”?", "choices": ["harvest", "alleviated", "moderation", "boost"], "a": "harvest", "shuffle": true, "why": ""}], "practice": [{"kind": "sheet", "title": "Live worksheets", "sub": "Six lesson worksheets with medals & certificate", "url": "https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/g9-unit15/"}, {"kind": "listen", "title": "Listening & speaking test", "sub": "Live audio test with speaking practice", "url": "https://abuahmedjibber-maker.github.io/igcse-platform/listening/g9-unit15/"}, {"kind": "dl", "title": "Download the PowerPoint", "sub": "Interactive slides for the classroom (.pptx)", "url": "Unit-15-Healthy-Lifestyles-Grade-9-IGCSE-ESL.pptx"}]};
+const $=s=>document.getElementById(s);
+const pad=n=>String(n).padStart(2,'0');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const KEY='lis-lesson-'+D.slug;
+let cur=1, notesOn=false;
+document.documentElement.style.setProperty('--ar',D.aspect);
+$('hT').textContent=D.title; $('hS').textContent=D.sub; $('dT').textContent=D.title;
+// preload helper
+const cache={};function pre(n){if(n<1||n>D.count||cache[n])return;const i=new Image();i.src='s/'+pad(n)+'.webp';cache[n]=i}
+function lessonOf(n){let L=null;for(const l of D.lessons){if(l.slide<=n)L=l}return L}
+function fit(){const st=$('stage'),f=$('frame');const W=st.clientWidth-28,H=st.clientHeight-28;let w=W,h=W/D.aspect;if(h>H){h=H;w=H*D.aspect}f.style.width=w+'px';f.style.height=h+'px'}
+addEventListener('resize',fit);
+function go(n,anim=true){n=Math.max(1,Math.min(D.count,n));const ch=n!==cur;cur=n;const f=$('frame');
+ $('slide').src='s/'+pad(n)+'.webp';$('slide').alt='Slide '+n+' of '+D.count;
+ if(ch&&anim){f.classList.remove('fade');void f.offsetWidth;f.classList.add('fade')}
+ $('cnt').textContent=n+' / '+D.count;$('barI').style.width=(n/D.count*100)+'%';
+ const L=lessonOf(n);$('les').textContent=L?('Lesson '+L.n+' · '+L.title):'Unit overview';
+ build();pre(n+1);pre(n+2);pre(n-1);store.set(KEY,n);
+ history.replaceState(null,'','#'+n);
+ const s=D.slides[n-1];$('nN').textContent=n;$('nB').textContent=s.notes||'No notes for this slide.';
+ document.querySelectorAll('.li').forEach(e=>e.classList.toggle('cur',+e.dataset.s===(L?L.slide:-1)));
+}
+function build(){const s=D.slides[cur-1],ly=$('layer');ly.innerHTML='';
+ (s.reveal||[]).forEach((r,k)=>{const h=document.createElement('div');h.className='hot q';h.tabIndex=0;h.setAttribute('role','button');
+  const b=r.pbox;Object.assign(h.style,{left:b[0]+'%',top:b[1]+'%',width:b[2]+'%',height:b[3]+'%'});
+  const lab={mystery:'Tap to reveal',model:'👁 Show model answer',letter:'',row:''}[r.type];
+  h.setAttribute('aria-label',r.type==='model'?'Show model answer':'Reveal answer');
+  const im=new Image();im.className='ans';im.alt=r.answer||'Answer';im.src=r.img;h.appendChild(im);
+  const t=document.createElement('span');t.className='tag';t.textContent=lab;if(r.type==='letter'||r.type==='row'){t.style.display='none'}if(r.type==='row'){h.classList.remove('q')}if(r.type==='mystery'){t.style.opacity='0'}h.appendChild(t);
+  h.onclick=e=>{e.stopPropagation();h.classList.toggle('open');};h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}};
+  ly.appendChild(h)});
+ (s.links||[]).forEach(l=>{const a=document.createElement('a');a.className='lnk';const b=l.box;Object.assign(a.style,{left:b[0]+'%',top:b[1]+'%',width:b[2]+'%',height:b[3]+'%'});
+  if(l.goto){a.href='#'+l.goto;a.title=l.goto===D.map?'Back to the unit map':'Go to slide '+l.goto;a.onclick=e=>{e.preventDefault();e.stopPropagation();go(l.goto)}}
+  else{a.href=l.url;a.target='_blank';a.rel='noopener';a.title='Open '+l.url;a.innerHTML='<em>Open ↗</em>';a.onclick=e=>e.stopPropagation()}
+  ly.appendChild(a)});
+ $('bRev').style.display=(s.reveal&&s.reveal.length>1)?'':'none';
+}
+function revealAll(){const hs=[...document.querySelectorAll('.hot')];const all=hs.every(h=>h.classList.contains('open'));hs.forEach((h,i)=>setTimeout(()=>h.classList.toggle('open',!all),i*90))}
+$('bRev').onclick=revealAll;
+$('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);$('zl').onclick=()=>go(cur-1);$('zr').onclick=()=>go(cur+1);
+$('bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();go(Math.ceil((e.clientX-r.left)/r.width*D.count))};
+D.lessons.forEach(l=>{const m=document.createElement('b');m.style.left=((l.slide-1)/D.count*100)+'%';m.title='Lesson '+l.n;$('bar').appendChild(m)});
+// swipe
+let tx=null;$('stage').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('stage').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));tx=null});
+// drawer
+function drawer(on){$('drawer').classList.toggle('on',on);$('scrim').classList.toggle('on',on)}
+$('bMenu').onclick=()=>drawer(true);$('scrim').onclick=()=>{drawer(false)};
+(function(){const dl=$('dl');const add=(html,fn,cls='')=>{const b=document.createElement('button');b.className='li '+cls;b.innerHTML=html;b.onclick=()=>{fn();drawer(false)};dl.appendChild(b);return b};
+ dl.insertAdjacentHTML('beforeend','<div class="sect">UNIT</div>');
+ add('<span class="n a">★</span><span><b>Unit cover</b><small>Start from the beginning</small></span>',()=>go(1));
+ if(D.map)add('<span class="n a">⌂</span><span><b>Unit map</b><small>Your journey through the unit</small></span>',()=>go(D.map));
+ dl.insertAdjacentHTML('beforeend','<div class="sect">LESSONS</div>');
+ D.lessons.forEach(l=>{const b=add('<span class="n">'+l.n+'</span><span><b>'+esc(l.title)+'</b><small>Lesson '+l.n+' · slide '+l.slide+'</small></span>',()=>go(l.slide));b.dataset.s=l.slide});
+ dl.insertAdjacentHTML('beforeend','<div class="sect">PRACTICE</div>');
+ add('<span class="n" style="background:#E9A23B;color:#111">W</span><span><b>Word Lab</b><small>Flashcards, meaning match &amp; spelling</small></span>',openWords);
+ add('<span class="n" style="background:#1E9E6A">Q</span><span><b>Unit Challenge</b><small>Auto-marked quiz with certificate</small></span>',openQuiz);
+ add('<span class="n" style="background:#C8102E">P</span><span><b>Practise online</b><small>Live listening, reading &amp; writing</small></span>',openPrac);
+})();
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+// modal
+let onClose=null;
+function modal(title,html,cb){$('mT').textContent=title;$('mB').innerHTML=html;$('modal').classList.add('on');$('scrim').classList.add('on');onClose=cb||null}
+function closeModal(){$('modal').classList.remove('on');$('scrim').classList.remove('on');if(onClose)onClose();onClose=null}
+$('mX').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
+// grid
+$('bGrid').onclick=()=>{let h='<div class="grid">';for(let i=1;i<=D.count;i++)h+='<button class="th'+(i===cur?' cur':'')+'" data-n="'+i+'"><img loading="lazy" src="t/'+pad(i)+'.webp" alt="Slide '+i+'"><span>'+i+'</span></button>';h+='</div>';modal('All slides',h);
+ document.querySelectorAll('.th').forEach(b=>b.onclick=()=>{closeModal();go(+b.dataset.n)});const c=document.querySelector('.th.cur');if(c)c.scrollIntoView({block:'center'})};
+// notes
+$('bNotes').onclick=()=>{notesOn=!notesOn;$('notes').classList.toggle('on',notesOn);$('bNotes').classList.toggle('on',notesOn)};
+// fullscreen
+$('bFull').onclick=()=>{try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen()}catch(e){}};
+document.addEventListener('fullscreenchange',()=>setTimeout(fit,60));
+// toast
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+// timer
+let tmI=null,tmLeft=0;
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.3);o.start(a.currentTime+t);o.stop(a.currentTime+t+.3)})}catch(e){}}
+$('bTimer').onclick=()=>{modal('Classroom timer','<div class="tm"><div class="big" id="tmB">2:00</div><div class="chips" id="tmC">'+[30,60,120,180,300,600].map(s=>'<button class="chip'+(s===120?' on':'')+'" data-s="'+s+'">'+(s<60?s+' sec':s/60+' min')+'</button>').join('')+'</div><div class="row"><button class="btn go" id="tmS">▶ Start</button><button class="btn alt" id="tmR">Reset</button></div></div>',()=>{clearInterval(tmI);tmI=null});
+ let base=120;tmLeft=base;const show=()=>{$('tmB').textContent=Math.floor(tmLeft/60)+':'+pad(tmLeft%60)};show();
+ document.querySelectorAll('#tmC .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#tmC .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');base=+c.dataset.s;tmLeft=base;clearInterval(tmI);tmI=null;$('tmS').textContent='▶ Start';$('tmB').classList.remove('end');show()});
+ $('tmS').onclick=()=>{if(tmI){clearInterval(tmI);tmI=null;$('tmS').textContent='▶ Start';return}if(tmLeft<=0)tmLeft=base;$('tmB').classList.remove('end');$('tmS').textContent='⏸ Pause';tmI=setInterval(()=>{tmLeft--;show();if(tmLeft<=0){clearInterval(tmI);tmI=null;$('tmS').textContent='▶ Start';$('tmB').classList.add('end');beep()}},1000)};
+ $('tmR').onclick=()=>{clearInterval(tmI);tmI=null;tmLeft=base;$('tmS').textContent='▶ Start';$('tmB').classList.remove('end');show()};
+};
+// help
+$('bHelp').onclick=()=>modal('Keyboard shortcuts','<div class="kbd"><kbd>→ / Space</kbd><span>Next slide</span><kbd>←</kbd><span>Previous slide</span><kbd>R</kbd><span>Reveal all answers on this slide</span><kbd>M</kbd><span>Lessons menu</span><kbd>G</kbd><span>All slides</span><kbd>W</kbd><span>Word Lab</span><kbd>Q</kbd><span>Unit Challenge quiz</span><kbd>P</kbd><span>Practise online</span><kbd>T</kbd><span>Classroom timer</span><kbd>N</kbd><span>Teacher notes</span><kbd>F</kbd><span>Full screen</span><kbd>Home / End</kbd><span>First / last slide</span></div><p style="color:#5C667A;margin-top:16px">Tip: click the gold <b>?</b> boxes and the “Show model answer” buttons to reveal answers one by one. On phones and tablets, swipe left or right to change slides.</p>');
+// practise
+function openPrac(){let h='<p style="margin-top:0;color:#5C667A">Live pages for this unit. They open in a new tab and work on any phone, tablet or computer – no login needed.</p><div class="pcards">';
+ const ic={dl:['⬇','#14213D'],listen:['🎧','#6B2F8F'],read:['📖','#C8102E'],write:['✍️','#1E9E6A'],sheet:['🏅','#E9A23B'],grammar:['🧩','#2E7FD6']};
+ D.practice.forEach(p=>{const c=ic[p.kind]||ic.read;h+='<a class="pc2" href="'+p.url+'" target="_blank" rel="noopener"><span class="ic" style="background:'+c[1]+'">'+c[0]+'</span><span><b>'+esc(p.title)+'</b><small>'+esc(p.sub)+'</small></span></a>'});
+ h+='</div>';modal('Practise online – '+D.short,h)}
+$('bPrac').onclick=openPrac;
+// ---------- Word Lab ----------
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function openWords(){if(!D.vocab.length){modal('Word Lab','<p>This unit has no word list.</p>');return}
+ modal('Word Lab – '+D.vocab.length+' key words','<div class="tabs"><button class="on" data-t="cards">Flashcards</button><button data-t="match">Meaning match</button><button data-t="spell">Spell it</button></div><div id="wl"></div>');
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');({cards:wCards,match:wMatch,spell:wSpell})[b.dataset.t]()});wCards()}
+$('bWords').onclick=openWords;
+function wCards(){let L=D.vocab.slice(),i=0,known=new Set(store.get(KEY+'-known',[]));const wl=$('wl');
+ const draw=()=>{const v=L[i];wl.innerHTML='<div class="score"><span>Card '+(i+1)+' of '+L.length+'</span><span>✓ I know '+known.size+' / '+D.vocab.length+'</span></div><div class="fc" id="fc"><div class="in"><div class="f"><div class="w">'+esc(v.word)+'</div><div class="p">'+esc(v.pos)+'</div><div class="hint" style="margin-top:18px">Tap the card to see the meaning</div></div><div class="b"><div class="d">'+esc(v.def)+'</div>'+(v.ex?'<div class="e">“'+esc(v.ex)+'”</div>':'')+'</div></div></div><div class="row"><button class="btn alt" id="fp">← Back</button><button class="btn alt" id="fs">🔀 Shuffle</button><button class="btn alt" id="fsay">🔊 Listen</button><button class="btn '+(known.has(v.word)?'go':'alt')+'" id="fk">'+(known.has(v.word)?'✓ Known':'I know it')+'</button><button class="btn" id="fn">Next →</button></div>';
+  $('fc').onclick=()=>$('fc').classList.toggle('flip');$('fp').onclick=()=>{i=(i-1+L.length)%L.length;draw()};$('fn').onclick=()=>{i=(i+1)%L.length;draw()};$('fs').onclick=()=>{L=shuffle(L);i=0;draw();toast('Cards shuffled')};
+  $('fk').onclick=()=>{known.has(v.word)?known.delete(v.word):known.add(v.word);store.set(KEY+'-known',[...known]);draw()};
+  $('fsay').onclick=()=>{try{const u=new SpeechSynthesisUtterance(v.word+'. '+v.def);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Speech is not available on this device')}}};draw()}
+function wMatch(){const L=shuffle(D.vocab).slice(0,Math.min(10,D.vocab.length));let i=0,sc=0;const wl=$('wl');
+ const draw=()=>{if(!wl.isConnected)return;if(i>=L.length){wl.innerHTML=result(sc,L.length,'Meaning match');$('again').onclick=wMatch;return}const v=L[i];const ops=shuffle([v,...shuffle(D.vocab.filter(x=>x.word!==v.word)).slice(0,3)]);
+  wl.innerHTML='<div class="score"><span>Question '+(i+1)+' of '+L.length+'</span><span>Score '+sc+'</span></div><div class="prog"><i style="width:'+(i/L.length*100)+'%"></i></div><div class="qk">Which word means…</div><div class="qq">'+esc(v.def)+'</div><div class="opts">'+ops.map((o,k)=>'<button class="op" data-w="'+esc(o.word)+'"><span class="k">'+'ABCD'[k]+'</span>'+esc(o.word)+'</button>').join('')+'</div><div class="fb" id="fb"></div>';
+  wl.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const ok=b.dataset.w===v.word;if(ok)sc++;wl.querySelectorAll('.op').forEach(x=>{x.disabled=true;if(x.dataset.w===v.word)x.classList.add('ok')});if(!ok)b.classList.add('no');
+   const fb=$('fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'✓ Correct!'+(v.ex?' “'+v.ex+'”':''):'✗ The answer is “'+v.word+'”.'+(v.ex?' “'+v.ex+'”':'');setTimeout(()=>{i++;draw()},ok?1300:2300)})};draw()}
+function wSpell(){const L=shuffle(D.vocab).slice(0,Math.min(8,D.vocab.length));let i=0,sc=0;const wl=$('wl');
+ const draw=()=>{if(!wl.isConnected)return;if(i>=L.length){wl.innerHTML=result(sc,L.length,'Spell it');$('again').onclick=wSpell;return}const v=L[i];const first=v.word[0];
+  wl.innerHTML='<div class="score"><span>Word '+(i+1)+' of '+L.length+'</span><span>Score '+sc+'</span></div><div class="prog"><i style="width:'+(i/L.length*100)+'%"></i></div><div class="qk">Type the word ('+esc(v.pos)+') – it starts with “'+esc(first)+'” and has '+v.word.replace(/[^A-Za-z]/g,'').length+' letters</div><div class="qq">'+esc(v.def)+'</div><input class="tx" id="sp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here and press Enter"><div class="row" style="margin-top:12px"><button class="btn alt" id="hn">💡 Hint</button><button class="btn" id="ck">Check</button></div><div class="fb" id="fb"></div>';
+  const inp=$('sp');inp.focus();let hint=1;
+  $('hn').onclick=()=>{hint=Math.min(v.word.length-1,hint+1);inp.value=v.word.slice(0,hint);inp.focus()};
+  const check=()=>{const ok=inp.value.trim().toLowerCase()===v.word.toLowerCase();if(ok)sc++;const fb=$('fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'✓ Perfect spelling!':'✗ It is spelled: '+v.word;inp.disabled=true;$('ck').disabled=true;setTimeout(()=>{i++;draw()},ok?1100:2200)};
+  $('ck').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()}};draw()}
+function result(sc,n,what){const pc=Math.round(sc/n*100),st=pc>=90?3:pc>=60?2:pc>=30?1:0;
+ return '<div class="res"><div class="stars">'+'★'.repeat(st)+'<span style="color:#DCE2EC">'+'★'.repeat(3-st)+'</span></div><div class="pc">'+pc+'%</div><p>'+sc+' out of '+n+' in '+what+'. '+(pc>=90?'Outstanding!':pc>=60?'Well done – keep practising!':'Good try – review the words and try again.')+'</p><button class="btn" id="again">↻ Try again</button></div>'}
+// ---------- Unit Challenge ----------
+function openQuiz(){if(!D.quiz.length){modal('Unit Challenge','<p>No quiz for this unit.</p>');return}
+ const nm=store.get('lis-student-name','');
+ modal('Unit Challenge – '+D.short,'<div id="qz"><p style="margin-top:0">Answer <b>'+Math.min(15,D.quiz.length)+' questions</b> picked at random from this unit: vocabulary, mystery clues and exam practice. Get <b>80%</b> or more to earn your certificate.</p><label style="font-weight:700;color:#14213D">Your name</label><input class="tx" id="qn" maxlength="40" value="'+esc(nm)+'" placeholder="Write your full name" style="margin:6px 0 14px"><div class="row"><button class="btn go" id="qs">Start the challenge →</button></div></div>');
+ $('qs').onclick=()=>{const n=$('qn').value.trim();if(!n){$('qn').focus();toast('Please write your name first');return}store.set('lis-student-name',n);runQuiz(n)}}
+$('bQuiz').onclick=openQuiz;
+function runQuiz(name){const Q=shuffle(D.quiz).slice(0,Math.min(15,D.quiz.length));let i=0,sc=0;const box=$('qz');const t0=Date.now();
+ const draw=()=>{if(!box.isConnected)return;if(i>=Q.length){fin();return}const q=Q[i];const ops=q.shuffle?shuffle(q.choices):q.choices;
+  box.innerHTML='<div class="score"><span>Question '+(i+1)+' of '+Q.length+'</span><span>Score '+sc+'</span></div><div class="prog"><i style="width:'+(i/Q.length*100)+'%"></i></div><div class="qk">'+esc(q.kind)+'</div><div class="qq">'+esc(q.q)+'</div><div class="opts">'+ops.map((o,k)=>'<button class="op" data-v="'+esc(o)+'"><span class="k">'+'ABCD'[k]+'</span>'+esc(o)+'</button>').join('')+'</div><div class="fb" id="fb"></div>';
+  box.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===q.a;if(ok)sc++;box.querySelectorAll('.op').forEach(x=>{x.disabled=true;if(x.dataset.v===q.a)x.classList.add('ok')});if(!ok)b.classList.add('no');
+   const fb=$('fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Correct! ':'✗ Correct answer: '+q.a+'. ')+(q.why||'');setTimeout(()=>{i++;draw()},ok?1300:2600)})};
+ const fin=()=>{const pc=Math.round(sc/Q.length*100),st=pc>=90?3:pc>=60?2:pc>=30?1:0;const mins=Math.max(1,Math.round((Date.now()-t0)/60000));const date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const best=Math.max(pc,store.get(KEY+'-best',0));store.set(KEY+'-best',best);
+  box.innerHTML='<div class="res"><div class="stars">'+'★'.repeat(st)+'<span style="color:#DCE2EC">'+'★'.repeat(3-st)+'</span></div><div class="pc">'+pc+'%</div><p>'+sc+' / '+Q.length+' correct · '+mins+' min · best score '+best+'%</p>'+
+  (pc>=80?'<div class="cert" id="cert"><div style="font-size:12px;letter-spacing:.12em;font-weight:800;color:#C8102E">LONDON INTERNATIONAL SCHOOLS · IGCSE SECTION</div><h3>Certificate of Achievement</h3><div>This certifies that</div><div class="nm">'+esc(name)+'</div><div>completed the <b>'+esc(D.short)+'</b> Unit Challenge with a score of <b>'+pc+'%</b>.</div><div style="margin-top:10px;font-size:13px;color:#5C667A">'+date+' · Mr. Jibber Ahmed Mohammed, English teacher</div></div><p style="font-size:13px;color:#5C667A">Take a screenshot of your certificate to show your teacher.</p>':'<p>You need <b>80%</b> for the certificate. Review the Word Lab and try again!</p>')+
+  '<div class="row"><button class="btn" id="qa">↻ New challenge</button>'+(pc>=80?'<button class="btn alt" id="qp">🖨 Print</button>':'')+'</div></div>';
+  $('qa').onclick=()=>runQuiz(name);if($('qp'))$('qp').onclick=()=>window.print()};draw()}
+// keyboard
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const m=$('modal').classList.contains('on');
+ if(e.key==='Escape'){if(m)closeModal();drawer(false);return}if(m)return;
+ const k=e.key.toLowerCase();
+ if(['arrowright','pagedown',' '].includes(k)||e.key===' '){e.preventDefault();go(cur+1)}else if(['arrowleft','pageup'].includes(k)){e.preventDefault();go(cur-1)}
+ else if(k==='home')go(1);else if(k==='end')go(D.count);else if(k==='r')revealAll();else if(k==='m')drawer(!$('drawer').classList.contains('on'));
+ else if(k==='g')$('bGrid').click();else if(k==='w')openWords();else if(k==='q')openQuiz();else if(k==='p')openPrac();else if(k==='t')$('bTimer').click();else if(k==='n')$('bNotes').click();else if(k==='f')$('bFull').click();else if(k==='?')$('bHelp').click()});
+// start
+const h=parseInt(location.hash.slice(1));fit();
+if(innerWidth<600&&innerHeight>innerWidth)setTimeout(()=>toast('Tip: turn your phone sideways for bigger slides'),900);go(h>0?h:store.get(KEY,1),false);
+window.addEventListener('load',fit);
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n&&n!==cur)go(n)});
+</script>
+</body>
+</html>
