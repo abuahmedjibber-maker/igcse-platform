@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pronouns &amp; Possessives Lab · Dr. Jibber Ahmed Mohammed</title>
+<meta name="description" content="Interactive worksheet: subject pronouns, possessive adjectives, possessive pronouns and reflexive pronouns — 50 auto-marked questions.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: coursebook-style language focus page — navy header band, sticky score bar, pronoun table, five colour-coded parts, results pop-up with retakes. */
+:root{
+  --bg:#f3f6f9; --paper:#ffffff; --ink:#152033; --muted:#5a6678; --line:#d9e0e8;
+  --navy:#1d2a6b; --teal:#0b8a8a; --sun:#f2c230; --good:#1f8a4c; --good-bg:#e6f4ec; --bad:#c23b3b; --bad-bg:#fbeaea;
+  --c-subj:#1d6fd1; --c-padj:#7046c9; --c-ppro:#c2571a; --c-refl:#0b8a8a; --c-mix:#b8336a;
+  --chip-ink:#ffffff; --head-ink:#ffffff; --shadow:0 1px 2px rgba(21,32,51,.06),0 6px 18px rgba(21,32,51,.06);
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1420; --paper:#161e2d; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3548;
+  --navy:#22306f; --teal:#2fb3b3; --sun:#f2c230; --good:#4cc47e; --good-bg:#16301f; --bad:#ef7a7a; --bad-bg:#3a1c1f;
+  --c-subj:#5b9cf0; --c-padj:#a184ec; --c-ppro:#ef8a4f; --c-refl:#2fb3b3; --c-mix:#ec6fa0;
+  --chip-ink:#0e1420; --head-ink:#ffffff; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1420; --paper:#161e2d; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3548;
+  --navy:#22306f; --teal:#2fb3b3; --sun:#f2c230; --good:#4cc47e; --good-bg:#16301f; --bad:#ef7a7a; --bad-bg:#3a1c1f;
+  --c-subj:#5b9cf0; --c-padj:#a184ec; --c-ppro:#ef8a4f; --c-refl:#2fb3b3; --c-mix:#ec6fa0;
+  --chip-ink:#0e1420; --head-ink:#ffffff; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* Header band */
+.band{background:var(--navy);color:var(--head-ink)}
+.band .wrap{padding-block:28px 26px;display:grid;gap:14px}
+.school{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.crest{width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--navy);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:14px;letter-spacing:0}
+.band h1{font-size:clamp(30px,6vw,46px);font-weight:800}
+.band h1 em{font-style:normal;color:var(--sun)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;opacity:.92}
+.meta b{font-weight:700}
+.idrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+.idrow label{font-size:14px;opacity:.9}
+.idrow input{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:8px 12px;color:var(--head-ink);min-width:0;width:min(320px,100%)}
+.idrow input::placeholder{color:rgba(255,255,255,.65)}
+
+/* Sticky score bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar .wrap{padding-block:10px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.score{font-family:var(--f-display);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{flex:1 1 160px;height:10px;border-radius:99px;background:var(--line);overflow:hidden;min-width:120px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--good));transition:width .35s}
+.jump{display:flex;flex-wrap:wrap;gap:6px}
+.jump a{font-family:var(--f-mono);font-size:13px;text-decoration:none;padding:4px 9px;border-radius:99px;background:var(--k);color:var(--chip-ink);white-space:nowrap}
+
+/* Intro / rules */
+.intro{padding-block:26px 8px;display:grid;gap:16px}
+.focus{background:var(--paper);border:2px solid var(--navy);border-radius:4px;box-shadow:var(--shadow)}
+.focus h2{background:var(--navy);color:var(--head-ink);font-size:16px;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px}
+.focus .in{padding:14px 16px;display:grid;gap:10px}
+.focus p{margin:0}
+.ex{font-style:italic}
+.ex u{text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.rule{border-left:5px solid var(--k);background:var(--bg);padding:8px 12px;border-radius:0 6px 6px 0}
+.rule b{font-family:var(--f-mono);color:var(--k)}
+.tip{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px dashed var(--teal);border-radius:8px;padding:12px 14px}
+.tip .dot{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sun);color:var(--navy);display:grid;place-items:center;font-weight:800;font-family:var(--f-display)}
+.howto{display:flex;flex-wrap:wrap;gap:8px}
+.howto span{font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--muted)}
+
+/* Sections */
+section.set{padding-block:26px 6px;scroll-margin-top:70px}
+.sethead{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.pron{font-family:var(--f-mono);font-size:22px;background:var(--k);color:var(--chip-ink);padding:4px 14px;border-radius:8px}
+.sethead h2{font-size:24px;flex:1 1 260px;min-width:0}
+.sethead .use{color:var(--muted);font-size:15px;flex-basis:100%}
+.setscore{font-family:var(--f-display);font-weight:700;font-variant-numeric:tabular-nums;color:var(--k)}
+.qlist{display:grid;gap:12px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);display:grid;gap:10px}
+.q.ok{border-color:var(--good)} .q.no{border-color:var(--bad)}
+.qtop{display:flex;gap:10px;align-items:baseline}
+.num{flex:none;font-family:var(--f-mono);font-size:13px;color:var(--k);border:1.5px solid var(--k);border-radius:6px;padding:1px 7px}
+.kind{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stem{margin:0;font-size:18px}
+.gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--k);text-align:center;font-weight:700;color:var(--k)}
+.src{display:grid;gap:2px;font-size:17px;padding-left:12px;border-left:3px solid var(--line)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.opts.long{grid-template-columns:1fr}
+.opt{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;transition:border-color .15s,transform .1s}
+.opt:hover:not(:disabled){border-color:var(--k)}
+.opt:active:not(:disabled){transform:scale(.99)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--good-bg);border-color:var(--good);font-weight:700}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);text-decoration:line-through}
+.opts:not(.long) .opt{font-family:var(--f-mono);text-align:center}
+.typerow{display:flex;flex-wrap:wrap;gap:8px}
+.typerow input{flex:1 1 180px;min-width:0;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-family:var(--f-mono)}
+.typerow input.right{border-color:var(--good);background:var(--good-bg)}
+.typerow input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.btn{border:0;border-radius:10px;padding:10px 18px;background:var(--k,var(--teal));color:var(--chip-ink);font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{border-radius:8px;padding:9px 12px;font-size:15.5px}
+.fb.ok{background:var(--good-bg);color:var(--ink);border-left:4px solid var(--good)}
+.fb.no{background:var(--bad-bg);color:var(--ink);border-left:4px solid var(--bad)}
+.fb strong{font-family:var(--f-display)}
+
+/* Results */
+.results{padding-block:30px 40px}
+.card{background:var(--paper);border:2px solid var(--navy);border-radius:14px;box-shadow:var(--shadow);padding:20px;display:grid;gap:16px}
+.card h2{font-size:26px}
+.big{font-family:var(--f-display);font-weight:800;font-size:54px;line-height:1;font-variant-numeric:tabular-nums;color:var(--teal)}
+.grid6{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.mini{border:1.5px solid var(--k);border-radius:10px;padding:8px 10px;display:grid;gap:2px}
+.mini b{font-family:var(--f-mono);color:var(--k)}
+.mini span{font-variant-numeric:tabular-nums;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+[hidden]{display:none!important}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+/* Watermark: once, centred on the screen */
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5;overflow:hidden}
+.wm span{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,7vw,72px);color:var(--ink);opacity:.07;transform:rotate(-30deg);white-space:nowrap;user-select:none}
+.author{display:grid;gap:0;line-height:1.3}
+.author b{color:var(--ink);font-family:var(--f-display);font-size:16px}
+.byline{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:15px;opacity:.95}
+.byline b{font-family:var(--f-display)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:520px){body{font-size:16px}.stem{font-size:17px}.jump{display:none}}
+/* Pronoun table */
+.ptable{width:100%;border-collapse:collapse;font-size:16px;background:var(--paper)}
+.ptable th,.ptable td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+.ptable th{font-family:var(--f-display);font-size:14px;color:#fff;background:var(--k)}
+.ptable td{font-family:var(--f-mono);font-size:15px}
+.ptable td:nth-child(2){color:var(--c-subj)} .ptable td:nth-child(3){color:var(--c-padj)} .ptable td:nth-child(4){color:var(--c-ppro)} .ptable td:nth-child(5){color:var(--c-refl)}
+.ptable td:first-child{font-family:var(--f-body);color:var(--muted);font-size:14px}
+.tscroll{overflow-x:auto;border-radius:6px}
+/* Attempts + results pop-up */
+.attempts{display:grid;gap:6px}
+.attempts h3{font-size:17px}
+.att{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:4px;font-variant-numeric:tabular-nums}
+.att b{font-family:var(--f-display)}
+.best{color:var(--good);font-weight:700}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(10,15,30,.62);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--paper);border:3px solid var(--navy);border-radius:16px;max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mhead{background:var(--navy);color:#fff;padding:16px 20px;display:grid;gap:4px}
+.mhead small{opacity:.85;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.mhead h2{font-size:24px}
+.mbody{padding:18px 20px;display:grid;gap:14px}
+.ring{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ring .big{font-size:60px}
+.mark{font-family:var(--f-display);font-weight:800;font-size:26px}
+.stamp{display:inline-block;font-family:var(--f-display);font-weight:800;padding:4px 12px;border-radius:99px;color:#fff;background:var(--k)}
+@media print{.bar,.wm,.actions,.modal,.typerow .btn{display:none!important}.q{break-inside:avoid;box-shadow:none}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<div class="wm" aria-hidden="true"><span>Dr. Jibber Ahmed Mohammed</span></div>
+<header class="band">
+  <div class="wrap">
+    <div class="school"><span class="crest">LIS</span>London International Schools · IGCSE English as a Second Language</div>
+    <h1>Pronouns &amp; Possessives <em>Lab</em></h1>
+    <div class="byline"><span>Prepared by</span><b>Dr. Jibber Ahmed Mohammed</b><span>· English Language Trainer &amp; Instructor</span></div>
+    <div class="meta"><span><b>Grammar focus</b></span><span>Subject pronouns · Possessive adjectives · Possessive pronouns · Reflexive pronouns</span><span>50 questions · 5 parts</span></div>
+    <div class="idrow">
+      <label for="studentName">Student name</label>
+      <input id="studentName" type="text" placeholder="Type your full name" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="score" id="totalScore">0 / 50</div>
+    <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+    <nav class="jump" id="jump" aria-label="Jump to part"></nav>
+  </div>
+</div>
+
+<main>
+  <div class="wrap intro">
+    <div class="focus">
+      <h2>Language focus: four kinds of pronoun</h2>
+      <div class="in">
+        <p>A <b>pronoun</b> takes the place of a noun so that we do not repeat it. Each person (I, you, he …) has a different form depending on its <b>job</b> in the sentence.</p>
+        <div class="tscroll"><table class="ptable" style="--k:var(--navy)">
+          <thead><tr><th>Person</th><th style="background:var(--c-subj)">Subject pronoun</th><th style="background:var(--c-padj)">Possessive adjective</th><th style="background:var(--c-ppro)">Possessive pronoun</th><th style="background:var(--c-refl)">Reflexive pronoun</th></tr></thead>
+          <tbody>
+            <tr><td>1st singular</td><td>I</td><td>my</td><td>mine</td><td>myself</td></tr>
+            <tr><td>2nd singular</td><td>you</td><td>your</td><td>yours</td><td>yourself</td></tr>
+            <tr><td>3rd · male</td><td>he</td><td>his</td><td>his</td><td>himself</td></tr>
+            <tr><td>3rd · female</td><td>she</td><td>her</td><td>hers</td><td>herself</td></tr>
+            <tr><td>3rd · thing/animal</td><td>it</td><td>its</td><td>—</td><td>itself</td></tr>
+            <tr><td>1st plural</td><td>we</td><td>our</td><td>ours</td><td>ourselves</td></tr>
+            <tr><td>2nd plural</td><td>you</td><td>your</td><td>yours</td><td>yourselves</td></tr>
+            <tr><td>3rd plural</td><td>they</td><td>their</td><td>theirs</td><td>themselves</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ex"><u>She</u> lent me <u>her</u> pen because <u>mine</u> was broken, so I didn't have to buy one <u>myself</u>.</p>
+        <div class="rules" id="rules"></div>
+      </div>
+    </div>
+    <div class="tip"><span class="dot">!</span><div><b>Remember:</b> possessive words <b>never</b> take an apostrophe — <i>its, yours, hers, ours, theirs</i>. <i>It's</i> = it is, and <i>they're</i> = they are. Also, <i>hisself</i>, <i>theirselves</i> and <i>ourself</i> are not correct English.</div></div>
+    <div class="howto"><span>Choose the correct word</span><span>Type the missing word</span><span>Choose the correct sentence</span><span>Marked instantly</span><span>See your mark at the end</span><span>Retake as many times as you like</span></div>
+  </div>
+
+  <div id="sets"></div>
+
+  <div class="wrap results" id="results">
+    <div class="card">
+      <h2 id="resTitle">Your results</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end">
+        <div class="big" id="resPct">0%</div>
+        <div><div id="resLine" style="font-weight:700">0 of 50 correct · 0 answered</div><div id="resBand" style="color:var(--muted)">Answer the questions to see your band.</div></div>
+      </div>
+      <div class="grid6" id="resGrid"></div>
+      <div class="attempts" id="attempts" hidden></div>
+      <div class="actions">
+        <button class="btn" id="toFirst" type="button" style="--k:var(--navy)">Go to first unanswered question</button>
+        <button class="btn" id="showMark" type="button" style="--k:var(--teal)" hidden>Show my mark</button>
+        <button class="btn ghost" id="resetBtn" type="button">Retake the worksheet</button>
+        <button class="btn ghost" id="printBtn" type="button">Print / save as PDF</button>
+      </div>
+      <div class="confirm" id="confirmBox" hidden>
+        <span>Clear all 50 answers and start a new attempt?</span>
+        <button class="btn" id="yesReset" type="button" style="--k:var(--bad)">Yes, retake</button>
+        <button class="btn ghost" id="noReset" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox">
+    <div class="mhead"><small>London International Schools · Pronouns &amp; Possessives Lab · Prepared by Dr. Jibber Ahmed Mohammed</small><h2 id="mTitle">Well done — you have finished!</h2><span id="mWho"></span></div>
+    <div class="mbody">
+      <div class="ring"><div class="big" id="mPct">0%</div><div><div class="mark" id="mMark">0 / 50</div><span class="stamp" id="mStamp" style="--k:var(--teal)">Band</span></div></div>
+      <div id="mBand" style="font-weight:700"></div>
+      <div class="grid6" id="mGrid"></div>
+      <div id="mAtt" style="color:var(--muted);font-size:15px"></div>
+      <div class="actions">
+        <button class="btn" id="mRetake" type="button" style="--k:var(--navy)">Retake the worksheet</button>
+        <button class="btn ghost" id="mReview" type="button">Review my answers</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap"><div class="author"><span>Prepared by</span><b>Dr. Jibber Ahmed Mohammed</b><span>English Language Trainer &amp; Instructor</span></div><span>London International Schools · IGCSE ESL · Pronouns &amp; possessives</span></div></footer>
+
+<script>
+const SETS = [
+ {id:"subj", pron:"I · he · they", short:"subject", title:"Subject pronouns", use:"Use a subject pronoun (I, you, he, she, it, we, they) for the person or thing that DOES the action. It comes before the verb. Do not repeat the subject: My brother plays — not My brother he plays.", rule:"who does the action (before the verb)", ex:"Omar is late. He missed the bus.",
+  qs:[
+  {t:"mc", s:"Ahmed and ___ are going to the science fair on Monday.", o:["I","me","myself","mine"], a:"I", e:"The pronoun is part of the subject of “are going”, so we use I. Test it: “I am going” — not “me am going”."},
+  {t:"mc", s:"My sister is a nurse. ___ works at the city hospital.", o:["She","Her","Hers","Herself"], a:"She", e:"My sister does the action (works), so we need the subject pronoun She."},
+  {t:"mc", s:"Where is the laptop? ___ is on the teacher's desk.", o:["It","They","He","Its"], a:"It", e:"A laptop is one thing, and it is the subject of “is” → It."},
+  {t:"mc", s:"Omar and Layla live next door. ___ walk to school together every morning.", o:["They","Them","Their","We"], a:"They", e:"Omar and Layla = more than one person, subject of “walk” → They. Them is an object pronoun."},
+  {t:"type", s:"Fatima and I love football. ___ play every Thursday after school.", a:["we"], e:"Fatima and I = we. It is the subject of “play”.", hint:{us:"Us is an object pronoun. Before the verb, use the subject pronoun we.",our:"Our needs a noun after it (our team). Here we need the subject: we."}},
+  {t:"type", s:"My father is an engineer. ___ designs bridges and roads.", a:["he"], e:"My father = he, the subject of “designs”.", hint:{him:"Him is an object pronoun. The father does the action → he.",his:"His shows possession (his car). Here we need the subject: he."}},
+  {t:"type", s:"The students are tired because ___ studied all night.", a:["they"], e:"The students = they, the subject of “studied”.", hint:{them:"Them is an object pronoun. The students did the studying → they.",their:"Their needs a noun after it. Here we need the subject: they.",there:"There is a place word. Use the subject pronoun they."}},
+  {t:"comb", src:["Replace the names with a pronoun:","Sara and Mona won the debate competition."], o:["They won the debate competition.","Them won the debate competition.","Their won the debate competition.","She won the debate competition."], a:0, e:"Two people as the subject → They."},
+  {t:"comb", src:["Which sentence is correct?"], o:["Me and Khalid went to the museum.","Khalid and I went to the museum.","Khalid and me went to the museum.","Khalid and myself went to the museum."], a:1, e:"In the subject we use I, not me or myself. It is also polite to put the other person first: Khalid and I."},
+  {t:"comb", src:["Which sentence is correct?"], o:["My uncle he lives in Jeddah.","My uncle lives in Jeddah.","My uncle him lives in Jeddah.","My uncle, his lives in Jeddah."], a:1, e:"“My uncle” is already the subject. Do not add “he” after it."}
+ ]},
+ {id:"padj", pron:"my · his · their", short:"poss. adj.", title:"Possessive adjectives", use:"Use a possessive adjective (my, your, his, her, its, our, their) BEFORE a noun to show who it belongs to. It always needs a noun after it: my book, their house.", rule:"who owns it + a noun", ex:"Mariam forgot her homework.",
+  qs:[
+  {t:"mc", s:"Mariam forgot ___ homework at home.", o:["her","his","hers","she"], a:"her", e:"Mariam is female and the word comes before a noun (homework) → her."},
+  {t:"mc", s:"The cat is licking ___ paws.", o:["its","it's","his","their"], a:"its", e:"One animal + a noun → its. “It's” means “it is”."},
+  {t:"mc", s:"We love ___ new classroom — it has a smart board.", o:["our","ours","us","we"], a:"our", e:"We + a noun (classroom) → our. Ours stands alone without a noun."},
+  {t:"mc", s:"Ali and Hassan are washing ___ father's car.", o:["their","there","they're","theirs"], a:"their", e:"The father belongs to Ali and Hassan → their. There = place, they're = they are."},
+  {t:"type", s:"Mr Saleh is very proud of ___ students.", a:["his"], e:"Mr Saleh is a man; the word comes before a noun (students) → his.", hint:{her:"Mr Saleh is a man → his.",he:"He is a subject pronoun. Before a noun, use his.",him:"Him is an object pronoun. Before a noun, use his."}},
+  {t:"type", s:"I can't find ___ pencil case. Have you seen it?", a:["my"], e:"I + a noun (pencil case) → my.", hint:{mine:"Mine stands alone. Before a noun, use my.",me:"Me is an object pronoun. Before a noun, use my."}},
+  {t:"type", s:"The company changed ___ logo last year.", a:["its"], e:"A company is one thing → its + noun.", hint:{"it's":"It's means “it is”. For possession, write its (no apostrophe).",their:"A company is one organisation, so we use its.","its'":"There is no apostrophe in its."}},
+  {t:"comb", src:["The bicycle belongs to Yousef. Choose the best sentence."], o:["This is his bicycle.","This is him bicycle.","This is he's bicycle.","This is hers bicycle."], a:0, e:"Yousef is male, and the word comes before a noun → his bicycle."},
+  {t:"comb", src:["Which sentence is correct?"], o:["The tree lost it's leaves in winter.","The tree lost its leaves in winter.","The tree lost its' leaves in winter.","The tree lost their leaves in winter."], a:1, e:"Possession → its, with no apostrophe. It's = it is."},
+  {t:"comb", src:["Which sentence is correct?"], o:["They're parents are both teachers.","There parents are both teachers.","Their parents are both teachers.","Theirs parents are both teachers."], a:2, e:"Their + noun shows possession. These three words sound the same, so check the spelling!"}
+ ]},
+ {id:"ppro", pron:"mine · hers · ours", short:"poss. pron.", title:"Possessive pronouns", use:"Use a possessive pronoun (mine, yours, his, hers, ours, theirs) ALONE, without a noun after it. It replaces possessive adjective + noun: my bag → mine. Never use an apostrophe.", rule:"stands alone — no noun after it", ex:"This bag isn't mine. It's hers.",
+  qs:[
+  {t:"mc", s:"“Is this your bag?” “Yes, it's ___.”", o:["mine","my","me","I"], a:"mine", e:"There is no noun after the gap, so we need the possessive pronoun mine (= my bag)."},
+  {t:"mc", s:"That umbrella belongs to Noura. It's ___.", o:["hers","her","her's","she"], a:"hers", e:"No noun after it → hers. Never write her's."},
+  {t:"mc", s:"Our house is quite small, but our neighbours' house is big. ___ has five bedrooms.", o:["Theirs","Their","Them","They"], a:"Theirs", e:"Theirs = their house. It stands alone as the subject."},
+  {t:"mc", s:"This isn't my coat. Is it ___, Adam?", o:["yours","your","your's","you"], a:"yours", e:"No noun after the gap → yours (= your coat). No apostrophe."},
+  {t:"type", s:"These books belong to us. They are ___.", a:["ours"], e:"Belong to us → ours.", hint:{our:"Our needs a noun after it. Standing alone, use ours.","our's":"Possessive pronouns never have an apostrophe: ours.",us:"Us is an object pronoun. To show possession alone, use ours."}},
+  {t:"type", s:"The red car belongs to my uncle. It's ___.", a:["his"], e:"My uncle = male; standing alone → his (same form as the adjective).", hint:{him:"Him is an object pronoun. For possession, use his.","his'":"No apostrophe: his.",he:"He is a subject pronoun. For possession, use his."}},
+  {t:"type", s:"My answer was wrong, Sami, but ___ was right.", a:["yours"], e:"Yours = your answer.", hint:{your:"Your needs a noun after it (your answer). Alone, use yours.","your's":"Never an apostrophe: yours.",you:"You is a subject/object pronoun. For possession alone, use yours."}},
+  {t:"comb", src:["Rewrite with a possessive pronoun:","This is my laptop."], o:["This laptop is mine.","This laptop is my.","This laptop is mine's.","This laptop is me."], a:0, e:"My laptop → mine. My must have a noun after it."},
+  {t:"comb", src:["Which sentence is correct?"], o:["Is this pen your's?","Is this pen yours?","Is this pen yours'?","Is this pen your?"], a:1, e:"Yours — never with an apostrophe."},
+  {t:"comb", src:["Avoid repeating the noun:","Their garden is bigger than our garden."], o:["Their garden is bigger than ours.","Theirs garden is bigger than our.","Their garden is bigger than our.","Their garden is bigger than ours garden."], a:0, e:"Our garden → ours. Their stays before the noun garden."}
+ ]},
+ {id:"refl", pron:"myself · themselves", short:"reflexive", title:"Reflexive pronouns", use:"Use a reflexive pronoun (myself, yourself, himself, herself, itself, ourselves, yourselves, themselves) when the subject and the object are the SAME person, after by (= alone), or for emphasis.", rule:"subject = object · by + -self = alone", ex:"I made this cake by myself.",
+  qs:[
+  {t:"mc", s:"Be careful with that knife, Reem! You'll cut ___.", o:["yourself","you","your","yours"], a:"yourself", e:"Reem (you) does the action to the same person → yourself."},
+  {t:"mc", s:"The children really enjoyed ___ at the party.", o:["themselves","themself","theirselves","them"], a:"themselves", e:"The children enjoyed the party (they did it to themselves). The plural form is themselves; theirselves is not a word."},
+  {t:"mc", s:"My grandfather built this house ___ in 1985.", o:["himself","hisself","him","his"], a:"himself", e:"Emphasis: he did it with no help → himself. Hisself is not correct English."},
+  {t:"mc", s:"There was no teacher, so we taught ___ to swim.", o:["ourselves","ourself","us","ours"], a:"ourselves", e:"We taught the same people (us) → ourselves. Plural ends in -selves."},
+  {t:"type", s:"Huda looked at ___ in the mirror.", a:["herself"], e:"Huda is the subject and the object → herself.", hint:{her:"Huda looked at Huda — subject and object are the same person, so use herself.","her self":"Write it as one word: herself.",hers:"Use the reflexive form: herself."}},
+  {t:"type", s:"Nobody helped me. I made this cake by ___.", a:["myself"], e:"By + reflexive = alone, without help → by myself.", hint:{me:"After by meaning “alone”, use myself.","my self":"Write it as one word: myself.",mine:"After by meaning “alone”, use myself."}},
+  {t:"type", s:"The air conditioner turns ___ off automatically at night.", a:["itself"], e:"The machine does the action to itself → itself.", hint:{it:"The machine turns the same machine off → itself.","it's self":"One word, no apostrophe: itself.","its self":"One word: itself."}},
+  {t:"comb", src:["Which sentence is correct?"], o:["He hurt hisself playing football.","He hurt himself playing football.","He hurt him playing football.","He hurt his self playing football."], a:1, e:"The correct form is himself. “He hurt him” would mean he hurt another person."},
+  {t:"comb", src:["Which sentence is correct?"], o:["They did the project by theirselves.","They did the project by themselves.","They did the project by themself.","They did the project by them."], a:1, e:"By themselves = alone. Theirselves and themself (for a group) are wrong."},
+  {t:"comb", src:["Fahad and I painted the room.","Nobody helped us."], o:["Fahad and I painted the room ourselves.","Fahad and I painted the room ourself.","Fahad and me painted the room ourselves.","Fahad and I painted the room us."], a:0, e:"Fahad and I = we → ourselves (plural). Keep I in the subject."}
+ ]},
+ {id:"mix", pron:"mixed", short:"mixed", title:"Mixed review — all four types", use:"Now decide which kind of pronoun each sentence needs. Ask yourself: Is it the subject? Is there a noun after it? Does it stand alone? Is it the same person as the subject?", rule:"choose the right form for the job", ex:"She lost her phone, but it was mine she lost herself!",
+  qs:[
+  {t:"mc", s:"Khalid and Majed did the homework by ___.", o:["themselves","their","theirs","they"], a:"themselves", e:"By + reflexive = alone → by themselves."},
+  {t:"mc", s:"“Is this Lina's notebook?” “No, ___ is blue.”", o:["hers","her","she","herself"], a:"hers", e:"Hers = her notebook. No noun after it, so we use the possessive pronoun."},
+  {t:"mc", s:"___ is my best friend. Her name is Reem.", o:["She","Her","Hers","Herself"], a:"She", e:"The subject of “is” → She."},
+  {t:"mc", s:"The dog wagged ___ tail happily when we came home.", o:["its","it's","itself","it"], a:"its", e:"Possessive adjective before the noun tail → its."},
+  {t:"type", s:"Yasser, did you write this poem ___? It's excellent!", a:["yourself"], e:"Emphasis: you, without any help → yourself.", hint:{you:"For emphasis (without help), use yourself.",yours:"Use the reflexive form for emphasis: yourself.","your self":"Write it as one word: yourself."}},
+  {t:"type", s:"Please don't sit there. That seat is ___ — I booked it yesterday.", a:["mine"], e:"The seat = my seat. No noun after the gap → mine.", hint:{my:"My needs a noun after it. Alone, use mine.",me:"Me is an object pronoun. For possession alone, use mine.","mine's":"Mine never takes 's."}},
+  {t:"type", s:"Nora and ___ are in the same class this year.", a:["i"], e:"Part of the subject of “are” → I. (Nora and I are …)", hint:{me:"Me is an object pronoun. In the subject, use I: Nora and I are …",myself:"Myself is reflexive. In the subject, use I."}},
+  {t:"comb", src:["Find the sentence with NO mistakes."], o:["Me and my friends enjoyed ourselves at the camp.","My friends and I enjoyed ourselves at the camp.","My friends and I enjoyed ourself at the camp.","My friends and me enjoyed us at the camp."], a:1, e:"Subject → my friends and I; same people as the object → ourselves."},
+  {t:"comb", src:["Rewrite with a possessive pronoun:","That house belongs to Mr and Mrs Ali."], o:["That house is theirs.","That house is their's.","That house is their.","That house is themselves."], a:0, e:"Belongs to them → theirs, with no apostrophe."},
+  {t:"comb", src:["Find the sentence with NO mistakes."], o:["The school opened it's new library, and the students are proud of theirs library.","The school opened its new library, and the students are proud of it.","The school opened its' new library, and the students are proud of them library.","The school opened their new library, and students are proud of itself."], a:1, e:"Its + noun (possession, no apostrophe), and “it” as the object for the library."}
+ ]}
+];
+const TOTAL = 50;
+const STORE = "lis-pronouns-possessives-v1";
+let state = {name:"", ans:{}, attempt:1, history:[]};
+try { const s = JSON.parse(localStorage.getItem(STORE) || "null"); if (s && s.ans) state = Object.assign(state, s); } catch(e) {}
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e) {} };
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => s.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").replace(/[.,!?]+$/,"");
+function seeded(key){ let h=0; for (const c of key) h=(h*31+c.charCodeAt(0))>>>0; return () => (h=(h*1664525+1013904223)>>>0)/4294967296; }
+function shuffle(arr, key){ const r=seeded(key), a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+const kVar = id => `var(--c-${id})`;
+
+document.getElementById("rules").innerHTML = SETS.slice(0,4).map(s => `<div class="rule" style="--k:${kVar(s.id)}"><b>${esc(s.title)}</b> — ${esc(s.rule)}<br><span class="ex">${esc(s.ex)}</span></div>`).join("");
+document.getElementById("jump").innerHTML = SETS.map((s,i) => `<a href="#set-${s.id}" style="--k:${kVar(s.id)}">${i+1} · ${s.short}</a>`).join("");
+
+let n = 0;
+const holder = document.getElementById("sets");
+const ALL = [];
+SETS.forEach((set, si) => {
+  const sec = document.createElement("section");
+  sec.className = "set"; sec.id = "set-" + set.id; sec.style.setProperty("--k", kVar(set.id));
+  sec.innerHTML = `<div class="wrap"><div class="sethead"><span class="pron">${esc(set.pron)}</span><h2>Part ${si+1} · ${esc(set.title)}</h2><span class="setscore" id="ss-${set.id}">0 / 10</span><span class="use">${esc(set.use)}</span></div><div class="qlist"></div></div>`;
+  holder.appendChild(sec);
+  set.qs.forEach((q, qi) => { n++; q.id = `${set.id}-${qi}`; q.n = n; q.set = set.id; ALL.push(q); });
+});
+
+// Options are reshuffled for every new attempt
+function build(){
+  SETS.forEach(set => {
+    const list = document.querySelector(`#set-${set.id} .qlist`); list.innerHTML = "";
+    set.qs.forEach(q => {
+      const id = q.id, key = id + "#" + state.attempt;
+      const el = document.createElement("div"); el.className = "q"; el.id = "q-" + id;
+      const kind = q.t === "mc" ? "Choose the correct word" : q.t === "type" ? "Type the missing word" : "Choose the correct sentence";
+      let body = "";
+      if (q.t === "comb") {
+        body = `<div class="src">${q.src.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`;
+        body += `<div class="opts long">${shuffle(q.o.map((t,i)=>({t,i})), key).map(o=>`<button class="opt" type="button" data-i="${o.i}">${esc(o.t)}</button>`).join("")}</div>`;
+      } else {
+        body = `<p class="stem">${esc(q.s).replace("___", `<span class="gap" id="g-${id}">&nbsp;?&nbsp;</span>`)}</p>`;
+        if (q.t === "mc") body += `<div class="opts">${shuffle(q.o, key).map(o=>`<button class="opt" type="button" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+        else body += `<div class="typerow"><input id="in-${id}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Question ${q.n} answer" placeholder="Type one word"><button class="btn" type="button" id="ck-${id}">Check</button></div>`;
+      }
+      el.innerHTML = `<div class="qtop"><span class="num">Q${q.n}</span><span class="kind">${kind}</span></div>${body}<div class="fb" id="fb-${id}" hidden></div>`;
+      list.appendChild(el);
+      if (q.t === "type") {
+        const inp = el.querySelector("input"), btn = el.querySelector("button");
+        const go = () => { if (inp.value.trim()) answer(q, inp.value); };
+        btn.addEventListener("click", go);
+        inp.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+      } else el.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => answer(q, q.t === "mc" ? b.dataset.v : +b.dataset.i)));
+    });
+  });
+  ALL.forEach(paint);
+}
+
+function correctOf(q, v){ return q.t === "type" ? q.a.includes(norm(String(v))) : v === q.a; }
+function rightText(q){ return q.t === "comb" ? q.o[q.a] : q.t === "type" ? (q.a[0] === "i" ? "I" : q.a[0]) : q.a; }
+
+function paint(q){
+  const v = state.ans[q.id]; if (v === undefined) return;
+  const el = document.getElementById("q-" + q.id), fb = document.getElementById("fb-" + q.id);
+  const ok = correctOf(q, v);
+  el.classList.toggle("ok", ok); el.classList.toggle("no", !ok);
+  if (q.t === "type") {
+    const inp = document.getElementById("in-" + q.id);
+    inp.value = v; inp.disabled = true; inp.classList.add(ok ? "right" : "wrong");
+    document.getElementById("ck-" + q.id).disabled = true;
+  } else el.querySelectorAll(".opt").forEach(b => {
+    const val = q.t === "mc" ? b.dataset.v : +b.dataset.i;
+    b.disabled = true;
+    if (val === q.a) b.classList.add("right"); else if (val === v) b.classList.add("wrong");
+  });
+  const g = document.getElementById("g-" + q.id); if (g) g.textContent = rightText(q);
+  let extra = "";
+  if (!ok && q.t === "type" && q.hint) { const h = q.hint[norm(String(v))]; if (h) extra = " " + h; }
+  fb.hidden = false; fb.className = "fb " + (ok ? "ok" : "no");
+  fb.innerHTML = ok ? `<strong>Correct!</strong> ${esc(q.e)}` : `<strong>Not quite.</strong> The answer is <b>${esc(rightText(q))}</b>.${esc(extra)} ${esc(q.e)}`;
+}
+
+function answer(q, v){
+  if (state.ans[q.id] !== undefined) return;
+  state.ans[q.id] = v; save(); paint(q);
+  const r = tally();
+  if (r.done === TOTAL) finish(r);
+}
+
+const BANDS = [[90,"Excellent","You have mastered all four kinds of pronoun."],[75,"Very good","Review the questions in red, then retake to aim for 90%+."],[60,"Good","Read the table and the rules again for the parts you missed, then retake."],[0,"Keep practising","Study the pronoun table carefully, then retake the worksheet."]];
+const bandOf = pct => BANDS.find(b => pct >= b[0]);
+
+function scores(){
+  let total = 0, done = 0;
+  const per = SETS.map(s => { let c=0,d=0; s.qs.forEach(q => { const v = state.ans[q.id]; if (v !== undefined){ d++; if (correctOf(q, v)) c++; } }); total+=c; done+=d; return {s,c,d}; });
+  return {total, done, per, pct: Math.round(total/TOTAL*100)};
+}
+
+function tally(){
+  const r = scores();
+  r.per.forEach(p => document.getElementById("ss-"+p.s.id).textContent = `${p.c} / 10`);
+  document.getElementById("totalScore").textContent = `${r.total} / ${TOTAL}`;
+  document.getElementById("fill").style.width = (r.done/TOTAL*100) + "%";
+  const pct = r.done ? r.pct : 0;
+  document.getElementById("resPct").textContent = pct + "%";
+  document.getElementById("resLine").textContent = `${r.total} of ${TOTAL} correct · ${r.done} answered · Attempt ${state.attempt}`;
+  const name = state.name.trim();
+  document.getElementById("resTitle").textContent = name ? `Results for ${name}` : "Your results";
+  document.getElementById("resBand").textContent = r.done === TOTAL ? `${bandOf(pct)[1]} — ${bandOf(pct)[2]}` : r.done ? `${TOTAL-r.done} questions left to answer. Your final mark appears when you finish.` : "Answer the questions to see your band.";
+  document.getElementById("resGrid").innerHTML = r.per.map((p,i) => `<div class="mini" style="--k:${kVar(p.s.id)}"><b>Part ${i+1} · ${p.s.short}</b><span>${p.c} / 10</span><small style="color:var(--muted)">${p.d} answered</small></div>`).join("");
+  document.getElementById("showMark").hidden = r.done !== TOTAL;
+  const att = document.getElementById("attempts");
+  if (state.history.length) {
+    const best = Math.max(...state.history.map(h => h.score));
+    att.hidden = false;
+    att.innerHTML = `<h3>Your attempts</h3>` + state.history.map(h => `<div class="att"><b>Attempt ${h.n}</b><span>${h.score} / ${TOTAL} (${Math.round(h.score/TOTAL*100)}%)</span><span>${esc(h.band)}</span><span style="color:var(--muted)">${esc(h.date)}</span>${h.score === best ? '<span class="best">★ Best</span>' : ""}</div>`).join("");
+  } else att.hidden = true;
+  return r;
+}
+
+const modal = document.getElementById("modal");
+function openModal(r){
+  const b = bandOf(r.pct), name = state.name.trim();
+  document.getElementById("mTitle").textContent = name ? `Well done, ${name}!` : "Well done — you have finished!";
+  document.getElementById("mWho").textContent = `Attempt ${state.attempt} · ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}`;
+  document.getElementById("mPct").textContent = r.pct + "%";
+  document.getElementById("mMark").textContent = `Your mark: ${r.total} / ${TOTAL}`;
+  const st = document.getElementById("mStamp"); st.textContent = b[1];
+  st.style.setProperty("--k", r.pct >= 75 ? "var(--good)" : r.pct >= 60 ? "var(--teal)" : "var(--bad)");
+  document.getElementById("mBand").textContent = b[2];
+  document.getElementById("mGrid").innerHTML = r.per.map((p,i) => `<div class="mini" style="--k:${kVar(p.s.id)}"><b>Part ${i+1}</b><span>${p.c} / 10</span><small style="color:var(--muted)">${esc(p.s.title)}</small></div>`).join("");
+  const best = state.history.length ? Math.max(...state.history.map(h => h.score)) : r.total;
+  document.getElementById("mAtt").textContent = state.history.length > 1 ? `Best score so far: ${best} / ${TOTAL} across ${state.history.length} attempts. You can retake as many times as you like.` : "You can retake the worksheet as many times as you like — the options are shuffled each time.";
+  modal.hidden = false; document.getElementById("mRetake").focus();
+}
+function finish(r){
+  if (!state.history.some(h => h.n === state.attempt)) {
+    state.history.push({n: state.attempt, score: r.total, band: bandOf(r.pct)[1], date: new Date().toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})});
+    save(); tally();
+  }
+  setTimeout(() => openModal(r), 500);
+}
+function retake(){
+  state.ans = {}; state.attempt = (state.history.length ? Math.max(...state.history.map(h=>h.n)) : state.attempt) + 1;
+  save(); modal.hidden = true; document.getElementById("confirmBox").hidden = true;
+  build(); tally();
+  document.getElementById("set-subj").scrollIntoView({behavior:"smooth"});
+}
+
+const nameIn = document.getElementById("studentName");
+nameIn.value = state.name || "";
+nameIn.addEventListener("input", () => { state.name = nameIn.value; save(); tally(); });
+
+document.getElementById("toFirst").addEventListener("click", () => {
+  const q = ALL.find(q => state.ans[q.id] === undefined);
+  const el = q ? document.getElementById("q-" + q.id) : document.getElementById("set-subj");
+  el.scrollIntoView({behavior:"smooth", block:"center"});
+  if (q && q.t === "type") setTimeout(() => document.getElementById("in-" + q.id).focus(), 400);
+});
+document.getElementById("showMark").addEventListener("click", () => openModal(scores()));
+const box = document.getElementById("confirmBox");
+document.getElementById("resetBtn").addEventListener("click", () => { if (scores().done === TOTAL) retake(); else box.hidden = false; });
+document.getElementById("noReset").addEventListener("click", () => box.hidden = true);
+document.getElementById("yesReset").addEventListener("click", retake);
+document.getElementById("mRetake").addEventListener("click", retake);
+document.getElementById("mReview").addEventListener("click", () => { modal.hidden = true; document.getElementById("set-subj").scrollIntoView({behavior:"smooth"}); });
+modal.addEventListener("click", e => { if (e.target === modal) modal.hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") modal.hidden = true; });
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+build(); tally();
+</script>
+</body>
+</html>
