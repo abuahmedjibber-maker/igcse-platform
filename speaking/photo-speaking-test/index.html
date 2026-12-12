@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photo Speaking Test · Dr. Jibber Ahmed Mohammed</title>
+<meta name="description" content="Interactive speaking test: describe 10 photos of different places — what can you see, where and when, and how do you feel. Timers, voice recording, model answers and marking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: navy header band, sticky progress bar, photo strip, one large photo card at a time (photo left, speaking panel right on wide screens), results card and pop-up. */
+:root{
+  --bg:#f3f6f9; --paper:#ffffff; --ink:#152033; --muted:#5a6678; --line:#d9e0e8;
+  --navy:#1d2a6b; --teal:#0b8a8a; --sun:#f2c230; --good:#1f8a4c; --good-bg:#e6f4ec; --bad:#c23b3b; --bad-bg:#fbeaea;
+  --q1:#1d6fd1; --q2:#c2571a; --q3:#b8336a; --rec:#d93a3a;
+  --chip-ink:#ffffff; --shadow:0 1px 2px rgba(21,32,51,.06),0 6px 18px rgba(21,32,51,.06);
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e1420; --paper:#161e2d; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3548;
+  --navy:#22306f; --teal:#2fb3b3; --good:#4cc47e; --good-bg:#16301f; --bad:#ef7a7a; --bad-bg:#3a1c1f;
+  --q1:#5b9cf0; --q2:#ef8a4f; --q3:#ec6fa0; --chip-ink:#0e1420; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+
+.band{background:var(--navy);color:#fff}
+.band .wrap{padding-block:28px 26px;display:grid;gap:14px}
+.school{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.crest{width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--navy);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:14px;letter-spacing:0}
+.band h1{font-size:clamp(30px,6vw,46px);font-weight:800}
+.band h1 em{font-style:normal;color:var(--sun)}
+.byline{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:15px;opacity:.95}
+.byline b{font-family:var(--f-display)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;opacity:.92}
+.idrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:4px}
+.idrow label{font-size:14px;opacity:.9}
+.idrow input,.idrow select{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:8px 12px;color:#fff;min-width:0}
+.idrow input{width:min(300px,100%)}
+.idrow input::placeholder{color:rgba(255,255,255,.65)}
+.idrow select option{color:#152033}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar .wrap{padding-block:10px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.score{font-family:var(--f-display);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{flex:1 1 160px;height:10px;border-radius:99px;background:var(--line);overflow:hidden;min-width:120px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--good));transition:width .35s}
+
+.intro{padding-block:24px 8px;display:grid;gap:16px}
+.focus{background:var(--paper);border:2px solid var(--navy);border-radius:4px;box-shadow:var(--shadow)}
+.focus>h2{background:var(--navy);color:#fff;font-size:16px;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px}
+.focus .in{padding:14px 16px;display:grid;gap:12px}
+.focus p{margin:0}
+.qs3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.qcard{border-left:5px solid var(--k);background:var(--bg);padding:10px 12px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.qcard b{font-family:var(--f-display);color:var(--k);font-size:18px}
+.qcard small{color:var(--muted)}
+.qcard .lang{font-size:15px}
+.qcard .lang i{display:block}
+.steps{display:flex;flex-wrap:wrap;gap:8px}
+.steps span{font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--muted)}
+.tip{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px dashed var(--teal);border-radius:8px;padding:12px 14px}
+.tip .dot{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sun);color:var(--navy);display:grid;place-items:center;font-weight:800;font-family:var(--f-display)}
+
+/* Photo strip */
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;padding-block:18px 6px}
+.thumb{position:relative;border:2px solid var(--line);border-radius:10px;overflow:hidden;padding:0;background:var(--paper);cursor:pointer;aspect-ratio:4/3}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .n{position:absolute;left:4px;top:4px;background:var(--navy);color:#fff;font-family:var(--f-mono);font-size:12px;border-radius:6px;padding:0 6px}
+.thumb .ck{position:absolute;right:4px;top:4px;background:var(--good);color:#fff;border-radius:99px;font-size:12px;padding:0 6px;font-weight:700}
+.thumb.on{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+@media (max-width:700px){.strip{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Photo card */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+@media (max-width:900px){.stage{grid-template-columns:1fr}}
+.photo{position:relative;background:#0b1020;min-height:280px;display:grid;place-items:center}
+.photo img{width:100%;height:100%;max-height:640px;object-fit:contain;display:block}
+.photo .tag{position:absolute;left:12px;top:12px;background:var(--navy);color:#fff;font-family:var(--f-display);font-weight:800;border-radius:8px;padding:4px 12px}
+.photo .credit{position:absolute;right:0;bottom:0;font-size:11.5px;color:#fff;background:rgba(0,0,0,.55);padding:3px 8px;border-top-left-radius:8px}
+.photo .credit a{color:#fff}
+.photo .zoom{position:absolute;right:12px;top:12px;background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:14px}
+.panel{padding:18px;display:grid;gap:14px;align-content:start}
+.panel h2{font-size:24px}
+.ask{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.ask li{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}
+.ask li .b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font-weight:800;font-family:var(--f-display)}
+.ask li.hit{border-color:var(--good);background:var(--good-bg)}
+.ask li small{display:block;color:var(--muted);font-size:14px}
+
+.timer{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ring{position:relative;width:96px;height:96px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
+.phase{font-family:var(--f-display);font-weight:700;font-size:18px}
+.phase small{display:block;font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--k,var(--teal));color:#fff;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.rec{--k:var(--rec)}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--rec);font-weight:700}
+.live::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--rec);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+audio{width:100%}
+.note{font-size:14px;color:var(--muted)}
+.box{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:6px;background:var(--bg)}
+.box h3{font-size:16px}
+.transcript{font-style:italic;max-height:140px;overflow:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+details{border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+details summary{cursor:pointer;padding:10px 12px;font-weight:700;font-family:var(--f-display)}
+details .in{padding:0 12px 12px;display:grid;gap:8px}
+details .in p{margin:0}
+.model p b{color:var(--k)}
+
+/* Marking */
+.marks{display:grid;gap:8px}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+.crit .lab{font-size:15px}
+.crit .lab small{display:block;color:var(--muted);font-size:13px}
+.seg{display:flex;gap:4px}
+.seg button{min-width:36px;border:1.5px solid var(--line);background:var(--paper);border-radius:8px;padding:5px 0;font-family:var(--f-mono);cursor:pointer}
+.seg button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.ptotal{font-family:var(--f-display);font-weight:800;font-size:20px}
+.navrow{display:flex;justify-content:space-between;gap:10px;padding:14px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+
+.results{padding-block:28px 40px}
+.rcard{background:var(--paper);border:2px solid var(--navy);border-radius:14px;box-shadow:var(--shadow);padding:20px;display:grid;gap:16px}
+.rcard h2{font-size:26px}
+.big{font-family:var(--f-display);font-weight:800;font-size:54px;line-height:1;font-variant-numeric:tabular-nums;color:var(--teal)}
+.grid10{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.mini{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:2px}
+.mini b{font-family:var(--f-display);font-size:14px}
+.mini span{font-variant-numeric:tabular-nums;font-weight:700}
+.att{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:4px}
+.best{color:var(--good);font-weight:700}
+.credits{font-size:13px;color:var(--muted)}
+.credits a{color:inherit}
+
+.modal{position:fixed;inset:0;z-index:20;background:rgba(10,15,30,.62);display:grid;place-items:center;padding:16px}
+.mbox{background:var(--paper);border:3px solid var(--navy);border-radius:16px;max-width:620px;width:100%;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mhead{background:var(--navy);color:#fff;padding:16px 20px;display:grid;gap:4px}
+.mhead small{opacity:.85;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.mhead h2{font-size:24px}
+.mbody{padding:18px 20px;display:grid;gap:14px}
+.stamp{display:inline-block;font-family:var(--f-display);font-weight:800;padding:4px 12px;border-radius:99px;color:#fff;background:var(--k)}
+.lightbox{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.9);display:grid;place-items:center;padding:12px;cursor:zoom-out}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain}
+
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+.author{display:grid;line-height:1.3}
+.author b{color:var(--ink);font-family:var(--f-display);font-size:16px}
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5;overflow:hidden}
+.wm span{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,7vw,72px);color:var(--ink);opacity:.07;transform:rotate(-30deg);white-space:nowrap;user-select:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.bar,.wm,.btns,.modal,.navrow,.strip,.lightbox,.photo .zoom{display:none!important}body{background:#fff}.card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+
+<div class="wm" aria-hidden="true"><span>Dr. Jibber Ahmed Mohammed</span></div>
+
+<header class="band">
+  <div class="wrap">
+    <div class="school"><span class="crest">LIS</span>London International Schools · IGCSE English as a Second Language</div>
+    <h1>Photo Speaking <em>Test</em></h1>
+    <div class="byline"><span>Prepared by</span><b>Dr. Jibber Ahmed Mohammed</b><span>· English Language Trainer &amp; Instructor</span></div>
+    <div class="meta"><span><b>Speaking</b></span><span>10 photos · 10 different places</span><span>3 questions per photo</span><span>30 s to think · 1 min to speak</span><span>Total: 100 marks</span></div>
+    <div class="idrow">
+      <label for="studentName">Student name</label>
+      <input id="studentName" type="text" placeholder="Type your full name" autocomplete="off">
+      <label for="marker">Marked by</label>
+      <select id="marker"><option value="self">Student (self-assessment)</option><option value="teacher">Teacher</option></select>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="score" id="topScore">0 / 100</div>
+    <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+    <div class="score" id="topDone" style="font-size:15px;color:var(--muted)">0 of 10 photos marked</div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap intro">
+    <div class="focus">
+      <h2>How to talk about a photo</h2>
+      <div class="in">
+        <p>Look at each photo carefully. You have <b>30 seconds</b> to think, then <b>1 minute</b> to speak. Answer <b>all three questions</b> in full sentences and give reasons with <i>because</i>.</p>
+        <div class="qs3">
+          <div class="qcard" style="--k:var(--q1)"><b>1 · What can you see?</b><small>Describe people, things, colours and positions.</small><div class="lang"><i>In this photo I can see …</i><i>There is / There are …</i><i>In the foreground / background …</i><i>On the left / right / in the middle …</i></div></div>
+          <div class="qcard" style="--k:var(--q2)"><b>2 · Where and when?</b><small>Guess the place, time of day and season — and say why.</small><div class="lang"><i>It looks like … / It might be …</i><i>I think it was taken in … because …</i><i>It is probably early morning / at night …</i><i>It could be summer because …</i></div></div>
+          <div class="qcard" style="--k:var(--q3)"><b>3 · How do you feel?</b><small>Give your opinion and personal reaction.</small><div class="lang"><i>This photo makes me feel …</i><i>I find it … because …</i><i>I would love to … / I wouldn't like to …</i><i>It reminds me of …</i></div></div>
+        </div>
+        <div class="steps"><span>① Press Start</span><span>② Think for 30 s</span><span>③ Speak for 1 min — you are recorded</span><span>④ Listen and read your words</span><span>⑤ Compare with the model answer</span><span>⑥ Give the marks</span></div>
+      </div>
+    </div>
+    <div class="tip"><span class="dot">!</span><div><b>Tip:</b> use the <b>Chrome</b> or <b>Edge</b> browser and allow the microphone. Your words then appear on the screen as you speak, and the page checks which questions you answered. Recordings stay on your device only.</div></div>
+  </div>
+
+  <div class="wrap"><div class="strip" id="strip" aria-label="Choose a photo"></div></div>
+
+  <div class="wrap">
+    <article class="card" id="card">
+      <div class="stage">
+        <div class="photo">
+          <span class="tag" id="pTag">Photo 1</span>
+          <button class="zoom" id="zoomBtn" type="button">⤢ Full screen</button>
+          <img id="pImg" alt="">
+          <div class="credit" id="pCredit"></div>
+        </div>
+        <div class="panel">
+          <h2 id="pTitle">Photo 1 of 10</h2>
+          <ul class="ask" id="ask"></ul>
+
+          <div class="timer">
+            <div class="ring" aria-hidden="true"><svg width="96" height="96"><circle cx="48" cy="48" r="42" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="arc" cx="48" cy="48" r="42" fill="none" stroke="var(--teal)" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="0"/></svg><div class="t" id="tNum">0:30</div></div>
+            <div class="phase" id="phase">Ready when you are<small>Press Start. You will have 30 seconds to think.</small></div>
+          </div>
+          <div class="btns">
+            <button class="btn" id="startBtn" type="button" style="--k:var(--navy)">▶ Start</button>
+            <button class="btn" id="speakNow" type="button" hidden>Skip thinking — speak now</button>
+            <button class="btn rec" id="stopBtn" type="button" hidden>■ Stop</button>
+          </div>
+          <div id="micNote" class="note" hidden></div>
+
+          <div class="box" id="playBox" hidden>
+            <h3>Your answer</h3>
+            <audio id="player" controls></audio>
+            <div class="note" id="stats"></div>
+            <div class="transcript" id="transcript"></div>
+          </div>
+
+          <details id="wordsBox"><summary>💡 Helpful words for this photo</summary><div class="in"><div class="chips" id="words"></div></div></details>
+          <details id="placeBox"><summary>📍 Reveal the place and time</summary><div class="in" id="place"></div></details>
+          <details id="modelBox" class="model"><summary>⭐ Model answer</summary><div class="in" id="model"></div></details>
+
+          <div class="box marks">
+            <h3>Marks for this photo <span class="note" id="markHint"></span></h3>
+            <div id="crits"></div>
+            <div class="ptotal" id="pTotal">0 / 10</div>
+          </div>
+        </div>
+      </div>
+      <div class="navrow">
+        <button class="btn ghost" id="prevBtn" type="button">← Previous photo</button>
+        <button class="btn" id="nextBtn" type="button" style="--k:var(--navy)">Next photo →</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="wrap results">
+    <div class="rcard">
+      <h2 id="resTitle">Your results</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end">
+        <div class="big" id="resPct">0%</div>
+        <div><div id="resLine" style="font-weight:700">0 / 100 · 0 of 10 photos marked</div><div id="resBand" style="color:var(--muted)">Mark all 10 photos to see your band.</div></div>
+      </div>
+      <div class="grid10" id="resGrid"></div>
+      <div id="attempts" style="display:grid;gap:6px" hidden></div>
+      <div class="btns">
+        <button class="btn" id="finishBtn" type="button" style="--k:var(--teal)">Finish and show my mark</button>
+        <button class="btn ghost" id="retakeBtn" type="button">Retake the test</button>
+        <button class="btn ghost" id="printBtn" type="button">Print / save as PDF</button>
+      </div>
+      <div class="btns" id="confirmBox" hidden><span>Clear all marks and recordings and start a new attempt?</span><button class="btn" id="yesRetake" type="button" style="--k:var(--bad)">Yes, retake</button><button class="btn ghost" id="noRetake" type="button">Cancel</button></div>
+      <div class="credits" id="credits"></div>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox">
+    <div class="mhead"><small>London International Schools · Photo Speaking Test · Prepared by Dr. Jibber Ahmed Mohammed</small><h2 id="mTitle">Your speaking mark</h2><span id="mWho"></span></div>
+    <div class="mbody">
+      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div class="big" id="mPct" style="font-size:60px">0%</div><div><div style="font-family:var(--f-display);font-weight:800;font-size:26px" id="mMark">0 / 100</div><span class="stamp" id="mStamp" style="--k:var(--teal)">Band</span></div></div>
+      <div id="mBand" style="font-weight:700"></div>
+      <div class="grid10" id="mGrid"></div>
+      <div class="note" id="mNote"></div>
+      <div class="btns"><button class="btn" id="mRetake" type="button" style="--k:var(--navy)">Retake the test</button><button class="btn ghost" id="mPrint" type="button">Print / save as PDF</button><button class="btn ghost" id="mClose" type="button">Close</button></div>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" hidden><img id="lbImg" alt=""></div>
+
+<footer><div class="wrap"><div class="author"><span>Prepared by</span><b>Dr. Jibber Ahmed Mohammed</b><span>English Language Trainer &amp; Instructor</span></div><span>London International Schools · IGCSE ESL · Photo speaking test</span></div></footer>
+
+<script>
+const FP = f => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f);
+const PAGE = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g,"_"));
+const PHOTOS = [
+ {f:"Souq Waqif, Doha, Catar, 2013-08-05, DD 107.JPG", by:"Diego Delso", lic:"CC BY-SA 3.0", alt:"A long, narrow stone passage in a traditional market with blue window shutters and wooden beams",
+  place:"<b>Souq Waqif, Doha, Qatar.</b> A traditional Arab market (souq) in the old centre of Doha. Its name means “the standing market”. <br><b>When:</b> taken in August at about 1 p.m. — a hot summer afternoon. The passage is empty because most shops close in the midday heat.",
+  words:["narrow passage","traditional market (souq)","stone walls","wooden beams","blue shutters","empty","quiet","old-fashioned","midday heat","shady"],
+  model:["<b>What I can see:</b> In this photo I can see a long, narrow passage between two old buildings. The walls are made of light brown stone, and there are small blue windows and wooden beams sticking out of the walls. There are no people, so it looks very quiet.","<b>Where and when:</b> I think it is a traditional market in the Gulf, maybe in Qatar or Saudi Arabia, because the buildings look very Arabian. It was probably taken in the afternoon because the sky is bright and the street is empty — people usually stay inside when it is very hot.","<b>My feelings:</b> This photo makes me feel calm and curious. I would love to walk along this passage in the evening when the shops are open, because I enjoy old markets and traditional buildings."]},
+ {f:"Al-Khazneh 2, Petra, Jordan.jpg", by:"Vyacheslav Argenberg", lic:"CC BY 4.0", alt:"A huge ancient building with columns carved into a pink rock cliff",
+  place:"<b>Al-Khazneh (The Treasury), Petra, Jordan.</b> It was carved into pink sandstone by the Nabataeans about 2,000 years ago, and it is a UNESCO World Heritage Site. <br><b>When:</b> taken in June at about 10 a.m. — a sunny summer morning.",
+  words:["ancient","carved into the rock","columns","pink / red sandstone","statues","huge","historic site","tourists","impressive","2,000 years old"],
+  model:["<b>What I can see:</b> In this photo I can see a huge, ancient building. It is not built with bricks — it is carved directly into a pink rock cliff. There are tall columns at the bottom and some statues and decorations at the top. In the middle there is a dark doorway.","<b>Where and when:</b> It looks like Petra in Jordan, which is a very famous historic site. I think it was taken during the day, probably in the morning, because the sunlight is shining on the rock and the colours are bright.","<b>My feelings:</b> I feel amazed when I look at this photo, because it is incredible that people carved this by hand so long ago. I would really like to visit it one day and go inside."]},
+ {f:"Shibuya crossing night.jpg", by:"Hide1228", lic:"CC BY-SA 4.0", alt:"A crowded street crossing in a big city with tall buildings covered in bright screens and signs",
+  place:"<b>Shibuya Crossing, Tokyo, Japan.</b> One of the busiest pedestrian crossings in the world — when the lights change, people cross from every direction. <br><b>When:</b> taken in February at about 5 p.m. — a cold winter evening, just as it was getting dark.",
+  words:["crowded","pedestrians","crossing","skyscrapers","neon signs","huge screens","traffic lights","busy","noisy","winter coats","evening / dusk"],
+  model:["<b>What I can see:</b> This photo shows a very busy street in a big city. At the bottom there are lots of people waiting to cross the road. In the background there are tall buildings covered with bright signs, huge advertising screens and traffic lights.","<b>Where and when:</b> I think this is Tokyo in Japan because I can see Japanese writing on the signs. It was probably taken in the early evening, because the sky is getting dark and the lights are on. It might be winter, because the people are wearing warm coats.","<b>My feelings:</b> This photo makes me feel excited but also a little stressed, because it is so crowded and noisy. I would like to visit Tokyo, but I prefer quieter places to relax."]},
+ {f:"Matterhorn and Gornergratbahn.jpg", by:"Alagna", lic:"Public domain", alt:"Two red trains on a mountain railway in front of a tall, pointed, snowy mountain",
+  place:"<b>The Matterhorn and the Gornergrat railway, near Zermatt, Switzerland.</b> The Matterhorn is 4,478 metres high, and the red trains climb up to a viewpoint. <br><b>When:</b> taken in early September — late summer. The grass is green, but there is still snow on the mountain top.",
+  words:["mountain peak","snow-capped","pointed","railway / train tracks","red trains","green slopes","clear blue sky","fresh air","the Alps","breathtaking"],
+  model:["<b>What I can see:</b> In the background there is a very tall, pointed mountain with snow on it. In the foreground I can see two red trains on a railway line going up the hill. On the right there are some green trees, and the sky is clear and blue.","<b>Where and when:</b> It looks like the Alps, maybe in Switzerland, because the mountain is famous and the trains are Swiss. I think it is summer because the grass is green and the sky is sunny — the snow is only at the top of the mountain.","<b>My feelings:</b> This photo makes me feel free and peaceful. I would love to ride this train, because the view must be amazing and the air must be very fresh."]},
+ {f:"Diamonds Thudufushi Beach and Water Villas, May 2017 -08.jpg", by:"Martin Falbisoner", lic:"CC BY-SA 4.0", alt:"A long wooden pier over turquoise sea leading to a small tropical island with palm trees and huts",
+  place:"<b>Thudufushi island, Maldives.</b> A small resort island in the Indian Ocean, famous for its white beaches and clear water. <br><b>When:</b> taken in May at about 3:40 p.m. — a sunny afternoon.",
+  words:["tropical island","wooden pier / jetty","turquoise water","white sand","palm trees","huts with red roofs","clouds","paradise","relaxing","holiday resort"],
+  model:["<b>What I can see:</b> In the middle of the photo there is a long wooden pier that goes across the sea to a small island. The water is turquoise and very clear. On the island there are palm trees, white sand and some buildings with red roofs. There are white clouds in the blue sky.","<b>Where and when:</b> I think it is a tropical island, maybe in the Maldives, because the water is so clear and the island is very small. It was taken during the day, probably in the afternoon, because the sun is bright and the sea is shining.","<b>My feelings:</b> This photo makes me feel relaxed and happy. It is like a paradise, and I would love to spend a holiday there swimming and snorkelling with my family."]},
+ {f:"Aurora Borealis - Iceland - 2 Nov. 2013.jpg", by:"Francisco Diez", lic:"CC BY 2.0", alt:"Bright green lights glowing in a dark, starry night sky above mountains",
+  place:"<b>The northern lights (aurora borealis), Iceland.</b> They happen when particles from the Sun hit the Earth's atmosphere near the North Pole. <br><b>When:</b> taken on 2 November at about 7 p.m. — an autumn night. The northern lights can only be seen when the sky is dark.",
+  words:["northern lights / aurora","glowing","green","stars","night sky","mountains","dark","cold","magical","natural wonder"],
+  model:["<b>What I can see:</b> In this photo I can see the night sky full of stars. Across the middle of the sky there are bright green lights that look like they are moving. At the bottom there are some dark mountains.","<b>Where and when:</b> These are the northern lights, so the photo was probably taken in a cold country in the north, like Iceland or Norway. It was definitely taken at night, because the sky is black and you can see the stars. I think it is autumn or winter, because the nights are long then.","<b>My feelings:</b> I feel amazed and a little bit excited, because the lights look magical. Seeing the northern lights is one of my dreams, but I would need very warm clothes!"]},
+ {f:"Aerial view of the Amazon Rainforest.jpg", by:"lubasi", lic:"CC BY-SA 2.0", alt:"An aerial view of a huge green forest with a brown river winding through it",
+  place:"<b>The Amazon rainforest, Brazil.</b> The largest rainforest in the world. The river in the photo is the Solimões, part of the Amazon river system. <br><b>When:</b> taken in September at about 6:50 a.m. — early morning, which is why there is mist in the distance.",
+  words:["aerial view","rainforest / jungle","dense trees","winding river","muddy / brown water","misty","from above","wild","nature","lungs of the Earth"],
+  model:["<b>What I can see:</b> This is an aerial photo, so it was taken from above, maybe from a plane. I can see a huge green forest with thousands of trees. A brown river is winding through the forest like a snake, and in the distance it is misty.","<b>Where and when:</b> I think it is a rainforest, probably the Amazon in South America, because the forest is so big and thick. It was probably taken early in the morning, because there is mist over the trees.","<b>My feelings:</b> This photo makes me feel small, because nature is so big. It also makes me worried, because rainforests are being cut down, and we need to protect them."]},
+ {f:"Rice terraces, Bali.jpg", by:"Vyacheslav Argenberg", lic:"CC BY 4.0", alt:"Green rice fields in steps on a hillside with many tall palm trees",
+  place:"<b>Tegallalang rice terraces, Bali, Indonesia.</b> Farmers cut steps into the hills to grow rice, using a traditional water system that is more than 1,000 years old. <br><b>When:</b> taken during the day — the fields are bright green, so the rice is growing.",
+  words:["rice terraces / fields","steps","hillside","palm trees","bright green","farming","countryside","tropical","peaceful","traditional"],
+  model:["<b>What I can see:</b> In this photo I can see green fields that look like big steps on the side of a hill. In the foreground there are many tall palm trees, and in the background there is a thick forest.","<b>Where and when:</b> They are rice terraces, so I think it is in Asia, maybe in Indonesia or Vietnam. It was taken during the day because everything is bright. It might be the rainy season, because the fields are very green.","<b>My feelings:</b> This photo makes me feel peaceful and close to nature. I respect the farmers, because building and working on these terraces must be very hard work."]},
+ {f:"Grand Central Station Main Concourse Jan 2006.jpg", by:"Diliff", lic:"CC BY 2.5", alt:"A huge hall in a train station with big windows, American flags and many people walking",
+  place:"<b>Grand Central Terminal, New York City, USA.</b> One of the biggest and most famous train stations in the world; this is its Main Concourse. <br><b>When:</b> taken in winter 2006 during the day — light is coming through the tall windows, and there are holiday wreaths on the walls.",
+  words:["train station","main hall","huge windows","high ceiling","American flags","departure board","passengers","marble floor","busy","grand"],
+  model:["<b>What I can see:</b> This photo shows a huge hall with a very high ceiling and big arched windows. There are two American flags hanging from the walls. Many people are walking across the shiny floor, and on the right there is a board with train times.","<b>Where and when:</b> I think it is a train station in the USA, maybe in New York, because of the flags and the train board. It was taken during the day because sunlight is coming through the windows. It could be winter, because I can see some round wreaths on the walls.","<b>My feelings:</b> I find this place very impressive because it is so big and beautiful. But I think I would feel a bit lost there, because it is very busy and everyone is in a hurry."]},
+ {f:"Long Room Interior, Trinity College Dublin, Ireland - Diliff.jpg", by:"Diliff", lic:"CC BY-SA 4.0", alt:"A very long old library with dark wooden bookshelves, an arched wooden ceiling and white statues",
+  place:"<b>The Long Room, Trinity College Library, Dublin, Ireland.</b> It was built between 1712 and 1732 and holds about 200,000 of the library's oldest books. <br><b>When:</b> taken in July in the late afternoon (about 5 p.m.) — it is an indoor photo, so the lamps light the room.",
+  words:["library","bookshelves","old books","wooden","arched ceiling","statues / busts","long corridor","historic","silent","peaceful"],
+  model:["<b>What I can see:</b> This is the inside of a very long, old library. On both sides there are tall wooden bookshelves full of old books. The ceiling is curved and made of wood, and there are white statues of people's heads along the sides.","<b>Where and when:</b> I think it is a very old university library in Europe, maybe in the UK or Ireland. It is difficult to say when it was taken because it is inside, but the lights are on, so it might be the afternoon or evening.","<b>My feelings:</b> This photo makes me feel calm and inspired. I love reading, so I would love to spend a whole day there looking at the old books, because they must have amazing stories."]}
+];
+const QTXT = [["What can you see?","Describe people, things, colours and positions.","var(--q1)"],["Where and when do you think it is?","Guess the place, the time of day and the season — say why.","var(--q2)"],["How do you feel about the photo?","Give your feelings and opinion, with reasons.","var(--q3)"]];
+const CUES = [
+  ["i can see","there is","there are","there's","foreground","background","on the left","on the right","in the middle","this photo shows","i see"],
+  ["it looks like","looks like","might be","could be","probably","i think it","morning","afternoon","evening","night","summer","winter","spring","autumn","during the day","taken in","taken at"],
+  ["i feel","makes me feel","i would","i'd","i like","i love","i find","i don't like","reminds me","i wouldn't","i want","i prefer"]
+];
+const CRIT = [["task","Task — answered all 3 questions","3 = all three with reasons",3],["vocab","Vocabulary","range and accuracy of words",3],["gram","Grammar","correct, varied sentences",2],["flu","Fluency & pronunciation","speaks clearly, few long pauses",2]];
+const THINK = 30, SPEAK = 60, STORE = "lis-photo-speaking-v1";
+
+let state = {name:"", marker:"self", cur:0, attempt:1, p:{}, history:[]};
+try { const s = JSON.parse(localStorage.getItem(STORE)||"null"); if (s && s.p) state = Object.assign(state, s); } catch(e){}
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){} };
+const P = i => (state.p[i] = state.p[i] || {m:{}, secs:0, words:0, text:"", hits:[false,false,false]});
+const audioURL = {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const total = i => CRIT.reduce((a,c) => a + (P(i).m[c[0]] ?? 0), 0);
+const marked = i => CRIT.every(c => P(i).m[c[0]] !== undefined);
+
+// Strip
+$("strip").innerHTML = PHOTOS.map((ph,i) => `<button class="thumb" type="button" data-i="${i}" aria-label="Photo ${i+1}"><img src="${FP(ph.f)}?width=240" alt="" loading="lazy"><span class="n">${i+1}</span><span class="ck" id="ck${i}" hidden>✓</span></button>`).join("");
+$("strip").addEventListener("click", e => { const b = e.target.closest(".thumb"); if (b) go(+b.dataset.i); });
+$("credits").innerHTML = "<b>Photo credits</b> (Wikimedia Commons): " + PHOTOS.map((ph,i)=>`${i+1}. <a href="${PAGE(ph.f)}" target="_blank" rel="noopener">${esc(ph.by)}</a>, ${esc(ph.lic)}`).join(" · ");
+
+// Timer + recording
+let timer = null, phase = "idle", left = 0, rec = null, chunks = [], stream = null, sr = null, finalText = "", t0 = 0;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function setRing(sec, max, color){
+  $("tNum").textContent = Math.floor(sec/60) + ":" + String(sec%60).padStart(2,"0");
+  $("arc").style.strokeDashoffset = 263.9 * (1 - sec/max); $("arc").style.stroke = color;
+}
+function setPhase(t, s){ $("phase").innerHTML = `${t}<small>${s}</small>`; }
+function resetTimer(){ clearInterval(timer); phase = "idle"; setRing(THINK, THINK, "var(--teal)"); setPhase("Ready when you are","Press Start. You will have 30 seconds to think."); $("startBtn").hidden=false; $("speakNow").hidden=true; $("stopBtn").hidden=true; }
+function startThink(){
+  phase = "think"; left = THINK; $("startBtn").hidden = true; $("speakNow").hidden = false; $("micNote").hidden = true;
+  setPhase("Thinking time","Look at the photo and plan your answers to the 3 questions.");
+  setRing(left, THINK, "var(--teal)");
+  clearInterval(timer); timer = setInterval(() => { left--; setRing(left, THINK, "var(--teal)"); if (left <= 0) startSpeak(); }, 1000);
+  prepMic();
+}
+async function prepMic(){
+  if (stream || !navigator.mediaDevices?.getUserMedia) return;
+  try { stream = await navigator.mediaDevices.getUserMedia({audio:true}); }
+  catch(e){ $("micNote").hidden = false; $("micNote").textContent = "The microphone is not available, so your answer will not be recorded. You can still speak to your teacher and use the timer."; }
+}
+async function startSpeak(){
+  clearInterval(timer); phase = "speak"; left = SPEAK; $("speakNow").hidden = true; $("stopBtn").hidden = false;
+  setPhase('<span class="live">Recording — speak now</span>',"Answer all 3 questions. Press Stop when you finish.");
+  setRing(left, SPEAK, "var(--rec)");
+  await prepMic();
+  chunks = []; finalText = ""; t0 = Date.now();
+  if (stream && window.MediaRecorder) {
+    try { rec = new MediaRecorder(stream); rec.ondataavailable = e => e.data.size && chunks.push(e.data); rec.onstop = showAudio; rec.start(); } catch(e){ rec = null; }
+  }
+  if (SR) {
+    try {
+      sr = new SR(); sr.lang = "en-GB"; sr.continuous = true; sr.interimResults = true;
+      sr.onresult = e => { let interim = ""; for (let k = e.resultIndex; k < e.results.length; k++){ const r = e.results[k]; if (r.isFinal) finalText += r[0].transcript + " "; else interim += r[0].transcript; } $("playBox").hidden = false; $("transcript").textContent = (finalText + interim).trim() || "…"; };
+      sr.onend = () => { if (phase === "speak") { try { sr.start(); } catch(e){} } };
+      sr.start();
+    } catch(e){ sr = null; }
+  }
+  timer = setInterval(() => { left--; setRing(Math.max(left,0), SPEAK, "var(--rec)"); if (left <= 0) stopSpeak(); }, 1000);
+}
+function stopSpeak(){
+  if (phase !== "speak") return;
+  clearInterval(timer); phase = "done";
+  const secs = Math.min(SPEAK, Math.round((Date.now()-t0)/1000));
+  if (sr) { try { sr.onend = null; sr.stop(); } catch(e){} }
+  if (rec && rec.state !== "inactive") rec.stop();
+  setTimeout(() => analyse(secs), 600);
+  $("stopBtn").hidden = true; $("startBtn").hidden = false; $("startBtn").textContent = "↻ Try again";
+  setPhase("Well done!","Listen to your answer, read the model answer, then give the marks.");
+}
+function showAudio(){
+  const i = state.cur, blob = new Blob(chunks, {type: chunks[0]?.type || "audio/webm"});
+  if (audioURL[i]) URL.revokeObjectURL(audioURL[i]);
+  audioURL[i] = URL.createObjectURL(blob); $("player").src = audioURL[i]; $("player").hidden = false; $("playBox").hidden = false;
+}
+function analyse(secs){
+  const i = state.cur, p = P(i), text = finalText.trim();
+  p.secs = secs; p.text = text; p.words = text ? text.split(/\s+/).length : 0;
+  const low = " " + text.toLowerCase() + " ";
+  p.hits = CUES.map(list => list.some(c => low.includes(c)));
+  if (text) {
+    const hits = p.hits.filter(Boolean).length;
+    if (p.m.task === undefined) p.m.task = hits;  // suggestion only — can be changed
+  }
+  save(); paintPhoto(); tally();
+}
+
+// Paint a photo
+function go(i){
+  if (phase === "think" || phase === "speak") { if (sr) { try{ sr.onend=null; sr.stop(); }catch(e){} } if (rec && rec.state!=="inactive") { rec.onstop=null; rec.stop(); } }
+  state.cur = Math.max(0, Math.min(9, i)); save(); resetTimer(); $("startBtn").textContent = "▶ Start";
+  ["wordsBox","placeBox","modelBox"].forEach(id => $(id).open = false);
+  paintPhoto(); $("card").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function paintPhoto(){
+  const i = state.cur, ph = PHOTOS[i], p = P(i);
+  $("pTag").textContent = "Photo " + (i+1);
+  $("pTitle").textContent = `Photo ${i+1} of 10`;
+  const img = $("pImg"); if (img.dataset.i != i) { img.src = FP(ph.f) + "?width=1400"; img.alt = ph.alt; img.dataset.i = i; }
+  $("pCredit").innerHTML = `Photo: <a href="${PAGE(ph.f)}" target="_blank" rel="noopener">${esc(ph.by)}</a> · ${esc(ph.lic)} · Wikimedia Commons`;
+  $("ask").innerHTML = QTXT.map((q,k) => `<li style="--k:${q[2]}" class="${p.hits[k] ? "hit" : ""}"><span class="b">${k+1}</span><div><b>${q[0]}</b>${p.hits[k] ? " ✓" : ""}<small>${q[1]}</small></div></li>`).join("");
+  $("words").innerHTML = ph.words.map(w => `<span>${esc(w)}</span>`).join("");
+  $("place").innerHTML = `<p>${ph.place}</p>`;
+  $("model").innerHTML = ph.model.map((t,k) => `<p style="--k:${QTXT[k][2]}">${t}</p>`).join("");
+  const hasAudio = !!audioURL[i], hasText = !!p.text;
+  $("playBox").hidden = !(hasAudio || hasText || p.secs);
+  $("player").hidden = !hasAudio; if (hasAudio) $("player").src = audioURL[i];
+  $("transcript").textContent = hasText ? p.text : (p.secs ? "(Your words could not be shown in this browser — use Chrome or Edge to see them.)" : "");
+  const wpm = p.secs ? Math.round(p.words / p.secs * 60) : 0;
+  $("stats").innerHTML = p.secs ? `You spoke for <b>${p.secs} s</b>${p.words ? ` · <b>${p.words}</b> words · about <b>${wpm}</b> words per minute` : ""}. ${p.secs < 45 ? "Try to speak for the full minute." : "Good — you used the time well."} ${hasText ? `Questions answered: <b>${p.hits.filter(Boolean).length} / 3</b>.` : ""}` : "";
+  $("markHint").textContent = state.marker === "teacher" ? "· marked by the teacher" : "· self-assessment — be honest!";
+  $("crits").innerHTML = CRIT.map(c => `<div class="crit"><div class="lab">${c[1]}<small>${c[2]}</small></div><div class="seg" data-c="${c[0]}">${Array.from({length:c[3]+1},(_,v)=>`<button type="button" data-v="${v}" class="${p.m[c[0]]===v?"on":""}" aria-label="${c[1]}: ${v}">${v}</button>`).join("")}</div></div>`).join("");
+  $("pTotal").textContent = `${total(i)} / 10` + (marked(i) ? " ✓" : "");
+  $("prevBtn").disabled = i === 0; $("nextBtn").textContent = i === 9 ? "Finish and show my mark" : "Next photo →";
+  document.querySelectorAll(".thumb").forEach((t,k) => t.classList.toggle("on", k === i));
+}
+$("crits").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const c = b.parentElement.dataset.c; P(state.cur).m[c] = +b.dataset.v; save(); paintPhoto(); tally();
+});
+
+// Results
+const BANDS = [[85,"Excellent","A confident, fluent speaker — very well done!"],[70,"Very good","Clear answers. Add more descriptive words and reasons with because."],[55,"Good","You answered most questions. Use the helpful words and speak for the full minute."],[0,"Keep practising","Study the model answers, then retake the test and answer all three questions."]];
+const bandOf = pct => BANDS.find(b => pct >= b[0]);
+function scores(){ let sum = 0, done = 0; PHOTOS.forEach((_,i) => { sum += total(i); if (marked(i)) done++; }); return {sum, done, pct: sum}; }
+function tally(){
+  const r = scores();
+  $("topScore").textContent = `${r.sum} / 100`; $("topDone").textContent = `${r.done} of 10 photos marked`;
+  $("fill").style.width = r.done*10 + "%";
+  PHOTOS.forEach((_,i) => $("ck"+i).hidden = !marked(i));
+  const name = state.name.trim();
+  $("resTitle").textContent = name ? `Results for ${name}` : "Your results";
+  $("resPct").textContent = r.pct + "%";
+  $("resLine").textContent = `${r.sum} / 100 · ${r.done} of 10 photos marked · Attempt ${state.attempt}`;
+  $("resBand").textContent = r.done === 10 ? `${bandOf(r.pct)[1]} — ${bandOf(r.pct)[2]}` : `Mark all 10 photos to see your band (${10-r.done} left).`;
+  $("resGrid").innerHTML = PHOTOS.map((ph,i) => `<div class="mini"><b>Photo ${i+1}</b><span>${marked(i) ? total(i) + " / 10" : "—"}</span><small class="note">${esc(ph.place.match(/<b>(.*?)[,.]/)[1])}</small></div>`).join("");
+  const at = $("attempts");
+  if (state.history.length) { const best = Math.max(...state.history.map(h=>h.score)); at.hidden = false;
+    at.innerHTML = "<b>Your attempts</b>" + state.history.map(h => `<div class="att"><b>Attempt ${h.n}</b><span>${h.score} / 100</span><span>${esc(h.band)}</span><span class="note">${esc(h.date)} · ${h.marker === "teacher" ? "teacher-marked" : "self-assessed"}</span>${h.score === best ? '<span class="best">★ Best</span>' : ""}</div>`).join("");
+  } else at.hidden = true;
+  return r;
+}
+function finish(){
+  const r = scores();
+  if (r.done < 10) { const first = PHOTOS.findIndex((_,i) => !marked(i)); $("mTitle").textContent = "Almost there!"; $("mWho").textContent = state.name.trim() || "";
+    $("mPct").textContent = r.pct + "%"; $("mMark").textContent = `${r.sum} / 100 so far`; $("mStamp").textContent = `${10-r.done} photos to mark`; $("mStamp").style.setProperty("--k","var(--q2)");
+    $("mBand").textContent = `Please give the marks for photo ${first+1} first. Every photo must be marked to get your final mark.`; $("mGrid").innerHTML = ""; $("mNote").textContent = "";
+    $("mRetake").hidden = true; $("modal").hidden = false; $("mClose").onclick = () => { $("modal").hidden = true; go(first); }; return; }
+  $("mRetake").hidden = false; $("mClose").onclick = () => $("modal").hidden = true;
+  if (!state.history.some(h => h.n === state.attempt)) { state.history.push({n:state.attempt, score:r.sum, band:bandOf(r.pct)[1], marker:state.marker, date:new Date().toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}); save(); tally(); }
+  const b = bandOf(r.pct), name = state.name.trim();
+  $("mTitle").textContent = name ? `Well done, ${name}!` : "Well done — you have finished!";
+  $("mWho").textContent = `Attempt ${state.attempt} · ${state.marker === "teacher" ? "Marked by the teacher" : "Self-assessment"} · ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}`;
+  $("mPct").textContent = r.pct + "%"; $("mMark").textContent = `Your mark: ${r.sum} / 100`;
+  $("mStamp").textContent = b[1]; $("mStamp").style.setProperty("--k", r.pct >= 70 ? "var(--good)" : r.pct >= 55 ? "var(--teal)" : "var(--bad)");
+  $("mBand").textContent = b[2];
+  $("mGrid").innerHTML = PHOTOS.map((_,i) => `<div class="mini"><b>Photo ${i+1}</b><span>${total(i)} / 10</span></div>`).join("");
+  const best = Math.max(...state.history.map(h=>h.score));
+  $("mNote").textContent = state.history.length > 1 ? `Best score so far: ${best} / 100 across ${state.history.length} attempts. You can retake the test as many times as you like.` : "You can retake the test as many times as you like.";
+  $("modal").hidden = false; $("mRetake").focus();
+}
+function retake(){
+  Object.keys(audioURL).forEach(k => { URL.revokeObjectURL(audioURL[k]); delete audioURL[k]; });
+  state.p = {}; state.attempt = (state.history.length ? Math.max(...state.history.map(h=>h.n)) : state.attempt) + 1; state.cur = 0;
+  save(); $("modal").hidden = true; $("confirmBox").hidden = true; tally(); go(0);
+}
+
+$("startBtn").addEventListener("click", startThink);
+$("speakNow").addEventListener("click", startSpeak);
+$("stopBtn").addEventListener("click", stopSpeak);
+$("prevBtn").addEventListener("click", () => go(state.cur - 1));
+$("nextBtn").addEventListener("click", () => state.cur === 9 ? finish() : go(state.cur + 1));
+$("finishBtn").addEventListener("click", finish);
+$("retakeBtn").addEventListener("click", () => { if (scores().done === 10 && state.history.some(h=>h.n===state.attempt)) retake(); else $("confirmBox").hidden = false; });
+$("noRetake").addEventListener("click", () => $("confirmBox").hidden = true);
+$("yesRetake").addEventListener("click", retake);
+$("mRetake").addEventListener("click", retake);
+$("printBtn").addEventListener("click", () => window.print());
+$("mPrint").addEventListener("click", () => { $("modal").hidden = true; setTimeout(() => window.print(), 100); });
+$("modal").addEventListener("click", e => { if (e.target === $("modal")) $("modal").hidden = true; });
+$("zoomBtn").addEventListener("click", () => { $("lbImg").src = FP(PHOTOS[state.cur].f) + "?width=2400"; $("lbImg").alt = PHOTOS[state.cur].alt; $("lightbox").hidden = false; });
+$("lightbox").addEventListener("click", () => $("lightbox").hidden = true);
+document.addEventListener("keydown", e => { if (e.key === "Escape") { $("modal").hidden = true; $("lightbox").hidden = true; } });
+const nameIn = $("studentName"); nameIn.value = state.name || ""; nameIn.addEventListener("input", () => { state.name = nameIn.value; save(); tally(); });
+const mk = $("marker"); mk.value = state.marker; mk.addEventListener("change", () => { state.marker = mk.value; save(); paintPhoto(); });
+
+resetTimer(); paintPhoto(); tally();
+</script>
+</body>
+</html>
