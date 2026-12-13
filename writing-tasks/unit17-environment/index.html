@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGCSE ESL Writing Studio – Unit 17: The environment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#00838F;--teal-d:#006064;--teal-l:#E0F2F1;--red:#C62828;--ok:#2E7D32;--ok-l:#E8F5E9;--bad:#C62828;--bad-l:#FFEBEE;--part:#EF6C00;--part-l:#FFF3E0;--ink:#1d2b2f;--mut:#5f6f73;--line:#d6e2e3;--bg:#F4F8F8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16.5px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;padding:28px 16px 34px}
+.hero .wrap{padding-bottom:0}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;opacity:.85}
+.hero h1{font-family:Merriweather,serif;font-size:clamp(24px,4.5vw,34px);margin:6px 0 6px;line-height:1.2}
+.hero p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.start{margin-top:-18px;position:relative}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input[type=text],textarea,select{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,131,143,.15)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{background:var(--teal-l);color:var(--teal-d);font-weight:700;font-size:13.5px;padding:5px 11px;border-radius:999px}
+ul.ins{margin:10px 0 0;padding-left:20px;color:var(--mut)} ul.ins li{margin:3px 0}
+.btn{font:inherit;font-weight:800;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:var(--teal);color:#fff;transition:.15s}
+.btn:hover{background:var(--teal-d)} .btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)} .btn.ghost:hover{background:var(--teal-l)}
+.btn.red{background:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:20px;margin-top:8px}
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.who{font-weight:800;font-size:14px;color:var(--teal-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.prog{flex:1;min-width:120px;height:9px;background:var(--teal-l);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.ptxt,.timer{font-size:13.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+.timer.low{color:var(--red)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;max-width:860px;margin:0 auto;scrollbar-width:none}
+.tab{flex:0 0 auto;font:inherit;font-size:13.5px;font-weight:800;border:1.5px solid var(--line);background:#fff;color:var(--mut);padding:6px 12px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tab .d{font-weight:700;opacity:.8;margin-left:4px}
+/* sections */
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--teal);color:#fff;border-radius:12px;padding:12px 16px;margin-top:22px}
+.sec-h h2{margin:0;font-size:19px} .sec-h .mk{font-weight:800;font-size:14px;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.sec-i{color:var(--mut);font-style:italic;margin:10px 2px 4px}
+.keybox{display:flex;flex-wrap:wrap;gap:6px 14px;background:var(--teal-l);border:1.5px solid var(--teal);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:700;color:var(--teal-d);font-size:14.5px}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;transition:border-color .2s}
+.q.done{border-left:4px solid var(--teal)}
+.q.ok{border-color:var(--ok);background:linear-gradient(0deg,#fff,#fff) padding-box}
+.q.ok{border-left:5px solid var(--ok)} .q.bad{border-left:5px solid var(--bad)} .q.part{border-left:5px solid var(--part)}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--teal-l);color:var(--teal-d);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.qt{flex:1;font-weight:600} .qm{font-size:13px;font-weight:800;color:var(--mut);white-space:nowrap}
+.where{color:var(--mut);font-weight:600;font-size:14px}
+.body{margin:12px 0 0 44px}
+@media(max-width:600px){.body{margin-left:0}}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;width:100%}
+.opt:hover{border-color:var(--teal)}
+.opt .L{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--teal);color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13.5px}
+.opt.sel{border-color:var(--teal);background:var(--teal-l)} .opt.sel .L{background:var(--teal);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-l)} .opt.right .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-l)} .opt.wrong .L{background:var(--bad);border-color:var(--bad);color:#fff}
+.tfrow{display:flex;gap:8px;flex-wrap:wrap}
+.tf{font:inherit;font-weight:800;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;cursor:pointer;color:var(--ink);min-width:96px}
+.tf:hover{border-color:var(--teal)} .tf.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.tf.right{background:var(--ok);border-color:var(--ok);color:#fff} .tf.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+button:disabled,.opt:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)} .fb.part{color:var(--part)}
+.ans{margin-top:8px;background:var(--ok-l);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:14.5px}
+.ans b{color:var(--ok)} .ans .n{color:var(--mut);font-style:italic;display:block;margin-top:2px}
+.wc{font-size:12.5px;color:var(--mut);text-align:right;margin-top:4px;font-weight:700} .wc.over{color:var(--red)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+/* results */
+.res-top{text-align:center;padding:28px 20px}
+.ring{width:170px;height:170px;margin:6px auto 10px;position:relative}
+.ring svg{transform:rotate(-90deg)} .ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .big{font-size:40px;font-weight:800;color:var(--teal-d);line-height:1} .ring .sm{color:var(--mut);font-weight:800}
+.grade{display:inline-block;font-weight:800;background:var(--teal);color:#fff;border-radius:999px;padding:5px 16px;margin-top:4px}
+.msg{margin:10px auto 0;max-width:520px;color:var(--mut)}
+.brk{display:grid;gap:10px;margin-top:6px}
+.br{display:grid;grid-template-columns:minmax(150px,1.3fr) 3fr 60px;gap:12px;align-items:center;font-weight:700;font-size:14.5px}
+.br .t{height:12px;background:var(--teal-l);border-radius:9px;overflow:hidden} .br .t i{display:block;height:100%;background:var(--teal);border-radius:9px}
+.br .s{text-align:right;color:var(--teal-d)}
+@media(max-width:600px){.br{grid-template-columns:1fr 60px}.br .t{grid-column:1/3;grid-row:2}}
+.note{font-size:13.5px;color:var(--mut);margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(10,30,32,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:22px}
+.modal h3{margin:0 0 8px;font-size:20px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:40px}
+.chk{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.chk li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+.chk li .ic{flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:var(--bad)}
+.chk li.y{border-color:var(--ok);background:var(--ok-l)} .chk li.y .ic{background:var(--ok)}
+.chk li.p{border-color:var(--part);background:var(--part-l)} .chk li.p .ic{background:var(--part)}
+.chk li .pt{margin-left:auto;font-weight:800;color:var(--mut);white-space:nowrap}
+.livehd{margin-top:14px;font-weight:800;color:var(--teal-d);font-size:14.5px}
+.warn{margin-top:10px;background:var(--part-l);border-left:4px solid var(--part);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600}
+.wchip{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:800;background:#fff;color:var(--mut);margin-left:4px}
+.wchip.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.rub{display:grid;gap:6px;margin-top:10px} .rb{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.rb input{margin-top:3px;width:18px;height:18px;accent-color:var(--teal)}
+.q .num{flex:0 0 32px}
+textarea{resize:vertical;line-height:1.55}
+.q > .keybox{margin-top:0}
+@media(max-width:600px){.q .row div[style*="grid-template-columns"]{grid-template-columns:1fr!important}}
+@media(max-width:600px){.q div[style*="repeat(5,1fr)"]{grid-template-columns:1fr 1fr!important}.q div[style*="grid-template-columns:1fr 1fr;gap:8px"]{grid-template-columns:1fr!important}}
+.cvbox{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.cvh{background:var(--teal-d);color:#fff;font-weight:800;border-radius:8px;padding:7px 12px;margin-top:14px;font-size:15px}
+.cvh:first-child{margin-top:0}
+.cvrow{display:grid;grid-template-columns:170px 1fr;gap:8px}
+.cvrow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:600px){.cvrow,.cvrow3{grid-template-columns:1fr}}
+.advert{margin-top:18px}
+.slide{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#006064,#00838F);color:#fff;padding:14px 16px;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:13.5px;overflow:hidden}
+.slide .sl-h{font-family:Merriweather,serif;font-size:16px;border-bottom:2px solid rgba(255,255,255,.4);padding-bottom:6px;margin-bottom:6px}
+.slide ul{margin:0;padding-left:18px;flex:1} .slide li{margin:3px 0}
+.slide .sl-f{font-size:11px;opacity:.75;text-align:right}
+.slide.ttl{justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#00838F,#26A69A)}
+.slide .sl-t{font-family:Merriweather,serif;font-size:19px;line-height:1.25} .slide .sl-s{margin-top:8px;opacity:.9}
+details.q summary::-webkit-details-marker{color:var(--teal)}
+</style>
+
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Cambridge IGCSE™ English as a Second Language (0510/0511)</div>
+  <h1>Writing Studio: The environment</h1>
+  <p>Unit 17 · Grade 9 · Interactive writing tasks</p>
+</div></header>
+
+<!-- START SCREEN -->
+<div class="wrap" id="startScreen">
+  <div class="card start">
+    <h2 style="margin:0 0 4px">Before you begin</h2>
+    <div class="facts"><span class="chip">8 writing tasks</span><span class="chip" id="totChip">113 checklist marks</span><span class="chip">✍ live feedback</span><span class="chip">+ self-assessment</span></div>
+    <ul class="ins">
+      <li>Complete the tasks in order. Each one practises a skill from <b>Unit 17</b> of your Coursebook (pages 247–265).</li>
+      <li>As you type, the <b>live checklist</b> under each task turns green when you include what is needed. Use it to improve your writing.</li>
+      <li>Your writing is saved on this device while you work. Press <b>Submit</b> when you finish.</li>
+      <li>The checklist score is a guide only – your teacher will read your work and give the final mark.</li>
+    </ul>
+    <div class="grid2" style="margin-top:18px">
+      <div><label class="f" for="nm">Full name</label><input type="text" id="nm" autocomplete="name" placeholder="e.g. Ahmed Ali"></div>
+      <div><label class="f" for="cl">Class / Grade</label><input type="text" id="cl" placeholder="e.g. Grade 9A"></div>
+    </div>
+    <div class="err" id="startErr"></div>
+    <div class="row" style="margin-top:6px"><button class="btn" id="startBtn">Start writing →</button><span id="resumeNote" class="note"></span></div>
+  </div>
+</div>
+
+<!-- TASKS -->
+<div id="testScreen" class="hidden">
+  <div class="bar">
+    <div class="wrap"><span class="who" id="who"></span><div class="prog"><i id="progI"></i></div><span class="ptxt" id="ptxt">0/8 tasks</span><span class="timer" id="wtot">✍ 0 words</span></div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="wrap" id="qArea"></div>
+</div>
+
+<!-- RESULTS -->
+<div class="wrap hidden" id="resScreen">
+  <div class="card res-top">
+    <div class="kicker" style="color:var(--teal)">Your writing checklist score</div>
+    <h2 style="margin:4px 0 0" id="resName"></h2>
+    <div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="74" stroke="#E0F2F1" stroke-width="14" fill="none"/><circle id="ringC" cx="85" cy="85" r="74" stroke="#00838F" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465" style="transition:stroke-dashoffset 1s"/></svg>
+      <div class="c"><span class="big" id="resScore">0</span><span class="sm" id="resOut">out of 100</span></div></div>
+    <span class="grade" id="resGrade"></span>
+    <p class="msg" id="resMsg"></p>
+  </div>
+  <div class="card"><h3 style="margin:0 0 12px">Score by task</h3><div class="brk" id="brk"></div>
+    <div id="wcSum" class="note"></div>
+    <div id="selfBox" class="note"></div>
+    <p class="note">The checklist score shows how many of the required features your writing includes. <b>Your teacher will read your work and give the final mark.</b></p></div>
+  <div class="card">
+    <h3 style="margin:0 0 6px">Send your work to your teacher</h3>
+    <p class="note" style="margin-top:0">Press <b>Copy my result</b>, then paste it into a message to your teacher (WhatsApp, email or Teams). All your writing is included.</p>
+    <div class="row"><button class="btn" id="copyBtn">📋 Copy my result</button><button class="btn ghost" id="reviewBtn">Review my answers</button><button class="btn ghost" id="retryBtn">Try again</button></div>
+    <textarea id="copyArea" readonly rows="8" style="margin-top:12px;font-size:13px" class="hidden"></textarea>
+  </div>
+  <div class="card"><div class="row" style="justify-content:space-between"><span class="note" style="margin:0">Teacher only</span><button class="btn ghost" id="teachBtn" style="padding:8px 14px;font-size:14px">🔒 Show model answers</button></div></div>
+</div>
+
+<div class="modal" id="modal"><div class="box"><h3 id="mT"></h3><p id="mB" style="color:var(--mut);margin:0 0 14px"></p><input type="text" id="mIn" class="hidden" placeholder="Teacher code" style="margin-bottom:12px"><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo">Cancel</button><button class="btn" id="mYes">OK</button></div></div></div>
+<div class="toast" id="toast"></div>
+<footer class="wrap">London International Schools – IGCSE Section · Prepared by Mr. Jibber Ahmed Mohammed, English Language Trainer &amp; Instructor</footer>
+
+<script>
+const TEACHER_HASH = "3c701e64a26adab33442218fa8875a59ef40519c41cddcef7b8151efec9db91a";
+const KEY = 'igcse-u17-writing-v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => (s||'').replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-');
+const wc = s => { s=(s||'').trim(); return s ? s.split(/\s+/).length : 0; };
+let st = {name:'',cls:'',a:{},start:0,submitted:false,res:null,cur:0};
+let showModel = false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.a)return s}catch(e){}return null}
+const A = k => st.a[k] || '';
+const got = it => it[1]?it[2]:(typeof it[3]==='number'?it[3]:(it[3]&&it[2]>1?1:0));
+const sum = items => items.reduce((s,it)=>s+got(it),0);
+const R = (a,b) => [...Array(b-a).keys()].map(x=>x+a);
+
+
+/* ---------- shared word lists ---------- */
+const LK={
+ 'Sequence':['first of all','to begin with','firstly','secondly','thirdly','after that','afterwards','in addition','moreover','furthermore','besides','finally','lastly','to sum up','in conclusion','as well as','also','then','next','first'],
+ 'Contrast / comparison':['on the other hand','in spite of','in contrast','even though','compared with','compared to','nevertheless','nonetheless','however','although','whereas','despite','similarly','likewise','unlike','though','while','but','yet'],
+ 'Cause / effect':['as a result','for this reason','because of','that is why','due to','consequently','therefore','because','since','thus','so','as']};
+const LCAT=Object.keys(LK);
+function links(t){
+  const out={};let s=' '+t+' ';
+  LCAT.forEach(c=>out[c]=new Set());
+  const all=[];LCAT.forEach(c=>LK[c].forEach(w=>all.push([w,c])));all.sort((a,b)=>b[0].length-a[0].length);
+  all.forEach(([w,c])=>{const re=new RegExp('\\b'+w.replace(/ /g,'\\s+')+'\\b','g');if(re.test(s)){out[c].add(w);s=s.replace(re,' ## ')}});
+  return out;
+}
+const linkCount = L => LCAT.reduce((n,c)=>n+L[c].size,0);
+const REG_BAD=/\b(lol|omg|u|ur|gonna|wanna|gotta|kinda|dunno|ya|cuz|coz|stupid|rubbish|sucks)\b|!!|\?\?/;
+const paras = raw => (raw||'').split(/\n\s*\n|\n/).map(x=>x.trim()).filter(x=>wc(x)>=5);
+const sents = raw => norm(raw).split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+
+const REASON=/\b(because|as|since|so|that's\s+why|the\s+reason|this\s+(helps|means|makes)|which\s+(helps|means|makes)|it\s+helps|helps\s+me)\b/;
+const lc_ = s => norm(s).toLowerCase();
+const nrm = s => norm(s).toLowerCase().replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
+const E0 = {ok:false,empty:true,msg:''};
+const capOk = raw => /^[A-Z"']/.test(raw)&&/[.!?]$/.test(raw);
+const CONTR=/\b(\w+n't|i'm|you're|we're|they're|i've|we've|you've|they've|i'll|we'll|you'll|they'll|it'll|i'd|we'd|you'd|they'd|it's|that's|there's|what's|let's|he's|she's|who's|here's|gonna|wanna)\b/;
+const EMOJI=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]|:\)|:\(|:D/u;
+const distinct = (t,re) => new Set((lc_(t).match(new RegExp(re.source,'g'))||[]).map(x=>x.replace(/\s+/g,' ').replace(/s$/,''))).size;
+const OPIN=/\b(i\s+(really\s+|strongly\s+|honestly\s+|also\s+|do\s+|firmly\s+)?(think|believe|feel|reckon|guess|suppose|admire)|in\s+my\s+(opinion|view)|personally|as\s+far\s+as\s+i'm\s+concerned|it\s+seems\s+to\s+me|from\s+my\s+point\s+of\s+view|for\s+me)\b/;
+const PASTW=new Set(('was were had did didn\'t could couldn\'t went came saw knew got made took spoke wrote won lost left met became began bought brought thought taught found gave spent sent felt kept chose grew ran sat stood understood told said paid ate drove flew wore fell forgot heard held built caught drew threw woke rode sang swam broke led meant sold slept lent fought drank sank froze rose beat overcame set put hit hurt struck spun dug shot stole wasn\'t weren\'t learnt spelt').split(' '));
+const EDX=/^(need|feed|speed|succeed|proceed|exceed|bleed|seed|indeed|bed|red|shed|breed|weed|reed|embed|hundred|sacred|wicked|naked|ted|wed|led|fled|bred|sled|shred|biped|interested|excited|tired|bored|talented|skilled|educated|advanced|crowded|detailed|complicated|limited|based|related|connected|concerned|determined|dedicated|committed|motivated|qualified|experienced|ashamed|amazed|surprised|scared|worried|pleased|frightened|relaxed|confused|disappointed|stressed|embarrassed|varied|united|isolated|disadvantaged|underprivileged|involved|prepared|used|supposed|organised|impaired|disabled|frustrated|talented)$/;
+function pastSet(t){const s=new Set();(lc_(t).match(/[a-z']+/g)||[]).forEach(w=>{if(PASTW.has(w)||(/^[a-z]{3,}ed$/.test(w)&&!EDX.test(w)))s.add(w)});return s}
+const CONCL=/\b(in\s+conclusion|to\s+sum\s+up|in\s+summary|to\s+conclude|overall|all\s+in\s+all|in\s+short|on\s+balance|for\s+all\s+these\s+reasons|that\s+is\s+why|finally)\b/;
+function art(raw0){const r=norm(raw0||''),lines=r.split('\n').map(x=>x.trim()).filter(Boolean),t=r.toLowerCase();
+  const title=lines.length>1&&wc(lines[0])>=2&&wc(lines[0])<=12&&!/[.,]$/.test(lines[0]);
+  const bodyL=lines.slice(title?1:0),PL=bodyL.filter(l=>wc(l)>=12),P=PL.length;
+  return {r,t,title,P,PL,W:wc(r),bodyL}}
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+const togSet = k => (A(k)||'').split('|').filter(Boolean);
+const toks = s => lc_(s).replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
+
+
+/* ---------- Unit 17 shared helpers ---------- */
+const okS = raw => capOk(raw);
+const sents2 = raw => norm(raw).split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+const vlist = (t,re) => [...new Set((t.match(re)||[]).map(x=>x.replace(/\s+/g,' ')))];
+const has = (re,t) => {re.lastIndex=0;const r=re.test(t);re.lastIndex=0;return r};
+const VOC17=/\b(pollut\w*|emissions?|fossil\s+fuels?|renewable|climate\s+change|global\s+warming|deforestation|habitats?|vegetation|environment(al)?|evaporation|solar\s+(energy|power|panels?)|carbon\s+dioxide|greenhouse\s+gas(es)?|sustainab\w*|recycl\w*|waste|droughts?|flood(s|ing|ed)?|sea[\s-]levels?|wildlife|ecosystems?|conservation|impact|contaminat\w*|desalination|endangered|extinction|erosion|natural\s+resources?|toxic|landfill)\b/g;
+const OTHERS=/\b(however|on\s+the\s+other\s+hand|although|even\s+though|but|nevertheless|while)\b/;
+const EXW=/\b(for\s+example|for\s+instance|such\s+as|e\.g\.)\b/;
+const MIS17=[['inacceptable','unacceptable'],['unpossible','impossible'],['inpossible','impossible'],['unpolite','impolite'],['inpolite','impolite'],['unlegal','illegal'],['inlegal','illegal'],['unregular','irregular'],['inregular','irregular'],['unresponsible','irresponsible'],['inresponsible','irresponsible'],['inhealthy','unhealthy'],['dishealthy','unhealthy'],['uncorrect','incorrect'],['unpatient','impatient'],['dishappy','unhappy'],['inhappy','unhappy'],['unhonest','dishonest'],['inhonest','dishonest'],['unlogical','illogical'],['unmature','immature'],['unperfect','imperfect'],['unconvenient','inconvenient'],['unefficient','inefficient'],['unsufficient','insufficient'],['unadequate','inadequate'],['unvisible','invisible'],['unpractical','impractical'],['unrelevant','irrelevant'],['inusual','unusual'],['infair','unfair'],['inkind','unkind']];
+const MISRE=new RegExp('\\b('+MIS17.map(x=>x[0]).join('|')+')\\b','g');
+const misErrs = raw => {const m=vlist(lc_(raw),MISRE);return m.length?['Prefixes: '+m.map(w=>'“'+w+'” → “'+MIS17.find(x=>x[0]===w)[1]+'”').join(', ')+' (Language tip: Prefixes and suffixes).']:[]};
+const NEGW=new Set(('unhealthy unhappy unkind unfair unusual unable unacceptable unavailable unbelievable uncomfortable unclear uncommon unconscious unexpected unfriendly unhelpful unimportant uninteresting uninterested unknown unlikely unlucky unnecessary unpleasant unpopular unsafe unsuccessful untidy untrue unwell unwilling unwise unclean unprotected unsustainable unemployed unaware unreliable unsuitable unpolluted unspoilt unspoiled unusable unpredictable unrealistic unnatural unfit unlimited unequal unhygienic unwanted uneven unsure unreasonable unrecyclable unforgettable unprepared unprofessional unexplored unaffordable uncontrolled unhelpful untreated undrinkable unwashed unplanned unrenewable '+
+ 'incorrect inexpensive inefficient incomplete inconvenient inaccurate inadequate incapable independent indirect informal insufficient invisible inactive inappropriate inconsiderate inexperienced insecure insensitive intolerant inedible inhuman insignificant '+
+ 'impossible impolite impatient imperfect impractical immature immoral impure improper impersonal immobile '+
+ 'dishonest disagreeable disloyal disobedient disorganised disorganized dissatisfied disrespectful discontented disconnected disadvantaged dishonourable disinterested '+
+ 'illegal illogical illiterate irregular irresponsible irrelevant irreplaceable irreversible irrational').split(/\s+/));
+const negWords = t => (lc_(t).match(/\b[a-z]+\b/g)||[]).filter(w=>NEGW.has(w));
+const prefOf = w => /^(dis|il|ir|im|in|un)/.exec(w)[1];
+/* formal report analysis (Tasks 5, 6, 8) */
+const QUOTES17=['i was amazed to see the different machines dealing with the flood water','growing more trees can help to prevent flooding','the computer simulations were incredible','i wanted to ask questions but there was nobody available','trees are good for all sorts of things',"i've never planted a tree and i wouldn't know how to look after one"];
+const stripQ = raw => {let s=lc_(raw);QUOTES17.forEach(q=>{s=s.split(q).join(' ')});return s};
+const CONTRG=new RegExp(CONTR.source,'g');
+const REG17=/\b(lol|omg|u|ur|gonna|wanna|gotta|kinda|dunno|ya|cuz|coz|stupid|sucks|kids|stuff|awesome|guys|loads\s+of|super\s+cool|cool\s+stuff)\b|!!|\?\?/g;
+const INTROP=/\b(the\s+(main\s+)?(purpose|aim|objective|goal)\s+of\s+this\s+report|this\s+report\s+(aims|will|is\s+(intended|designed|written|about)|describes|outlines|presents|looks|explains|summarises|summarizes|considers|highlights|sets\s+out|is\s+to)|in\s+this\s+report)\b/;
+const CONCL17=/\b(in\s+conclusion|to\s+conclude|to\s+sum\s+up|in\s+summary|overall|all\s+in\s+all|on\s+balance|to\s+summari[sz]e|for\s+all\s+these\s+reasons)\b/;
+const SUGG=/\b(should|could|would\s+(be|make|help|improve|recommend|suggest|benefit|need|encourage)|i\s+(would\s+)?(strongly\s+)?(recommend|suggest)|it\s+would\s+(make\s+sense|be\s+(a\s+good\s+idea|better|useful|helpful|sensible))|we\s+need\s+to|need\s+to|must|ought\s+to)\b/;
+const PASS=/\b(is|are|was|were|be|been|being)\s+(\w+ly\s+)?(\w+ed|built|done|made|seen|put|cut|grown|shown|taken|given|known|kept|held|left|found|brought|caught|broken|thrown|written|chosen|spent|sold|run|taught)\b/;
+function rep(raw0){const r=norm(raw0||''),lines=r.split('\n').map(x=>x.trim()).filter(Boolean),t=r.toLowerCase();
+  const isHead=l=>wc(l)>=1&&wc(l)<=7&&/^[A-Z0-9]/.test(l)&&!/[.,;:!?]$/.test(l);
+  const title=lines.length>1&&wc(lines[0])>=2&&wc(lines[0])<=12&&/^[A-Z0-9"']/.test(lines[0])&&!/[.,;:!?]$/.test(lines[0]);
+  const rest=lines.slice(title?1:0),SH=rest.filter(isHead),PL=rest.filter(l=>wc(l)>=10),BL=rest.filter(l=>!isHead(l)),WB=BL.reduce((n,l)=>n+wc(l),0);
+  const sq=stripQ(r),contr=vlist(sq,CONTRG),slang=vlist(sq,REG17).concat(EMOJI.test(r)?['emoji']:[]);
+  const lastH=SH.length?lc_(SH[SH.length-1]):'';
+  const intro=INTROP.test(t),concl=CONCL17.test(t)||/\b(conclusion|recommendations?|suggestions?)\b/.test(lastH);
+  return {r,t,lines,title,SH,PL,BL,WB,W:wc(r),contr,slang,intro,concl,formal:wc(r)>0&&!contr.length&&!slang.length,L:linkCount(links(t)),voc:vlist(t,VOC17)}}
+function repErrs(a){const e=[];if(a.contr.length)e.push('Formal register: avoid contractions – '+a.contr.slice(0,4).map(x=>'“'+x+'”').join(', ')+' → write the words in full (do not, it is, I have …).');
+  if(a.slang.length)e.push('Formal register: no slang, text-speak, emojis or !! – '+a.slang.slice(0,3).join(', '));
+  if(a.W>=60&&!a.title)e.push('Layout: put a short title on the first line (no full stop).');
+  if(a.W>=60&&a.SH.length<2)e.push('Layout: use sub-headings on their own lines (e.g. Introduction · What we saw · Suggestions).');
+  if(a.WB>160)e.push('Length: you have written '+a.WB+' words (not counting the title and sub-headings) – the task says about 120 to 160.');
+  return e.concat(misErrs(a.r))}
+function repCore(a,introLbl){return [
+  ['Report format: a short title on the first line',a.title,1],
+  [`Sub-headings on their own lines – 2+ (${a.SH.length})`+(a.SH.length?': '+a.SH.slice(0,4).map(esc).join(' · '):''),a.SH.length>=2,1],
+  [introLbl,a.intro,1],
+  ['Ending: a conclusion (Overall, … / To conclude, …) or a final Suggestions / Recommendations section',a.concl,1],
+  [`Length: about 120–160 words, not counting the title and sub-headings (${a.WB})`,a.WB>=120&&a.WB<=160,1]]}
+function repLang(a){return [
+  ['Formal tone: no contractions, slang or emojis'+(a.contr.length?' – found: '+a.contr.slice(0,3).join(', '):''),a.W>=40&&a.formal,1],
+  [`Linking words – 3+ (${a.L}): Firstly, In addition, Furthermore, However …`,a.L>=3,1]]}
+
+/* ---------- Task 1: environmental problems (B1–B3) ---------- */
+const PIC=[['Power station smoke',/\b(power\s+stations?|factor(y|ies)|chimneys?|smoke|smoky|emissions?|air\s+pollution|fumes|air|pollut\w*|toxic)\b/,/\b(power\s+stations?|factor(y|ies)|chimneys?|air\s+pollution|emissions?)\b/],
+ ['Plastic waste in water',/\b(plastic|rubbish|litter|waste|bottles?|bags?|water|sea|ocean|river|pollut\w*|dirty|floating)\b/,/\b(plastics?|litter|rubbish\s+in\s+the\s+(sea|water|river|ocean))\b/],
+ ['Deforestation',/\b(deforestation|trees?|stumps?|logs?|forests?|rainforests?|cut\s+down|cutting|logging|wood|destroy\w*|destruction)\b/,/\b(deforestation|stumps?|logs?|logging|cut(ting)?\s+down|rainforests?)\b/],
+ ['Forest fire',/\b(fires?|wildfires?|flames?|burn\w*|burnt|smoke|heat|hot|forests?|trees?)\b/,/\b(fires?|wildfires?|flames?|burning)\b/],
+ ['Glacier collapsing',/\b(glaciers?|ice|icebergs?|melt\w*|collaps\w*|arctic|sea|cold|global\s+warming|climate)\b/,/\b(glaciers?|icebergs?|ice\s+(is\s+)?melting|melting\s+ice|ice)\b/],
+ ['Tyre dump',/\b(tyres?|tires?|dumps?|rubber|landfill|waste|rubbish|cars?|black)\b/,/\b(tyres?|tires?|dumps?|landfill)\b/]];
+const INTRO1=/\bit\s+(looks|seems|appears)\b|\b(looks|seems)\s+(like|as\s+if|as\s+though)\b/;
+const nItems = raw => {let it=norm(raw).split(/[,;\/\n]|\s+and\s+|\s*·\s*/).map(x=>x.trim()).filter(x=>/[a-z]{2,}/i.test(x));if(it.length<2&&wc(raw)>=2&&wc(raw)<=4)it=norm(raw).trim().split(/\s+/);return it};
+function p1n(k){const raw=norm(A('t1n'+k)).trim();if(!raw)return E0;const it=nItems(raw);
+  if(it.length<2)return {ok:false,msg:'Write at least two nouns or adjectives, separated by commas (e.g. smoke, polluted).'};
+  if(it.some(x=>wc(x)>3))return {ok:false,msg:'Just words or short phrases – no full sentences here.'};
+  return {ok:true,msg:it.length+' words: '+it.slice(0,5).join(', ')+'.'}}
+function p1s(k){const raw=norm(A('t1s'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(!INTRO1.test(t))return {ok:false,msg:'Use an introductory phrase: It looks / seems like … · It looks as if / as though … · It seems + adjective.'};
+  if(wc(raw)<6)return {ok:false,msg:'Write a longer sentence (6+ words) about picture '+(k+1)+'.'};
+  if(!has(PIC[k][1],t))return {ok:false,msg:'Describe picture '+(k+1)+' ('+PIC[k][0].toLowerCase()+').'};
+  if(!okS(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Good description with an introductory phrase.'}}
+const CAUSE1=/\b(because|caus\w*|due\s+to|result\w*|reasons?|by\s+(burning|cutting|throwing|dumping)|from\s+(factories|cars|power\s+stations))\b/;
+const IMP1=[/\b(humans?|people|we|children|health\w*|breath\w*|lungs?|homes?|families)\b/,/\b(animals?|wildlife|fish|birds?|sea\s+creatures|creatures|turtles?|polar\s+bears?|habitats?|species|insects?)\b/,/\b(plants?|trees?|vegetation|forests?|crops?|grass|land|soil)\b/];
+const SOL1=/\b(should|could|must|need\s+to|can\s+(stop|help|prevent|reduce|protect)|stop\w*|prevent\w*|reduc\w*|recycl\w*|ban\w*|plant\w*|protect\w*|instead)\b/;
+function chk1(){
+  const nn=R(0,6).filter(k=>p1n(k).ok).length,ns=R(0,6).filter(k=>p1s(k).ok).length;
+  const raw=A('t1txt'),t=lc_(raw),w=wc(raw),np=PIC.filter(p=>has(p[2],t)).length,imp=IMP1.filter(re=>re.test(t)).length,voc=vlist(t,VOC17),L=linkCount(links(t));
+  const items=[[`B2a: at least two nouns or adjectives for each picture (${nn}/6)`,nn===6,3,Math.floor(nn/2)],
+   [`B3: a sentence with an introductory phrase for each picture (${ns}/6)`,ns===6,3,Math.floor(ns/2)],
+   [`Paragraph: 70–90 words (${w})`,w>=70&&w<=90,1],
+   [`B2d: two of the pictures discussed (${np})`,np>=2,1,],
+   ['B2c: causes – because, caused by, due to, as a result …',CAUSE1.test(t),1],
+   [`B2c: impact on humans, animals and vegetation (${imp}/3)`,imp>=2,2,imp],
+   ['B2d: what can be done – should, could, must, stop, prevent, recycle …',SOL1.test(t),1],
+   [`Linking words – 2+ (${L})`,L>=2,1],
+   [`Environment vocabulary – 2+ (${voc.length})`+(voc.length?': '+voc.slice(0,5).join(', '):''),voc.length>=2,1]];
+  return {items,score:sum(items),errs:misErrs(raw)};
+}
+
+/* ---------- Task 2: note-taking on Text 17.1 (D1) + prefixes ---------- */
+const ADV=[['No disagreements with landowners who are reluctant to sell',/\b(disagree\w*|land\s*owners?|owners?|reluctant|sell\w*)\b/,3],
+ ['Time saved on the legal side of land acquisition',/\b(legal|acquisition|time\s+sav\w*|sav\w*\s+(\w+\s+)?time)\b/,4],
+ ['Less water evaporation / more water for farmers and households',/\b(evaporat\w*|more\s+water)\b/,3],
+ ['Less growth of algae / pumps and pipes kept clear',/\b(alga\w*|pumps?|pipes?|flows?)\b/,3],
+ ['Lower risk of diseases in the water',/\b(diseases?)\b/,3],
+ ['Transmission and distribution losses avoided / power used locally',/\b(transmi\w*|distribution|losses|locally)\b/,4],
+ ['Enormous financial savings – much less land to buy',/\b(financial|savings?|sav(e|es|ing)\s+money|less\s+land|cheaper\s+land|money)\b/,4],
+ ['Saves land',/\b(sav(e|es|ing)\s+(\w+\s+)?land|land\s+(is\s+)?(sav\w*|free\w*)|no\s+land|free\s+up\s+land)\b/,1]];
+const CHL=[['Frames and panels must be custom-built – canals differ in size',/\b(custom\w*|different\s+(sizes?|in\s+size)|sizes?|made\s+to\s+(measure|fit))\b/,5],
+ ['Metal frames likely to rust – need extra protection',/\b(rust\w*|protection|corro\w*)\b/,5],
+ ['Construction could contaminate the water – environmental checks needed',/\b(contaminat\w*|pollut\w*|checks?)\b/,6],
+ ['Major impact on wildlife',/\b(wildlife|animals?|habitats?|environmental\s+impact)\b/,6],
+ ['Trees and plants may need to be cut back or removed',/\b(trees?|plants?|vegetation|cut\s+(back|down)|remov\w*)\b/,6],
+ ['Panels need regular cleaning – dust and dirt reduce electricity',/\b(clean\w*|dust\w*|dirt\w*)\b/,7],
+ ['Not all canals are straight – panels cannot always face south',/\b(straight|south|direction|bends?|bending|curv\w*)\b/,7],
+ ['More expensive than placing panels on land',/\b(expensive|costs?|costly|cost\w*|price\w*)\b/,5]];
+const EXR=/\b(efficien\w*|cooled|cooling|output)\b/,QUICK=/\b(quick\w*|fast\w*|speed|built\s+very)\b/;
+const noteM=(t,L)=>L.findIndex(x=>has(x[1],t));
+const DEAR=/\b(expensive|costs?\s+more|more\s+money|costly|higher\s+costs?|extra\s+costs?)\b/;
+function n2(kd,k){const raw=norm(A('t2'+kd+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(wc(raw)>12)return {ok:false,msg:'Make a short note (up to about 10 words) – not a full sentence.'};
+  if(kd==='a'&&noteM(t,CHL)>=0&&noteM(t,ADV)<0)return {ok:false,msg:'Check the heading – this note belongs under Financial, environmental and other challenges.'};
+  if(kd==='a'&&EXR.test(t))return {ok:false,msg:'This is the example – add a different advantage.'};
+  if(QUICK.test(t))return {ok:false,msg:'This is a general benefit of solar energy (para 1), not of placing panels over water.'};
+  if(kd==='a'&&DEAR.test(t))return {ok:false,msg:'Check the heading – this note belongs under Financial, environmental and other challenges.'};
+  const own=kd==='a'?ADV:CHL,oth=kd==='a'?CHL:ADV,m=noteM(t,own);
+  if(m<0)return noteM(t,oth)>=0?{ok:false,msg:'Check the heading – this note belongs under '+(kd==='a'?'Financial, environmental and other challenges':'Advantages')+'.'}:{ok:false,msg:'Use information from Text 17.1 for this heading.'};
+  for(let j=0;j<k;j++){const r=lc_(A('t2'+kd+j)).trim();if(r&&wc(r)<=12&&!(kd==='a'&&EXR.test(r))&&noteM(r,own)===m)return {ok:false,msg:'You have already made this point – add a different one.'}}
+  return {ok:true,msg:own[m][0]+' (para '+own[m][2]+').'}}
+function fix2(){const raw=norm(A('t2fix')).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(/\bnot\s+(a\s+)?healthy\b/.test(t))return {ok:false,msg:'Replace “not healthy” with one word that has a negative prefix.'};
+  if(!/\bunhealthy\s+lifestyle\b/.test(t))return {ok:false,msg:'Which negative prefix goes with healthy? un-, in-, im- or dis-?'};
+  if(!/\bhe\s+used\s+to\s+have\s+an\s+unhealthy\s+lifestyle\b/.test(t))return {ok:false,msg:'Keep the rest of the sentence: He used to have an … lifestyle (an before a vowel sound).'};
+  if(!okS(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Correct – He used to have an unhealthy lifestyle.'}}
+function pref2(k){const raw=norm(A('t2p'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  const bad=vlist(t,MISRE);if(bad.length)return {ok:false,msg:'Check the prefix: “'+bad[0]+'” → “'+MIS17.find(x=>x[0]===bad[0])[1]+'”.'};
+  const nw=negWords(t);if(!nw.length)return {ok:false,msg:'Use a negative adjective formed with un-, in-, im- or dis- (e.g. unacceptable, inefficient, impossible, dishonest).'};
+  if(wc(raw)<5)return {ok:false,msg:'Write a full sentence (5+ words).'};
+  if(!okS(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  for(let j=0;j<k;j++){const o=negWords(A('t2p'+j));if(o.length&&nw.every(w=>o.includes(w)))return {ok:false,msg:'Use a different negative adjective in each sentence.'}}
+  return {ok:true,msg:'Negative adjective: '+nw[0]+'.'}}
+function chk2(){
+  const na=R(0,3).filter(k=>n2('a',k).ok).length,nc=R(0,4).filter(k=>n2('c',k).ok).length;
+  const filled=[...R(0,3).map(k=>'t2a'+k),...R(0,4).map(k=>'t2c'+k)].filter(k=>A(k).trim()),short=filled.length>=5&&filled.every(k=>wc(A(k))<=10&&!/[.]$/.test(A(k).trim()));
+  const np=R(0,3).filter(k=>pref2(k).ok).length,pr=new Set(R(0,3).filter(k=>pref2(k).ok).flatMap(k=>negWords(A('t2p'+k)).map(prefOf)));
+  const items=[[`Advantages of placing solar panels over water – three valid notes (${na}/3)`,na===3,3,na],
+   [`Financial, environmental and other challenges – four valid notes (${nc}/4)`,nc===4,4,nc],
+   ['Short notes – about 2–10 words each, no full sentences',short,1],
+   ['Language tip: the sentence corrected with a negative prefix',fix2().ok===true,1],
+   [`Three sentences with negative adjectives (${np}/3)`,np===3,3,np],
+   [`At least two different prefixes – un-, in-, im-, dis- (${pr.size})`+(pr.size?': '+[...pr].map(x=>x+'-').join(' '):''),pr.size>=2,1]];
+  return {items,score:sum(items),errs:misErrs(R(0,3).map(k=>A('t2p'+k)).join(' '))};
+}
+
+/* ---------- Task 3: reference words ---------- */
+const CAT3=['Personal pronoun','Possessive pronoun','Possessive adjective','Demonstrative pronoun'];
+const BOX3=[['their',['Possessive adjective']],['his',['Possessive adjective','Possessive pronoun']],['it',['Personal pronoun']],['her',['Possessive adjective','Personal pronoun']],['those',['Demonstrative pronoun']],['you',['Personal pronoun']],['yours',['Possessive pronoun']],['this',['Demonstrative pronoun']]];
+function c3(k){const v=A('t3c'+k);if(!v)return E0;const x=BOX3[k];return x[1].includes(v)?{ok:true,msg:'Correct'+(x[1].length>1?' – '+x[0]+' can also be a '+x[1].filter(y=>y!==v)[0].toLowerCase()+'.':'.')}:{ok:false,msg:{'Personal pronoun':'Does it stand alone in place of a noun (I, you, it …)?','Possessive pronoun':'Does it replace a noun and show who owns it (mine, yours …)?','Possessive adjective':'Is it followed by a noun (my book, their land)?','Demonstrative pronoun':'Does it point to something (this, that, these, those)?'}[x[1][0]]}}
+const EX3=[['Personal pronouns',4,'x',['he','she','we','they','me','him','us','them']],['Possessive pronouns',3,'y',['hers','ours','theirs','his']],['Possessive adjectives',3,'z',['your','its','our']],['Demonstrative pronoun',1,'w',['these']]];
+const USED3=['i','mine','my','that','their','his','it','her','those','you','yours','this'];
+function e3(g,k){const x=EX3[g],v=nrm(A('t3'+x[2]+k));if(!v)return E0;
+  if(USED3.includes(v)&&!(x[2]==='y'&&v==='his'))return {ok:false,msg:'“'+v+'” is already in the table – think of a different one.'};
+  if(!x[3].includes(v)){const o=EX3.find(y=>y[3].includes(v));return {ok:false,msg:o?'“'+v+'” is a '+o[0].toLowerCase().replace(/s$/,'')+'.':'This is not a '+x[0].toLowerCase().replace(/s$/,'')+'.'}}
+  for(let j=0;j<k;j++)if(nrm(A('t3'+x[2]+j))===v)return {ok:false,msg:'You have already written “'+v+'”.'};
+  return {ok:true,msg:'Correct.'}}
+const A33=[['a','There are no disagreements with owners who are reluctant to sell <u>their</u> land.','their','Possessive adjective',/\b(land\s*)?owners?\b/,'owners'],
+ ['b','Water evaporation is reduced and <u>this</u> results in more water for farmers and households.','this','Demonstrative pronoun',/\bevaporat\w*/,'(the fact that) water evaporation is reduced'],
+ ['c','Water can flow easily, and <u>it</u> lowers the risk of diseases.','it','Personal pronoun',/\b(alga\w*|shad\w*|flow\w*|pumps?|pipes?)\b/,'the reduced growth of algae / the water flowing easily (the idea in the previous clause)'],
+ ['d','The panels are more efficient, with greater output, than <u>those</u> located on land.','those','Demonstrative pronoun',/\bpanels?\b/,'(solar) panels'],
+ ['e','However, one disadvantage is that building solar panels over water is considerably more expensive than placing <u>them</u> on land.','them','Personal pronoun',/\bpanels?\b/,'solar panels'],
+ ['f','Another consideration is that the metal support frames are more likely to rust, and therefore <u>they</u> need additional protection.','they','Personal pronoun',/\b(frames?|supports?)\b/,'the metal support frames'],
+ ['g','Gujarat, India’s sunniest state, installed <u>its</u> first canal-top solar panels in 2012.','its','Possessive adjective',/\bgujarat\b/,'Gujarat']];
+function t3t(k){const v=A('t3t'+k);if(!v)return E0;return v===A33[k][3]?{ok:true,msg:'Correct.'}:{ok:false,msg:'Not quite – is “'+A33[k][2]+'” followed by a noun, or does it stand alone?'}}
+function t3r(k){const v=lc_(A('t3r'+k)).trim();if(!v)return E0;
+  if(new RegExp('^'+A33[k][2]+'$').test(v))return {ok:false,msg:'Write the word or idea it refers to.'};
+  return has(A33[k][4],v)?{ok:true,msg:'Correct.'}:{ok:false,msg:'Look back at the words before “'+A33[k][2]+'” in the sentence.'}}
+const A34=['We need to control pollution from cars.','Governments are reducing spending on environmental plans.','Different types of renewable energy can combat climate change.','Society constantly demands upgrades and new products.','Animals have just as many rights as humans.'];
+const REFW=/\b(this|that|these|those|it|its|they|them|their|theirs|he|she|his|her|we|our|us)\b/;
+const KEY34=/\b(problems?|challenges?|solutions?|facts?|arguments?)\b/;
+const ref1 = raw => {const m=REFW.exec(lc_(raw));return m?m[1]:''};
+function s34(k){const raw=norm(A('t3s'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(wc(raw)<5)return {ok:false,msg:'Write a full second sentence (5+ words).'};
+  const r=ref1(raw);if(!r)return {ok:false,msg:'Use a reference word (This, That, It, They, These …) to link back to the first sentence.'};
+  if(!okS(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  for(let j=0;j<k;j++)if(A('t3s'+j).trim()&&ref1(A('t3s'+j))===r)return {ok:true,two:true,msg:'Good – but try a different reference word from sentence '+'abcde'[j]+' (you used “'+r+'” again).'};
+  return {ok:true,msg:'Reference word: '+r+(KEY34.test(t)?' + '+KEY34.exec(t)[1]+'.':' (try to add problem / challenge / solution / fact / argument).')}}
+function chk3(){
+  const nc=R(0,8).filter(k=>c3(k).ok).length,ne=EX3.reduce((s,x,g)=>s+R(0,x[1]).filter(k=>e3(g,k).ok).length,0);
+  const nt=R(0,7).filter(k=>t3t(k).ok).length,nr=R(0,7).filter(k=>t3r(k).ok).length,ns=R(0,5).filter(k=>s34(k).ok).length;
+  const rw=R(0,5).map(k=>A('t3s'+k).trim()?ref1(A('t3s'+k)):'').filter(Boolean),dist=new Set(rw).size,nk=R(0,5).filter(k=>KEY34.test(lc_(A('t3s'+k)))).length;
+  const items=[[`Activity 1: the eight reference words in the correct column (${nc}/8)`,nc===8,2,Math.floor(nc/4)],
+   [`Activity 2: more examples of each type (${ne}/11)`,ne===11,2,Math.floor(ne/6)],
+   [`Activity 3: type of each underlined word (${nt}/7)`,nt===7,2,Math.floor(nt/4)],
+   [`Activity 3: what each word refers to (${nr}/7)`,nr===7,3,Math.floor(nr/2.5)],
+   [`Activity 4: a second sentence with a reference word for a–e (${ns}/5)`,ns===5,3,Math.floor(ns*3/5)],
+   [`Activity 4: a different reference word each time (${dist} different)`,ns===5&&dist===5,1],
+   [`Activity 4: problem / challenge / solution / fact / argument in 3+ sentences (${nk})`,nk>=3,1]];
+  return {items,score:sum(items),errs:[]};
+}
+
+/* ---------- Task 4: Text 17.2 (E7) + E8 paragraph ---------- */
+const E7Q=[['a','What does the report say about countries across Europe?'],['b','Why can Europe no longer ignore climate change?'],['c','Does climate change affect European countries in the same way? How do you know?'],['d','What reason is given for birds dying in Lithuania?'],['e','Why are coastal areas in Nordic Europe at a high risk of flooding?'],['f','Why will France’s skiing season be at risk? Give <b>two</b> reasons.'],['g','According to the second map, what do the red areas indicate?'],['h','Why is the developing world still more at risk than Europe?'],['i','What does Wendel Trio hope will be the effect of focusing on European climate change?'],['j','According to Trio, what is climate change damaging? Give <b>three</b> details.']];
+function e7(k){const raw=norm(A('t4q'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(wc(raw)<5)return {ok:false,msg:'Answer in a full sentence (5+ words).'};
+  let ok=false,hint='';
+  if(k===0){ok=/\b(suffer\w*|impacts?|effects?|risk)\b/.test(t)&&/\b(environments?|econom\w*|climate)\b/.test(t);hint='Paragraph 1: what are countries already suffering, and what is at risk?'}
+  if(k===1){ok=/\b(no\s+longer|doorsteps?|far[\s-]off|exotic|restricted|richest|most\s+powerful|daily\s+lives|happening\s+(in|here|now))\b/.test(t);hint='Paragraph 2: where are extreme weather events happening now?'}
+  if(k===2){ok=/\b(no|not|differ\w*)\b/.test(t)&&/\b(lithuania|birds?|denmark|danes|nordic|copenhagen|flood\w*|france|ski\w*|touris\w*|regions?|region-by-region)\b/.test(t);hint='Say no, and give an example from the region-by-region analysis.'}
+  if(k===3){ok=/\b(mild|warm\w*)\b/.test(t)&&/\bmigrat\w*/.test(t);hint='Paragraph 3: what kind of winters, and what do the birds decide not to do?'}
+  if(k===4){ok=/\b(sea[\s-]levels?|storms?|low[\s-]lying)\b/.test(t);hint='Paragraph 4: what is rising, and what does it lead to?'}
+  if(k===5){const n=(/\bsnow/.test(t)?1:0)+(/\bavalanch/.test(t)?1:0);ok=n===2;hint=n===1?'Give two reasons – snow loss AND …':'Paragraph 5: think about the snow and the mountains (two reasons).'}
+  if(k===6){ok=/\bflood\w*/.test(t)&&/\b(people|most|largest|highest|predict\w*|2080|sea|rising|coastal|future)\b/.test(t);hint='The second map shows the predicted effects of flooding from rising sea levels in 2080.'}
+  if(k===7){ok=/\bgeograph\w*/.test(t)&&/\beconom\w*/.test(t);hint='Paragraph 6: a combination of which two kinds of factors?'}
+  if(k===8){ok=/\b(ambitious|targets?)\b/.test(t)&&/\b(emissions?|greenhouse|reduc\w*|cut\w*)\b/.test(t);hint='Paragraph 6: what does Trio hope the EU will adopt?'}
+  if(k===9){const n=(/\bsociet/.test(t)?1:0)+(/\benvironment/.test(t)?1:0)+(/\bprosper/.test(t)?(/\bcurrent\b/.test(t)&&/\bfuture\b/.test(t)?2:1):0);ok=n>=3;hint='Give three details from paragraph 7: our societies, our … , our …'}
+  if(!ok)return {ok:false,msg:hint};
+  if(!okS(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Accepted.'}}
+const XW4=/\b(heat\w*|hot|temperatures?|floods?|flooding|flooded|droughts?|storms?|sandstorms?|dust\s+storms?|rain\w*|snow|cold|extreme\w*|winds?)\b/g;
+const CTRY=/\b(my\s+country|our\s+country|saudi(\s+arabia)?|the\s+kingdom|madinah|medina|jeddah|riyadh|makkah|mecca|here)\b/;
+function chk4(){
+  const nq=R(0,10).filter(k=>e7(k).ok).length,raw=A('t4txt'),t=lc_(raw),w=wc(raw),xw=vlist(t,XW4),L=linkCount(links(t));
+  const both=/\bflood/.test(t)&&/\bdrought/.test(t),cmp=/\b(more\s+(of\s+a\s+)?(serious|dangerous|difficult|damaging|harmful)?\s*problem|bigger\s+problem|worse|more\s+serious|more\s+dangerous|greater)\b/.test(t);
+  const items=[[`E7 a–j answered correctly in full sentences (${nq}/10)`,nq===10,6,Math.floor(nq*0.6)],
+   [`E8 paragraph: 80–100 words (${w})`,w>=80&&w<=100,1],
+   ['E8a: about your country – my country / Saudi Arabia / Madinah …',CTRY.test(t),1],
+   [`E8a: extremes of weather described – 2+ (${xw.length})`+(xw.length?': '+xw.slice(0,4).join(', '):''),xw.length>=2,1],
+   ['E8b: flooding OR drought – which is more of a problem?',both&&cmp,2,both||cmp?1:0],
+   ['Reasons: because, as, since, so, this means …',REASON.test(t),1],
+   ['An example: for example, such as …',EXW.test(t),1],
+   [`Linking words – 2+ (${L})`,L>=2,1]];
+  return {items,score:sum(items),errs:misErrs(raw)};
+}
+
+/* ---------- Task 5: exam-style report – flood trip (F3) ---------- */
+const SAW5=/\b(workers?|machines?|machinery|pumps?|diggers?|trucks?|lorries|lorry|tractors?|cranes?|boats?|roads?|bridges?|poles?|cables?|homes?|houses?|buildings?|fields?|farms?|mud|rubbish|debris|cars?|valley|damage\w*|destroy\w*|collaps\w*|families|rescue\w*|sandbags?|shops?|schools?)\b/g;
+const PREV5=/\b(trees?|vegetation|forests?|planting|wetlands?|higher\s+(level|ground)|rais(e|ed|ing)|underground|barriers?|walls?|dams?|drain\w*|channels?|warning\s+systems?|early\s+warning|sandbags?|defences?|reservoirs?|clear\w*\s+(the\s+)?drains|away\s+from\s+(the\s+)?river)\b/g;
+function chk5(){
+  const a=rep(A('t5txt')),t=a.t,sw=vlist(t,SAW5),pv=vlist(t,PREV5),past=pastSet(t).size,sg=SUGG.test(t);
+  const items=[...repCore(a,'Introduction: states the purpose – The purpose of this report is to …'),
+   [`Content: what you saw on the trip – 3+ details, past tenses (${sw.length})`+(sw.length?': '+sw.slice(0,4).join(', '):''),sw.length>=3&&past>=2,2,sw.length?1:0],
+   [`Content: suggestions to prevent future flooding – 2+ ideas (${pv.length})`+(pv.length?': '+pv.slice(0,4).join(', '):''),pv.length>=2&&sg,2,pv.length||sg?1:0],
+   ['You use at least one of the comments (machines / growing more trees)',/\bmachine/.test(t)||(/\btrees?\b/.test(t)&&/\b(grow\w*|plant\w*)\b/.test(t)),1],
+   ...repLang(a),
+   ['Suggestion language: should, could, it would make sense to, I would recommend …',sg,1],
+   ['A passive form: had been destroyed, should be installed …',PASS.test(t),1],
+   [`Environment vocabulary – 3+ (${a.voc.length})`+(a.voc.length?': '+a.voc.slice(0,5).join(', '):''),a.voc.length>=3,1]];
+  return {items,score:sum(items),errs:repErrs(a)};
+}
+
+/* ---------- Task 6: exam-style report – solar-energy exhibition (F7) + F8 + Reflection ---------- */
+const LRN6=/\b(renewable|clean(est|er)?|sun|sunlight|sunshine|light|electricity|heat\w*|cool\w*|panels?|canals?|india|gujarat|evaporation|convert\w*|fossil\s+fuels?|emissions?|carbon|cheap\w*|efficien\w*|simulations?|batter(y|ies)|homes?|water)\b/g;
+const IMP6=/\b(staff|experts?|guides?|volunteers?|answer\s+questions|questions|more\s+(simulations|models|information|seats|time|space|activities)|hands[\s-]on|models?|interactive|languages?|signs?|leaflets?|videos?|opening\s+hours|longer|workshops?|demonstrations?|improv\w*|stands?|maps?|quiz\w*)\b/g;
+const F8=['Is my answer relevant?','Are the purpose, audience and level of formality clear?','Are my ideas developed and explained?','Are my vocabulary and sentence structures complex?','Is my spelling, grammar and punctuation accurate?','Have I organised the text accurately?'];
+function chk6(){
+  const a=rep(A('t6txt')),t=a.t,ln=vlist(t,LRN6),im=vlist(t,IMP6),sg=SUGG.test(t),lv=/\b(learn\w*|discover\w*|found\s+out|showed|explained|taught|realised|realized)\b/.test(t);
+  const rf=A('t6ref'),wr=wc(rf),rt=lc_(rf);
+  const items=[...repCore(a,'Introduction: states the purpose – The purpose of this report is to …'),
+   [`Content: what you learnt about solar energy – 3+ facts (${ln.length})`+(ln.length?': '+ln.slice(0,4).join(', '):''),ln.length>=3&&lv,2,ln.length>=2||lv?1:0],
+   [`Content: what could be done to improve the exhibition – 2+ ideas (${im.length})`+(im.length?': '+im.slice(0,4).join(', '):''),im.length>=2&&sg,2,im.length||sg?1:0],
+   ['You use at least one of the comments (computer simulations / nobody to answer questions)',/\bsimulations?\b/.test(t)||/\b(nobody|no\s+one|no-one|staff|answer\s+(our\s+)?questions)\b/.test(t),1],
+   ...repLang(a),
+   ['Suggestion language: should, could, I would recommend …',sg,1],
+   [`Topic vocabulary – 3+ (${a.voc.length})`+(a.voc.length?': '+a.voc.slice(0,5).join(', '):''),a.voc.length>=3,1],
+   [`Reflection: 40–60 words about how confident you feel (${wr})`,wr>=40&&wr<=60&&/\b(confident|unsure|sure|difficult|easy|improve|practise|practice)\b/.test(rt),1]];
+  return {items,score:sum(items),errs:repErrs(a)};
+}
+
+/* ---------- Task 7: Project – group discussion about water ---------- */
+const lst7 = p => R(0,4).map(k=>norm(A('t7'+p+k)).trim()).filter(Boolean);
+const opts7 = () => [...new Set([...lst7('i'),...lst7('o')])];
+const half7 = () => {const o=opts7();return togSet('t7h').filter(x=>o.includes(x))};
+const qtr7 = () => {const h=half7();return togSet('t7q').filter(x=>h.includes(x))};
+function li7(p,k){const v=norm(A('t7'+p+k)).trim();if(!v)return E0;if(wc(v)>8)return {ok:false,msg:'Just a short phrase (e.g. watering plants).'};
+  for(let j=0;j<k;j++)if(nrm(A('t7'+p+j))===nrm(v))return {ok:false,msg:'You already have this one.'};
+  const other=p==='i'?'o':'i';if(R(0,4).some(j=>nrm(A('t7'+other+j))===nrm(v)))return {ok:false,msg:'This is already in your other list.'};
+  return {ok:true,msg:'OK.'}}
+const I7=/\b(good\s+(morning|afternoon)|hello|today|our\s+group|we\s+are\s+going\s+to|we\s+will|we\s+would\s+like\s+to|in\s+this\s+presentation)\b/;
+const EN7=/\b(enough|shortage|scarce|scarcity|lack|limited|not\s+much)\b/,SRC7=/\b(desalinat\w*|rivers?|lakes?|underground|aquifers?|wells?|rain\w*|sea\s*water|the\s+sea|groundwater|dams?|springs?|oas[ie]s)\b/,TAP7=/\b(tap|bottled|bottles?)\b/,RES7=/\b(restrict\w*|limit\w*|rules?|sav(e|ing)\s+water|tariffs?|bills?|prices?|pay|campaigns?|wast\w*|meters?)\b/;
+const C7=/\b(in\s+conclusion|to\s+sum\s+up|to\s+conclude|overall|thank\s+you|any\s+questions|finally)\b/;
+function chk7(){
+  const ni=R(0,4).filter(k=>li7('i',k).ok).length,no=R(0,4).filter(k=>li7('o',k).ok).length,h=half7(),q=qtr7(),why=lc_(A('t7why'));
+  const raw=A('t7txt'),t=lc_(raw),w=wc(raw),L=linkCount(links(t));
+  const items=[[`Four things you use water for inside your home (${ni}/4)`,ni===4,1],
+   [`Four things you use water for outside your home (${no}/4)`,no===4,1],
+   [`Half: four things you would keep (${h.length}/4)`,h.length===4&&ni+no===8,1],
+   [`A quarter: two of those four (${q.length}/2)`,q.length===2&&h.length===4,1],
+   ['Why? Reasons for your choices (because, as, so …)',wc(why)>=15&&REASON.test(why),1],
+   [`Presentation script: 100–130 words (${w})`,w>=100&&w<=130,1],
+   ['Introduction: Good morning … / Today our group is going to …',I7.test(t),1],
+   ['Main point: does your country have enough water?',EN7.test(t),1],
+   ['Main point: where the water comes from (desalination, underground …)',SRC7.test(t),1],
+   ['Main point: tap water or bottled water?',TAP7.test(t),1],
+   ['Main point: restrictions on how much water you can have',RES7.test(t),1],
+   ['Conclusion: To sum up … / Thank you for listening.',C7.test(t),1],
+   [`Linking words – 3+ (${L})`,L>=3,1]];
+  return {items,score:sum(items),errs:misErrs(raw+' '+why)};
+}
+
+/* ---------- Task 8: exam-style formal report – planting trees (p.265) ---------- */
+const BEN8=/\b(shade|shady|cool\w*|temperatures?|heat|oxygen|carbon\s+dioxide|co2|air|dust|habitats?|birds?|insects?|bees?|wildlife|beaut\w*|attractive|greener|flood\w*|erosion|soil|wellbeing|well-being|health\w*|relax\w*|lessons?|science|fruit|dates|noise)\b/g;
+const PRB8=/\b(cost\w*|expensive|money|water(ing)?|irrigation|dry|climate|time|effort|look\s+after|knowledge|know\s+how|roots?|pipes?|leaves|slow\w*|space|allerg\w*|die|dying|maintenance|damage\w*)\b/g;
+const PMK8=/\b(problems?|however|difficult\w*|challenges?|issues?|risks?|drawbacks?|disadvantages?|might|may|could)\b/;
+const INV8=/\b(rota|take\s+turns|water(ing)?|plant(ing)?|dig\w*|fundrais\w*|raise\s+money|choos\w*|club|workshops?|gardeners?|experts?|care|look\s+after|record\w*|signs?|competitions?|teams?|groups?|volunteer\w*|responsib\w*)\b/g;
+const WHO8=/\b(students?|pupils?|we|classmates?|each\s+class|every\s+class)\b/;
+function chk8(){
+  const a=rep(A('t8txt')),t=a.t,bn=vlist(t,BEN8),pr=vlist(t,PRB8),iv=vlist(t,INV8),sg=SUGG.test(t);
+  const S=a.BL.flatMap(l=>sents2(l)).map(wc),vary=S.some(n=>n>0&&n<=8)&&S.some(n=>n>=18);
+  const items=[...repCore(a,'Introduction: states the purpose – The aim of this report is to …'),
+   [`Bullet 1: why it is a good idea – 2+ benefits (${bn.length})`+(bn.length?': '+bn.slice(0,4).join(', '):''),bn.length>=2,2,bn.length?1:0],
+   [`Bullet 2: possible problems – 2+ (${pr.length})`+(pr.length?': '+pr.slice(0,4).join(', '):''),pr.length>=2&&PMK8.test(t),2,pr.length||PMK8.test(t)?1:0],
+   [`Bullet 3: how students could be involved – 2+ ways (${iv.length})`+(iv.length?': '+iv.slice(0,4).join(', '):''),iv.length>=2&&WHO8.test(t),2,iv.length?1:0],
+   ['You respond to a comment (good for all sorts of things / not knowing how to look after a tree)',/\b(all\s+sorts|never\s+planted|look\s+after|how\s+to\s+(plant|care|look))\b/.test(t)||/\b(workshops?|gardeners?|experts?|train\w*|teach\w*)\b/.test(t),1],
+   ...repLang(a),
+   ['Suggestion language: should, could, I would recommend …',sg,1],
+   ['Writing tip: vary your sentence lengths – at least one short and one long sentence',vary,0]];
+  return {items,score:sum(items),errs:repErrs(a)};
+}
+const RUB8=[['c1','Content','I explained why planting trees is a good idea, what problems there might be and how students could be involved',2],['c2','Content','I developed each point with details and ideas of my own, and responded to the students’ comments',2],['c3','Content','My report is clearly written for my teacher – a formal report with a clear purpose',2],
+ ['l1','Language','Report format: a title, an introduction, sub-headings and a conclusion',2],['l2','Language','Formal tone throughout – no contractions or informal words',1],['l3','Language','I linked ideas with a range of linking words and introductory phrases (The aim of this report is … · Furthermore … · However …)',2],['l4','Language','I varied my sentence lengths and used a wide range of vocabulary (habitat, vegetation, carbon dioxide, sustainable …)',2],['l5','Language','My spelling, grammar and punctuation are accurate; about 120–160 words',2]];
+function selfScore(RB,p){let c=0,l=0;RB.forEach(r=>{if(st.a[p+r[0]]){if(r[1]==='Content')c+=r[3];else l+=r[3]}});return [c,l]}
+const RBP={rub8_:RUB8};
+const WS = keys => keys.reduce((s,k)=>s+wc(A(k)),0);
+
+/* ---------- task definitions ---------- */
+const MODEL5=`<i>Severe flooding</i><br><i>Introduction</i><br>The purpose of this report is to highlight the problem of local flooding, which I recently experienced, and to consider ways in which future flooding could be reduced.<br><i>Things seen on the trip</i><br>When we arrived at the flood area, my classmates and I were surprised at the number of workers. Also, we were amazed to see how many different machines were in use. Many were rebuilding the road through the forest valley, which had been partly destroyed by the flood water. Some workers were trying to fix the power poles and cables which had collapsed, creating a dangerous mix of electricity and water.<br><i>Suggestions</i><br>It seems that the destruction of the natural environment increased the damage. Firstly, planting more trees and other vegetation helps to strengthen the land. In addition, it would make sense to build roads at a higher level to avoid future flooding. Furthermore, power cables should be installed underground rather than on poles in order to reduce the risks.`;
+const MODEL6=`<i>Report on the Solar Energy Exhibition</i><br><i>Introduction</i><br>The purpose of this report is to describe what our class learnt at the solar energy exhibition last week and to suggest how the exhibition could be improved.<br><i>What we learnt</i><br>Firstly, we discovered that solar power is one of the cleanest and most readily available renewable energy sources. The computer simulations were incredible: they showed how light from the sun is converted into electricity and heat. We also learnt that in India solar panels are being placed over canals, which saves land and reduces water evaporation.<br><i>Suggestions</i><br>It seems that the organisers did not have enough staff. Several students wanted to ask questions, but nobody was available to answer them. Therefore, I would recommend having experts at each stand. In addition, more hands-on models would make the exhibition more interactive for younger visitors.<br><i>Conclusion</i><br>Overall, the visit was extremely worthwhile, and I would encourage other classes to attend.`;
+const MODEL8=`<i>Report on the Proposed Tree-Planting Project</i><br><i>Introduction</i><br>The aim of this report is to explain why planting trees in our school grounds would be a good idea, what problems we might face and how students could take part.<br><i>Benefits</i><br>Trees are good for all sorts of things. They provide shade during our hot summers, clean the air and absorb carbon dioxide. Furthermore, they create a habitat for birds and insects and would make our playground far more attractive.<br><i>Possible problems</i><br>However, trees need regular watering, which could be expensive in our dry climate. Many students have never planted a tree and would not know how to look after one.<br><i>Student involvement</i><br>To solve this, I would recommend choosing native trees that need little water and inviting a gardener to run a workshop. Students could also form an environment club and take turns to water and care for the trees.<br><i>Conclusion</i><br>Overall, this project would benefit both our school and the environment.`;
+const TASKS=[
+ {id:1,title:'Describing environmental problems',icon:'🏭',max:14,lesson:'Lesson 17.1 · A Watch and talk, B1–B3 Speaking and vocabulary & Language tip: Introductory phrases, Coursebook pp. 247–249',chk:chk1,
+  done:()=>R(0,6).filter(k=>A('t1s'+k).trim()).length>=4&&wc(A('t1txt'))>=45,
+  words:()=>WS([...R(0,6).map(k=>'t1n'+k),...R(0,6).map(k=>'t1s'+k),'t1txt']),
+  model:`<b>B1:</b> all six pictures show damage to the environment caused (directly or indirectly) by human activity – 1 air pollution from a power station · 2 plastic waste in the water · 3 deforestation · 4 a forest fire · 5 a melting glacier (global warming) · 6 a tyre dump.<br><b>B2a (suggested):</b> 1 smoke, chimneys, emissions, polluted, toxic · 2 plastic, litter, waste, dirty, floating · 3 stump, logs, deforestation, bare, destroyed · 4 flames, fire, burning, orange, dangerous · 5 glacier, ice, melting, collapsing, blue · 6 tyres, dump, rubber, black, enormous.<br><b>B3 (examples):</b> 1 It looks as if the factory is poisoning the air. · 2 It looks like the sea has become a rubbish dump. · 3 It looks like complete destruction of the forest. · 4 It seems as though the whole hillside is burning. · 5 It seems like the ice is collapsing into the sea. · 6 It looks as if nobody recycles old tyres any more.<br><b>Paragraph (example, 82 words):</b> Pictures 1 and 3 show serious problems. The smoke is caused by burning fossil fuels in power stations, and it damages people’s lungs and causes climate change. Deforestation happens because people cut down trees for farming, so animals lose their habitats and there are fewer trees to absorb carbon dioxide. To stop these problems, governments should invest in renewable energy such as solar power. In addition, we must protect forests and plant new trees. Otherwise, the situation will become much worse.`},
+ {id:2,title:'Note-taking: India’s solar canals',icon:'☀️',max:13,lesson:'Lesson 17.3 · C6, Language tip: Prefixes and suffixes & D1–D3 Note-taking on Text 17.1, Coursebook pp. 251–254',chk:chk2,
+  done:()=>[...R(0,3).map(k=>'t2a'+k),...R(0,4).map(k=>'t2c'+k)].filter(k=>A(k).trim()).length>=5,
+  words:()=>WS([...R(0,3).map(k=>'t2a'+k),...R(0,4).map(k=>'t2c'+k),'t2fix',...R(0,3).map(k=>'t2p'+k)]),
+  model:`<b>Advantages of placing solar panels over water</b> (any 3; not the example): no disagreements with landowners reluctant to sell · less water evaporation / more water for farmers and households · less growth of algae / pumps and pipes kept clear · lower risk of diseases in the water · enormous financial savings (much less land to buy) · time saved on the legal side of land acquisition · transmission (4%) and distribution (3%) losses avoided · saves land.<br><b>Financial, environmental and other challenges</b> (any 4): (considerably) more expensive than locating panels on land · frames and panels must be custom-built · metal support frames likely to rust / need extra protection · trees and plants may need to be cut back or removed · major impact on wildlife · construction could contaminate canal water · panels need regular cleaning – dust and dirt · not all canals are straight – panels can’t always face south.<br><b>Do not accept:</b> more efficient when over water (the example) · solar panels can be built very quickly.<br><b>Language tip:</b> He used to have an unhealthy lifestyle.<br><b>Sentences (examples):</b> Throwing plastic into the sea is completely unacceptable. · Old coal power stations are inefficient and dirty. · It is impossible to change the direction of a canal.`},
+ {id:3,title:'Reference words',icon:'🔗',max:14,lesson:'Lesson 17.4 · Language focus: Reference words (Activities 1–4), Coursebook pp. 254–255',chk:chk3,
+  done:()=>R(0,7).filter(k=>A('t3r'+k).trim()).length>=5&&R(0,5).filter(k=>A('t3s'+k).trim()).length>=3,
+  words:()=>WS([...R(0,7).map(k=>'t3r'+k),...R(0,5).map(k=>'t3s'+k)]),
+  model:`<b>Activity 1:</b> Personal pronouns – it, you · Possessive pronouns – yours (his can also be a possessive pronoun) · Possessive adjectives – their, his, her · Demonstrative pronouns – those, this.<br><b>Activity 2 (suggested):</b> personal pronouns – he, she, we, they (also me, him, us, them) · possessive pronouns – hers, ours, theirs · possessive adjectives – your, its, our · demonstrative pronoun – these.<br><b>Activity 3:</b> a their – possessive adjective → owners · b this – demonstrative pronoun → (the fact that) water evaporation is reduced · c it – personal pronoun → the reduced growth of algae / the water flowing easily · d those – demonstrative pronoun → (solar) panels · e them – personal (object) pronoun → solar panels · f they – personal pronoun → the metal support frames · g its – possessive adjective → Gujarat.<br><b>Activity 4 (examples):</b> a This is a challenge for every city. · b That decision is a problem for the future of the planet. · c They could be the solution we need. · d These demands explain the fact that there is so much waste. · e It is an argument that many people agree with.`},
+ {id:4,title:'Climate change in Europe and at home',icon:'🌍',max:14,lesson:'Lessons 17.5–17.6 · E7–E8 on Text 17.2 ‘Europe already feeling climate change impacts – report’, Coursebook pp. 256–259',chk:chk4,
+  done:()=>R(0,10).filter(k=>A('t4q'+k).trim()).length>=7&&wc(A('t4txt'))>=50,
+  words:()=>WS([...R(0,10).map(k=>'t4q'+k),'t4txt']),
+  model:`<b>E7 (suggested):</b> a Countries across Europe are already suffering from the impacts of climate change, which is putting their environments and economies at risk. · b Extreme weather events are no longer restricted to far-off, exotic places – they are happening on the doorsteps of the richest, most powerful countries and affecting daily lives. · c No – a region-by-region analysis shows different impacts, e.g. birds dying in Lithuania, flooding risk in Denmark and a shorter ski season in France. · d Unseasonably mild winters mean the birds decide not to migrate, so they have to face the cold when it finally hits. · e Sea-level rise is leading to stronger, more frequent and unexpected storms, and the areas are low-lying. · f There is significant snow loss and a greater chance of avalanches. · g They show the coastal areas where the most people are predicted to be flooded by rising sea levels in 2080. · h Because of a combination of geographical and economic factors. · i He hopes the EU will adopt ambitious targets for reducing emissions. · j It is damaging our societies, our environment and our current and future prosperity.<br><b>E8 paragraph (example, 90 words):</b> In my country, Saudi Arabia, summer temperatures are already extremely high, so extremes of weather would make life even harder. For example, stronger sandstorms would close roads and schools, and sudden flash floods could damage homes in the wadis around Madinah. In my opinion, a severe drought would be more of a problem than flooding, because we have no rivers and depend on desalination plants and underground water. As a result, farms would fail and food would become expensive. Therefore, everybody should learn to save water now.`},
+ {id:5,title:'Exam-style report: a flooded area',icon:'🌊',max:15,lesson:'Lesson 17.7 · F1–F6 Writing: Report – exam-style question (F3), Coursebook pp. 259–261',chk:chk5,
+  done:()=>wc(A('t5txt'))>=80,words:()=>WS(['t5txt']),
+  model:`<b>The book’s model report (F5–F6 completed, about 155 words):</b><br>${MODEL5}`},
+ {id:6,title:'Exam-style report: a solar-energy exhibition',icon:'🔆',max:15,lesson:'Lesson 17.8 · F7–F10 Writing: Report – second exam-style question, Writing tip & Reflection, Coursebook p. 261',chk:chk6,
+  done:()=>wc(A('t6txt'))>=80&&wc(A('t6ref'))>=20,words:()=>WS(['t6txt','t6ref']),
+  model:`<b>Report (example, about 150 words – written for this platform, not printed in the book):</b><br>${MODEL6}<br><br><b>Reflection (example, 50 words):</b> I now feel quite confident about writing a formal report, because I know how to use a title, sub-headings and an introduction that states the purpose. However, I am still unsure about avoiding contractions, so I will check my drafts carefully. Report writing will be useful at university and work.`},
+ {id:7,title:'Project: a group discussion about water',icon:'💧',max:13,lesson:'Lesson 17.9 · Project: Have a group discussion & Students Speak, Coursebook pp. 262–263',chk:chk7,
+  done:()=>lst7('i').length+lst7('o').length>=6&&wc(A('t7txt'))>=60,
+  words:()=>WS([...R(0,4).map(k=>'t7i'+k),...R(0,4).map(k=>'t7o'+k),'t7why','t7txt']),
+  model:`<b>Lists (examples):</b> inside – drinking · cooking · washing (wudu, showers) · cleaning the house · outside – watering plants · washing the car · giving water to animals · cleaning the yard.<br><b>Half:</b> drinking, cooking, washing, watering plants · <b>Quarter:</b> drinking, cooking.<br><b>Why? (example):</b> We chose drinking and cooking because people cannot survive without water and food, so they are the most important. Washing is necessary for health, but cleaning the car is a luxury.<br><b>Presentation script (example, 118 words):</b> Good morning, everyone. Today our group is going to talk about water in Saudi Arabia. Firstly, our country does not have enough natural water, because there are no permanent rivers or lakes. Most of our water comes from desalination plants on the Red Sea and the Arabian Gulf, and some comes from underground aquifers. Secondly, many families drink bottled water, although tap water is safe in most cities. Some people simply prefer the taste of bottled water. In addition, there are no strict restrictions, but water bills and national campaigns encourage people to save water and not waste it. To sum up, water is precious, so everyone should use it carefully. Thank you for listening. Are there any questions?`},
+ {id:8,title:'Exam-style formal report: planting trees',icon:'🌳',max:15,lesson:'Lesson 17.11 · Exam-style questions: Writing, formal writing, Writing tip & Check your progress, Coursebook p. 265',chk:chk8,
+  done:()=>wc(A('t8txt'))>=80,words:()=>WS(['t8p0','t8p1','t8p2','t8txt']),
+  model:`<b>Suggested model answer (about 155 words):</b><br>${MODEL8}<br><br><b>Marking guidance:</b> Content (6) – all three bullet points addressed and developed with relevant detail and a clear sense of purpose and audience (the teacher). Language (9) – report format (title, introduction, sub-headings), formal tone, introductory phrases and linking devices, reference words, passive forms, modal verbs for suggestions, varied sentence lengths, a wide range of environment vocabulary; 120–160 words.`}
+];
+
+/* ---------- task pages ---------- */
+const sub=(k,lbl,ph,rows=1)=>rows>1?box(k,lbl,ta(k,rows,ph)):box(k,lbl,inp(k,ph));
+function body(i){
+  const t=TASKS[i];
+  if(i===0){
+    let h=head(t,'For each of the six pictures, write <b>at least two nouns or adjectives</b> (B2a) and then <b>one sentence with an introductory phrase</b> (B3). Then write a paragraph of <b>70–90 words</b> answering B2c–d for <b>two</b> of the pictures: what caused the situation, its likely impact on humans, animals and vegetation, and what can be done to stop the problem becoming worse.');
+    h+=`<div class="keybox"><span>🎬 A Watch and talk: the video is in the Digital Coursebook – your teacher will give you a task in class.</span></div>`;
+    h+=subh('Language tip – Introductory phrases (p.249)')+`<div class="keybox"><span><i>It looks/seems like</i> + verb phrase: <i>It looks like <b>we have destroyed the planet</b>.</i></span><span><i>It looks as if/though</i> + verb phrase: <i>It looks as if <b>it’s too late</b>.</i></span><span><i>It looks/seems like</i> + noun phrase: <i>It seems like <b>complete destruction</b>.</i></span><span><i>It looks/seems</i> + adjective: <i>It seems <b>totally untouched</b>.</i></span></div>`;
+    PIC.forEach((p,k)=>{h+=`<div class="q"><div class="qh"><span class="num">${k+1}</span><span class="qt">Picture ${k+1}: ${p[0]}</span><span class="qm">[½ + ½]</span></div><div class="body" style="display:grid;gap:8px">${box('t1n'+k,'B2a – nouns / adjectives',inp('t1n'+k,['smoke, chimneys, polluted','plastic, litter, floating','stump, logs, bare','flames, burning, orange','glacier, melting, blue','tyres, rubber, enormous'][k]))}${box('t1s'+k,'B3 – a sentence with an introductory phrase',inp('t1s'+k,k===0?'It looks as if the factory is poisoning the air.':'It looks / seems like … · It looks as if …'))}</div></div>`});
+    h+=`${subh('B2c–d – My paragraph: two of the pictures')}<div class="keybox"><span>c What has caused the situation? What is the likely impact on humans, animals and vegetation?</span><span>d What can be done to stop the problems and prevent the situation from becoming worse?</span></div><div class="q"><label class="f">Choose two pictures. Explain the causes, the impact and what can be done. (70–90 words)</label>${ta('t1txt',8,'Pictures 1 and 3 show … The smoke is caused by … As a result, … To stop this, governments should …')}<div class="wc" data-wc="t1txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===1){
+    let h=head(t,'Complete the <b>exam-style note-taking task</b> on Text 17.1 ‘India’s solar canals’ (D1). Then correct the sentence in the Language tip and write <b>three sentences of your own</b> with negative adjectives formed with <b>un-, in-, im-</b> or <b>dis-</b>.');
+    h+=examBox('EXAM-STYLE QUESTION · Reading, note-taking (p.253)',['<i>Read the article about the use of solar canals in India, and then complete the notes. Imagine you are going to give a talk about locating solar panels over canals to your classmates. Use words from the article to help you write some notes.</i>','<b>Make short notes under each heading.</b>'],['📖 Text 17.1 ‘India’s solar canals’, pp. 251–252 · paragraphs [1]–[8]'],'');
+    h+=subh('Advantages of placing solar panels over water')+`<div class="keybox"><span>Example: <i>more efficient when over water</i></span></div>`;
+    h+=gridW(240,R(0,3).map(k=>box('t2a'+k,'• Note '+(k+1),inp('t2a'+k,'short note …'))).join(''))+`<p class="where" style="text-align:right;margin:4px 2px">[3]</p>`;
+    h+=subh('Financial, environmental and other challenges');
+    h+=gridW(240,R(0,4).map(k=>box('t2c'+k,'• Note '+(k+1),inp('t2c'+k,'short note …'))).join(''))+`<p class="where" style="text-align:right;margin:4px 2px">[4] [Total: 7]</p>`;
+    h+=subh('Language tip – Prefixes and suffixes')+`<div class="keybox"><span>Negative prefixes make an adjective negative: <i>healthy → <b>un</b>healthy · acceptable → <b>un</b>acceptable</i> (not <s>inacceptable</s>)</span><span><b>un-</b> unusual, unsafe · <b>in-</b> inefficient, incorrect · <b>im-</b> impossible, impatient · <b>dis-</b> dishonest, disorganised</span></div>`;
+    h+=qk('t2fix',qn('★','Correct this sentence: <i>He used to have a not healthy lifestyle.</i>',inp('t2fix','He used to have …'),'[1]'));
+    R(0,3).forEach(k=>{h+=qk('t2p'+k,qn(k+1,'A sentence with a negative adjective (un- / in- / im- / dis-)',inp('t2p'+k,['Throwing plastic into the sea is completely unacceptable.','…','…'][k]),'[1]'))});
+    h+=`<div class="q"><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===2){
+    let h=head(t,'Reference words point backwards or forwards to other words or ideas in a text. They create links between ideas and help a writer to avoid repetition. Complete Activities 1–4.');
+    h+=`<div class="keybox"><span>Example: <i>India is the perfect place for developing solar energy. Unfortunately, due to <b>its</b> high population density, land is not cheap.</i> → <b>its</b> = India</span></div>`;
+    h+=subh('Activity 1 – Put the reference words in the correct column')+`<div class="keybox"><span>Box: their · his · it · her · those · you · yours · this</span><span>First row: Personal pronoun <b>I</b> · Possessive pronoun <b>mine</b> · Possessive adjective <b>my</b> · Demonstrative pronoun <b>that</b></span></div>`;
+    h+=gridW(200,BOX3.map((x,k)=>box('t3c'+k,'<b>'+x[0]+'</b>',sel('t3c'+k,CAT3,'— column —'))).join(''));
+    h+=subh('Activity 2 – More examples for your table');
+    h+=EX3.map((x,g)=>gridW(150,R(0,x[1]).map(k=>box('t3'+x[2]+k,x[0].replace(/s$/,'')+' '+(k+1),inp('t3'+x[2]+k,'…'))).join(''))).join('');
+    h+=subh('Activity 3 – Which type of reference word is underlined? What does it refer to?');
+    A33.forEach((x,k)=>{h+=`<div class="q"><div class="qh"><span class="num">${x[0]}</span><span class="qt"><i>${x[1]}</i></span><span class="qm">[½ + ½]</span></div><div class="body"><div class="row" style="gap:8px;align-items:flex-start"><div data-q="t3t${k}" style="flex:1;min-width:200px;border:1.5px solid var(--line);border-radius:10px;padding:8px"><label class="f">Type</label>${sel('t3t'+k,CAT3,'— type —')}${fbDiv('t3t'+k)}</div><div data-q="t3r${k}" style="flex:1.4;min-width:220px;border:1.5px solid var(--line);border-radius:10px;padding:8px"><label class="f">“${x[2]}” refers to …</label>${inp('t3r'+k,'…')}${fbDiv('t3r'+k)}</div></div></div></div>`});
+    h+=subh('Activity 4 – Add a second sentence using a different reference word each time')+`<div class="keybox"><span>Try to include: <b>problem · challenge · solution · fact · argument</b></span><span>Example: <i>The cost of energy is increasing. <u>This</u> is a <u>problem</u> that affects nearly everyone.</i></span></div>`;
+    A34.forEach((x,k)=>{h+=qk('t3s'+k,qn('abcde'[k],`<i>${x}</i>`,inp('t3s'+k,k===0?'This is a challenge for every city.':'This / That / It / They / These …'),'[⅗]'))});
+    h+=`<div class="q"><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===3){
+    let h=head(t,'Answer <b>E7 a–j</b> on Text 17.2 in full sentences. Then write a paragraph of <b>80–100 words</b> answering <b>E8a–b</b>: How would life be different in your country if you had extremes of weather? Which would be more of a problem – severe flooding or a severe drought? Why?');
+    h+=`<div class="keybox"><span>📖 Text 17.2 ‘Europe already feeling climate change impacts – report’ by Sophie Yeo, pp. 256–257 · paragraphs [1]–[7] and two maps</span><span>📖 Reading tip – SQ3R: Survey · Question · Read · Recall · Review (p.259)</span></div>`;
+    h+=subh('E7 – Write down answers to the questions');
+    E7Q.forEach((x,k)=>{h+=qk('t4q'+k,qn(x[0],x[1],inp('t4q'+k,'Full sentence …'),'[1]'))});
+    h+=`${subh('E8a–b – My paragraph: extremes of weather in my country')}<div class="q"><label class="f">How would life be different in your country with extremes of weather? Which would be more of a problem: severe flooding or a severe drought? Why? (80–100 words)</label>${ta('t4txt',8,'In my country, … If we had extremes of weather, … In my opinion, a severe drought would be more of a problem than flooding, because …')}<div class="wc" data-wc="t4txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===4){
+    let h=head(t,'This is the book’s exam-style question (F3). Plan your report (F4), then write it with a <b>title</b>, an <b>introduction</b> that states the purpose and <b>sub-headings</b>. Use a formal tone – no contractions.');
+    h+=examBox('EXAM-STYLE QUESTION · Writing, report (p.260)',['Your class recently visited an area severely affected by flooding. Your teacher has asked you to write a report about the trip for the school’s e-newsletter.','<b>In your report, say what you saw and make suggestions about how to prevent future flooding.</b>','Here are two comments from other students:'],['💬 <i>‘I was amazed to see the different machines dealing with the flood water.’</i>','💬 <i>‘Growing more trees can help to prevent flooding.’</i>'],'<b>Now write a report for the e-newsletter.</b><br>The comments above should give you some ideas, and you should also use some ideas of your own.<br><b>Write about 120 to 160 words.</b><br><i>You will receive up to 6 marks for the content of your report, and up to 9 marks for the language used. [Total: 15]</i>');
+    h+=`<div class="keybox"><span>✍ F1–F2: Reports are a mixture of <b>fact</b> and <b>opinion</b>. You give your <b>reader</b> information and make <b>suggestions</b>. The <b>language</b> you use depends on your <b>audience</b>.</span><span>Typical features: title · introduction · introductory phrases · sub-headings · recommendations</span><span>F5 introductory phrases: <i>The purpose of this report is … · When we arrived … · It seems that …</i> · F6 linkers: <i>Firstly · In addition · Furthermore · in order to</i></span></div>`;
+    h+=`<div class="q"><b>F4 Planner</b> <span class="where">(optional – not marked)</span><div style="display:grid;gap:8px;margin-top:8px">${[['Title','e.g. Severe flooding'],['Introduction – the purpose of the report','The purpose of this report is to …'],['What we saw','e.g. workers, different machines, damaged road, collapsed power poles'],['Suggestions','e.g. plant more trees, build roads higher, put cables underground']].map((x,k)=>`<div><label class="f">${x[0]}</label>${inp('t5p'+k,x[1])}</div>`).join('')}</div></div>`;
+    h+=`<div class="q"><label class="f">Your report (title on the first line; each sub-heading on its own line)</label>${ta('t5txt',18,'Severe flooding\nIntroduction\nThe purpose of this report is to …\nWhat we saw\nWhen we arrived at the flood area, …\nSuggestions\nIt seems that … Firstly, … In addition, …')}<div class="wc" data-wc="t5txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===5){
+    let h=head(t,'This is the book’s second exam-style question (F7). Write your first draft, then use the <b>F8 questions</b> to check it (F9–F10: swap with a partner and redraft). Finish with a short <b>Reflection (40–60 words)</b>.');
+    h+=examBox('EXAM-STYLE QUESTION · Writing, report (p.261)',['You recently went to an exhibition on solar energy. Your teacher has asked you to write a report on it for your school website.','<b>In your report, say what you learnt about solar energy and say what could be done to improve the exhibition.</b>','Here are two comments from your friends:'],['💬 <i>‘The computer simulations were incredible!’</i>','💬 <i>‘I wanted to ask questions but there was nobody available.’</i>'],'<b>Now write a report for your teacher.</b><br>The comments above should give you some ideas, and you should also use some of your own ideas.<br><b>Write about 120 to 160 words.</b><br><i>You will receive up to 6 marks for the content of your report, and up to 9 marks for the language used. [Total: 15]</i>');
+    h+=`<div class="keybox"><span>💡 Ideas from the unit: solar power is one of the cleanest renewable energy sources (C2) · light from the sun → electricity or heat · India’s solar canals save land and reduce water evaporation (Text 17.1)</span><span>✍ Writing tip: find a writing partner – feedback is essential for improvement.</span></div>`;
+    h+=`<div class="q"><label class="f">Your report (title on the first line; each sub-heading on its own line)</label>${ta('t6txt',18,'Report on the Solar Energy Exhibition\nIntroduction\nThe purpose of this report is to …\nWhat we learnt\nFirstly, we discovered that …\nSuggestions\nIt seems that … I would recommend …\nConclusion\nOverall, …')}<div class="wc" data-wc="t6txt"></div><div data-live></div></div>`;
+    h+=`<div class="q"><b>F8 – Check your first draft</b> <span class="where">– tick each question when the answer is yes (not marked)</span><div class="rub">${F8.map((x,k)=>`<label class="rb"><input type="checkbox" data-c11="f8_${k}" ${st.a['c11_f8_'+k]?'checked':''} ${st.submitted?'disabled':''}><span>${x}</span></label>`).join('')}</div></div>`;
+    h+=`${subh('Reflection (p.261)')}<div class="q"><label class="f">How confident do you now feel about writing a formal report? Are there any areas you are still unsure about? How could you become more confident? How useful will report writing be in your life? (40–60 words)</label>${ta('t6ref',4,'I now feel … about writing a formal report, because … However, I am still unsure about … Report writing will be useful …')}<div class="wc" data-wc="t6ref"></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===6){
+    let h=head(t,'Prepare for your group discussion. Write your <b>two lists</b> (four things you use water for inside your home and four outside), choose the <b>half</b> and then the <b>quarter</b> you would keep and say why. Then write a <b>presentation script (100–130 words)</b> for your group with an introduction, the main points and a conclusion.');
+    h+=`<div class="keybox"><span>👥 Groups of four · roles: group leader · time-keeper · note-taker · visuals · 45 minutes maximum for the discussion · present with a poster, slides or an oral presentation with visuals.</span><span>🎬 Students Speak: the video is in the Digital Coursebook – your teacher will play it in class.</span></div>`;
+    h+=`<div class="q"><b>Our group roles</b> <span class="where">(optional – not marked)</span><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:8px">${['Group leader','Time-keeper','Note-taker','Visuals'].map((x,k)=>`<div><label class="f">${x}</label>${inp('t7r'+k,'name')}</div>`).join('')}</div></div>`;
+    h+=subh('1 – What do you use water for? (15 minutes)');
+    h+=`<div class="q"><div class="grid2"><div><label class="f">🏠 Inside my home</label><div style="display:grid;gap:6px">${R(0,4).map(k=>box('t7i'+k,'Use '+(k+1),inp('t7i'+k,['drinking','cooking','…','…'][k]))).join('')}</div></div><div><label class="f">🌳 Outside my home</label><div style="display:grid;gap:6px">${R(0,4).map(k=>box('t7o'+k,'Use '+(k+1),inp('t7o'+k,['watering plants','washing the car','…','…'][k]))).join('')}</div></div></div></div>`;
+    h+=subh('2 – Water for only half … and then only a quarter (10 minutes)');
+    h+=`<div class="q"><label class="f">Half – tap the <b>four</b> things you would keep</label><div data-t7="h"></div><label class="f" style="margin-top:12px">A quarter – tap the <b>two</b> things you would keep from those four</label><div data-t7="q"></div><label class="f" style="margin-top:12px">Why? Explain your choices.</label>${ta('t7why',3,'We would keep … because … However, … is less important, so …')}</div>`;
+    h+=`${subh('3–5 – Our presentation script')}<div class="keybox"><span>Does your country have enough water? Where does its water come from? (5 min)</span><span>The water you drink: tap or bottled? Why? (5 min)</span><span>Are there any restrictions on how much water you can have? Why / why not? (5 min)</span></div><div class="q"><label class="f">Write your group’s presentation: introduction, main points, conclusion. (100–130 words)</label>${ta('t7txt',9,'Good morning, everyone. Today our group is going to talk about … Firstly, … Secondly, … To sum up, … Thank you for listening.')}<div class="wc" data-wc="t7txt"></div><div data-live></div></div>`;
+    h+=`<div class="q"><b>Evaluation criteria</b> <span class="where">– use them to evaluate other groups’ presentations (not marked)</span><div class="rub">${['communicate their ideas/opinions clearly, accurately and effectively','develop their responses and link ideas using a range of appropriate linking devices','use a range of grammatical structures and vocabulary accurately and effectively','use correct pronunciation and intonation','use appropriate visuals to support the information'].map((x,k)=>`<label class="rb"><input type="checkbox" data-c11="ev_${k}" ${st.a['c11_ev_'+k]?'checked':''} ${st.submitted?'disabled':''}><span>Did the group members ${x}?</span></label>`).join('')}</div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===7){
+    let h=head(t,'This is the book’s final exam-style writing question for Unit 17. Write a <b>formal report</b> for your teacher with a title, an introduction, sub-headings and a conclusion. Then assess your report with the Content/Language self-assessment.');
+    h+=examBox('EXAM-STYLE QUESTION · Writing, formal writing (p.265)',['You and some of your classmates have put forward the idea that a number of trees should be planted in your school grounds. Your teacher has asked you to write a report about the idea.','<b>In your report, you should explain why you think it is a good idea, what possible problems there might be and how students could be involved in a tree-planting project.</b>','Here are some comments from students in your class:'],['💬 <i>‘Trees are good for all sorts of things.’</i>','💬 <i>‘I’ve never planted a tree and I wouldn’t know how to look after one.’</i>'],'<b>Now write a report for your teacher.</b><br>The comments above should give you some ideas, and you should also use some ideas of your own.<br><b>Write about 120 to 160 words.</b><br><i>You will receive up to 6 marks for the content of your report, and up to 9 marks for the language used. [Total: 15]</i>');
+    h+=`<div class="keybox"><span>✍ Writing tip (p.265): vary the length of your sentences – longer, complex sentences and short, simple ones. Use a wide range of vocabulary. If you are finding it hard to think of what to say, consider experiences from your own life.</span></div>
+      <div class="q"><b>Planner</b> <span class="where">(optional – not marked)</span><div style="display:grid;gap:8px;margin-top:8px">${[['Why is it a good idea?','e.g. shade in hot summers, cleaner air, habitats for birds and bees'],['What problems might there be?','e.g. cost, water in a dry climate, nobody knows how to look after trees'],['How could students be involved?','e.g. a gardening workshop, an environment club, a watering rota']].map((x,k)=>`<div><label class="f">${x[0]}</label>${inp('t8p'+k,x[1])}</div>`).join('')}</div></div>
+      <div class="q"><label class="f">Your report (title on the first line; each sub-heading on its own line)</label>${ta('t8txt',18,'Report on the Proposed Tree-Planting Project\nIntroduction\nThe aim of this report is to …\nBenefits\n…\nPossible problems\nHowever, …\nStudent involvement\n…\nConclusion\nOverall, …')}<div class="wc" data-wc="t8txt"></div><div data-live></div></div>`;
+    h+=rubBox(RUB8,'rub8_','report');
+    h+=`<div class="q"><b>Check your progress (p.265)</b> <span class="where">– give yourself a score from 1 (still need a lot of practice) to 5 (feeling very confident); not marked</span><div style="display:grid;gap:8px;margin-top:8px">${['use a range of vocabulary related to the topic of the environment','understand and make connections between ideas in a reading text about solar panels','make notes from a reading text and organise them logically','understand and use reference words','identify and understand specific information in a formal report about climate change','plan, draft and edit a formal report'].map((x,k)=>`<div><label class="f" style="font-weight:600">Now I can ${x}.</label>${pick('t8cp'+k,['1','2','3','4','5'],true)}</div>`).join('')}<div><label class="f">My personal goal for Unit 17</label>${inp('t8goal','e.g. I will practise making short notes under headings.')}</div></div></div>`;
+    return h+modelBox(t);
+  }
+}
+
+function setFb(k,r,qsel){const A_=$('#qArea'),e=A_.querySelector(`[data-fb="${k}"]`);if(!e)return;const q=qsel?A_.querySelector(qsel):null;
+  if(r.empty||r.ex){e.className='fb';e.innerHTML='';if(q&&q.classList.contains('q'))q.className='q';else if(q)q.style.borderColor='';return}
+  const cls=r.ok?(r.two?'part':'ok'):'bad';e.className='fb '+cls;e.innerHTML=(r.ok?'✔ ':'✘ ')+esc(r.msg);
+  if(q){if(q.classList.contains('q'))q.className='q '+cls;else q.style.borderColor=`var(--${cls==='ok'?'ok':cls==='part'?'part':'bad'})`}}
+const WR={t1txt:[70,90],t4txt:[80,100],t5txt:[120,160],t6txt:[120,160],t6ref:[40,60],t7txt:[100,130]};
+const FB=[()=>[...R(0,6).map(k=>['t1n'+k,p1n(k)]),...R(0,6).map(k=>['t1s'+k,p1s(k)])],
+ ()=>[...R(0,3).map(k=>['t2a'+k,n2('a',k)]),...R(0,4).map(k=>['t2c'+k,n2('c',k)]),['t2fix',fix2()],...R(0,3).map(k=>['t2p'+k,pref2(k)])],
+ ()=>[...R(0,8).map(k=>['t3c'+k,c3(k)]),...EX3.flatMap((x,g)=>R(0,x[1]).map(k=>['t3'+x[2]+k,e3(g,k)])),...R(0,7).map(k=>['t3t'+k,t3t(k)]),...R(0,7).map(k=>['t3r'+k,t3r(k)]),...R(0,5).map(k=>['t3s'+k,s34(k)])],
+ ()=>R(0,10).map(k=>['t4q'+k,e7(k)]),
+ ()=>[],()=>[],
+ ()=>[...R(0,4).map(k=>['t7i'+k,li7('i',k)]),...R(0,4).map(k=>['t7o'+k,li7('o',k)])],
+ ()=>[]];
+WR.t8txt=[120,160];
+function draw7(i){const A_=$('#qArea'),o=opts7(),h=half7();
+  const mk=(key,list,need)=>list.length?tog(key,list)+`<div class="where" style="margin-top:4px">${(key==='t7h'?h:qtr7()).length}/${need} chosen</div>`:'<div class="where">Write your lists above first.</div>';
+  const H=A_.querySelector('[data-t7="h"]'),Q=A_.querySelector('[data-t7="q"]');
+  if(H){const s=JSON.stringify([o,h]);if(H.dataset.sig!==s){H.dataset.sig=s;H.innerHTML=mk('t7h',o,4)}}
+  if(Q){const s=JSON.stringify([h,qtr7()]);if(Q.dataset.sig!==s){Q.dataset.sig=s;Q.innerHTML=mk('t7q',h,2)}}
+  A_.querySelectorAll('[data-t7] [data-tg]').forEach(b=>{if(b.dataset.bd)return;b.dataset.bd=1;b.addEventListener('click',()=>{const k=b.dataset.tg,v=b.dataset.tv;let s=togSet(k);s=s.includes(v)?s.filter(x=>x!==v):[...s,v];st.a[k]=s.join('|');save();live(i)})})}
+function live(i){
+  const A_=$('#qArea');
+  A_.querySelectorAll('[data-wc]').forEach(e=>{const k=e.dataset.wc,w=wc(A(k)),rng=WR[k];
+    const rp=/^t[568]txt$/.test(k),wb=rp?rep(A(k)).WB:w;e.textContent=rp?w+' words in total · '+wb+' in the report body (aim for '+rng[0]+'–'+rng[1]+')':w+' words (aim for '+rng[0]+'–'+rng[1]+')';e.classList.toggle('over',wb>rng[1])});
+  FB[i]().forEach(([k,r])=>setFb(k,r,`[data-q="${k}"]`));
+  if(i===6)draw7(i);
+  A_.querySelectorAll('[data-pk]').forEach(b=>b.classList.toggle('sel',A(b.dataset.pk)===b.dataset.pv));
+  A_.querySelectorAll('[data-tg]').forEach(b=>b.classList.toggle('sel',togSet(b.dataset.tg).includes(b.dataset.tv)));
+  const L=A_.querySelector('[data-live]');
+  if(L){const c=TASKS[i].chk();let h='<div class="livehd">Live checklist · '+c.score+'/'+TASKS[i].max+'</div>'+checklist(c.items);
+    if(c.errs&&c.errs.length)h+='<div class="warn">'+c.errs.map(x=>'⚠ '+esc(x)).join('<br>')+'</div>';L.innerHTML=h}
+  A_.querySelectorAll('[data-self]').forEach(e=>{const p=e.dataset.self,[c,l]=selfScore(RBP[p],p);e.innerHTML=`Your self-assessment: <b>Content ${c}/6 · Language ${l}/9 · Total ${c+l}/15</b>`});
+  updBar();
+}
+
+
+const TOTAL=TASKS.reduce((s,t)=>s+t.max,0);
+$('#totChip').textContent=TOTAL+' checklist marks';
+
+
+/* ---------- UI helpers ---------- */
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+function modal(title,body,{input=false,ok='OK',cancel=true}={}){return new Promise(res=>{
+  $('#mT').textContent=title;$('#mB').innerHTML=body;$('#mIn').value='';$('#mIn').classList.toggle('hidden',!input);
+  $('#mYes').textContent=ok;$('#mNo').classList.toggle('hidden',!cancel);$('#modal').classList.add('on');if(input)setTimeout(()=>$('#mIn').focus(),50);
+  const done=r=>{$('#modal').classList.remove('on');$('#mYes').onclick=$('#mNo').onclick=null;res(r)};
+  $('#mYes').onclick=()=>done(input?$('#mIn').value:true);$('#mNo').onclick=()=>done(false);})}
+function checklist(items){return '<ul class="chk">'+items.map(it=>{const part=!it[1]&&(typeof it[3]==='number'?it[3]>0:!!it[3]);const g=got(it);
+  return `<li class="${it[1]?'y':(part?'p':'n')}"><span class="ic">${it[1]?'✔':(part?'◐':'✘')}</span><span>${it[0]}</span>${it[2]?`<span class="pt">${g}/${it[2]}</span>`:''}</li>`}).join('')+'</ul>'}
+function ta(key,rows,ph,extra=''){return `<textarea data-k="${key}" rows="${rows}" placeholder="${esc(ph)}" ${st.submitted?'disabled':''} ${extra}>${esc(A(key))}</textarea>`}
+function inp(key,ph,style=''){return `<input type="text" data-k="${key}" value="${esc(A(key))}" placeholder="${esc(ph)}" ${st.submitted?'disabled':''} style="${style}" autocomplete="off">`}
+function sel(key,opts,ph,style=''){return `<select data-k="${key}" ${st.submitted?'disabled':''} style="${style}"><option value="">${ph}</option>${opts.map(o=>`<option ${A(key)===o?'selected':''}>${o}</option>`).join('')}</select>`}
+
+/* ---------- render ---------- */
+function renderTabs(){
+  $('#tabs').innerHTML=TASKS.map((t,i)=>`<button class="tab ${i===st.cur?'on':''}" data-i="${i}">${t.id}. ${esc(t.title)}<span class="d">${t.done()?'✓':''}</span></button>`).join('');
+  $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{renderTask(+b.dataset.i);scrollTo({top:0,behavior:'smooth'})});
+  updBar();
+}
+function updBar(){const d=TASKS.filter(t=>t.done()).length;$('#ptxt').textContent=d+'/'+TASKS.length+' tasks';$('#progI').style.width=(d/TASKS.length*100)+'%';
+  $('#wtot').textContent='✍ '+TASKS.reduce((s,t)=>s+t.words(),0)+' words';
+  $('#tabs').querySelectorAll('.tab').forEach((b,i)=>{const e=b.querySelector('.d');if(e)e.textContent=TASKS[i].done()?'✓':''})}
+function head(t,instr){return `<div class="sec-h"><h2>${t.icon} Task ${t.id} – ${esc(t.title)}</h2><span class="mk">${t.max} marks</span></div><p class="sec-i">${t.lesson}. ${instr}</p>`}
+function modelBox(t){return st.submitted&&showModel?`<div class="ans"><b>Model answer:</b><br>${t.model}</div>`:''}
+const fbDiv=k=>`<div class="fb" data-fb="${k}"></div>`;
+
+
+function pick(key,opts,small=false){return `<div class="tfrow" data-pkw="${key}">${opts.map(o=>`<button type="button" class="tf ${A(key)===o?'sel':''}" data-pk="${key}" data-pv="${esc(o)}" ${st.submitted?'disabled':''} style="${small?'min-width:0;padding:7px 11px;font-size:14px':''}">${esc(o)}</button>`).join('')}</div>`}
+
+
+function tog(key,opts,allowed){const s=(A(key)||'').split('|');return `<div class="tfrow">${opts.map(o=>`<button type="button" class="tf ${s.includes(o)?'sel':''}" data-tg="${key}" data-tv="${esc(o)}" ${st.submitted?'disabled':''} style="min-width:0;padding:7px 11px;font-size:14px">${esc(o)}</button>`).join('')}</div>`}
+const subh = t => `<div class="sec-i" style="margin-top:18px;font-style:normal;font-weight:800;color:var(--teal-d)">${t}</div>`;
+function advert(title,lines,foot,col){return `<div class="q advert" style="border:2px solid ${col};background:${col}0d"><div style="font-weight:800;font-size:18px;color:${col};letter-spacing:.04em">${title}</div>${lines.map(l=>`<p style="margin:6px 0">${l}</p>`).join('')}<p class="where" style="margin:6px 0 0;font-style:italic">${foot}</p></div>`}
+function examBox(title,lines,bubbles,foot){return `<div class="q" style="border:2px solid var(--teal)"><div style="font-weight:800;color:var(--teal-d);letter-spacing:.04em;margin-bottom:6px">${title}</div>${lines.map(l=>`<p style="margin:6px 0">${l}</p>`).join('')}<div class="keybox" style="margin:8px 0">${bubbles.map(b=>`<span>${b}</span>`).join('')}</div><p style="margin:6px 0 0">${foot}</p></div>`}
+function rubBox(RB,p,what){return `<div class="q"><b>Self-assessment</b> <span class="where">– tick what is true about your ${what} (Content /6, Language /9)</span>
+      <div class="rub">${RB.map(r=>`<label class="rb"><input type="checkbox" data-rub="${p+r[0]}" ${st.a[p+r[0]]?'checked':''} ${st.submitted?'disabled':''}><span><b>${r[1]}</b> · ${r[2]} <span class="where">(${r[3]})</span></span></label>`).join('')}</div>
+      <div class="note" data-self="${p}"></div></div>`}
+const qk=(k,inner,extra='')=>`<div class="q" data-q="${k}" ${extra}>${inner}${fbDiv(k)}</div>`;
+const qn=(n,txt,inner,mk='')=>`<div class="qh"><span class="num">${n}</span><span class="qt">${txt}</span>${mk?`<span class="qm">${mk}</span>`:''}</div><div class="body">${inner}</div>`;
+const box = (k,label,inner) => `<div data-q="${k}" style="border:1.5px solid var(--line);border-radius:10px;padding:8px"><label class="f">${label}</label>${inner}${fbDiv(k)}</div>`;
+const gridW = (min,inner) => `<div class="q"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(${min}px,1fr));gap:8px">${inner}</div></div>`;
+
+function renderTask(i){
+  st.cur=i;save();renderTabs();
+  const last=i===TASKS.length-1;
+  let h=body(i);
+  h+=`<div class="nav"><button class="btn ghost" id="prevB" ${i===0?'style="visibility:hidden"':''}>← Previous</button>${st.submitted?`<button class="btn" id="toRes">Back to my result</button>`:''}${last?(st.submitted?'':`<button class="btn red" id="subB">Submit my writing ✓</button>`):`<button class="btn" id="nextB">Next task →</button>`}</div>`;
+  const A_=$('#qArea');A_.innerHTML=h;
+  A_.querySelectorAll('[data-k]').forEach(el=>{el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{st.a[el.dataset.k]=el.value;save();live(i)})});
+  A_.querySelectorAll('[data-pk]').forEach(b=>b.addEventListener('click',()=>{st.a[b.dataset.pk]=b.dataset.pv;save();live(i)}));
+  A_.querySelectorAll('[data-tg]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.tg,v=b.dataset.tv;let s=(A(k)||'').split('|').filter(Boolean);s=s.includes(v)?s.filter(x=>x!==v):[...s,v];st.a[k]=s.join('|');save();live(i)}));
+  A_.querySelectorAll('[data-c11]').forEach(el=>el.addEventListener('change',()=>{st.a['c11_'+el.dataset.c11]=el.checked;save()}));
+  A_.querySelectorAll('[data-rub]').forEach(el=>el.addEventListener('change',()=>{st.a[el.dataset.rub]=el.checked;save();live(i)}));
+  live(i);
+  if($('#prevB'))$('#prevB').onclick=()=>{renderTask(i-1);scrollTo({top:0,behavior:'smooth'})};
+  if($('#nextB'))$('#nextB').onclick=()=>{renderTask(i+1);scrollTo({top:0,behavior:'smooth'})};
+  if($('#subB'))$('#subB').onclick=()=>submit();
+  if($('#toRes'))$('#toRes').onclick=showResults;
+}
+/* ---------- flow ---------- */
+const prev=load();
+if(prev&&prev.name){st=prev;$('#nm').value=st.name;$('#cl').value=st.cls;
+  $('#resumeNote').textContent=st.submitted?'You have already submitted – press Start to see your result.':'Your saved writing will be restored.';}
+$('#startBtn').onclick=()=>{
+  const n=$('#nm').value.trim(),c=$('#cl').value.trim();
+  if(n.length<3){$('#startErr').textContent='Please write your full name.';return}
+  if(!c){$('#startErr').textContent='Please write your class or grade.';return}
+  if(st.name&&st.name!==n){st={name:'',cls:'',a:{},start:0,submitted:false,res:null,cur:0}}
+  st.name=n;st.cls=c;if(!st.start)st.start=Date.now();save();
+  $('#startScreen').classList.add('hidden');
+  if(st.submitted){showResults();return}
+  openTest();
+};
+function openTest(){$('#testScreen').classList.remove('hidden');$('#resScreen').classList.add('hidden');$('#who').textContent='👤 '+st.name+' · '+st.cls;renderTask(st.cur||0)}
+async function submit(){
+  const left=TASKS.filter(t=>!t.done()).length;
+  const ok=await modal('Submit your writing?',left?`You have <b>${left}</b> task${left>1?'s':''} not finished. You cannot change your writing after you submit.`:'You have completed every task. You cannot change your writing after you submit.',{ok:'Yes, submit'});
+  if(!ok)return;
+  st.submitted=true;
+  const secs=TASKS.map(t=>Math.min(t.max,t.chk().score));
+  st.res={total:secs.reduce((a,b)=>a+b,0),secs,time:Math.floor((Date.now()-st.start)/1000),at:new Date().toLocaleString()};
+  save();showResults();
+}
+function grade(p){return p>=85?'Excellent – your writing includes almost every required feature.':p>=70?'Very good. Check the red items in the checklist to improve further.':p>=50?'Good effort. Review each task’s checklist and add the missing features.':'Keep going! Read the checklist under each task and try again with your teacher’s help.'}
+function showResults(){
+  $('#testScreen').classList.add('hidden');$('#resScreen').classList.remove('hidden');$('#startScreen').classList.add('hidden');
+  const r=st.res,p=Math.round(r.total/TOTAL*100);
+  $('#resName').textContent=st.name+' · '+st.cls;$('#resScore').textContent=r.total;$('#resOut').textContent='out of '+TOTAL;$('#resGrade').textContent=p+'% of checklist features';$('#resMsg').textContent=grade(p);
+  setTimeout(()=>$('#ringC').style.strokeDashoffset=465-465*r.total/TOTAL,60);
+  $('#brk').innerHTML=TASKS.map((t,i)=>`<div class="br"><span>${t.id}. ${esc(t.title)}</span><span class="t"><i style="width:${r.secs[i]/t.max*100}%"></i></span><span class="s">${r.secs[i]}/${t.max}</span></div>`).join('');
+  $('#wcSum').innerHTML='<b>Words written:</b> '+TASKS.map(t=>`Task ${t.id}: ${t.words()}`).join(' · ')+' · <b>Total: '+TASKS.reduce((s,t)=>s+t.words(),0)+'</b>';
+  const [sc8,sl8]=selfScore(RUB8,'rub8_');$('#selfBox').innerHTML=`<b>Self-assessment</b> – exam-style formal report (Task 8): Content ${sc8}/6 · Language ${sl8}/9 · Total ${sc8+sl8}/15`;
+  scrollTo({top:0});
+}
+function resultText(){
+  const r=st.res,[sc8,sl8]=selfScore(RUB8,'rub8_'),mm=Math.floor(r.time/60),tk=ok=>ok?'✓':'✗',v=k=>A(k).trim()||'—';
+  let s=`IGCSE ESL Writing Studio – Unit 17 (The environment)\nName: ${st.name}\nClass: ${st.cls}\nChecklist score: ${r.total}/${TOTAL} (${Math.round(r.total/TOTAL*100)}%)\n`+
+   TASKS.map((t,i)=>`Task ${t.id} ${t.title}: ${r.secs[i]}/${t.max} (${t.words()} words)`).join('\n')+
+   `\nSelf-assessment – exam-style formal report (Task 8): Content ${sc8}/6, Language ${sl8}/9\nTime: ${mm} min · Submitted: ${r.at}\n`;
+  s+='\n— Task 1: Describing environmental problems —\n'+PIC.map((p,k)=>`${k+1}. ${p[0]} – words: ${v('t1n'+k)} ${tk(p1n(k).ok)}\n   ${v('t1s'+k)} ${tk(p1s(k).ok)}`).join('\n')+`\n\nParagraph (B2c–d):\n${v('t1txt')}`;
+  s+='\n\n— Task 2: Note-taking: India’s solar canals —\nAdvantages of placing solar panels over water:\n'+R(0,3).map(k=>`• ${v('t2a'+k)} ${tk(n2('a',k).ok)}`).join('\n')+
+   '\nFinancial, environmental and other challenges:\n'+R(0,4).map(k=>`• ${v('t2c'+k)} ${tk(n2('c',k).ok)}`).join('\n')+
+   `\nLanguage tip: ${v('t2fix')} ${tk(fix2().ok)}\n`+R(0,3).map(k=>`${k+1}. ${v('t2p'+k)} ${tk(pref2(k).ok)}`).join('\n');
+  s+='\n\n— Task 3: Reference words —\nActivity 1: '+BOX3.map((x,k)=>`${x[0]} – ${A('t3c'+k)||'—'} ${tk(c3(k).ok)}`).join(' · ')+
+   '\nActivity 2: '+EX3.map((x,g)=>x[0]+': '+R(0,x[1]).map(k=>`${v('t3'+x[2]+k)} ${tk(e3(g,k).ok)}`).join(', ')).join(' · ')+
+   '\nActivity 3:\n'+A33.map((x,k)=>`${x[0]} ${x[2]} – ${A('t3t'+k)||'—'} ${tk(t3t(k).ok)} → ${v('t3r'+k)} ${tk(t3r(k).ok)}`).join('\n')+
+   '\nActivity 4:\n'+A34.map((x,k)=>`${'abcde'[k]} ${x} ${v('t3s'+k)} ${tk(s34(k).ok)}`).join('\n');
+  s+='\n\n— Task 4: Climate change in Europe and at home —\nE7:\n'+E7Q.map((x,k)=>`${x[0]} ${v('t4q'+k)} ${tk(e7(k).ok)}`).join('\n')+`\n\nE8 paragraph:\n${v('t4txt')}`;
+  s+=`\n\n— Task 5: Exam-style report: a flooded area —\n${v('t5txt')}`;
+  s+=`\n\n— Task 6: Exam-style report: a solar-energy exhibition —\n${v('t6txt')}\n\nF8 self-check: ${F8.map((x,k)=>(st.a['c11_f8_'+k]?'✓':'✗')+' '+x).join(' · ')}\n\nReflection:\n${v('t6ref')}`;
+  s+=`\n\n— Task 7: Project: a group discussion about water —\nRoles: ${['Group leader','Time-keeper','Note-taker','Visuals'].map((x,k)=>x+': '+v('t7r'+k)).join(' · ')}\nInside: ${lst7('i').join(', ')||'—'}\nOutside: ${lst7('o').join(', ')||'—'}\nHalf: ${half7().join(', ')||'—'}\nQuarter: ${qtr7().join(', ')||'—'}\nWhy: ${v('t7why')}\n\nPresentation script:\n${v('t7txt')}`;
+  s+=`\n\n— Task 8: Exam-style formal report: planting trees —\n${v('t8txt')}\n\nCheck your progress: ${R(0,6).map(k=>A('t8cp'+k)||'—').join(' · ')}\nPersonal goal: ${v('t8goal')}`;
+  return s;
+}
+
+
+$('#copyBtn').onclick=async()=>{const t=resultText();const ta=$('#copyArea');ta.value=t;ta.classList.remove('hidden');
+  try{await navigator.clipboard.writeText(t);toast('Result copied – paste it into a message to your teacher.')}catch(e){ta.select();toast('Select the text below and copy it.')}};
+$('#reviewBtn').onclick=()=>{openTest();renderTask(0);scrollTo({top:0})};
+$('#retryBtn').onclick=async()=>{if(!await modal('Start again?','All your writing will be cleared.',{ok:'Yes, start again'}))return;
+  const n=st.name,c=st.cls;st={name:n,cls:c,a:{},start:Date.now(),submitted:false,res:null,cur:0};showModel=false;save();openTest();scrollTo({top:0})};
+async function hsh(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.trim().toLowerCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('#teachBtn').onclick=async()=>{const c=await modal('Teacher access','Enter the teacher code to show the model answers.',{input:true,ok:'Unlock'});if(!c)return;
+  let ok=false;try{ok=(await hsh(c))===TEACHER_HASH}catch(e){}
+  if(!ok){toast('Incorrect code.');return}showModel=true;toast('Model answers unlocked.');openTest();renderTask(0)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
+</script>
