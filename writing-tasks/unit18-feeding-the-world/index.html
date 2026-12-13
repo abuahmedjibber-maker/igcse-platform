@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGCSE ESL Writing Studio – Unit 18: Feeding the world</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#00838F;--teal-d:#006064;--teal-l:#E0F2F1;--red:#C62828;--ok:#2E7D32;--ok-l:#E8F5E9;--bad:#C62828;--bad-l:#FFEBEE;--part:#EF6C00;--part-l:#FFF3E0;--ink:#1d2b2f;--mut:#5f6f73;--line:#d6e2e3;--bg:#F4F8F8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16.5px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;padding:28px 16px 34px}
+.hero .wrap{padding-bottom:0}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;opacity:.85}
+.hero h1{font-family:Merriweather,serif;font-size:clamp(24px,4.5vw,34px);margin:6px 0 6px;line-height:1.2}
+.hero p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.start{margin-top:-18px;position:relative}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input[type=text],textarea,select{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,131,143,.15)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{background:var(--teal-l);color:var(--teal-d);font-weight:700;font-size:13.5px;padding:5px 11px;border-radius:999px}
+ul.ins{margin:10px 0 0;padding-left:20px;color:var(--mut)} ul.ins li{margin:3px 0}
+.btn{font:inherit;font-weight:800;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:var(--teal);color:#fff;transition:.15s}
+.btn:hover{background:var(--teal-d)} .btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)} .btn.ghost:hover{background:var(--teal-l)}
+.btn.red{background:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:20px;margin-top:8px}
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.who{font-weight:800;font-size:14px;color:var(--teal-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.prog{flex:1;min-width:120px;height:9px;background:var(--teal-l);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.ptxt,.timer{font-size:13.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+.timer.low{color:var(--red)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;max-width:860px;margin:0 auto;scrollbar-width:none}
+.tab{flex:0 0 auto;font:inherit;font-size:13.5px;font-weight:800;border:1.5px solid var(--line);background:#fff;color:var(--mut);padding:6px 12px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tab .d{font-weight:700;opacity:.8;margin-left:4px}
+/* sections */
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--teal);color:#fff;border-radius:12px;padding:12px 16px;margin-top:22px}
+.sec-h h2{margin:0;font-size:19px} .sec-h .mk{font-weight:800;font-size:14px;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.sec-i{color:var(--mut);font-style:italic;margin:10px 2px 4px}
+.keybox{display:flex;flex-wrap:wrap;gap:6px 14px;background:var(--teal-l);border:1.5px solid var(--teal);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:700;color:var(--teal-d);font-size:14.5px}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;transition:border-color .2s}
+.q.done{border-left:4px solid var(--teal)}
+.q.ok{border-color:var(--ok);background:linear-gradient(0deg,#fff,#fff) padding-box}
+.q.ok{border-left:5px solid var(--ok)} .q.bad{border-left:5px solid var(--bad)} .q.part{border-left:5px solid var(--part)}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--teal-l);color:var(--teal-d);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.qt{flex:1;font-weight:600} .qm{font-size:13px;font-weight:800;color:var(--mut);white-space:nowrap}
+.where{color:var(--mut);font-weight:600;font-size:14px}
+.body{margin:12px 0 0 44px}
+@media(max-width:600px){.body{margin-left:0}}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;width:100%}
+.opt:hover{border-color:var(--teal)}
+.opt .L{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--teal);color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13.5px}
+.opt.sel{border-color:var(--teal);background:var(--teal-l)} .opt.sel .L{background:var(--teal);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-l)} .opt.right .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-l)} .opt.wrong .L{background:var(--bad);border-color:var(--bad);color:#fff}
+.tfrow{display:flex;gap:8px;flex-wrap:wrap}
+.tf{font:inherit;font-weight:800;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;cursor:pointer;color:var(--ink);min-width:96px}
+.tf:hover{border-color:var(--teal)} .tf.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.tf.right{background:var(--ok);border-color:var(--ok);color:#fff} .tf.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+button:disabled,.opt:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)} .fb.part{color:var(--part)}
+.ans{margin-top:8px;background:var(--ok-l);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:14.5px}
+.ans b{color:var(--ok)} .ans .n{color:var(--mut);font-style:italic;display:block;margin-top:2px}
+.wc{font-size:12.5px;color:var(--mut);text-align:right;margin-top:4px;font-weight:700} .wc.over{color:var(--red)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+/* results */
+.res-top{text-align:center;padding:28px 20px}
+.ring{width:170px;height:170px;margin:6px auto 10px;position:relative}
+.ring svg{transform:rotate(-90deg)} .ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .big{font-size:40px;font-weight:800;color:var(--teal-d);line-height:1} .ring .sm{color:var(--mut);font-weight:800}
+.grade{display:inline-block;font-weight:800;background:var(--teal);color:#fff;border-radius:999px;padding:5px 16px;margin-top:4px}
+.msg{margin:10px auto 0;max-width:520px;color:var(--mut)}
+.brk{display:grid;gap:10px;margin-top:6px}
+.br{display:grid;grid-template-columns:minmax(150px,1.3fr) 3fr 60px;gap:12px;align-items:center;font-weight:700;font-size:14.5px}
+.br .t{height:12px;background:var(--teal-l);border-radius:9px;overflow:hidden} .br .t i{display:block;height:100%;background:var(--teal);border-radius:9px}
+.br .s{text-align:right;color:var(--teal-d)}
+@media(max-width:600px){.br{grid-template-columns:1fr 60px}.br .t{grid-column:1/3;grid-row:2}}
+.note{font-size:13.5px;color:var(--mut);margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(10,30,32,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:22px}
+.modal h3{margin:0 0 8px;font-size:20px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:40px}
+.chk{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.chk li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+.chk li .ic{flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:var(--bad)}
+.chk li.y{border-color:var(--ok);background:var(--ok-l)} .chk li.y .ic{background:var(--ok)}
+.chk li.p{border-color:var(--part);background:var(--part-l)} .chk li.p .ic{background:var(--part)}
+.chk li .pt{margin-left:auto;font-weight:800;color:var(--mut);white-space:nowrap}
+.livehd{margin-top:14px;font-weight:800;color:var(--teal-d);font-size:14.5px}
+.warn{margin-top:10px;background:var(--part-l);border-left:4px solid var(--part);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600}
+.wchip{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:800;background:#fff;color:var(--mut);margin-left:4px}
+.wchip.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.rub{display:grid;gap:6px;margin-top:10px} .rb{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.rb input{margin-top:3px;width:18px;height:18px;accent-color:var(--teal)}
+.q .num{flex:0 0 32px}
+textarea{resize:vertical;line-height:1.55}
+.q > .keybox{margin-top:0}
+@media(max-width:600px){.q .row div[style*="grid-template-columns"]{grid-template-columns:1fr!important}}
+@media(max-width:600px){.q div[style*="repeat(5,1fr)"]{grid-template-columns:1fr 1fr!important}.q div[style*="grid-template-columns:1fr 1fr;gap:8px"]{grid-template-columns:1fr!important}}
+.cvbox{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.cvh{background:var(--teal-d);color:#fff;font-weight:800;border-radius:8px;padding:7px 12px;margin-top:14px;font-size:15px}
+.cvh:first-child{margin-top:0}
+.cvrow{display:grid;grid-template-columns:170px 1fr;gap:8px}
+.cvrow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:600px){.cvrow,.cvrow3{grid-template-columns:1fr}}
+.advert{margin-top:18px}
+.slide{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#006064,#00838F);color:#fff;padding:14px 16px;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:13.5px;overflow:hidden}
+.slide .sl-h{font-family:Merriweather,serif;font-size:16px;border-bottom:2px solid rgba(255,255,255,.4);padding-bottom:6px;margin-bottom:6px}
+.slide ul{margin:0;padding-left:18px;flex:1} .slide li{margin:3px 0}
+.slide .sl-f{font-size:11px;opacity:.75;text-align:right}
+.slide.ttl{justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#00838F,#26A69A)}
+.slide .sl-t{font-family:Merriweather,serif;font-size:19px;line-height:1.25} .slide .sl-s{margin-top:8px;opacity:.9}
+details.q summary::-webkit-details-marker{color:var(--teal)}
+</style>
+
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Cambridge IGCSE™ English as a Second Language (0510/0511)</div>
+  <h1>Writing Studio: Feeding the world</h1>
+  <p>Unit 18 · Grade 9 · Interactive writing tasks</p>
+</div></header>
+
+<!-- START SCREEN -->
+<div class="wrap" id="startScreen">
+  <div class="card start">
+    <h2 style="margin:0 0 4px">Before you begin</h2>
+    <div class="facts"><span class="chip">9 writing tasks</span><span class="chip" id="totChip">113 checklist marks</span><span class="chip">✍ live feedback</span><span class="chip">+ self-assessment</span></div>
+    <ul class="ins">
+      <li>Complete the tasks in order. Each one practises a skill from <b>Unit 18</b> of your Coursebook (pages 266–282).</li>
+      <li>As you type, the <b>live checklist</b> under each task turns green when you include what is needed. Use it to improve your writing.</li>
+      <li>Your writing is saved on this device while you work. Press <b>Submit</b> when you finish.</li>
+      <li>The checklist score is a guide only – your teacher will read your work and give the final mark.</li>
+    </ul>
+    <div class="grid2" style="margin-top:18px">
+      <div><label class="f" for="nm">Full name</label><input type="text" id="nm" autocomplete="name" placeholder="e.g. Ahmed Ali"></div>
+      <div><label class="f" for="cl">Class / Grade</label><input type="text" id="cl" placeholder="e.g. Grade 9A"></div>
+    </div>
+    <div class="err" id="startErr"></div>
+    <div class="row" style="margin-top:6px"><button class="btn" id="startBtn">Start writing →</button><span id="resumeNote" class="note"></span></div>
+  </div>
+</div>
+
+<!-- TASKS -->
+<div id="testScreen" class="hidden">
+  <div class="bar">
+    <div class="wrap"><span class="who" id="who"></span><div class="prog"><i id="progI"></i></div><span class="ptxt" id="ptxt">0/9 tasks</span><span class="timer" id="wtot">✍ 0 words</span></div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="wrap" id="qArea"></div>
+</div>
+
+<!-- RESULTS -->
+<div class="wrap hidden" id="resScreen">
+  <div class="card res-top">
+    <div class="kicker" style="color:var(--teal)">Your writing checklist score</div>
+    <h2 style="margin:4px 0 0" id="resName"></h2>
+    <div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="74" stroke="#E0F2F1" stroke-width="14" fill="none"/><circle id="ringC" cx="85" cy="85" r="74" stroke="#00838F" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465" style="transition:stroke-dashoffset 1s"/></svg>
+      <div class="c"><span class="big" id="resScore">0</span><span class="sm" id="resOut">out of 100</span></div></div>
+    <span class="grade" id="resGrade"></span>
+    <p class="msg" id="resMsg"></p>
+  </div>
+  <div class="card"><h3 style="margin:0 0 12px">Score by task</h3><div class="brk" id="brk"></div>
+    <div id="wcSum" class="note"></div>
+    <div id="selfBox" class="note"></div>
+    <p class="note">The checklist score shows how many of the required features your writing includes. <b>Your teacher will read your work and give the final mark.</b></p></div>
+  <div class="card">
+    <h3 style="margin:0 0 6px">Send your work to your teacher</h3>
+    <p class="note" style="margin-top:0">Press <b>Copy my result</b>, then paste it into a message to your teacher (WhatsApp, email or Teams). All your writing is included.</p>
+    <div class="row"><button class="btn" id="copyBtn">📋 Copy my result</button><button class="btn ghost" id="reviewBtn">Review my answers</button><button class="btn ghost" id="retryBtn">Try again</button></div>
+    <textarea id="copyArea" readonly rows="8" style="margin-top:12px;font-size:13px" class="hidden"></textarea>
+  </div>
+  <div class="card"><div class="row" style="justify-content:space-between"><span class="note" style="margin:0">Teacher only</span><button class="btn ghost" id="teachBtn" style="padding:8px 14px;font-size:14px">🔒 Show model answers</button></div></div>
+</div>
+
+<div class="modal" id="modal"><div class="box"><h3 id="mT"></h3><p id="mB" style="color:var(--mut);margin:0 0 14px"></p><input type="text" id="mIn" class="hidden" placeholder="Teacher code" style="margin-bottom:12px"><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo">Cancel</button><button class="btn" id="mYes">OK</button></div></div></div>
+<div class="toast" id="toast"></div>
+<footer class="wrap">London International Schools – IGCSE Section · Prepared by Mr. Jibber Ahmed Mohammed, English Language Trainer &amp; Instructor</footer>
+
+<script>
+const TEACHER_HASH = "3c701e64a26adab33442218fa8875a59ef40519c41cddcef7b8151efec9db91a";
+const KEY = 'igcse-u18-writing-v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => (s||'').replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-');
+const wc = s => { s=(s||'').trim(); return s ? s.split(/\s+/).length : 0; };
+let st = {name:'',cls:'',a:{},start:0,submitted:false,res:null,cur:0};
+let showModel = false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.a)return s}catch(e){}return null}
+const A = k => st.a[k] || '';
+const got = it => it[1]?it[2]:(typeof it[3]==='number'?it[3]:(it[3]&&it[2]>1?1:0));
+const sum = items => items.reduce((s,it)=>s+got(it),0);
+const R = (a,b) => [...Array(b-a).keys()].map(x=>x+a);
+
+
+/* ---------- shared word lists ---------- */
+const LK={
+ 'Sequence':['first of all','to begin with','firstly','secondly','thirdly','after that','afterwards','in addition','moreover','furthermore','besides','finally','lastly','to sum up','in conclusion','as well as','also','then','next','first'],
+ 'Contrast / comparison':['on the other hand','in spite of','in contrast','even though','compared with','compared to','nevertheless','nonetheless','however','although','whereas','despite','similarly','likewise','unlike','though','while','but','yet'],
+ 'Cause / effect':['as a result','for this reason','because of','that is why','due to','consequently','therefore','because','since','thus','so','as']};
+const LCAT=Object.keys(LK);
+function links(t){
+  const out={};let s=' '+t+' ';
+  LCAT.forEach(c=>out[c]=new Set());
+  const all=[];LCAT.forEach(c=>LK[c].forEach(w=>all.push([w,c])));all.sort((a,b)=>b[0].length-a[0].length);
+  all.forEach(([w,c])=>{const re=new RegExp('\\b'+w.replace(/ /g,'\\s+')+'\\b','g');if(re.test(s)){out[c].add(w);s=s.replace(re,' ## ')}});
+  return out;
+}
+const linkCount = L => LCAT.reduce((n,c)=>n+L[c].size,0);
+const REG_BAD=/\b(lol|omg|u|ur|gonna|wanna|gotta|kinda|dunno|ya|cuz|coz|stupid|rubbish|sucks)\b|!!|\?\?/;
+const paras = raw => (raw||'').split(/\n\s*\n|\n/).map(x=>x.trim()).filter(x=>wc(x)>=5);
+const sents = raw => norm(raw).split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+
+const REASON=/\b(because|as|since|so|that's\s+why|the\s+reason|this\s+(helps|means|makes)|which\s+(helps|means|makes)|it\s+helps|helps\s+me)\b/;
+const lc_ = s => norm(s).toLowerCase();
+const nrm = s => norm(s).toLowerCase().replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
+const E0 = {ok:false,empty:true,msg:''};
+const capOk = raw => /^[A-Z"']/.test(raw)&&/[.!?]$/.test(raw);
+const CONTR=/\b(\w+n't|i'm|you're|we're|they're|i've|we've|you've|they've|i'll|we'll|you'll|they'll|it'll|i'd|we'd|you'd|they'd|it's|that's|there's|what's|let's|he's|she's|who's|here's|gonna|wanna)\b/;
+const EMOJI=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]|:\)|:\(|:D/u;
+const distinct = (t,re) => new Set((lc_(t).match(new RegExp(re.source,'g'))||[]).map(x=>x.replace(/\s+/g,' ').replace(/s$/,''))).size;
+const OPIN=/\b(i\s+(really\s+|strongly\s+|honestly\s+|also\s+|do\s+|firmly\s+)?(think|believe|feel|reckon|guess|suppose|admire)|in\s+my\s+(opinion|view)|personally|as\s+far\s+as\s+i'm\s+concerned|it\s+seems\s+to\s+me|from\s+my\s+point\s+of\s+view|for\s+me)\b/;
+const PASTW=new Set(('was were had did didn\'t could couldn\'t went came saw knew got made took spoke wrote won lost left met became began bought brought thought taught found gave spent sent felt kept chose grew ran sat stood understood told said paid ate drove flew wore fell forgot heard held built caught drew threw woke rode sang swam broke led meant sold slept lent fought drank sank froze rose beat overcame set put hit hurt struck spun dug shot stole wasn\'t weren\'t learnt spelt').split(' '));
+const EDX=/^(need|feed|speed|succeed|proceed|exceed|bleed|seed|indeed|bed|red|shed|breed|weed|reed|embed|hundred|sacred|wicked|naked|ted|wed|led|fled|bred|sled|shred|biped|interested|excited|tired|bored|talented|skilled|educated|advanced|crowded|detailed|complicated|limited|based|related|connected|concerned|determined|dedicated|committed|motivated|qualified|experienced|ashamed|amazed|surprised|scared|worried|pleased|frightened|relaxed|confused|disappointed|stressed|embarrassed|varied|united|isolated|disadvantaged|underprivileged|involved|prepared|used|supposed|organised|impaired|disabled|frustrated|talented)$/;
+function pastSet(t){const s=new Set();(lc_(t).match(/[a-z']+/g)||[]).forEach(w=>{if(PASTW.has(w)||(/^[a-z]{3,}ed$/.test(w)&&!EDX.test(w)))s.add(w)});return s}
+const CONCL=/\b(in\s+conclusion|to\s+sum\s+up|in\s+summary|to\s+conclude|overall|all\s+in\s+all|in\s+short|on\s+balance|for\s+all\s+these\s+reasons|that\s+is\s+why|finally)\b/;
+function art(raw0){const r=norm(raw0||''),lines=r.split('\n').map(x=>x.trim()).filter(Boolean),t=r.toLowerCase();
+  const title=lines.length>1&&wc(lines[0])>=2&&wc(lines[0])<=12&&!/[.,]$/.test(lines[0]);
+  const bodyL=lines.slice(title?1:0),PL=bodyL.filter(l=>wc(l)>=12),P=PL.length;
+  return {r,t,title,P,PL,W:wc(r),bodyL}}
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+const togSet = k => (A(k)||'').split('|').filter(Boolean);
+const toks = s => lc_(s).replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
+
+/* ---------- Unit 18 shared helpers ---------- */
+const okS = raw => capOk(raw);
+const sents2 = raw => norm(raw).split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+const vlist = (t,re) => [...new Set((t.match(re)||[]).map(x=>x.replace(/\s+/g,' ')))];
+const has = (re,t) => {re.lastIndex=0;const r=re.test(t);re.lastIndex=0;return r};
+const VOC18=/\b(farm(s|ing|ers?|ed)?|crops?|harvest\w*|livestock|agricultur\w*|fertilis\w*|fertiliz\w*|pesticides?|organic|sustainab\w*|intensive(ly)?|irrigation|deforestation|emissions?|consum(e|es|ed|ing|ption|ers?)|food\s+(supply|supplies|production|shortages?|waste|security|miles|chain)|droughts?|imports?|imported|exports?|exported|global\s+trade|large[\s-]scale|factory\s+farm\w*|processed|packaged|packaging|lab[\s-]grown|plant[\s-]based|biotechnology|staple|nutrition\w*|diet|protein|greenhouse(\s+gas(es)?)?|hydroponic\w*|vegetarians?|vegans?|substitutes?|alternatives?|viable|plantations?|ecosystems?|ingredients?)\b/g;
+const OTHERS=/\b(however|on\s+the\s+other\s+hand|although|even\s+though|but|nevertheless|while)\b/;
+const EXW=/\b(for\s+example|for\s+instance|such\s+as|e\.g\.)\b/;
+const OPIN18=new RegExp(OPIN.source+'|\\bi\\s+(do\\s+not|don\'t)\\s+(think|believe|feel)\\b|\\bas\\s+far\\s+as\\s+i(\\s+am|\'m)\\s+concerned\\b|\\bmy\\s+(own\\s+)?view\\b|\\bi\\s+(would|strongly)\\s+(argue|say)\\b');
+/* countable / uncountable (Language tip p.278–279) */
+const UNC=new Set('rice sugar water money information food meat land equipment homework furniture software advice bread pollution waste energy research deforestation plastic packaging knowledge salt flour milk oil wheat fruit traffic litter fertiliser fertilizer soil seafood fish news progress damage help work'.split(' '));
+const IRRPL=new Set('people children men women sheep fish teeth feet mice'.split(' '));
+const MMSKIP=new Set('more less better worse too so as very the a an of our my your their these those this that of'.split(' '));
+const NOTPL=new Set('does goes was has its his yes always perhaps sometimes nowadays besides afterwards towards hers ours theirs yours less unless'.split(' '));
+const FOODN=/\b(rice|sugar|vegetables?|fruits?|meat|bread|water|milk|packets?|tins?|jars?|crisps|sweets|dates|chocolate|fast\s+food|food|burgers?|chickens?|eggs?|fish|salt|oil|snacks?|drinks?|meals?|calories|ingredients?)\b/;
+function mmCheck(raw){const t=lc_(raw);const out=[];const re=/\b(much|many)\b/g;let m;
+  while((m=re.exec(t))){const w=t.slice(m.index+m[0].length).replace(/^\s+of\s+(the|our|my|your|their|these|those|this)\s+/,' ').match(/[a-z-]+/g)||[];
+    let n=null;for(const x of w.slice(0,3)){if(MMSKIP.has(x))continue;if(UNC.has(x)){n=[x,'u'];break}if(IRRPL.has(x)||(/[a-z]{3,}s$/.test(x)&&!/(ss|us|is|as|ous|news)$/.test(x)&&!NOTPL.has(x))){n=[x,'p'];break}}
+    out.push([m[1],n])}
+  return out}
+const mmBad = raw => mmCheck(raw).filter(([q,n])=>n&&((q==='much'&&n[1]==='p')||(q==='many'&&n[1]==='u')));
+const cuErrs = raw => {const b=mmBad(raw);return b.length?['Countable / uncountable: '+b.slice(0,3).map(([q,n])=>'“'+q+' '+n[0]+'” → “'+(q==='much'?'many':'much')+' '+n[0]+'”').join(', ')+' (Language tip: much + uncountable nouns, many + plural nouns).']:[]};
+/* formal report + essay analysis (Tasks 5, 7, 9) */
+const QUOTES18=['i think it would be better to invest money in helping people produce their own food','the sooner we have alternatives for meat the better',"deforestation to make way for fields to grow food is already a big problem - and it's getting worse","it's getting worse",'there are now ways of producing food that can save our planet','i think we should use science to help us to produce more food',"a lot of the food we have at home is in tins, packets and jars, but i often don't know what it's made of or where it comes from","i often don't know what it's made of","don't know what it's made of"];
+const stripQ = raw => {let s=lc_(raw).replace(/"[^"\n]*"/g,' ');QUOTES18.forEach(q=>{s=s.split(q).join(' ')});return s};
+const CONTRG=new RegExp(CONTR.source,'g');
+const REG18=/\b(lol|omg|u|ur|gonna|wanna|gotta|kinda|dunno|ya|cuz|coz|stupid|sucks|kids|stuff|awesome|guys|loads\s+of|super\s+cool|cool\s+stuff|yummy|gross)\b|!!|\?\?/g;
+const INTROP=/\b(the\s+(main\s+)?(purpose|aim|objective|goal)\s+of\s+this\s+report|this\s+report\s+(aims|will|is\s+(intended|designed|written|about)|describes|outlines|presents|looks|explains|summarises|summarizes|considers|highlights|sets\s+out|is\s+to)|in\s+this\s+report)\b/;
+const CONCL17=/\b(in\s+conclusion|to\s+conclude|to\s+sum\s+up|in\s+summary|overall|all\s+in\s+all|on\s+balance|to\s+summari[sz]e|for\s+all\s+these\s+reasons)\b/;
+const SUGG=/\b(should|could|would\s+(be|make|help|improve|recommend|suggest|benefit|need|encourage)|i\s+(would\s+)?(strongly\s+)?(recommend|suggest)|it\s+would\s+(make\s+sense|be\s+(a\s+good\s+idea|better|useful|helpful|sensible))|we\s+need\s+to|need\s+to|must|ought\s+to)\b/;
+function rep(raw0){const r=norm(raw0||''),lines=r.split('\n').map(x=>x.trim()).filter(Boolean),t=r.toLowerCase();
+  const isHead=l=>wc(l)>=1&&wc(l)<=7&&/^[A-Z0-9]/.test(l)&&!/[.,;:!?]$/.test(l);
+  const title=lines.length>1&&wc(lines[0])>=2&&wc(lines[0])<=12&&/^[A-Z0-9"']/.test(lines[0])&&!/[.,;:!?]$/.test(lines[0]);
+  const rest=lines.slice(title?1:0),SH=rest.filter(isHead),PL=rest.filter(l=>wc(l)>=10),BL=rest.filter(l=>!isHead(l)),WB=BL.reduce((n,l)=>n+wc(l),0);
+  const sq=stripQ(r),contr=vlist(sq,CONTRG),slang=vlist(sq,REG18).concat(EMOJI.test(r)?['emoji']:[]);
+  const lastH=SH.length?lc_(SH[SH.length-1]):'';
+  const intro=INTROP.test(t),concl=CONCL17.test(t)||/\b(conclusion|recommendations?|suggestions?)\b/.test(lastH);
+  return {r,t,lines,title,SH,PL,BL,WB,W:wc(r),contr,slang,intro,concl,formal:wc(r)>0&&!contr.length&&!slang.length,L:linkCount(links(t)),voc:vlist(t,VOC18)}}
+function repErrs(a){const e=[];if(a.contr.length)e.push('Formal register: avoid contractions – '+a.contr.slice(0,4).map(x=>'“'+x+'”').join(', ')+' → write the words in full (do not, it is, I have …).');
+  if(a.slang.length)e.push('Formal register: no slang, text-speak, emojis or !! – '+a.slang.slice(0,3).join(', '));
+  if(a.W>=60&&!a.title)e.push('Layout: put a short title on the first line (no full stop).');
+  if(a.W>=60&&a.SH.length<2)e.push('Layout: use sub-headings on their own lines (e.g. Reasons for the research · Key findings · Recommendations).');
+  if(a.WB>160)e.push('Length: you have written '+a.WB+' words (not counting the title and sub-headings) – the task says about 120 to 160.');
+  return e.concat(cuErrs(a.r))}
+function repCore(a,introLbl){return [
+  ['Report format: a short title on the first line',a.title,1],
+  [`Sub-headings on their own lines – 2+ (${a.SH.length})`+(a.SH.length?': '+a.SH.slice(0,4).map(esc).join(' · '):''),a.SH.length>=2,1],
+  [introLbl,a.intro,1],
+  ['Ending: a conclusion (In conclusion, … / Overall, …) or a final Recommendations section',a.concl,1],
+  [`Length: about 120–160 words, not counting the title and sub-headings (${a.WB})`,a.WB>=120&&a.WB<=160,1]]}
+function repLang(a){return [
+  ['Formal tone: no contractions, slang or emojis'+(a.contr.length?' – found: '+a.contr.slice(0,3).join(', '):''),a.W>=40&&a.formal,1],
+  [`Linking words – 3+ (${a.L}): Firstly, In addition, Furthermore, However …`,a.L>=3,1]]}
+/* essays (Tasks 5 and 9) */
+const FORL=/\b(on\s+the\s+one\s+hand|firstly|first\s+of\s+all|to\s+begin\s+with|one\s+(main\s+|major\s+)?(advantage|benefit|argument|reason)|supporters|those\s+in\s+favour|in\s+favour)\b/;
+const CONTRL=/\b(on\s+the\s+other\s+hand|however|in\s+contrast|nevertheless|nonetheless|although|even\s+though|despite|in\s+spite\s+of|whereas|while|critics|opponents|but)\b/;
+const startC = p => CONTRL.test(p.split(/\s+/).slice(0,10).join(' '));
+function ess(raw0){const r=norm(raw0||''),lines=r.split('\n').map(x=>x.trim()).filter(Boolean),t=r.toLowerCase();
+  const title=lines.length>1&&wc(lines[0])>=2&&wc(lines[0])<=12&&/^[A-Z0-9"']/.test(lines[0])&&!/[.,;:!]$/.test(lines[0])&&wc(lines[1])>=10;
+  const body=lines.slice(title?1:0),bj=body.join('\n'),P=body.filter(l=>wc(l)>=12),WB=body.reduce((n,l)=>n+wc(l),0);
+  const bt=lc_(bj),sq=stripQ(bj),contr=vlist(sq,CONTRG),slang=vlist(sq,REG18).concat(EMOJI.test(r)?['emoji']:[]);
+  const intro=P.length?lc_(P[0]):'',concl=P.length>1?lc_(P[P.length-1]):'',mid=P.slice(1,-1).map(lc_);
+  return {r,t,bt,title,body,P,WB,W:wc(r),contr,slang,intro,concl,mid,formal:wc(r)>0&&!contr.length&&!slang.length,L:linkCount(links(bt)),q:/\?/.test(stripQ(r)),voc:vlist(bt,VOC18)}}
+function essErrs(a){const e=[];if(a.contr.length)e.push('Formal tone: avoid contractions – '+a.contr.slice(0,4).map(x=>'“'+x+'”').join(', ')+' → write the words in full (do not, it is, I am …).');
+  if(a.slang.length)e.push('Formal tone: no slang, text-speak, emojis or !! – '+a.slang.slice(0,3).join(', '));
+  if(a.W>=60&&a.P.length<3)e.push('Organisation: write separate paragraphs – press Enter between your introduction, discussion paragraphs and conclusion.');
+  if(a.WB>160)e.push('Length: you have written '+a.WB+' words (not counting the title) – the task says about 120 to 160.');
+  return e.concat(cuErrs(a.r))}
+function essEnd(a){const op=OPIN18.test(a.concl),cm=CONCL17.test(a.concl);return [`Conclusion: a final paragraph with your personal opinion (In conclusion, … In my opinion, …)`,a.P.length>=4&&op,2,a.P.length>=3&&(op||cm)?1:0]}
+function essLang(a){return [
+  ['Formal tone: no contractions, slang or emojis'+(a.contr.length?' – found: '+a.contr.slice(0,3).join(', '):''),a.W>=40&&a.formal,1],
+  ['A direct question to engage the reader (E2h)',a.q,1],
+  [`Linking words – 4+ (${a.L}): On the one hand, In addition, However, In conclusion …`,a.L>=4,1],
+  [`Length: about 120–160 words, not counting the title (${a.WB})`,a.WB>=120&&a.WB<=160,1]]}
+const NPX=/\b(the|a|an|our|their|this|these|many|some|most|modern|local)\s+([a-z-]+\s+){1,3}(of|from|in|for|on|made|grown|produced|that|which|who|used|working)\b/g;
+
+/* ---------- Task 1: farming and food in pictures (B1–B4) ---------- */
+const PIC=[['Combine harvesters in a wheat field',/\b(combines?|harvest\w*|wheat|fields?|crops?|grain|machines?|machinery|tractors?|golden|yellow|large[\s-]scale|huge|farm\w*|red|sky|corn)\b/,'f'],
+ ['Battery hens in cages',/\b(hens?|chickens?|cages?|caged|battery|factory|intensive|eggs?|birds?|poultry|crowded|cramped|sheds?|rows?|brown|cruel\w*|farm\w*)\b/,'b'],
+ ['Sheep grazing freely',/\b(sheep|lambs?|flock|graz\w*|free(ly)?|free-range|grass\w*|fields?|animals?|livestock|wool|white|open|countryside|land|farm\w*)\b/,'a'],
+ ['Pipe pouring water into the sea',/\b(pipes?|water|waste|sea|lake|pollut\w*|sunset|dirty|fertilis\w*|chemicals?|sewage|pour\w*|river|toxic)\b/,'c'],
+ ['Picking vegetables on a small farm',/\b(pick\w*|vegetables?|buckets?|small|farm\w*|people|workers?|hands?|barn|fields?|home|crops?|harvest\w*|bend\w*|manual|smallholding)\b/,'e'],
+ ['‘Certified Organic’ vegetable stall',/\b(organic|certified|stall|market|vegetables?|fresh|broccoli|cabbages?|carrots?|radish\w*|leeks?|kale|healthy|natural|green|colourful|colorful|chemical[\s-]free|produce)\b/,'d']];
+const B2=[['a','Animals that can move around freely often produce better-quality meat.'],['b','Factory farming and processing is extremely efficient.'],['c','Fertilisers used on land often end up in rivers and lakes.'],['d','Food that is free from chemicals is becoming increasingly popular.'],['e','Home farming is more efficient and environmentally friendly.'],['f','Large-scale farming produces incredible quantities of food.']];
+const nItems = raw => {let it=norm(raw).split(/[,;\/\n]|\s+and\s+|\s*·\s*/).map(x=>x.trim()).filter(x=>/[a-z]{2,}/i.test(x));if(it.length<2&&wc(raw)>=2&&wc(raw)<=4)it=norm(raw).trim().split(/\s+/);return it};
+function p1w(k){const raw=norm(A('t1w'+k)).trim();if(!raw)return E0;const it=nItems(raw);
+  if(it.length<2)return {ok:false,msg:'Write at least two words (nouns or adjectives), separated by commas – e.g. wheat, golden.'};
+  if(it.some(x=>wc(x)>3))return {ok:false,msg:'Just words or short phrases – no full sentences here.'};
+  if(!has(PIC[k][1],lc_(raw)))return {ok:false,msg:'Look at picture '+(k+1)+' again – write words for what you can see ('+PIC[k][0].toLowerCase()+').'};
+  return {ok:true,msg:it.length+' words: '+it.slice(0,5).join(', ')+'.'}}
+function p1m(k){const v=A('t1m'+k);if(!v)return E0;return v===PIC[k][2]?{ok:true,msg:'Yes – statement '+v+' matches picture '+(k+1)+'.'}:{ok:false,msg:'Not quite – which statement describes '+PIC[k][0].toLowerCase()+'?'}}
+const GRAPH1=/\b(billions?|1950|1980|2000|2020|2050|2060|2100|2\.5|eight|8|ten|10|population|graph|level(s|led)?\s+off)\b/g;
+const SOL1=/\b(technolog\w*|hydroponic\w*|vertical\s+farm\w*|lab[\s-]grown|wast\w*|less\s+meat|sustainab\w*|greenhouses?|desalination|irrigation|organic|science|scientists?|better\s+(crops|varieties|seeds)|protect\w*|recycl\w*|reduc\w*|local\w*|plant[\s-]based|deforestation|destroy\w*|climate|droughts?|not\s+enough\s+(land|water)|shortages?)\b/g;
+const POS1=/\b(yes|no|(will|won't|will\s+not)\s+be\s+able|(is|is\s+not|isn't)\s+possible|impossible|i\s+(do\s+not\s+|don't\s+)?(think|believe|feel)|in\s+my\s+(opinion|view)|i\s+am\s+(sure|confident|not\s+sure)|personally)\b/;
+const B3X=/\b(export\w*|import\w*|sold\s+(in|to|abroad)|other\s+countries|abroad|from\s+(other|abroad|india|thailand|the\s+usa|brazil|australia|pakistan))\b/;
+const CTRY=/\b(my\s+country|our\s+country|saudi(\s+arabia)?|the\s+kingdom|madinah|medina|jeddah|riyadh|makkah|mecca|here)\b/;
+function chk1(){
+  const nw=R(0,6).filter(k=>p1w(k).ok).length,nm=R(0,6).filter(k=>p1m(k).ok).length;
+  const raw=A('t1txt'),t=lc_(raw),w=wc(raw),gr=vlist(t,GRAPH1),sl=vlist(t,SOL1),voc=vlist(t,VOC18),L=linkCount(links(t));
+  const items=[[`B1: at least two words for each picture (${nw}/6)`,nw===6,3,Math.floor(nw/2)],
+   [`B2: each picture matched with its statement (${nm}/6)`,nm===6,3,Math.floor(nm/2)],
+   [`B4 paragraph: 80–100 words (${w})`,w>=80&&w<=100,1],
+   ['A clear answer: will we be able to feed ten billion people? (I think / I do not think / In my opinion …)',POS1.test(t),1],
+   [`How? / Why not? – 2+ ideas (${sl.length})`+(sl.length?': '+sl.slice(0,4).join(', '):''),sl.length>=2,2,sl.length?1:0],
+   [`Information from the graph – 2+ facts or figures (${gr.length})`+(gr.length?': '+gr.slice(0,4).join(', '):''),gr.length>=2,2,gr.length?1:0],
+   ['A B3 idea: food your country exports or imports',B3X.test(t)&&CTRY.test(t),1,B3X.test(t)?1:0],
+   [`Linking words – 2+ (${L})`,L>=2,1],
+   [`Food and farming vocabulary – 2+ (${voc.length})`+(voc.length?': '+voc.slice(0,5).join(', '):''),voc.length>=2,1]];
+  return {items,score:sum(items),errs:cuErrs(raw)};
+}
+
+/* ---------- Task 2: food-production vocabulary (C1–C2, no audio) ---------- */
+const C1W=['consume','droughts','intensive','purchase','reliable','sustainable'];
+const C1S=[['a',['There is a definite move towards buying and eating food that comes from local, ',0,' sources, as consumers change their habits.']],
+ ['b',['Most of what we ',1,' in the supermarket and ',2,' in restaurants is there because of global trade.']],
+ ['c',['Temperatures are rising, and at the same time rain is becoming less ',3,'.']],
+ ['d',['The result has been more ',4,' food production using chemicals and fertilisers, as well as better varieties of crops and better farming management.']],
+ ['e',['We are also seeing more extremes of weather, such as floods and ',5,', which quickly and efficiently destroy crops.']]];
+const C1K=['sustainable','purchase','consume','reliable','intensive','droughts'];
+function g2(k){const v=nrm(A('t2g'+k));if(!v)return E0;
+  if(v===C1K[k])return {ok:true,msg:'Correct.'};
+  if(k===5&&v==='drought')return {ok:false,msg:'Nearly – floods (plural) and … (plural).'};
+  if(k===2&&v==='purchase'&&nrm(A('t2g1'))==='consume')return {ok:false,msg:'Swap the two words: we buy in the supermarket and eat in restaurants.'};
+  if(C1W.includes(v))return {ok:false,msg:'This word is in the box, but it does not fit here – check the definitions and the grammar.'};
+  return {ok:false,msg:'Use one of the six words from the definitions box.'}}
+const C1RE=[/\bconsum(e|es|ed|ing|ption|ers?)\b/,/\bdroughts?\b/,/\bintensive(ly)?\b/,/\bpurchas(e|es|ed|ing)\b/,/\breliabl[ey]\b/,/\bsustainab(le|ly|ility)\b/];
+const C2P=[['consistent supply of water',/\bconsistent\s+supply\s+of\s+water\b/],['global trade',/\bglobal\s+trade\b/],['risk of disease',/\brisks?\s+of\s+diseases?\b/],['people fishing the seas and lakes',/\bfishing\s+the\s+seas\b/],['temperatures are rising',/\btemperatures\s+are\s+rising\b|\brising\s+temperatures\b/],['food-producing activities expanded',/\bfood[\s-]producing\s+activities\b/],['extremes of weather',/\bextremes?\s+of\s+weather\b|\bextreme\s+weather\b/],['we can enjoy pretty much anything we want',/\bpretty\s+much\s+anything\s+we\s+want\b/]];
+const ANS2=/\b(danger|enough\s+food|food\s+shortages?|shortages?|hunger|hungry|starv\w*|run\s+out)\b/;
+function chk2(){
+  const ng=R(0,6).filter(k=>g2(k).ok).length,raw=A('t2txt'),t=lc_(raw),w=wc(raw),L=linkCount(links(t));
+  const cw=C1RE.filter(re=>re.test(t)).length,cp=C2P.filter(p=>p[1].test(t)).map(p=>p[0]);
+  const items=[[`C1: sentences a–e completed with words from the box (${ng}/6 gaps)`,ng===6,3,Math.floor(ng/2)],
+   [`Opinion paragraph: 70–90 words (${w})`,w>=70&&w<=90,1],
+   ['You answer the question – are we in danger of not having enough food? – and give your opinion',ANS2.test(t)&&OPIN18.test(t),2,ANS2.test(t)||OPIN18.test(t)?1:0],
+   [`At least four of the six C1 words (${cw}/6)`,cw>=4,2,cw>=2?1:0],
+   [`Two phrases from the C2 box (${cp.length})`+(cp.length?': '+cp.slice(0,3).join(' · '):''),cp.length>=2,2,cp.length?1:0],
+   ['Reasons: because, as, since, so, this means …',REASON.test(t),1],
+   [`Linking words – 2+ (${L})`,L>=2,1]];
+  return {items,score:sum(items),errs:cuErrs(raw)};
+}
+
+/* ---------- Task 3: noun phrases + the writer’s view (D6c) ---------- */
+const A4=[['The boy looked out of the window.',[/\bboy\b/,/\blooked\b/,/\bwindow\b/],'What did the boy look like? How old was he? Where was the window? What shape was it?','The small, curious boy of about six looked out of the round window at the top of the old house.'],
+ ['The farmers do not agree with the idea.',[/\bfarmers\b/,/\bagree\b/,/\bidea\b/],'Which farmers? Where were they from? What idea? Whose idea was it?','The rice farmers from the north of the country do not agree with the government’s idea of building a new factory on their land.'],
+ ['Food production is diverse.',[/\bfood\b/,/\bproduction\b/,/\bdiverse\b/],'Production of what food, and where? How diverse?','Food production in Saudi Arabia, from dates in Madinah to vegetables in hydroponic greenhouses, is extremely diverse.'],
+ ['They spoke about the problems.',[/\bspoke\b/,/\bproblems\b/],'Who are ‘they’? Which problems? How many problems?','The two scientists from the university spoke about the three main problems facing farmers today.'],
+ ['Singing relaxes me.',[/\bsinging\b/,/\brelax(es)?\b/,/\bme\b/],'Where and what do you sing? How much does it relax you?','Singing traditional songs with my family at weekends relaxes me completely.']];
+function s3(k){const raw=norm(A('t3s'+k)).trim(),t=raw.toLowerCase(),x=A4[k];if(!raw)return E0;
+  if(nrm(raw)===nrm(x[0]))return {ok:false,msg:'Add more words to the nouns – use the prompt questions.'};
+  if(!x[1].every(re=>re.test(t)))return {ok:false,msg:'Keep the main words of the sentence ('+x[0].replace(/[.]$/,'')+') and add words around the nouns.'};
+  if(k===3&&/^they\b/.test(t))return {ok:false,msg:'Replace ‘They’ with a noun phrase – who are ‘they’?'};
+  if(wc(raw)<wc(x[0])+4)return {ok:false,msg:'Expand the noun phrases more (4+ extra words) – answer the prompt questions.'};
+  if(!okS(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Good – '+(wc(raw)-wc(x[0]))+' words added.'}}
+const T181=`Meat grown in a laboratory, without involving the heavy use of antibiotics or pesticides in animal feed for fast growth, is the future of our food. Our insatiable appetite for meat has pushed scientists to invest huge amounts of time and effort into finding a substitute. This is not, as some may think, to stop everyone from eating ‘real’ meat, and to become vegetarian. On the contrary, the main argument is to provide a healthier alternative for those who eat too much meat. Some research has shown that meat-eaters in rich nations eat more meat than is good for them and the planet, and that reducing the amount of meat eating is essential for dealing with climate change.
+With major advances in biotechnology, more and more scientists believe that the future of food production and the answer to food shortages is in lab-grown, cell-based meat. And it is not just meat that can be grown. Seafood and fish can also be grown from their muscle tissues. In addition, while growing food in labs is still a work in progress, plant-based (not to be confused with lab-grown) alternatives to meat are already available. Some of the world’s largest fast-food restaurant chains already offer burgers and sausages made from plant-based ‘alt-meat’, and soon lab-grown meat will be on the menu!
+Those people who choose not to eat meat, vegetarians and vegans, are getting quite excited about these revolutionary changes in food production. However, will someone who has never eaten meat, or someone who has recently switched to a non-meat diet, be interested in eating lab-grown meat? Furthermore, plant-based meat production does not have a solution for one of the greatest issues that challenges the meat industry: it too depends on traditional farming techniques. The only difference is that rather than animals taking up land, water and other resources, it is plants.
+But the revolutionary lab-grown meat is seen as being ‘clean’ and ‘environmentally friendly’ because it does not require any land or water for production. In some parts of the world, the lack of land for farming has resulted in large-scale deforestation for meat and dairy production. Not only does this mean fewer trees, but also animals account for around 15% of greenhouse gas emissions. It is strongly argued that lab-grown meat is a very viable alternative to ‘real’ meat.
+Furthermore, apart from the environmental benefits, lab-grown meat avoids the criticism of cruelty to animals, as well as the intensive use of chemicals and antibiotics to ensure the world is provided with ‘perfect meat’. However, lab-grown meat uses animal cells in the production process, and this is unappealing to some people. Another drawback of taking meat production away from its traditional methods is the massive impact on people’s jobs. Millions are employed worldwide in farming and providing meat for our tables, so what happens to those people if meat production is all done in a controlled laboratory environment, without the need for large-scale labour?
+Currently, many people feel that cost is still a barrier to seeing lab-grown meat readily available in supermarkets and restaurants. A normal sized lab-grown steak costs around US$50, as does a chicken nugget, but scientists believe that within the next ten years the price will have dropped to the same level as a ‘real’ meat steak or chicken nugget. If governments are prepared to support the production of lab-grown meat, it is possible that it might become more financially viable more quickly. While at the moment there are no lab-grown meat products available to buy, scientists predict that by 2040, most meat will not come from farm animals. In my opinion, it is likely that in the very near future we will see lab-grown meat appear on restaurant menus.`;
+const qn_ = s => lc_(s).replace(/\u02bc/g,"'").replace(/[^a-z0-9']+/g,' ').trim();
+const T181N=' '+qn_(T181)+' ';
+function quotes3(raw){const s=(raw||'').replace(/(\w)[’'](\w)/g,'$1\u02bc$2').split(/[“”"‘’']/);const q=s.filter((_,i)=>i%2).map(x=>x.trim()).filter(x=>wc(x)>=3);
+  return {all:q,ok:[...new Set(q.filter(x=>T181N.includes(' '+qn_(x)+' ')).map(qn_))]}}
+const STANCE3=/\b(for|in\s+favour\s+of|supports?|supporting|positive\s+about|against|opposed\s+to|not\s+in\s+favour)\b/;
+const DRAW3=/\b(drawbacks?|disadvantages?|cost\w*|expensive|price|\$\s?50|jobs?|unappealing|cells|problems?|barrier|criticism|balanced)\b/;
+function chk3(){
+  const ns=R(0,5).filter(k=>s3(k).ok).length,raw=A('t3txt'),t=lc_(raw),w=wc(raw),q=quotes3(raw);
+  const items=[[`Activity 4: five expanded noun-phrase sentences (${ns}/5)`,ns===5,5,ns],
+   [`D6c paragraph: 60–80 words (${w})`,w>=60&&w<=80,1],
+   ['D6c: you say whether the writer is for or against lab-grown meat',/\b(writer|author|article|text)\b/.test(t)&&STANCE3.test(t),1],
+   ['Reasons for your answer: because, as, since …',REASON.test(t)||/\b(firstly|for\s+example|this\s+shows)\b/.test(t),1],
+   [`Two phrases quoted exactly from Text 18.1, in inverted commas (${q.ok.length})`,q.ok.length>=2,2,q.ok.length],
+   ['Balance: you mention a drawback the writer gives (cost, jobs, unappealing …) with However / although …',DRAW3.test(t)&&OTHERS.test(t),1]];
+  const errs=q.all.length>q.ok.length?['Quotation check: '+q.all.filter(x=>!T181N.includes(' '+qn_(x)+' ')).slice(0,2).map(x=>'“'+x+'”').join(', ')+' – not found in Text 18.1. Copy the words exactly.']:[];
+  return {items,score:sum(items),errs:errs.concat(cuErrs(raw))};
+}
+
+/* ---------- Task 4: planning a ‘for and against’ essay (E2–E5) ---------- */
+const N4=[['Many job losses in farming and food production.','Against'],['Governments can afford to support research.','For'],['Lab-grown meat no longer impossible.','For'],['Lab-grown meat still extremely expensive.','Against'],['Not possible yet to produce wide variety of food types.','Against'],['Other food types can be lab-grown.','For'],['Research shows that meat laboratories are more environmentally unfriendly than animals.','Against'],['Some people may not like the idea of lab-grown meat.','Against'],['Too much meat is unhealthy for humans.','For'],['The world cannot feed everyone.','For']];
+function n4(k){const v=A('t4n'+k);if(!v)return E0;return v===N4[k][1]?{ok:true,msg:'Correct – an argument '+(v==='For'?'for':'against')+' lab-grown meat replacing farmed meat.'}:{ok:false,msg:'Think again: does this note support lab-grown meat replacing farmed meat, or argue against it?'}}
+const E2=[['a','First of all, decide and make it clear if your answer is going to be ‘for and against’ or personal opinion.'],['b','In a ‘for and against’ answer, include a personal opinion at the end.'],['c','If you are writing a personal opinion answer, clearly state it at the beginning.'],['d','Develop the ideas in the question and include personal ideas.'],['e','All ideas need to be supported with examples or evidence.'],['f','Your response should include an introduction, two or three paragraphs of discussion, a conclusion, and be 120–160 words long.'],['g','Accurate use of linking words is very important.'],['h','Use direct questions to engage the reader and make them think.']];
+const E3K=['Yes','Partly','Partly','Yes','Yes','Yes'];
+const E3H=['Look at the end of paragraph 1 – is the opinion clear at the beginning?','Look again: the student develops some ideas, but is the first classmate’s comment (helping people produce their own food) used?','Look again: there is some support in paragraph 3, but are there specific examples or figures for every idea?','Count the paragraphs and the words (159).','Find the linking words: For years, While, Personally, Furthermore, Luckily, such as, In conclusion …','Look at the first sentence of paragraph 1.'];
+function e3(k){const v=A('t4a'+k);if(!v)return E0;return v===E3K[k]?{ok:true,msg:'Agreed.'}:{ok:false,msg:E3H[k]}}
+const EV4=[['c',/\b(as\s+far\s+as\s+i('m|\s+am)\s+concerned|cannot\s+arrive\s+soon\s+enough|soon\s+enough)\b/,'Quote the opinion at the end of paragraph 1 (As far as I’m concerned …).'],
+ ['f',/\b(introduction|conclusion|paragraphs?|159|four|4|two\s+paragraphs)\b/,'Give evidence: paragraph [1] is the introduction, [2]–[3] discussion, [4] conclusion – 159 words.'],
+ ['g',/\b(for\s+years|as\s+far\s+as|while|personally|furthermore|luckily|such\s+as|in\s+conclusion|as\s+the\s+number)\b/,'Quote one linking word or phrase from the student’s answer (e.g. Furthermore).'],
+ ['h',/\bwhat\s+is\s+the\s+solution\b/,'Quote the direct question in the first sentence.']];
+function ev4(k){const raw=norm(A('t4q'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;return has(EV4[k][1],t)?{ok:true,msg:'Good evidence.'}:{ok:false,msg:EV4[k][2]}}
+const PL4=[['Paragraph 1 – Introduction',/\b(population|ten\s+billion|10\s+billion|feed\w*|questions?|lab[\s-]grown|issues?|2050|introduc\w*)\b/,'Introduction: the issue – the world’s growing population; is lab-grown meat a solution? (direct question)'],
+ ['Paragraph 2 – Arguments for',/\b(environment\w*|health\w*|land|water|forests?|deforestation|emissions?|animals?|cruel\w*|everyone|research|governments?|fish|seafood|impossible)\b/,'For: farmed meat unfriendly to the environment, too much meat unhealthy, the world cannot feed everyone …'],
+ ['Paragraph 3 – Arguments against',/\b(jobs?|expensive|cost\w*|price|variety|not\s+like|unappealing|laborator\w*|people\s+may|consumption|own\s+food)\b/,'Against: job losses, still extremely expensive, some people may not like the idea …'],
+ ['Paragraph 4 – Conclusion with my personal opinion',/\b(conclusion|opinion|personally|i\s+(think|believe|feel)|my\s+view|as\s+far\s+as)\b/,'Conclusion: my personal opinion (In my opinion …)']];
+function pl4(k){const raw=norm(A('t4p'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;if(wc(raw)<3)return {ok:false,msg:'Write a brief note (3+ words) about what you will include.'};
+  return has(PL4[k][1],t)?{ok:true,msg:'OK.'}:{ok:false,msg:'What will you include? e.g. '+PL4[k][2]}}
+function chk4(){
+  const nn=R(0,10).filter(k=>n4(k).ok).length,na=R(0,6).filter(k=>e3(k).ok).length,ne=R(0,4).filter(k=>ev4(k).ok).length,np=R(0,4).filter(k=>pl4(k).ok).length;
+  const items=[[`E4: the ten notes sorted into For / Against (${nn}/10)`,nn===10,4,Math.floor(nn/2.5)],
+   [`E3: has the student followed advice c–h? (${na}/6)`,na===6,3,Math.floor(na/2)],
+   [`E3: evidence quoted for c, f, g and h (${ne}/4)`,ne===4,2,Math.floor(ne/2)],
+   [`E5: a four-paragraph plan – introduction, for, against, conclusion with opinion (${np}/4)`,np===4,3,Math.floor(np*0.75)]];
+  return {items,score:sum(items),errs:[]};
+}
+
+/* ---------- Task 5: exam-style essay – lab-grown meat (E1/E7) + Reflection ---------- */
+const FOR5=/\b(environment\w*|deforestation|forests?|trees|emissions?|greenhouse|climate|land|water|health\w*|unhealthy|cruel\w*|welfare|antibiotics?|chemicals?|pesticides?|feed\s+(everyone|the\s+world|everybody)|population|clean(er)?|fish|seafood|viable|hunger)\b/g;
+const AGN5=/\b(expensive|costs?|costly|price|\$\s?50|fifty\s+dollars|jobs?|unemploy\w*|unappealing|not\s+like|dislike|unnatural|animal\s+cells|variety|not\s+(yet\s+)?available|risks?|unknown|safe(ty)?)\b/g;
+const COM5=/\b(produce\s+their\s+own|grow\s+their\s+own|own\s+food|the\s+sooner|alternatives?\s+(for|to)\s+meat)\b/;
+const EVID=/\b(for\s+example|for\s+instance|such\s+as|e\.g\.|\d+\s?%|\d+\s+per\s?cent|us\$|\$\s?\d+|dollars|billion|2040|2050|research\s+(shows|has\s+shown)|scientists\s+(believe|predict|say|think))\b/;
+function chk5(){
+  const a=ess(A('t5txt')),t=a.bt,fr=vlist(t,FOR5),ag=vlist(t,AGN5),np=vlist(t,NPX).length;
+  const fa=a.mid.length>=2&&a.mid.slice(1).some(startC),fa1=a.mid.length>=1&&CONTRL.test(a.mid.join(' '));
+  const rf=A('t5ref'),wr=wc(rf),rt=lc_(rf);
+  const items=[['E2a–c: your approach is clear – ‘for and against’ with your opinion at the end, or your opinion stated at the beginning',OPIN18.test(a.intro)||OPIN18.test(a.concl),1],
+   [`Content: arguments for lab-grown meat – 2+ (${fr.length})`+(fr.length?': '+fr.slice(0,4).join(', '):''),fr.length>=2,2,fr.length?1:0],
+   [`Content: arguments against – 2+ (${ag.length})`+(ag.length?': '+ag.slice(0,4).join(', '):''),ag.length>=2,2,ag.length?1:0],
+   ['You use at least one of the comments (people producing their own food / the sooner we have alternatives …)',COM5.test(t),1],
+   ['E2e: ideas supported with examples or evidence (for example, such as, 15%, US$50 …)',EVID.test(t),1],
+   ['Introduction: a first paragraph that introduces the issue (lab-grown meat, feeding the world)',a.P.length>=3&&/\b(lab[\s-]grown|meat|feed\w*|population|food)\b/.test(a.intro),1],
+   [`For and against: separate discussion paragraphs, the second opened with a contrast linker (On the other hand, However …) – ${a.mid.length} found`,fa,2,fa1?1:0],
+   essEnd(a),
+   ...essLang(a),
+   ['E7 tip: expanded noun phrases (the world’s largest fast-food restaurant chains …)',np>=2,0],
+   [`Reflection: 40–60 words – what you learnt, whether your writing was effective and your challenges (${wr})`,wr>=40&&wr<=60&&/\b(learn\w*|effective|challeng\w*|improve|difficult|know)\b/.test(rt),1]];
+  return {items,score:sum(items),errs:essErrs(a)};
+}
+
+/* ---------- Task 6: countable and uncountable nouns + F6 ---------- */
+const C6=[['It’s my first job so I don’t have much references.',"it's my first job so i don't have many references",/\bmuch\b/],['Please try not to spend so many money.','please try not to spend so much money',/\bmany\b/]];
+const n6 = s => nrm(s).replace(/\bit is\b/g,"it's").replace(/\bdo not\b/g,"don't").replace(/,/g,'');
+function c6(k){const raw=norm(A('t6c'+k)).trim();if(!raw)return E0;const v=n6(raw);
+  if(v===C6[k][1].replace(/,/g,''))return {ok:true,msg:'Correct.'};
+  if(C6[k][2].test(v))return {ok:false,msg:k===0?'references is a plural (countable) noun – much or many?':'money is uncountable – much or many?'};
+  return {ok:false,msg:'Change only the quantifier and copy the rest of the sentence exactly.'}}
+function s6(k){const raw=norm(A('t6s'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  const mm=mmCheck(t);if(!mm.length)return {ok:false,msg:'Use much or many in your sentence.'};
+  const bad=mmBad(t);if(bad.length){const [q,n]=bad[0];return {ok:false,msg:'“'+n[0]+'” is '+(n[1]==='u'?'uncountable – use much (or a lot of)':'a plural noun – use many')+'.'}}
+  if(wc(raw)<5)return {ok:false,msg:'Write a full sentence (5+ words).'};
+  if(!FOODN.test(t))return {ok:false,msg:'Write about food (rice, sugar, vegetables, packets, meat …).'};
+  if(!/^[A-Z"']/.test(raw)||!/[.!?]$/.test(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop or question mark.'};
+  return {ok:true,msg:mm.map(([q,n])=>q+(n?' + '+n[0]:'')).join(', ')+'.'}}
+const RT6=['furthermore','as a result','at the same time','for example','however','otherwise','in other words','in spite of','because','if','finally','afterwards','to sum up'];
+const RT6RE=new RegExp('\\b('+RT6.map(x=>x.replace(/ /g,'\\s+')).join('|')+')\\b','g');
+const FOOD6=/\b(sugar\w*|fast[\s-]food|burgers?|fries|rice|kabsa|mandi)\b/g;
+const OFT6=/\b(regularly|every\s+(day|week|morning|evening)|daily|often|usually|always|almost|times\s+a\s+(week|day|month)|sometimes|rarely|never|at\s+weekends|once\s+a\s+week|twice)\b/;
+const CHG6=/\b(change|changing|reduce|cut\s+down|eat\s+less|less\s+often|stop|switch|likely|unlikely|try\s+to|avoid)\b/;
+function chk6(){
+  const nc=R(0,2).filter(k=>c6(k).ok).length,ns=R(0,4).filter(k=>s6(k).ok).length;
+  const oks=R(0,4).filter(k=>s6(k).ok).map(k=>lc_(A('t6s'+k))).join(' '),both=/\bmuch\b/.test(oks)&&/\bmany\b/.test(oks);
+  const raw=A('t6txt'),t=lc_(raw),w=wc(raw),fd=new Set(vlist(t,FOOD6).map(x=>/sugar/.test(x)?'sugar':/rice|kabsa|mandi/.test(x)?'rice':'fast food')),rt=vlist(t,RT6RE);
+  const items=[[`Language tip: the two incorrect sentences corrected (${nc}/2)`,nc===2,2,nc],
+   [`Four sentences of your own about food with much / many (${ns}/4)`,ns===4,4,ns],
+   ['You use both much (uncountable) and many (plural) correctly',both,1],
+   [`F6 paragraph: 80–100 words (${w})`,w>=80&&w<=100,1],
+   [`F6: which of the foods you eat – sugar, fast food, rice (${fd.size})`,fd.size>=2,1],
+   ['F6: how often you eat them (every day, regularly, at weekends …)',OFT6.test(t),1],
+   ['F6: are you likely to change your eating habits? Why, or why not?',CHG6.test(t)&&REASON.test(t),2,CHG6.test(t)||REASON.test(t)?1:0],
+   [`Reading tip linkers – 3+ (${rt.length})`+(rt.length?': '+rt.slice(0,5).join(', '):''),rt.length>=3,2,rt.length?1:0]];
+  return {items,score:sum(items),errs:cuErrs(raw)};
+}
+
+/* ---------- Task 7: exam-style report – food production and the environment (G1) ---------- */
+const WHY7=/\b(reasons?|conducted|carried\s+out|investigat\w*|wanted\s+to\s+(find\s+out|know|discover|learn|understand)|in\s+order\s+to|aim|because)\b/;
+const RES7=/\b(research\w*|stud(y|ied)|survey\w*|interview\w*|findings?)\b/;
+const FIND7=/\b(deforestation|forests?|trees|habitats?|water|irrigation|chemicals?|pesticides?|fertilis\w*|emissions?|greenhouse|global\s+warming|climate|pollut\w*|soil|factory\s+farms?|packaging|plastic|litter|waste|transport\w*|food\s+miles|sugar|rice|fast[\s-]food|meat)\b/g;
+const SUG7=/\b(drip[\s-]feed|irrigation|lab[\s-]grown|plant[\s-]based|local\w*|organic|less\s+meat|eat\s+less|reduce\w*|recycl\w*|plant\w*\s+(more\s+)?trees|protect\w*|sustainab\w*|new\s+(methods|ways|technolog\w*)|technolog\w*|hydroponic\w*|waste\s+less|wasting|packaging|fewer\s+chemicals|stop\w*)\b/g;
+const COM7=/\b(deforestation|make\s+way|getting\s+worse|save\s+(our|the)\s+planet|ways\s+of\s+producing)\b/;
+const KP7=[/\bthe\s+purpose\s+of\s+this\s+report\s+is\s+to\b/,/\bthe\s+main\s+reason\s+(i|we)\s+(conducted|carried\s+out|did)\b/,/\bin\s+addition\b/,/\bin\s+conclusion,?\s+my\s+research\s+showed\b/,/\bas\s+a\s+result,?\s+(i|we)\s+(would\s+)?recommend\b/];
+function chk7(){
+  const a=rep(A('t7txt')),t=a.t,fd=vlist(t,FIND7),sg=vlist(t,SUG7),sq=SUGG.test(t)||/\brecommend\w*/.test(t),kp=KP7.filter(re=>re.test(t)).length;
+  const items=[...repCore(a,'Introduction: states the purpose – The purpose of this report is to …'),
+   ['Content: why you carried out the research (The main reason I conducted this research was …)',WHY7.test(t)&&RES7.test(t),2,WHY7.test(t)||RES7.test(t)?1:0],
+   [`Content: your findings – how food production impacts the environment, 2+ (${fd.length})`+(fd.length?': '+fd.slice(0,4).join(', '):''),fd.length>=2,2,fd.length?1:0],
+   [`Content: suggestions you would make – 2+ ideas (${sg.length})`+(sg.length?': '+sg.slice(0,4).join(', '):''),sg.length>=2&&sq,2,sg.length||sq?1:0],
+   ['You use at least one of the comments (deforestation / ways of producing food that can save our planet)',COM7.test(t),1],
+   ...repLang(a),
+   [`G4–G7 key phrases – 2+ (${kp}): The main reason I conducted … · In addition … · In conclusion, my research showed … · As a result, I recommend …`,kp>=2,1],
+   [`Topic vocabulary – 3+ (${a.voc.length})`+(a.voc.length?': '+a.voc.slice(0,5).join(', '):''),a.voc.length>=3,1]];
+  return {items,score:sum(items),errs:repErrs(a)};
+}
+
+/* ---------- Task 8: Project – food production collage ---------- */
+const Q8=[['a','How is food transported over long distances?',/\b(ships?|container\w*|lorr(y|ies)|trucks?|trains?|planes?|aeroplanes?|by\s+air|by\s+sea|refrigerat\w*|ports?|transport\w*|distances?|food\s+miles|fuel|imports?|imported|journeys?)\b/g],
+ ['b','Why do we need processed food?',/\b(processed|processing|last\s+longer|preserv\w*|safe\w*|stor(e|ed|age|ing)|convenien\w*|tins?|packets?|jars?|frozen|freez\w*|busy|shelf|transport\w*|bacteria|cans?|canned)\b/g],
+ ['c','How do food companies market and sell their products?',/\b(advert\w*|marketing|packaging|social\s+media|tv|television|celebrit\w*|offers?|discounts?|brands?|supermarkets?|displays?|logos?|influencers?|colourful|slogans?|prices?)\b/g],
+ ['d','What factors influence the food choices we make?',/\b(price|prices|cost|taste|health\w*|culture|cultural|religio\w*|halal|famil(y|ies)|habits?|advert\w*|convenien\w*|friends|diet|traditions?|traditional|time|money)\b/g],
+ ['e','How much food do we waste and why does it matter?',/\b(wast\w*|leftover\w*|landfill|throw\w*|thrown|bins?|greenhouse|methane|money|water|energy|tonnes?|celebrations?|restaurants?|hunger|hungry)\b/g]];
+const q8 = () => Q8.find(x=>x[0]===A('t8q'));
+function h8(){const raw=norm(A('t8h')).trim();if(!raw)return E0;if(wc(raw)<2||wc(raw)>8)return {ok:false,msg:'A heading is short – about 2–8 words.'};if(/[.]$/.test(raw))return {ok:false,msg:'No full stop after a heading.'};if(!/^[A-Z0-9"']/.test(raw))return {ok:false,msg:'Start with a capital letter.'};return {ok:true,msg:'Good heading.'}}
+function cp8(k){const raw=norm(A('t8c'+k)).trim();if(!raw)return E0;if(wc(raw)<5)return {ok:false,msg:'Write a full sentence (5+ words) that explains the visual.'};
+  if(wc(raw)>25||sents2(raw).length>1)return {ok:false,msg:'One sentence only (up to about 25 words).'};if(!okS(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  for(let j=0;j<k;j++)if(nrm(A('t8c'+j))===nrm(raw))return {ok:false,msg:'Write a different caption.'};return {ok:true,msg:'Caption OK.'}}
+const QW8=/^(what|why|how|where|when|which|who|whose|did|do|does|is|are|was|were|can|could|would|will|have|has)\b/i;
+function x8(k){const raw=norm(A('t8x'+k)).trim();if(!raw)return E0;if(!/\?$/.test(raw))return {ok:false,msg:'A question ends with a question mark.'};
+  if(!QW8.test(raw))return {ok:false,msg:'Start with a question word (What, Why, How …) or an auxiliary (Did, Is, Can …).'};if(wc(raw)<4)return {ok:false,msg:'Write a longer question (4+ words).'};
+  if(k===1&&nrm(A('t8x0'))===nrm(raw))return {ok:false,msg:'Ask a different question.'};return {ok:true,msg:'Good question.'}}
+function chk8(){
+  const q=q8(),raw=A('t8txt'),t=lc_(raw),w=wc(raw),kw=q?vlist(t,q[2]):[],nc=R(0,3).filter(k=>cp8(k).ok).length,nx=R(0,2).filter(k=>x8(k).ok).length;
+  const items=[['One project question chosen (a–e)',!!q,1],
+   ['A heading for your part of the collage',h8().ok===true,1],
+   [`Explanation: 60–80 words (${w})`,w>=60&&w<=80,1],
+   [`The explanation answers your question – 3+ relevant ideas (${kw.length})`+(kw.length?': '+kw.slice(0,4).join(', '):''),kw.length>=3,2,kw.length?1:0],
+   ['A reason or an example: because, so, for example, such as …',REASON.test(t)||EXW.test(t),1],
+   [`Three captions for your visuals – one sentence each (${nc}/3)`,nc===3,3,nc],
+   [`Two questions to ask another group about their collage (${nx}/2)`,nx===2,2,nx]];
+  return {items,score:sum(items),errs:cuErrs(raw+' '+R(0,3).map(k=>A('t8c'+k)).join(' '))};
+}
+
+/* ---------- Task 9: exam-style essay – teenagers and food production (p.282) ---------- */
+const FIND9=/\b(reporter|programme|program|documentary|found\s+out|discovered|interview\w*|admitted)\b/;
+const KNOW9=/\b(know|knew|known|knowledge|idea|understand\w*|aware|unaware|did\s+not\s+realise|no\s+idea|little)\b/;
+const LES9=/\b(lessons?|classes|science|geography|biology|chemistry|curriculum|subjects?|teachers?|maths|english|classrooms?)\b/;
+const OUT9=/\b(outside\s+(the\s+)?(classroom|school|lessons)|visits?|visiting|trips?|farms?|gardens?|clubs?|factor(y|ies)|markets?|greenhouses?|plantations?|competitions?|campaigns?|cook\w*|after[\s-]school|weekends?)\b/;
+const COM9=/\b(science|tins?|packets?|jars?|made\s+of|where\s+it\s+comes\s+from|where\s+(our|their)\s+food\s+comes\s+from)\b/;
+function chk9(){
+  const a=ess(A('t9txt')),t=a.bt,sg=SUGG.test(t);
+  const f1=FIND9.test(t)&&/\b(teenagers?|young\s+people|students|teens)\b/.test(t),f2=KNOW9.test(t);
+  const items=[['Content: what the reporter found out about teenagers’ knowledge of food production',f1&&f2,2,f1||f2?1:0],
+   ['Content: how learning about food production could be included in lessons',LES9.test(t)&&sg,2,LES9.test(t)?1:0],
+   ['Content: activities outside the classroom (visits, a school garden, a club …)',OUT9.test(t)&&sg,2,OUT9.test(t)?1:0],
+   ['You use at least one of the comments (science / tins, packets and jars)',COM9.test(t),1],
+   ['Writing tip: an example to support your opinion (For example, … such as …)',EXW.test(t),1],
+   ['Introduction: a first paragraph about the programme and the topic',a.P.length>=3&&/\b(programme|program|reporter|documentary|teenagers?|food|watched)\b/.test(a.intro),1],
+   [`Organisation: an introduction, developed paragraphs and a conclusion (${a.P.length} paragraphs)`,a.P.length>=4&&a.P.length<=5,1,a.P.length===3?1:0],
+   ['Conclusion: a final paragraph that sums up your view (To sum up, … In my opinion, …)',a.P.length>=3&&(OPIN18.test(a.concl)||CONCL17.test(a.concl)),1],
+   ...essLang(a)];
+  return {items,score:sum(items),errs:essErrs(a)};
+}
+const RUB5=[['c1','Content','I explained the issues – arguments for and against lab-grown meat replacing farmed meat',2],['c2','Content','I developed my ideas with examples or evidence, used the comments and added ideas of my own',2],['c3','Content','My personal view is clear, and my essay suits readers of the school newsletter',2],
+ ['l1','Language','Organisation: an introduction, two or three paragraphs of discussion and a conclusion',2],['l2','Language','Accurate linking words for a ‘for and against’ essay (On the one hand … On the other hand … In addition …)',2],['l3','Language','A direct question to engage the reader, and expanded noun phrases',2],['l4','Language','A suitable formal / neutral tone – no contractions or slang',1],['l5','Language','My spelling, grammar and punctuation are accurate; about 120–160 words',2]];
+const RUB7=[['c1','Content','I explained why I carried out the research',2],['c2','Content','I gave my findings and clear suggestions, using the comments and ideas of my own',2],['c3','Content','My report is clearly written for my teacher, with a clear purpose',2],
+ ['l1','Language','Report format: a title, an introduction (The purpose of this report is to …), sub-headings and a conclusion with recommendations',2],['l2','Language','Formal tone throughout – no contractions or informal words',1],['l3','Language','Key phrases and linking words (The main reason I conducted … · In addition … · As a result, I recommend …)',2],['l4','Language','A range of topic vocabulary, and much / many used correctly with uncountable and countable nouns',2],['l5','Language','My spelling, grammar and punctuation are accurate; about 120–160 words',2]];
+const RUB9=[['c1','Content','I explained what the reporter found out about what teenagers know about food production',2],['c2','Content','I suggested how food production could be included in lessons and in activities outside the classroom',2],['c3','Content','I supported my opinions with examples (Writing tip) and wrote for readers of the school website',2],
+ ['l1','Language','Organisation: an introduction, developed paragraphs and a conclusion',2],['l2','Language','A range of linking words and a direct question to engage the reader',2],['l3','Language','Expanded noun phrases, reporting phrases (The reporter discovered that …) and topic vocabulary',2],['l4','Language','A suitable formal / neutral tone – no contractions or slang',1],['l5','Language','My spelling, grammar and punctuation are accurate; about 120–160 words',2]];
+function selfScore(RB,p){let c=0,l=0;RB.forEach(r=>{if(st.a[p+r[0]]){if(r[1]==='Content')c+=r[3];else l+=r[3]}});return [c,l]}
+const RBP={rub5_:RUB5,rub7_:RUB7,rub9_:RUB9};
+const WS = keys => keys.reduce((s,k)=>s+wc(A(k)),0);
+const CYP=['use a range of vocabulary related to the topic of farming and food supply','identify information and make notes on a listening text about food production','explain the connections between ideas and understand implied meaning in a reading text','understand and use noun phrases','plan and write an essay showing a balanced argument','identify information in a reading text about food types, and use it for further research and discussion','plan and write a report about how food production impacts the environment'];
+const EV8=['answer the five questions clearly, using appropriate visuals and objects','communicate their ideas/opinions clearly, accurately and effectively','respond accurately to other groups’ questions'];
+
+/* ---------- task definitions ---------- */
+const MODEL5=`<i>Lab-Grown Meat: Our Future Food?</i><br>By 2050, there will be nearly ten billion people on Earth. How will we feed them all? Some scientists believe that lab-grown meat is the answer.<br>On the one hand, farmed meat is unfriendly to the environment. In some countries, huge forests are cut down to make room for cattle, and animals produce around 15% of greenhouse gas emissions. Lab-grown meat, in contrast, needs no land or water. In addition, eating too much meat is unhealthy, so a cleaner alternative could benefit us all.<br>On the other hand, many people may not like the idea of meat grown from animal cells. Furthermore, a lab-grown steak still costs about fifty dollars, and millions of farmers could lose their jobs.<br>In my opinion, the sooner we have alternatives for meat, the better. However, I also believe governments should invest in helping people produce their own food, so that both solutions can work together.`;
+const MODEL7=`<i>How Food Production Affects Our Environment</i><br><i>Introduction</i><br>The purpose of this report is to explain why I researched the impact of food production on the environment and to suggest how this impact could be reduced.<br><i>Reasons for the research</i><br>The main reason I conducted this research was to investigate how the food we eat every day affects our planet. In addition, I wanted to find out what we can do to protect the countryside without harming farming.<br><i>Key findings</i><br>I discovered that deforestation to make way for fields is already a big problem, and it is getting worse. Rice and sugar farming also use huge amounts of water and chemicals.<br><i>Recommendations</i><br>In conclusion, my research showed me that modern food production definitely damages our environment. As a result, I recommend using new methods, such as drip-feed irrigation and lab-grown meat, which can help to save our planet. Finally, families should buy more local food.`;
+const MODEL9=`<i>What Do Teenagers Really Know About Food?</i><br>Last week, I watched a fascinating programme in which a reporter asked teenagers how our food is produced. What he found out was surprising.<br>Most of the teenagers knew very little. One girl admitted that much of the food at home comes in tins, packets and jars, yet she had no idea what it contained or where it came from. Others believed that science should simply be used to produce more food, but they could not explain how.<br>In my opinion, schools should do more. For example, science lessons could include experiments on how crops grow, while geography classes could study where our rice and sugar come from. Outside the classroom, students could visit a local date farm or start a small school garden.<br>To sum up, learning about food production is essential. If teenagers understand where their food comes from, they will make healthier and more sustainable choices.`;
+const TASKS=[
+ {id:1,title:'Farming and food in pictures',icon:'🌾',max:15,lesson:'Lesson 18.1 · A Watch and talk & B1–B4 Speaking and vocabulary, Coursebook pp. 266–267',chk:chk1,
+  done:()=>R(0,6).filter(k=>A('t1m'+k)).length>=4&&wc(A('t1txt'))>=50,
+  words:()=>WS([...R(0,6).map(k=>'t1w'+k),'t1txt']),
+  model:`<b>B1 (useful words):</b> 1 combine harvesters, wheat, crops, harvest, golden, large-scale · 2 battery hens, cages, factory farming, intensive, crowded · 3 sheep, flock, graze, free-range, open grassland · 4 pipe, waste water, pollution, fertilisers, sea · 5 people picking vegetables, buckets, small farm, home farming · 6 organic, certified, market stall, fresh vegetables, broccoli, carrots.<br><b>B2 (suggested – the book prints no key):</b> a 3 · b 2 · c 4 · d 6 · e 5 · f 1 → picture 1 – f · 2 – b · 3 – a · 4 – c · 5 – e · 6 – d.<br><b>B4 paragraph (example, about 90 words):</b> The graph shows that the world’s population grew from about 2.5 billion in 1950 to about 8 billion today, and it will reach nearly ten billion by 2050. In my opinion, we will be able to feed everyone, but only if we change the way we produce food. Firstly, we must stop wasting so much food. In addition, technology such as hydroponic greenhouses can help hot countries like Saudi Arabia, which imports most of its rice and wheat, to grow more of its own crops. However, we also need to protect our water.`},
+ {id:2,title:'Food-production vocabulary',icon:'🚜',max:12,lesson:'Lesson 18.2 · C1–C2 Listening: before listening (no audio needed for this task), Coursebook pp. 268–269',chk:chk2,
+  done:()=>R(0,6).filter(k=>A('t2g'+k).trim()).length>=4&&wc(A('t2txt'))>=45,
+  words:()=>WS([...R(0,6).map(k=>'t2g'+k),'t2txt']),
+  model:`<b>C1:</b> a sustainable · b purchase … consume · c reliable · d intensive · e droughts.<br><b>Opinion paragraph (example, about 75 words):</b> I do not think we are all in danger of not having enough food, but the risk is growing. Temperatures are rising and rain is becoming less reliable, so droughts are destroying crops in many countries. At the same time, global trade means that we can purchase food from all over the world. However, intensive farming harms the environment. Therefore, we should consume more food from local, sustainable sources and waste less.<br><span class="n">Note: this is an opinion task – no information from the podcast is needed. The C3–C5 answers depend on the audio (audioscript, Appendix 3).</span>`},
+ {id:3,title:'Expanded noun phrases',icon:'🔤',max:11,lesson:'Lesson 18.4 · D6 After reading & Language focus: Noun phrases (Activity 4), Coursebook pp. 273–274',chk:chk3,
+  done:()=>R(0,5).filter(k=>A('t3s'+k).trim()).length>=4&&wc(A('t3txt'))>=40,
+  words:()=>WS([...R(0,5).map(k=>'t3s'+k),'t3txt']),
+  model:`<b>Activity 4 (suggested):</b> `+A4.map((x,k)=>'abcde'[k]+' '+x[3]).join(' · ')+`<br><b>D6c (example, about 70 words):</b> The writer of Text 18.1 is mainly for the production of lab-grown meat. Firstly, the article begins by saying that it is ‘the future of our food’. In addition, the writer explains that it is ‘a very viable alternative’ because it needs no land or water. However, the writer also mentions some drawbacks, such as the cost and the impact on people’s jobs, so the text is quite balanced.<br><span class="n">Other useful quotations: ‘In my opinion, it is likely that in the very near future we will see lab-grown meat appear on restaurant menus’ [6] · ‘this is unappealing to some people’ [5]. Accept a reasoned answer.</span>`},
+ {id:4,title:'Planning a for-and-against essay',icon:'⚖️',max:12,lesson:'Lesson 18.5 · E1–E5 Writing: analysing a student’s essay and planning, Coursebook pp. 274–276',chk:chk4,
+  done:()=>R(0,10).filter(k=>A('t4n'+k)).length>=8&&R(0,4).filter(k=>A('t4p'+k).trim()).length>=3,
+  words:()=>WS([...R(0,4).map(k=>'t4q'+k),...R(0,4).map(k=>'t4p'+k)]),
+  model:`<b>E4 For:</b> Farmed meat is unfriendly to the environment (example) · Governments can afford to support research · Lab-grown meat no longer impossible · Other food types can be lab-grown · Too much meat is unhealthy for humans · The world cannot feed everyone.<br><b>E4 Against:</b> As meat consumption falls, less need for lab-grown meat (example) · Many job losses in farming and food production · Lab-grown meat still extremely expensive · Not possible yet to produce wide variety of food types · Research shows that meat laboratories are more environmentally unfriendly than animals · Some people may not like the idea of lab-grown meat.<br><b>E3 (suggested):</b> a personal opinion – <i>As far as I’m concerned …</i> [1]; <i>Personally</i> [2] · b not relevant · c yes – <i>As far as I’m concerned, lab-grown meat alternatives cannot arrive soon enough</i> [1] · d partly – feeding the growing population; governments should invest; fish can also be grown (comment 1 not used) · e partly – destruction of forests and habitats, health problems, fish grown in laboratories [3], but few specific examples · f yes – introduction [1], two discussion paragraphs [2]–[3], conclusion [4]; 159 words · g yes – <i>For years, As far as I’m concerned, While, Personally, Furthermore, Luckily, such as, In conclusion, As</i> · h yes – <i>What is the solution to feeding the world’s growing population?</i> [1].<br><b>E5 plan (suggested):</b> [1] introduction – growing population (nearly ten billion by 2050); is lab-grown meat a solution? (direct question) · [2] for – environment, health, the world cannot feed everyone, other foods can be lab-grown, government support · [3] against – job losses, cost, variety, people may not like the idea; invest in helping people produce their own food (comment 1) · [4] conclusion with personal opinion.`},
+ {id:5,title:'Exam-style essay: lab-grown meat',icon:'🧪',max:17,lesson:'Lesson 18.6 · E6–E7 Writing: a ‘for and against’ essay (exam-style question E1) & Reflection, Coursebook pp. 274–276',chk:chk5,
+  done:()=>wc(A('t5txt'))>=80,words:()=>WS(['t5txt','t5ref']),
+  model:`<b>Suggested model answer (about 150 words – written for this platform, not printed in the book):</b><br>${MODEL5}<br><br><b>Reflection (example, about 50 words):</b> In this section I have learnt how to plan a balanced ‘for and against’ essay. I think my writing was effective, because I used clear paragraphs and linking words, and the checklist was green. However, I still find it difficult to use expanded noun phrases and to stay within 160 words.<br><br><b>Marking guidance:</b> Content (6) – essay register suitable for the school newsletter; approach made clear (E2a); issues explained and developed with examples or evidence – for (environment, deforestation, about 15% of greenhouse gas emissions, health, no land or water, no cruelty to animals, other foods can be lab-grown) and against (about US$50 a steak, not yet available, unappealing to some people, millions of farming jobs) – plus the comments; a clear personal view. Language (9) – introduction, two or three discussion paragraphs and a conclusion; accurate, varied linking words; a direct question; expanded noun phrases; reporting phrases; topic vocabulary; accuracy; 120–160 words.`},
+ {id:6,title:'Countable and uncountable nouns',icon:'🍚',max:14,lesson:'Lesson 18.8 · Language tip: Countable and uncountable nouns, Reading tip & F5–F6, Coursebook pp. 278–279',chk:chk6,
+  done:()=>R(0,4).filter(k=>A('t6s'+k).trim()).length>=3&&wc(A('t6txt'))>=50,
+  words:()=>WS(['t6c0','t6c1',...R(0,4).map(k=>'t6s'+k),'t6txt']),
+  model:`<b>Language tip:</b> It’s my first job so I don’t have <u>many</u> references. · Please try not to spend so <u>much</u> money.<br><b>Own sentences (examples):</b> We eat too much rice and sugar at home. · How many packets of crisps do you buy every week? · There is not much information about sugar on these labels. · My mother buys many fresh vegetables at the market.<br><b>F6 paragraph (example, about 90 words):</b> I eat rice almost every day, because kabsa is a traditional dish in my family. I also drink tea with a lot of sugar, and I have fast food at weekends. However, after reading the article, I was surprised that sugar and rice farming use so much water. As a result, I am likely to change some of my habits. For example, I will put less sugar in my tea and eat fast food less often. Finally, I will try not to waste rice after big family meals.`},
+ {id:7,title:'Exam-style report: food production and the environment',icon:'🌍',max:16,lesson:'Lesson 18.9 · G1–G7 Writing: Report – exam-style question & Writing tip, Coursebook pp. 279–280',chk:chk7,
+  done:()=>wc(A('t7txt'))>=80,words:()=>WS(['t7txt']),
+  model:`<b>Suggested model answer (about 150 words – built from the book’s G4, G5 and G7 example sentences):</b><br>${MODEL7}<br><br><b>Marking guidance:</b> Content (6) – report format for the teacher; both parts addressed: why you carried out the research (how food production affects the environment; protecting the countryside without harming farming; deforestation) and suggestions (reduce deforestation, drip-feed irrigation, lab-grown or plant-based meat, fewer chemicals, less meat and fast food, local food, less packaging and food waste). Language (9) – formal tone; report phrases (G3–G7); linking words; passives and modal verbs for recommendations; noun phrases; correct much / many; accuracy; 120–160 words.`},
+ {id:8,title:'Project: food production collage',icon:'🖼️',max:11,lesson:'Lesson 18.10 · Project: Create a food production collage & Students Speak, Coursebook p. 281',chk:chk8,
+  done:()=>!!A('t8q')&&wc(A('t8txt'))>=40,
+  words:()=>WS(['t8h','t8txt',...R(0,3).map(k=>'t8c'+k),...R(0,2).map(k=>'t8x'+k)]),
+  model:`<b>Example (question e):</b><br><i>Heading:</i> Food Waste: Why It Matters<br><i>Explanation (about 70 words):</i> Large amounts of food are wasted every day at home, in restaurants and in shops. In our country, a lot of rice and meat is thrown away after big meals and celebrations. This matters because wasted food also wastes the water, energy and money that were used to produce it. Furthermore, food that ends up in landfill produces greenhouse gases. For example, families could take leftovers home or share them with people in need.<br><i>Captions:</i> This photo of a full rubbish bin shows how much food one family can throw away. · The empty plate reminds us to take only what we can eat. · This chart compares the food wasted at home, in shops and in restaurants.<br><i>Questions for another group:</i> Where did you find the information for your collage? · Why did you choose these visuals?<br><span class="n">Ideas for the other questions: a container ships, lorries, trains, aeroplanes · b food lasts longer, is safer and easier to store · c advertising on TV and social media, packaging, special offers · d price, taste, health, culture and religion (halal food), family habits.</span>`},
+ {id:9,title:'Exam-style essay: teenagers and food production',icon:'📺',max:15,lesson:'Lesson 18.11 · Exam-style question: Writing, formal writing, Writing tip & Check your progress, Coursebook p. 282',chk:chk9,
+  done:()=>wc(A('t9txt'))>=80,words:()=>WS(['t9p0','t9p1','t9p2','t9txt']),
+  model:`<b>Suggested model answer (about 150 words – written for this platform, not printed in the book):</b><br>${MODEL9}<br><br><b>Marking guidance:</b> Content (6) – an essay for the school website with a clear sense of purpose and audience; both parts addressed and developed: what the reporter found out (teenagers know little about how food is produced; food in tins, packets and jars; science to produce more food) and suggestions for lessons (science, geography, English, maths) and activities outside the classroom (farm or factory visits, a school garden, a cooking or environment club, a food-waste campaign); opinions supported with examples. Language (9) – introduction, developed paragraphs and a conclusion; linking words; a direct question; expanded noun phrases; reporting phrases; modal verbs; topic vocabulary; varied sentences; accuracy; 120–160 words.`}
+];
+
+/* ---------- task pages ---------- */
+function body(i){
+  const t=TASKS[i];
+  if(i===0){
+    let h=head(t,'For each of the six pictures, write <b>at least two words you know</b> (nouns or adjectives) and match it with the <b>B2 statement</b> it illustrates (a–f). Then write a paragraph of <b>80–100 words</b> answering B4, using information from the graph and at least one idea from B3.');
+    h+=`<div class="keybox"><span>🎬 A Watch and talk: the video about feeding the world is in the Digital Coursebook – your teacher will give you a task in class.</span></div>`;
+    h+=subh('B2 – Statements')+`<div class="keybox">${B2.map(x=>`<span><b>${x[0]}</b> ${x[1]}</span>`).join('')}</div>`;
+    PIC.forEach((p,k)=>{h+=`<div class="q"><div class="qh"><span class="num">${k+1}</span><span class="qt">Picture ${k+1}: ${p[0]}</span><span class="qm">[½ + ½]</span></div><div class="body" style="display:grid;gap:8px">${box('t1w'+k,'B1 – words you know (nouns / adjectives)',inp('t1w'+k,['combine harvester, wheat, golden','hens, cages, crowded','sheep, graze, free','pipe, waste water, polluted','vegetables, buckets, small farm','organic, fresh, market stall'][k]))}<div data-q="t1m${k}" style="border:1.5px solid var(--line);border-radius:10px;padding:8px"><label class="f">B2 – which statement does it illustrate?</label>${pick('t1m'+k,['a','b','c','d','e','f'],true)}${fbDiv('t1m'+k)}</div></div></div>`});
+    h+=`${subh('B3–B4 – My paragraph')}<div class="keybox"><span>📈 Graph (p.267): <i>Total population</i> – about 2.5 billion in 1950 · about 6 billion around 2000 · about 8 billion around 2020–2025 · 10 billion around 2055–2060 · levelling off just above 10 billion by 2100 · <i>Source: UN Population Division (2019 Revision)</i></span><span>B3 ideas: Which picture represents your country? What food does your country sell to other countries? Do you buy food from other countries? Does it matter that people import so much food?</span></div><div class="q"><label class="f">B4: <i>By the year 2050 there will be nearly ten billion people in the world. Do you think we will be able to feed this many people without destroying Earth? If so, how? If not, why?</i> (80–100 words)</label>${ta('t1txt',8,'The graph shows that … In my opinion, … Firstly, … In addition, my country imports … However, …')}<div class="wc" data-wc="t1txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===1){
+    let h=head(t,'Complete sentences a–e from the interview with the words from the definitions box. Then write a short opinion paragraph (<b>70–90 words</b>) answering the podcast’s last question, using <b>at least four</b> of the six words and <b>two</b> phrases from the C2 box. <b>You do not need the audio for this task.</b>');
+    h+=subh('C1 – Definitions box')+`<div class="keybox"><span><b>consume</b> (verb): to eat</span><span><b>droughts</b> (noun): long periods with little or no rain</span><span><b>intensive</b> (adjective): needing or using great energy or effort</span><span><b>purchase</b> (verb): to buy something</span><span><b>reliable</b> (adjective): deserving trust, dependable</span><span><b>sustainable</b> (adjective): causing little or no damage to the environment</span></div>`;
+    C1S.forEach(x=>{const g=x[1].filter(y=>typeof y==='number');h+=`<div class="q"><div class="qh"><span class="num">${x[0]}</span><span class="qt" style="font-weight:600;line-height:2.2">${x[1].map(y=>typeof y==='number'?`<span data-q="t2g${y}" style="display:inline-block;border:1.5px solid var(--line);border-radius:10px;padding:2px 4px;line-height:1.4">${inp('t2g'+y,'…','width:150px;padding:5px 8px')}</span>`:esc(y)).join('')}</span><span class="qm">[${g.length>1?'½ + ½':'½'}]</span></div><div class="body">${g.map(y=>fbDiv('t2g'+y)).join('')}</div></div>`});
+    h+=subh('C2 – Phrase box')+`<div class="keybox">${C2P.map(p=>`<span>${p[0]}</span>`).join('')}</div>`;
+    h+=`<div class="q"><label class="f">C2d: <i>Does this mean that we are all in danger of not having enough food?</i> Give your opinion. (70–90 words)</label>${ta('t2txt',7,'I do not think … because … Temperatures are rising, so … At the same time, global trade … Therefore, we should …')}<div class="wc" data-wc="t2txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===2){
+    let h=head(t,'A <b>noun phrase</b> is a group of words made up of a noun along with the words used to describe it. Expand the five sentences in Activity 4 using the prompt questions. Then write a paragraph (<b>60–80 words</b>) answering <b>D6c</b>, quoting <b>two phrases</b> from Text 18.1.');
+    h+=`<div class="keybox"><span>Example from Text 18.1: <i><u>Some of the world’s largest fast-food restaurant chains</u> already offer <u>burgers and sausages made from plant-based ‘alt-meat’</u>.</i> (verb: <b>offer</b>)</span><span>Activity 4 example: <i>The man bought the car.</i> → <i>The tall, elderly man from the house opposite bought the old car from his neighbour.</i></span></div>`;
+    h+=subh('Activity 4 – Create expanded noun phrases');
+    A4.forEach((x,k)=>{h+=qk('t3s'+k,qn('abcde'[k],`<i>${x[0]}</i> <span class="where">— ${x[2]}</span>`,inp('t3s'+k,k===0?'The small, curious boy of about six looked out of …':'Expanded sentence …'),'[1]'))});
+    h+=`${subh('D6c – Is the writer for or against lab-grown meat?')}<div class="keybox"><span>📖 Text 18.1 ‘Real or lab-grown steak or nuggets?’, pp. 271–272 · paragraphs [1]–[6]</span><span>Quote exactly, in inverted commas: <i>The writer says that lab-grown meat is ‘…’.</i></span></div><div class="q"><label class="f"><i>Is the writer of Text 18.1 for or against the production of lab-grown meat? Give reasons for your answer.</i> (60–80 words)</label>${ta('t3txt',7,'The writer of Text 18.1 is mainly … Firstly, the writer says that it is ‘…’. In addition, … However, …')}<div class="wc" data-wc="t3txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===3){
+    let h=head(t,'Sort the ten remaining <b>E4 notes</b> into <b>For</b> and <b>Against</b> (six each, including the two examples). Decide whether the E3 student followed the <b>E2 advice</b> c–h, and quote evidence for c, f, g and h. Then write your <b>E5 paragraph plan</b>.');
+    h+=subh('E4 – Lab-grown meat could replace farmed meat')+`<div class="keybox"><span>Examples – <b>For:</b> <i>Farmed meat is unfriendly to the environment.</i> · <b>Against:</b> <i>As meat consumption falls, less need for lab-grown meat.</i></span></div>`;
+    N4.forEach((x,k)=>{h+=qk('t4n'+k,qn(k+1,`<i>${x[0]}</i>`,pick('t4n'+k,['For','Against'],true),'[⅖]'))});
+    h+=subh('E2 advice and E3 – the student’s answer')+`<div class="q" style="font-size:15px"><p style="margin:0 0 6px"><b>[1]</b> What is the solution to feeding the world’s growing population? For years, scientists have been trying to find the answer. As far as I’m concerned, lab-grown meat alternatives cannot arrive soon enough.</p><p style="margin:6px 0"><b>[2]</b> While in the past we were able to feed everyone, this is no longer the case. One solution, meat grown in a laboratory, is now becoming a reality. Personally, I feel that governments should invest heavily to support scientists in their research.</p><p style="margin:6px 0"><b>[3]</b> Producing meat causes problems for the environment, including the destruction of forests and wildlife habitats. Furthermore, eating too much meat can cause health problems. Luckily, biotechnology is now so advanced that other types of food, such as fish, can also be grown in laboratories.</p><p style="margin:6px 0 0"><b>[4]</b> In conclusion, there really is no excuse for us not to use different food sources to feed the world. As the number of people increases, we need to respond in the best way possible, and producing lab-grown meat is a solution.</p></div>`;
+    h+=`<div class="keybox"><span><b>a</b> ${E2[0][1]} → <i>personal opinion: As far as I’m concerned … (paragraph 1); Personally (paragraph 2)</i></span><span><b>b</b> ${E2[1][1]} → <i>Not relevant</i></span></div>`;
+    E2.slice(2).forEach((x,k)=>{const ev=EV4.findIndex(y=>y[0]===x[0]);h+=`<div class="q"><div class="qh"><span class="num">${x[0]}</span><span class="qt">${x[1]}</span><span class="qm">[½${ev>=0?' + ½':''}]</span></div><div class="body" style="display:grid;gap:8px"><div data-q="t4a${k}" style="border:1.5px solid var(--line);border-radius:10px;padding:8px"><label class="f">Has the student followed this advice?</label>${pick('t4a'+k,['Yes','Partly','No'],true)}${fbDiv('t4a'+k)}</div>${ev>=0?box('t4q'+ev,'Evidence (a quotation or a short note)',inp('t4q'+ev,'e.g. “…” (paragraph 1)')):''}</div></div>`});
+    h+=subh('E5 – My paragraph plan');
+    h+=`<div class="q"><div style="display:grid;gap:8px">${PL4.map((x,k)=>box('t4p'+k,x[0],inp('t4p'+k,x[2]))).join('')}</div></div>`;
+    h+=`<div class="q"><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===4){
+    let h=head(t,'This is the book’s exam-style question (E1). Write your own ‘for and against’ essay (E7). Use the notes and your plan from Task 4, include <b>noun phrases</b>, and check your essay against the E2 advice. Write a <b>title</b> on the first line if you like, and leave a line between paragraphs.');
+    h+=examBox('EXAM-STYLE QUESTION · Writing, essay (p.274)',['You have been reading about how lab-grown meat could one day replace farmed meat as a solution to feeding the world’s increasing population. You decide to write an essay for the school newsletter about it.','<b>In your essay, explain the issues and give your views on the topic.</b>','Here are two comments from your classmates:'],['💬 <i>‘I think it would be better to invest money in helping people produce their own food.’</i>','💬 <i>‘The sooner we have alternatives for meat the better!’</i>'],'<b>Now write an essay for the school newsletter.</b><br>The comments above should give you some ideas, and you should also use some ideas of your own.<br><b>Write about 120 to 160 words.</b><br><i>You will receive up to 6 marks for the content of your essay, and up to 9 marks for the language used. [Total: 15]</i>');
+    h+=`<div class="keybox"><span>✍ E2: make your approach clear · opinion at the end (for and against) · develop and support ideas with examples · introduction + two or three discussion paragraphs + conclusion · accurate linking words · a direct question to engage the reader</span><span>E6 linkers: <i>On the one hand … · On the other hand … · In addition · Furthermore · However · In contrast · In my opinion · In conclusion</i></span></div>`;
+    h+=`<div class="q"><label class="f">Your essay (leave a line between paragraphs)</label>${ta('t5txt',18,'Lab-Grown Meat: Our Future Food?\n\nBy 2050, … How will we …?\n\nOn the one hand, …\n\nOn the other hand, …\n\nIn my opinion, …')}<div class="wc" data-wc="t5txt"></div><div data-live></div></div>`;
+    h+=rubBox(RUB5,'rub5_','essay');
+    h+=`${subh('Reflection (p.276)')}<div class="q"><label class="f">What have you learnt in this section? Was your writing effective? How do you know? What challenges do you still face? (40–60 words)</label>${ta('t5ref',4,'In this section I have learnt … I think my writing was effective, because … However, I still find it difficult to …')}<div class="wc" data-wc="t5ref"></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===5){
+    let h=head(t,'Correct the two incorrect sentences from the Language tip, then write <b>four sentences of your own</b> about food using <b>much</b> / <b>many</b>. Finally, write a paragraph (<b>80–100 words</b>) answering F6, using at least <b>three linking words</b> from the Reading tip.');
+    h+=subh('Language tip – Countable and uncountable nouns (pp. 278–279)')+`<div class="keybox"><span>Countable: <i>one student · six apples · five families</i> – always plural: <i>two pairs of trousers · some pyjamas</i></span><span>Uncountable (no plural, no a/an): <i>equipment · information · homework · software · furniture</i></span><span><b>much</b> + uncountable (singular) nouns · <b>many</b> + plural nouns</span></div>`;
+    C6.forEach((x,k)=>{h+=qk('t6c'+k,qn('★','Correct this sentence: <i>'+x[0]+'</i>',inp('t6c'+k,k===0?'It’s my first job so …':'Please try …'),'[1]'))});
+    R(0,4).forEach(k=>{h+=qk('t6s'+k,qn(k+1,'A sentence about food with <b>much</b> or <b>many</b> (e.g. rice, sugar, information, packets, vegetables)',inp('t6s'+k,['We eat too much rice and sugar at home.','How many packets of … ?','…','…'][k]),'[1]'))});
+    h+=`${subh('F6 – My eating habits')}<div class="keybox"><span>📖 Reading tip (p.279): <i>Furthermore · As a result · At the same time · For example · However · Otherwise · In other words · In spite of · Because · If · Finally · Afterwards · To sum up</i></span></div><div class="q"><label class="f"><i>How many of the foods and food types you have read about and researched (sugar, fast food, rice) do you eat regularly? Are you likely to change your eating habits as a result of what you have read? Why, or why not?</i> (80–100 words)</label>${ta('t6txt',8,'I eat rice almost every day, because … However, … As a result, … For example, … Finally, …')}<div class="wc" data-wc="t6txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===6){
+    let h=head(t,'This is the book’s exam-style report question (G1). Plan it (G2–G7), then write it with a <b>title</b>, an <b>introduction</b> that states the purpose, <b>sub-headings</b> and a <b>conclusion with recommendations</b>. Use a formal tone – no contractions.');
+    h+=examBox('EXAM-STYLE QUESTION · Writing, report (p.279)',['You have just finished researching how the production of food impacts the environment. Your teacher has asked you to write a report about your findings.','<b>In your report, explain why you carried out the research and any suggestions you would make.</b>','Here are some comments from people you interviewed during your research:'],['💬 <i>‘Deforestation to make way for fields to grow food is already a big problem – and it’s getting worse.’</i>','💬 <i>‘There are now ways of producing food that can save our planet.’</i>'],'<b>Now write a report for your teacher.</b><br>The comments above should give you some ideas, and you should also use some ideas of your own.<br><b>Write about 120 to 160 words.</b><br><i>You will receive up to 6 marks for the content of your report, and up to 9 marks for the language used. [Total: 15]</i>');
+    h+=`<div class="keybox"><span>✍ G2 report sections: Title/heading · short introduction to the purpose (why you carried out the research) · main section with sub-headings (your key findings) · conclusion with suggestions and recommendations</span><span>Key phrases (G3–G7): <i>The purpose of this report is to … · The main reason I conducted this research was … · In addition, … · In conclusion, my research showed me that … · As a result, I recommend that …</i></span><span>✍ Writing tip (p.280): underline the key words in the question · brief notes in a logical order · check for repetition · check spelling, grammar and punctuation.</span></div>`;
+    h+=`<div class="q"><b>Planner</b> <span class="where">(optional – not marked)</span><div style="display:grid;gap:8px;margin-top:8px">${[['Title','e.g. How Food Production Affects Our Environment'],['Introduction','The purpose of this report is to …'],['Sub-headings','e.g. Reasons for the research · Key findings · Recommendations'],['Suggestions','e.g. drip-feed irrigation, lab-grown meat, buy local food, less packaging']].map((x,k)=>`<div><label class="f">${x[0]}</label>${inp('t7p'+k,x[1])}</div>`).join('')}</div></div>`;
+    h+=`<div class="q"><label class="f">Your report (title on the first line; each sub-heading on its own line)</label>${ta('t7txt',18,'How Food Production Affects Our Environment\nIntroduction\nThe purpose of this report is to …\nReasons for the research\nThe main reason I conducted this research was …\nKey findings\n…\nRecommendations\nIn conclusion, my research showed me that … As a result, I recommend …')}<div class="wc" data-wc="t7txt"></div><div data-live></div></div>`;
+    h+=rubBox(RUB7,'rub7_','report');
+    return h+modelBox(t);
+  }
+  if(i===7){
+    let h=head(t,'Choose <b>one</b> of the project questions a–e and write the supporting text for your part of the group collage: a <b>heading</b>, a short <b>explanation (60–80 words)</b> and <b>three captions</b> for your visuals or objects (one sentence each). Then write <b>two questions</b> you would ask another group about their collage.');
+    h+=`<div class="keybox"><span>👥 Groups of five – one person researches each question. A collage is a collection of visuals and objects with a common theme, stuck onto a surface (a large piece of card, a classroom wall or a digital platform). The main purpose is a visual display – the text supports it.</span><span>🎬 Students Speak: the video about hunger is in the Digital Coursebook – your teacher will play it in class.</span></div>`;
+    h+=`<div class="q" data-q="t8q"><label class="f">My project question</label><div style="display:grid;gap:8px">${Q8.map(x=>`<button type="button" class="opt ${A('t8q')===x[0]?'sel':''}" data-pk="t8q" data-pv="${x[0]}" ${st.submitted?'disabled':''}><span class="L">${x[0]}</span><span>${x[1]}</span></button>`).join('')}</div></div>`;
+    h+=`<div class="q"><b>Our group</b> <span class="where">(optional – not marked)</span><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px">${Q8.map((x,k)=>`<div><label class="f">Question ${x[0]}</label>${inp('t8r'+k,'name')}</div>`).join('')}</div></div>`;
+    h+=qk('t8h',qn('H','Heading for my part of the collage',inp('t8h','e.g. Food Waste: Why It Matters'),'[1]'));
+    h+=`<div class="q"><label class="f">Explanation – answer your question (60–80 words)</label>${ta('t8txt',6,'Large amounts of food are … This matters because … For example, …')}<div class="wc" data-wc="t8txt"></div></div>`;
+    R(0,3).forEach(k=>{h+=qk('t8c'+k,qn(k+1,'Caption for visual / object '+(k+1)+' (one sentence)',inp('t8c'+k,k===0?'This photo of a full rubbish bin shows …':'…'),'[1]'))});
+    R(0,2).forEach(k=>{h+=qk('t8x'+k,qn('Q'+(k+1),'A question to ask another group about their collage',inp('t8x'+k,k===0?'Where did you find the information for your collage?':'Why … ?'),'[1]'))});
+    h+=`<div class="q"><div data-live></div></div>`;
+    h+=`<div class="q"><b>Evaluation criteria</b> <span class="where">– use them to evaluate other groups’ collages (not marked)</span><div class="rub">${EV8.map((x,k)=>`<label class="rb"><input type="checkbox" data-c11="ev_${k}" ${st.a['c11_ev_'+k]?'checked':''} ${st.submitted?'disabled':''}><span>Did the group members ${x}?</span></label>`).join('')}</div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===8){
+    let h=head(t,'This is the book’s final exam-style writing question for Unit 18. Write an <b>essay</b> for your school website with an introduction, developed paragraphs and a conclusion. Then assess your essay with the Content/Language self-assessment and complete Check your progress.');
+    h+=examBox('EXAM-STYLE QUESTION · Writing, formal writing (p.282)',['You recently watched a programme in which a reporter investigated what teenagers know about ways of producing food. You decide to write an essay for your school website.','<b>In your essay, explain what the reporter found out, and suggest how learning about food production could be included in lessons and activities outside the classroom.</b>','Here are some comments made by teenagers interviewed by the reporter:'],['💬 <i>‘I think we should use science to help us to produce more food.’</i>','💬 <i>‘A lot of the food we have at home is in tins, packets and jars, but I often don’t know what it’s made of or where it comes from.’</i>'],'<b>Now write an essay for your school website.</b><br>The comments above should give you some ideas, and you should also use some ideas of your own.<br><b>Write about 120 to 160 words.</b><br><i>You will receive up to 6 marks for the content of your essay, and up to 9 marks for the language used. [Total: 15]</i>');
+    h+=`<div class="keybox"><span>✍ Writing tip (p.282): It is often a good idea to include examples. If you express an opinion about something, give an example to support that opinion.</span></div>
+      <div class="q"><b>Planner</b> <span class="where">(optional – not marked)</span><div style="display:grid;gap:8px;margin-top:8px">${[['What did the reporter find out?','e.g. teenagers know little; food in tins, packets and jars; science to produce more food'],['Ideas for lessons','e.g. science – how crops grow; geography – where rice and sugar come from'],['Ideas outside the classroom','e.g. a visit to a date farm, a school garden, a cooking club']].map((x,k)=>`<div><label class="f">${x[0]}</label>${inp('t9p'+k,x[1])}</div>`).join('')}</div></div>
+      <div class="q"><label class="f">Your essay (leave a line between paragraphs)</label>${ta('t9txt',18,'What Do Teenagers Really Know About Food?\n\nLast week, I watched a programme in which …\n\nThe reporter discovered that …\n\nIn my opinion, schools should … For example, …\n\nTo sum up, …')}<div class="wc" data-wc="t9txt"></div><div data-live></div></div>`;
+    h+=rubBox(RUB9,'rub9_','essay');
+    h+=`<div class="q"><b>Check your progress (p.282)</b> <span class="where">– give yourself a score from 1 (still need a lot of practice) to 5 (feeling very confident about this); not marked</span><div style="display:grid;gap:8px;margin-top:8px">${CYP.map((x,k)=>`<div><label class="f" style="font-weight:600">Now I can ${x}.</label>${pick('t9cp'+k,['1','2','3','4','5'],true)}</div>`).join('')}<div><label class="f">My personal goal for Unit 18</label>${inp('t9goal','e.g. I will practise using contrast linkers in a for-and-against essay.')}</div></div></div>`;
+    return h+modelBox(t);
+  }
+}
+
+function setFb(k,r,qsel){const A_=$('#qArea'),e=A_.querySelector(`[data-fb="${k}"]`);if(!e)return;const q=qsel?A_.querySelector(qsel):null;
+  if(r.empty||r.ex){e.className='fb';e.innerHTML='';if(q&&q.classList.contains('q'))q.className='q';else if(q)q.style.borderColor='';return}
+  const cls=r.ok?(r.two?'part':'ok'):'bad';e.className='fb '+cls;e.innerHTML=(r.ok?'✔ ':'✘ ')+esc(r.msg);
+  if(q){if(q.classList.contains('q'))q.className='q '+cls;else q.style.borderColor=`var(--${cls==='ok'?'ok':cls==='part'?'part':'bad'})`}}
+const WR={t1txt:[80,100],t2txt:[70,90],t3txt:[60,80],t5txt:[120,160],t5ref:[40,60],t6txt:[80,100],t7txt:[120,160],t8txt:[60,80],t9txt:[120,160]};
+const FB=[()=>[...R(0,6).map(k=>['t1w'+k,p1w(k)]),...R(0,6).map(k=>['t1m'+k,p1m(k)])],
+ ()=>R(0,6).map(k=>['t2g'+k,g2(k)]),
+ ()=>R(0,5).map(k=>['t3s'+k,s3(k)]),
+ ()=>[...R(0,10).map(k=>['t4n'+k,n4(k)]),...R(0,6).map(k=>['t4a'+k,e3(k)]),...R(0,4).map(k=>['t4q'+k,ev4(k)]),...R(0,4).map(k=>['t4p'+k,pl4(k)])],
+ ()=>[],
+ ()=>[...R(0,2).map(k=>['t6c'+k,c6(k)]),...R(0,4).map(k=>['t6s'+k,s6(k)])],
+ ()=>[],
+ ()=>[['t8h',h8()],...R(0,3).map(k=>['t8c'+k,cp8(k)]),...R(0,2).map(k=>['t8x'+k,x8(k)])],
+ ()=>[]];
+
+function live(i){
+  const A_=$('#qArea');
+  A_.querySelectorAll('[data-wc]').forEach(e=>{const k=e.dataset.wc,w=wc(A(k)),rng=WR[k];
+    const rp=k==='t7txt',es=/^t[59]txt$/.test(k),wb=rp?rep(A(k)).WB:es?ess(A(k)).WB:w;e.textContent=rp?w+' words in total · '+wb+' in the report body (aim for '+rng[0]+'–'+rng[1]+')':es?w+' words in total · '+wb+' in the essay, not counting the title (aim for '+rng[0]+'–'+rng[1]+')':w+' words (aim for '+rng[0]+'–'+rng[1]+')';e.classList.toggle('over',wb>rng[1])});
+  FB[i]().forEach(([k,r])=>setFb(k,r,`[data-q="${k}"]`));
+  A_.querySelectorAll('[data-pk]').forEach(b=>b.classList.toggle('sel',A(b.dataset.pk)===b.dataset.pv));
+  A_.querySelectorAll('[data-tg]').forEach(b=>b.classList.toggle('sel',togSet(b.dataset.tg).includes(b.dataset.tv)));
+  const L=A_.querySelector('[data-live]');
+  if(L){const c=TASKS[i].chk();let h='<div class="livehd">Live checklist · '+c.score+'/'+TASKS[i].max+'</div>'+checklist(c.items);
+    if(c.errs&&c.errs.length)h+='<div class="warn">'+c.errs.map(x=>'⚠ '+esc(x)).join('<br>')+'</div>';L.innerHTML=h}
+  A_.querySelectorAll('[data-self]').forEach(e=>{const p=e.dataset.self,[c,l]=selfScore(RBP[p],p);e.innerHTML=`Your self-assessment: <b>Content ${c}/6 · Language ${l}/9 · Total ${c+l}/15</b>`});
+  updBar();
+}
+
+
+const TOTAL=TASKS.reduce((s,t)=>s+t.max,0);
+$('#totChip').textContent=TOTAL+' checklist marks';
+
+
+/* ---------- UI helpers ---------- */
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+function modal(title,body,{input=false,ok='OK',cancel=true}={}){return new Promise(res=>{
+  $('#mT').textContent=title;$('#mB').innerHTML=body;$('#mIn').value='';$('#mIn').classList.toggle('hidden',!input);
+  $('#mYes').textContent=ok;$('#mNo').classList.toggle('hidden',!cancel);$('#modal').classList.add('on');if(input)setTimeout(()=>$('#mIn').focus(),50);
+  const done=r=>{$('#modal').classList.remove('on');$('#mYes').onclick=$('#mNo').onclick=null;res(r)};
+  $('#mYes').onclick=()=>done(input?$('#mIn').value:true);$('#mNo').onclick=()=>done(false);})}
+function checklist(items){return '<ul class="chk">'+items.map(it=>{const part=!it[1]&&(typeof it[3]==='number'?it[3]>0:!!it[3]);const g=got(it);
+  return `<li class="${it[1]?'y':(part?'p':'n')}"><span class="ic">${it[1]?'✔':(part?'◐':'✘')}</span><span>${it[0]}</span>${it[2]?`<span class="pt">${g}/${it[2]}</span>`:''}</li>`}).join('')+'</ul>'}
+function ta(key,rows,ph,extra=''){return `<textarea data-k="${key}" rows="${rows}" placeholder="${esc(ph)}" ${st.submitted?'disabled':''} ${extra}>${esc(A(key))}</textarea>`}
+function inp(key,ph,style=''){return `<input type="text" data-k="${key}" value="${esc(A(key))}" placeholder="${esc(ph)}" ${st.submitted?'disabled':''} style="${style}" autocomplete="off">`}
+function sel(key,opts,ph,style=''){return `<select data-k="${key}" ${st.submitted?'disabled':''} style="${style}"><option value="">${ph}</option>${opts.map(o=>`<option ${A(key)===o?'selected':''}>${o}</option>`).join('')}</select>`}
+
+/* ---------- render ---------- */
+function renderTabs(){
+  $('#tabs').innerHTML=TASKS.map((t,i)=>`<button class="tab ${i===st.cur?'on':''}" data-i="${i}">${t.id}. ${esc(t.title)}<span class="d">${t.done()?'✓':''}</span></button>`).join('');
+  $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{renderTask(+b.dataset.i);scrollTo({top:0,behavior:'smooth'})});
+  updBar();
+}
+function updBar(){const d=TASKS.filter(t=>t.done()).length;$('#ptxt').textContent=d+'/'+TASKS.length+' tasks';$('#progI').style.width=(d/TASKS.length*100)+'%';
+  $('#wtot').textContent='✍ '+TASKS.reduce((s,t)=>s+t.words(),0)+' words';
+  $('#tabs').querySelectorAll('.tab').forEach((b,i)=>{const e=b.querySelector('.d');if(e)e.textContent=TASKS[i].done()?'✓':''})}
+function head(t,instr){return `<div class="sec-h"><h2>${t.icon} Task ${t.id} – ${esc(t.title)}</h2><span class="mk">${t.max} marks</span></div><p class="sec-i">${t.lesson}. ${instr}</p>`}
+function modelBox(t){return st.submitted&&showModel?`<div class="ans"><b>Model answer:</b><br>${t.model}</div>`:''}
+const fbDiv=k=>`<div class="fb" data-fb="${k}"></div>`;
+
+
+function pick(key,opts,small=false){return `<div class="tfrow" data-pkw="${key}">${opts.map(o=>`<button type="button" class="tf ${A(key)===o?'sel':''}" data-pk="${key}" data-pv="${esc(o)}" ${st.submitted?'disabled':''} style="${small?'min-width:0;padding:7px 11px;font-size:14px':''}">${esc(o)}</button>`).join('')}</div>`}
+
+
+function tog(key,opts,allowed){const s=(A(key)||'').split('|');return `<div class="tfrow">${opts.map(o=>`<button type="button" class="tf ${s.includes(o)?'sel':''}" data-tg="${key}" data-tv="${esc(o)}" ${st.submitted?'disabled':''} style="min-width:0;padding:7px 11px;font-size:14px">${esc(o)}</button>`).join('')}</div>`}
+const subh = t => `<div class="sec-i" style="margin-top:18px;font-style:normal;font-weight:800;color:var(--teal-d)">${t}</div>`;
+function advert(title,lines,foot,col){return `<div class="q advert" style="border:2px solid ${col};background:${col}0d"><div style="font-weight:800;font-size:18px;color:${col};letter-spacing:.04em">${title}</div>${lines.map(l=>`<p style="margin:6px 0">${l}</p>`).join('')}<p class="where" style="margin:6px 0 0;font-style:italic">${foot}</p></div>`}
+function examBox(title,lines,bubbles,foot){return `<div class="q" style="border:2px solid var(--teal)"><div style="font-weight:800;color:var(--teal-d);letter-spacing:.04em;margin-bottom:6px">${title}</div>${lines.map(l=>`<p style="margin:6px 0">${l}</p>`).join('')}<div class="keybox" style="margin:8px 0">${bubbles.map(b=>`<span>${b}</span>`).join('')}</div><p style="margin:6px 0 0">${foot}</p></div>`}
+function rubBox(RB,p,what){return `<div class="q"><b>Self-assessment</b> <span class="where">– tick what is true about your ${what} (Content /6, Language /9)</span>
+      <div class="rub">${RB.map(r=>`<label class="rb"><input type="checkbox" data-rub="${p+r[0]}" ${st.a[p+r[0]]?'checked':''} ${st.submitted?'disabled':''}><span><b>${r[1]}</b> · ${r[2]} <span class="where">(${r[3]})</span></span></label>`).join('')}</div>
+      <div class="note" data-self="${p}"></div></div>`}
+const qk=(k,inner,extra='')=>`<div class="q" data-q="${k}" ${extra}>${inner}${fbDiv(k)}</div>`;
+const qn=(n,txt,inner,mk='')=>`<div class="qh"><span class="num">${n}</span><span class="qt">${txt}</span>${mk?`<span class="qm">${mk}</span>`:''}</div><div class="body">${inner}</div>`;
+const box = (k,label,inner) => `<div data-q="${k}" style="border:1.5px solid var(--line);border-radius:10px;padding:8px"><label class="f">${label}</label>${inner}${fbDiv(k)}</div>`;
+const gridW = (min,inner) => `<div class="q"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(${min}px,1fr));gap:8px">${inner}</div></div>`;
+
+function renderTask(i){
+  st.cur=i;save();renderTabs();
+  const last=i===TASKS.length-1;
+  let h=body(i);
+  h+=`<div class="nav"><button class="btn ghost" id="prevB" ${i===0?'style="visibility:hidden"':''}>← Previous</button>${st.submitted?`<button class="btn" id="toRes">Back to my result</button>`:''}${last?(st.submitted?'':`<button class="btn red" id="subB">Submit my writing ✓</button>`):`<button class="btn" id="nextB">Next task →</button>`}</div>`;
+  const A_=$('#qArea');A_.innerHTML=h;
+  A_.querySelectorAll('[data-k]').forEach(el=>{el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{st.a[el.dataset.k]=el.value;save();live(i)})});
+  A_.querySelectorAll('[data-pk]').forEach(b=>b.addEventListener('click',()=>{st.a[b.dataset.pk]=b.dataset.pv;save();live(i)}));
+  A_.querySelectorAll('[data-tg]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.tg,v=b.dataset.tv;let s=(A(k)||'').split('|').filter(Boolean);s=s.includes(v)?s.filter(x=>x!==v):[...s,v];st.a[k]=s.join('|');save();live(i)}));
+  A_.querySelectorAll('[data-c11]').forEach(el=>el.addEventListener('change',()=>{st.a['c11_'+el.dataset.c11]=el.checked;save()}));
+  A_.querySelectorAll('[data-rub]').forEach(el=>el.addEventListener('change',()=>{st.a[el.dataset.rub]=el.checked;save();live(i)}));
+  live(i);
+  if($('#prevB'))$('#prevB').onclick=()=>{renderTask(i-1);scrollTo({top:0,behavior:'smooth'})};
+  if($('#nextB'))$('#nextB').onclick=()=>{renderTask(i+1);scrollTo({top:0,behavior:'smooth'})};
+  if($('#subB'))$('#subB').onclick=()=>submit();
+  if($('#toRes'))$('#toRes').onclick=showResults;
+}
+/* ---------- flow ---------- */
+const prev=load();
+if(prev&&prev.name){st=prev;$('#nm').value=st.name;$('#cl').value=st.cls;
+  $('#resumeNote').textContent=st.submitted?'You have already submitted – press Start to see your result.':'Your saved writing will be restored.';}
+$('#startBtn').onclick=()=>{
+  const n=$('#nm').value.trim(),c=$('#cl').value.trim();
+  if(n.length<3){$('#startErr').textContent='Please write your full name.';return}
+  if(!c){$('#startErr').textContent='Please write your class or grade.';return}
+  if(st.name&&st.name!==n){st={name:'',cls:'',a:{},start:0,submitted:false,res:null,cur:0}}
+  st.name=n;st.cls=c;if(!st.start)st.start=Date.now();save();
+  $('#startScreen').classList.add('hidden');
+  if(st.submitted){showResults();return}
+  openTest();
+};
+function openTest(){$('#testScreen').classList.remove('hidden');$('#resScreen').classList.add('hidden');$('#who').textContent='👤 '+st.name+' · '+st.cls;renderTask(st.cur||0)}
+async function submit(){
+  const left=TASKS.filter(t=>!t.done()).length;
+  const ok=await modal('Submit your writing?',left?`You have <b>${left}</b> task${left>1?'s':''} not finished. You cannot change your writing after you submit.`:'You have completed every task. You cannot change your writing after you submit.',{ok:'Yes, submit'});
+  if(!ok)return;
+  st.submitted=true;
+  const secs=TASKS.map(t=>Math.min(t.max,t.chk().score));
+  st.res={total:secs.reduce((a,b)=>a+b,0),secs,time:Math.floor((Date.now()-st.start)/1000),at:new Date().toLocaleString()};
+  save();showResults();
+}
+function grade(p){return p>=85?'Excellent – your writing includes almost every required feature.':p>=70?'Very good. Check the red items in the checklist to improve further.':p>=50?'Good effort. Review each task’s checklist and add the missing features.':'Keep going! Read the checklist under each task and try again with your teacher’s help.'}
+function showResults(){
+  $('#testScreen').classList.add('hidden');$('#resScreen').classList.remove('hidden');$('#startScreen').classList.add('hidden');
+  const r=st.res,p=Math.round(r.total/TOTAL*100);
+  $('#resName').textContent=st.name+' · '+st.cls;$('#resScore').textContent=r.total;$('#resOut').textContent='out of '+TOTAL;$('#resGrade').textContent=p+'% of checklist features';$('#resMsg').textContent=grade(p);
+  setTimeout(()=>$('#ringC').style.strokeDashoffset=465-465*r.total/TOTAL,60);
+  $('#brk').innerHTML=TASKS.map((t,i)=>`<div class="br"><span>${t.id}. ${esc(t.title)}</span><span class="t"><i style="width:${r.secs[i]/t.max*100}%"></i></span><span class="s">${r.secs[i]}/${t.max}</span></div>`).join('');
+  $('#wcSum').innerHTML='<b>Words written:</b> '+TASKS.map(t=>`Task ${t.id}: ${t.words()}`).join(' · ')+' · <b>Total: '+TASKS.reduce((s,t)=>s+t.words(),0)+'</b>';
+  $('#selfBox').innerHTML='<b>Self-assessment</b> – '+SELF.map(([p,RB,lbl])=>{const [c,l]=selfScore(RB,p);return `${lbl}: Content ${c}/6 · Language ${l}/9 · Total ${c+l}/15`}).join(' · ');
+  scrollTo({top:0});
+}
+const SELF=[['rub5_',RUB5,'Task 5 essay'],['rub7_',RUB7,'Task 7 report'],['rub9_',RUB9,'Task 9 essay']];
+function resultText(){
+  const r=st.res,mm=Math.floor(r.time/60),tk=ok=>ok?'✓':'✗',v=k=>A(k).trim()||'—';
+  let s=`IGCSE ESL Writing Studio – Unit 18 (Feeding the world)\nName: ${st.name}\nClass: ${st.cls}\nChecklist score: ${r.total}/${TOTAL} (${Math.round(r.total/TOTAL*100)}%)\n`+
+   TASKS.map((t,i)=>`Task ${t.id} ${t.title}: ${r.secs[i]}/${t.max} (${t.words()} words)`).join('\n')+'\n'+
+   SELF.map(([p,RB,lbl])=>{const [c,l]=selfScore(RB,p);return `Self-assessment – ${lbl}: Content ${c}/6, Language ${l}/9`}).join('\n')+
+   `\nTime: ${mm} min · Submitted: ${r.at}\n`;
+  s+='\n— Task 1: Farming and food in pictures —\n'+PIC.map((p,k)=>`${k+1}. ${p[0]} – words: ${v('t1w'+k)} ${tk(p1w(k).ok)} · statement: ${A('t1m'+k)||'—'} ${tk(p1m(k).ok)}`).join('\n')+`\n\nB4 paragraph:\n${v('t1txt')}`;
+  s+='\n\n— Task 2: Food-production vocabulary —\nC1: '+C1S.map(x=>x[0]+' '+x[1].filter(y=>typeof y==='number').map(g=>`${v('t2g'+g)} ${tk(g2(g).ok)}`).join(' … ')).join(' · ')+`\n\nOpinion paragraph:\n${v('t2txt')}`;
+  s+='\n\n— Task 3: Expanded noun phrases —\n'+A4.map((x,k)=>`${'abcde'[k]} ${x[0]} → ${v('t3s'+k)} ${tk(s3(k).ok)}`).join('\n')+`\n\nD6c paragraph:\n${v('t3txt')}`;
+  s+='\n\n— Task 4: Planning a for-and-against essay —\nE4:\n'+N4.map((x,k)=>`${x[0]} – ${A('t4n'+k)||'—'} ${tk(n4(k).ok)}`).join('\n')+
+   '\nE3:\n'+E2.slice(2).map((x,k)=>{const ev=EV4.findIndex(y=>y[0]===x[0]);return `${x[0]} ${A('t4a'+k)||'—'} ${tk(e3(k).ok)}`+(ev>=0?` · evidence: ${v('t4q'+ev)} ${tk(ev4(ev).ok)}`:'')}).join('\n')+
+   '\nE5 plan:\n'+PL4.map((x,k)=>`${x[0]}: ${v('t4p'+k)} ${tk(pl4(k).ok)}`).join('\n');
+  s+=`\n\n— Task 5: Exam-style essay: lab-grown meat —\n${v('t5txt')}\n\nReflection:\n${v('t5ref')}`;
+  s+='\n\n— Task 6: Countable and uncountable nouns —\n'+R(0,2).map(k=>`★ ${v('t6c'+k)} ${tk(c6(k).ok)}`).join('\n')+'\n'+R(0,4).map(k=>`${k+1}. ${v('t6s'+k)} ${tk(s6(k).ok)}`).join('\n')+`\n\nF6 paragraph:\n${v('t6txt')}`;
+  s+=`\n\n— Task 7: Exam-style report: food production and the environment —\n${v('t7txt')}`;
+  const q=q8();
+  s+=`\n\n— Task 8: Project: food production collage —\nGroup: ${Q8.map((x,k)=>x[0]+': '+v('t8r'+k)).join(' · ')}\nQuestion: ${q?q[0]+' '+q[1]:'—'}\nHeading: ${v('t8h')}\nExplanation:\n${v('t8txt')}\nCaptions:\n`+R(0,3).map(k=>`${k+1}. ${v('t8c'+k)} ${tk(cp8(k).ok)}`).join('\n')+'\nQuestions for another group:\n'+R(0,2).map(k=>`${k+1}. ${v('t8x'+k)} ${tk(x8(k).ok)}`).join('\n');
+  s+=`\n\n— Task 9: Exam-style essay: teenagers and food production —\n${v('t9txt')}\n\nCheck your progress: ${R(0,7).map(k=>A('t9cp'+k)||'—').join(' · ')}\nPersonal goal: ${v('t9goal')}`;
+  return s;
+}
+
+
+$('#copyBtn').onclick=async()=>{const t=resultText();const ta=$('#copyArea');ta.value=t;ta.classList.remove('hidden');
+  try{await navigator.clipboard.writeText(t);toast('Result copied – paste it into a message to your teacher.')}catch(e){ta.select();toast('Select the text below and copy it.')}};
+$('#reviewBtn').onclick=()=>{openTest();renderTask(0);scrollTo({top:0})};
+$('#retryBtn').onclick=async()=>{if(!await modal('Start again?','All your writing will be cleared.',{ok:'Yes, start again'}))return;
+  const n=st.name,c=st.cls;st={name:n,cls:c,a:{},start:Date.now(),submitted:false,res:null,cur:0};showModel=false;save();openTest();scrollTo({top:0})};
+async function hsh(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.trim().toLowerCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('#teachBtn').onclick=async()=>{const c=await modal('Teacher access','Enter the teacher code to show the model answers.',{input:true,ok:'Unlock'});if(!c)return;
+  let ok=false;try{ok=(await hsh(c))===TEACHER_HASH}catch(e){}
+  if(!ok){toast('Incorrect code.');return}showModel=true;toast('Model answers unlocked.');openTest();renderTask(0)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
+</script>
