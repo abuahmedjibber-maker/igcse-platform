@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Zero Conditional Lab · Dr. Jibber Ahmed Mohammed</title>
+<meta name="description" content="Interactive grammar lesson: The Zero Conditional — Facts and things that are always true. Language focus, timeline and 50 auto-marked questions.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: coursebook-style language focus page — navy header band, sticky score bar, pronoun table, five colour-coded parts, results pop-up with retakes. */
+:root{
+  --bg:#f3f6f9; --paper:#ffffff; --ink:#152033; --muted:#5a6678; --line:#d9e0e8;
+  --navy:#1d2a6b; --teal:#0b8a8a; --sun:#f2c230; --good:#1f8a4c; --good-bg:#e6f4ec; --bad:#c23b3b; --bad-bg:#fbeaea;
+  --c-subj:#1d6fd1; --c-padj:#7046c9; --c-ppro:#c2571a; --c-refl:#0b8a8a; --c-mix:#b8336a;
+  --chip-ink:#ffffff; --head-ink:#ffffff; --shadow:0 1px 2px rgba(21,32,51,.06),0 6px 18px rgba(21,32,51,.06);
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1420; --paper:#161e2d; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3548;
+  --navy:#22306f; --teal:#2fb3b3; --sun:#f2c230; --good:#4cc47e; --good-bg:#16301f; --bad:#ef7a7a; --bad-bg:#3a1c1f;
+  --c-subj:#5b9cf0; --c-padj:#a184ec; --c-ppro:#ef8a4f; --c-refl:#2fb3b3; --c-mix:#ec6fa0;
+  --chip-ink:#0e1420; --head-ink:#ffffff; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1420; --paper:#161e2d; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3548;
+  --navy:#22306f; --teal:#2fb3b3; --sun:#f2c230; --good:#4cc47e; --good-bg:#16301f; --bad:#ef7a7a; --bad-bg:#3a1c1f;
+  --c-subj:#5b9cf0; --c-padj:#a184ec; --c-ppro:#ef8a4f; --c-refl:#2fb3b3; --c-mix:#ec6fa0;
+  --chip-ink:#0e1420; --head-ink:#ffffff; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* Header band */
+.band{background:var(--navy);color:var(--head-ink)}
+.band .wrap{padding-block:28px 26px;display:grid;gap:14px}
+.school{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.crest{width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--navy);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:14px;letter-spacing:0}
+.band h1{font-size:clamp(30px,6vw,46px);font-weight:800}
+.band h1 em{font-style:normal;color:var(--sun)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;opacity:.92}
+.meta b{font-weight:700}
+.idrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+.idrow label{font-size:14px;opacity:.9}
+.idrow input{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:8px 12px;color:var(--head-ink);min-width:0;width:min(320px,100%)}
+.idrow input::placeholder{color:rgba(255,255,255,.65)}
+
+/* Sticky score bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar .wrap{padding-block:10px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.score{font-family:var(--f-display);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{flex:1 1 160px;height:10px;border-radius:99px;background:var(--line);overflow:hidden;min-width:120px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--good));transition:width .35s}
+.jump{display:flex;flex-wrap:wrap;gap:6px}
+.jump a{font-family:var(--f-mono);font-size:13px;text-decoration:none;padding:4px 9px;border-radius:99px;background:var(--k);color:var(--chip-ink);white-space:nowrap}
+
+/* Intro / rules */
+.intro{padding-block:26px 8px;display:grid;gap:16px}
+.focus{background:var(--paper);border:2px solid var(--navy);border-radius:4px;box-shadow:var(--shadow)}
+.focus h2{background:var(--navy);color:var(--head-ink);font-size:16px;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px}
+.focus .in{padding:14px 16px;display:grid;gap:10px}
+.focus p{margin:0}
+.ex{font-style:italic}
+.ex u{text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.rule{border-left:5px solid var(--k);background:var(--bg);padding:8px 12px;border-radius:0 6px 6px 0}
+.rule b{font-family:var(--f-mono);color:var(--k)}
+.tip{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px dashed var(--teal);border-radius:8px;padding:12px 14px}
+.tip .dot{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sun);color:var(--navy);display:grid;place-items:center;font-weight:800;font-family:var(--f-display)}
+.howto{display:flex;flex-wrap:wrap;gap:8px}
+.howto span{font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--muted)}
+
+/* Sections */
+section.set{padding-block:26px 6px;scroll-margin-top:70px}
+.sethead{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.pron{font-family:var(--f-mono);font-size:22px;background:var(--k);color:var(--chip-ink);padding:4px 14px;border-radius:8px}
+.sethead h2{font-size:24px;flex:1 1 260px;min-width:0}
+.sethead .use{color:var(--muted);font-size:15px;flex-basis:100%}
+.setscore{font-family:var(--f-display);font-weight:700;font-variant-numeric:tabular-nums;color:var(--k)}
+.qlist{display:grid;gap:12px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);display:grid;gap:10px}
+.q.ok{border-color:var(--good)} .q.no{border-color:var(--bad)}
+.qtop{display:flex;gap:10px;align-items:baseline}
+.num{flex:none;font-family:var(--f-mono);font-size:13px;color:var(--k);border:1.5px solid var(--k);border-radius:6px;padding:1px 7px}
+.kind{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stem{margin:0;font-size:18px}
+.gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--k);text-align:center;font-weight:700;color:var(--k)}
+.src{display:grid;gap:2px;font-size:17px;padding-left:12px;border-left:3px solid var(--line)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.opts.long{grid-template-columns:1fr}
+.opt{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;transition:border-color .15s,transform .1s}
+.opt:hover:not(:disabled){border-color:var(--k)}
+.opt:active:not(:disabled){transform:scale(.99)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--good-bg);border-color:var(--good);font-weight:700}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);text-decoration:line-through}
+.opts:not(.long) .opt{font-family:var(--f-mono);text-align:center}
+.typerow{display:flex;flex-wrap:wrap;gap:8px}
+.typerow input{flex:1 1 180px;min-width:0;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-family:var(--f-mono)}
+.typerow input.right{border-color:var(--good);background:var(--good-bg)}
+.typerow input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.btn{border:0;border-radius:10px;padding:10px 18px;background:var(--k,var(--teal));color:var(--chip-ink);font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{border-radius:8px;padding:9px 12px;font-size:15.5px}
+.fb.ok{background:var(--good-bg);color:var(--ink);border-left:4px solid var(--good)}
+.fb.no{background:var(--bad-bg);color:var(--ink);border-left:4px solid var(--bad)}
+.fb strong{font-family:var(--f-display)}
+
+/* Results */
+.results{padding-block:30px 40px}
+.card{background:var(--paper);border:2px solid var(--navy);border-radius:14px;box-shadow:var(--shadow);padding:20px;display:grid;gap:16px}
+.card h2{font-size:26px}
+.big{font-family:var(--f-display);font-weight:800;font-size:54px;line-height:1;font-variant-numeric:tabular-nums;color:var(--teal)}
+.grid6{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.mini{border:1.5px solid var(--k);border-radius:10px;padding:8px 10px;display:grid;gap:2px}
+.mini b{font-family:var(--f-mono);color:var(--k)}
+.mini span{font-variant-numeric:tabular-nums;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+[hidden]{display:none!important}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+/* Watermark: once, centred on the screen */
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5;overflow:hidden}
+.wm span{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,7vw,72px);color:var(--ink);opacity:.07;transform:rotate(-30deg);white-space:nowrap;user-select:none}
+.author{display:grid;gap:0;line-height:1.3}
+.author b{color:var(--ink);font-family:var(--f-display);font-size:16px}
+.byline{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:15px;opacity:.95}
+.byline b{font-family:var(--f-display)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:520px){body{font-size:16px}.stem{font-size:17px}.jump{display:none}}
+/* Pronoun table */
+.ptable{width:100%;border-collapse:collapse;font-size:16px;background:var(--paper)}
+.ptable th,.ptable td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+.ptable th{font-family:var(--f-display);font-size:14px;color:#fff;background:var(--k)}
+.ptable td{font-family:var(--f-mono);font-size:15px}
+.ptable td:nth-child(2){color:var(--c-subj)} .ptable td:nth-child(3){color:var(--c-padj)} .ptable td:nth-child(4){color:var(--c-ppro)} .ptable td:nth-child(5){color:var(--c-refl)}
+.ptable td:first-child{font-family:var(--f-body);color:var(--muted);font-size:14px}
+.tscroll{overflow-x:auto;border-radius:6px}
+/* Attempts + results pop-up */
+.attempts{display:grid;gap:6px}
+.attempts h3{font-size:17px}
+.att{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:4px;font-variant-numeric:tabular-nums}
+.att b{font-family:var(--f-display)}
+.best{color:var(--good);font-weight:700}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(10,15,30,.62);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--paper);border:3px solid var(--navy);border-radius:16px;max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mhead{background:var(--navy);color:#fff;padding:16px 20px;display:grid;gap:4px}
+.mhead small{opacity:.85;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.mhead h2{font-size:24px}
+.mbody{padding:18px 20px;display:grid;gap:14px}
+.ring{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ring .big{font-size:60px}
+.mark{font-family:var(--f-display);font-weight:800;font-size:26px}
+.stamp{display:inline-block;font-family:var(--f-display);font-weight:800;padding:4px 12px;border-radius:99px;color:#fff;background:var(--k)}
+@media print{.bar,.actions,.modal,.typerow .btn{display:none!important}.q{break-inside:avoid;box-shadow:none}body{background:#fff}}
+
+:root{--c-s1:#1d6fd1;--c-s2:#7046c9;--c-s3:#c2571a;--c-s4:#0b8a8a;--c-s5:#b8336a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-s1:#5b9cf0;--c-s2:#a184ec;--c-s3:#ef8a4f;--c-s4:#2fb3b3;--c-s5:#ec6fa0}}
+:root[data-theme="dark"]{--c-s1:#5b9cf0;--c-s2:#a184ec;--c-s3:#ef8a4f;--c-s4:#2fb3b3;--c-s5:#ec6fa0}
+:root{--accent:#b8336a}
+
+/* Lesson additions: uses table, form cards, timeline, signal words, mistakes, navigation */
+.kicker{display:inline-flex;gap:8px;align-items:center;font-family:var(--f-mono);font-size:13px;background:var(--sun);color:var(--navy);padding:3px 10px;border-radius:99px;width:max-content;font-weight:700}
+.sub{font-size:18px;opacity:.92;margin-top:-6px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.crumbs a{color:var(--head-ink);opacity:.85}
+.key{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-left:5px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0}
+.key .ic{font-size:22px;line-height:1}
+.utab{width:100%;border-collapse:collapse;font-size:16px}
+.utab td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.utab td:first-child{font-weight:700;width:38%}
+.utab td:first-child::before{content:"✔ ";color:var(--good)}
+.utab td:last-child{font-style:italic}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.fcard{border:1.5px solid var(--k);border-radius:10px;overflow:hidden;background:var(--paper)}
+.fcard h3{background:var(--k);color:#fff;font-size:15px;padding:6px 12px;letter-spacing:.04em;text-transform:uppercase}
+.fcard .pat{font-family:var(--f-mono);font-size:14px;padding:8px 12px;border-bottom:1px dashed var(--line);color:var(--k)}
+.fcard ul{margin:0;padding:8px 12px 10px 28px;display:grid;gap:3px;font-size:15.5px}
+.ifgrid{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--accent);border-radius:10px;overflow:hidden}
+.ifgrid div{padding:10px 14px}
+.ifgrid .h{background:var(--accent);color:#fff;font-family:var(--f-display);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+.ifgrid .h small{display:block;font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:400;opacity:.9}
+.ifgrid .p{font-family:var(--f-mono);font-size:15px;font-weight:700;color:var(--accent);border-top:1px solid var(--line)}
+.ifgrid .p+.p{border-left:1px solid var(--line)}
+.ifgrid .x{grid-column:1/-1;border-top:1px solid var(--line);font-style:italic;background:var(--bg)}
+.note{font-size:15.5px;color:var(--muted)}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.order div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);display:grid;gap:4px}
+.order b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.order i{font-size:16px}.order small{color:var(--muted)}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:13.5px;text-align:center}
+.scale span{padding:8px 4px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.scale span.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.scale span.on::before{content:"● "}
+.tl{width:100%;height:auto;display:block;background:var(--bg);border-radius:8px}
+.tlkey{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--muted)}
+.sig{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sig b{margin-right:4px}
+.sig span{font-family:var(--f-mono);font-size:13.5px;border:1.5px solid var(--accent);color:var(--accent);border-radius:99px;padding:2px 10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.rem{background:var(--paper);border:1px dashed var(--teal);border-radius:8px;padding:12px 14px}
+.rem ul,.mis ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.mis{background:var(--paper);border:1px dashed var(--bad);border-radius:8px;padding:12px 14px}
+.mis li{list-style:none;margin-left:-20px}
+.mis .w{color:var(--bad);text-decoration:line-through}
+.mis .r{color:var(--good);font-weight:700}
+.lnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.lnav a{flex:1 1 220px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--paper);display:grid;gap:2px}
+.lnav a:hover{border-color:var(--accent)}
+.lnav small{color:var(--muted);font-size:13px}
+.lnav a.nx{text-align:right}
+.same{background:var(--bg);border-radius:8px;padding:10px 14px;display:grid;gap:4px;font-size:15.5px}
+@media (max-width:520px){.ifgrid{grid-template-columns:1fr}.ifgrid .p+.p{border-left:0}.scale{grid-template-columns:repeat(2,1fr)}}
+
+</style>
+</head>
+<body>
+
+<div class="wm" aria-hidden="true"><span>Dr. Jibber Ahmed Mohammed</span></div>
+<header class="band">
+  <div class="wrap">
+    <div class="school"><span class="crest">LIS</span>London International Schools · IGCSE English as a Second Language</div>
+    <div class="crumbs"><a href="../">← Conditional Sentences: all lessons</a></div>
+    <span class="kicker">Conditional 0 of 4 · Type 0</span>
+    <h1>The Zero Conditional <em>Lab</em></h1>
+    <div class="sub">Facts and things that are always true</div>
+    <div class="byline"><span>Prepared by</span><b>Dr. Jibber Ahmed Mohammed</b><span>· English Language Trainer &amp; Instructor</span></div>
+    <div class="meta"><span><b>Grammar focus</b></span><span>The Zero Conditional · form · use · questions · common mistakes</span><span>50 questions · 5 parts</span></div>
+    <div class="idrow">
+      <label for="studentName">Student name</label>
+      <input id="studentName" type="text" placeholder="Type your full name" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="score" id="totalScore">0 / 50</div>
+    <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+    <nav class="jump" id="jump" aria-label="Jump to part"></nav>
+  </div>
+</div>
+
+<main>
+  <div class="wrap intro">
+    <div class="focus" style="--k:var(--navy)"><h2>Language focus: The Zero Conditional</h2><div class="in"><div class="key"><span class="ic">💡</span><div><b>Key idea:</b> We use the zero conditional when the result always happens if the condition happens. It is about facts, not about one special time. In zero conditional sentences, if means the same as when or whenever.</div></div><div><div class="note" style="margin-bottom:6px"><b>How real is it?</b></div><div class="scale"><span class="on">Always true</span><span class="">Possible / likely</span><span class="">Unlikely / imaginary</span><span class="">Impossible (past)</span></div></div><h3 style="font-size:17px">When do we use it?</h3><div class="tscroll"><table class="utab"><tr><td>Scientific facts</td><td>If you heat ice, it melts.</td></tr><tr><td>General truths</td><td>If people don&#x27;t drink water, they get thirsty.</td></tr><tr><td>Habits and routines</td><td>If I wake up late, I take a taxi to work.</td></tr><tr><td>Instructions (if + imperative)</td><td>If the alarm rings, leave the building.</td></tr></table></div><h3 style="font-size:17px">Form</h3><div class="ifgrid"><div class="h">If-clause<small>the condition</small></div><div class="h">Main clause<small>the result</small></div><div class="p">If + present simple</div><div class="p">present simple</div><div class="x">If you mix red and white, you get pink.</div></div><p class="note">Instructions: If + present simple, + imperative → If you feel sick, see a doctor.</p><div class="order"><div><b>If-clause first</b><i>If water reaches 100°C, it boils.</i><small>→ use a comma ( , ) after the if-clause</small></div><div><b>Main clause first</b><i>Water boils if it reaches 100°C.</i><small>→ no comma</small></div></div><h3 style="font-size:17px">Form and examples</h3><div class="forms"><div class="fcard" style="--k:var(--good)"><h3>+ Affirmative</h3><div class="pat">If + subject + verb (s), subject + verb (s)</div><ul><li>If you heat water to 100°C, it boils.</li><li>If it rains, the streets get wet.</li><li>When my mother is tired, she goes to bed early.</li></ul></div><div class="fcard" style="--k:var(--bad)"><h3>− Negative</h3><div class="pat">If + subject + don&#x27;t / doesn&#x27;t + verb, subject + don&#x27;t / doesn&#x27;t + verb</div><ul><li>If you don&#x27;t water plants, they die.</li><li>If Ali doesn&#x27;t sleep well, he isn&#x27;t happy in the morning.</li><li>Plants don&#x27;t grow if they don&#x27;t get sunlight.</li></ul></div><div class="fcard" style="--k:var(--navy)"><h3>? Question</h3><div class="pat">What happens if …? / Do / Does + subject + verb … if …?</div><ul><li>What happens if you mix blue and yellow? → You get green.</li><li>Does ice melt if you heat it? → Yes, it does.</li><li>If you don&#x27;t eat breakfast, do you feel hungry? → Yes, I do.</li></ul></div></div><div class="sig"><b>Signal words:</b><span>if</span><span>when</span><span>whenever</span></div><div class="same"><b>🔁 Same idea, four conditionals</b><span>Zero: If I eat too much, I feel sick. (this always happens)</span><span>First: If I eat too much tonight, I will feel sick. (it may happen)</span><span>Second: If I ate a whole cake, I would feel sick. (imaginary)</span><span>Third: If I hadn&#x27;t eaten so much yesterday, I wouldn&#x27;t have felt sick. (past, too late)</span></div></div></div>
+    <div class="two"><div class="rem"><b>⭐ Remember</b><ul><li>Both clauses use the present simple: never use will in the zero conditional.</li><li>You can change if to when and the meaning stays the same: When you heat ice, it melts.</li></ul></div><div class="mis"><b>⚠ Common mistakes</b><ul><li><span class="w">✗ If you will heat ice, it melts.</span><br><span class="r">✓ If you heat ice, it melts.</span></li><li><span class="w">✗ If you heat ice, it will melt. (for a scientific fact)</span><br><span class="r">✓ If you heat ice, it melts.</span></li><li><span class="w">✗ If it rain, the ground get wet.</span><br><span class="r">✓ If it rains, the ground gets wet.</span></li></ul></div></div>
+    <div class="howto"><span>Choose the correct answer</span><span>Type the missing words</span><span>Choose the correct sentence</span><span>Marked instantly</span><span>See your mark at the end</span><span>Retake as many times as you like</span></div>
+  </div>
+
+  <div id="sets"></div>
+
+  <div class="wrap results" id="results">
+    <div class="card">
+      <h2 id="resTitle">Your results</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end">
+        <div class="big" id="resPct">0%</div>
+        <div><div id="resLine" style="font-weight:700">0 of 50 correct · 0 answered</div><div id="resBand" style="color:var(--muted)">Answer the questions to see your band.</div></div>
+      </div>
+      <div class="grid6" id="resGrid"></div>
+      <div class="attempts" id="attempts" hidden></div>
+      <div class="actions">
+        <button class="btn" id="toFirst" type="button" style="--k:var(--navy)">Go to first unanswered question</button>
+        <button class="btn" id="showMark" type="button" style="--k:var(--teal)" hidden>Show my mark</button>
+        <button class="btn ghost" id="resetBtn" type="button">Retake the worksheet</button>
+        <button class="btn ghost" id="printBtn" type="button">Print / save as PDF</button>
+      </div>
+      <div class="confirm" id="confirmBox" hidden>
+        <span>Clear all 50 answers and start a new attempt?</span>
+        <button class="btn" id="yesReset" type="button" style="--k:var(--bad)">Yes, retake</button>
+        <button class="btn ghost" id="noReset" type="button">Cancel</button>
+      </div>
+      <div class="lnav"><a href="../"><small>← Back to</small><b>All conditionals</b></a><a class="nx" href="../first-conditional/"><small>Next →</small><b>The First Conditional</b></a></div>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox">
+    <div class="mhead"><small>London International Schools · The Zero Conditional Lab · Prepared by Dr. Jibber Ahmed Mohammed</small><h2 id="mTitle">Well done — you have finished!</h2><span id="mWho"></span></div>
+    <div class="mbody">
+      <div class="ring"><div class="big" id="mPct">0%</div><div><div class="mark" id="mMark">0 / 50</div><span class="stamp" id="mStamp" style="--k:var(--teal)">Band</span></div></div>
+      <div id="mBand" style="font-weight:700"></div>
+      <div class="grid6" id="mGrid"></div>
+      <div id="mAtt" style="color:var(--muted);font-size:15px"></div>
+      <div class="actions">
+        <button class="btn" id="mRetake" type="button" style="--k:var(--navy)">Retake the worksheet</button>
+        <button class="btn ghost" id="mReview" type="button">Review my answers</button>
+        <a class="btn" style="--k:var(--teal);text-decoration:none" href="../first-conditional/">Next: The First Conditional →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap"><div class="author"><span>Prepared by</span><b>Dr. Jibber Ahmed Mohammed</b><span>English Language Trainer &amp; Instructor</span></div><span>London International Schools · IGCSE ESL · Conditional Sentences · The Zero Conditional</span></div></footer>
+
+<script>
+const SETS = [{"id": "s1", "chip": "if …", "short": "if-clause", "title": "The if-clause", "use": "The if-clause gives the condition. In the zero conditional it uses the present simple — never will.", "qs": [{"t": "mc", "s": "If you ___ ice, it melts.", "o": ["heat", "will heat", "heated", "heating"], "a": "heat", "e": "Zero conditional: If + present simple."}, {"t": "mc", "s": "If it ___, the streets get wet.", "o": ["rains", "rain", "will rain", "rained"], "a": "rains", "e": "it → rains (present simple with -s)."}, {"t": "mc", "s": "If my father ___ tired, he goes to bed early.", "o": ["is", "will be", "was", "be"], "a": "is", "e": "Present simple of be with he → is."}, {"t": "mc", "s": "If water ___ 100°C, it boils.", "o": ["reaches", "reach", "will reach", "reached"], "a": "reaches", "e": "water = it → reaches."}, {"t": "type", "s": "If you ___ (freeze) water, it turns into ice.", "a": ["freeze"], "e": "you + present simple: freeze.", "hint": {"will freeze": "Never use will in the if-clause: freeze.", "froze": "Zero conditional uses the present simple: freeze.", "freezes": "With you, no -s: freeze."}}, {"t": "type", "s": "If a baby ___ (feel) hungry, it cries.", "a": ["feels"], "e": "a baby = it → feels.", "hint": {"feel": "A baby = it, so add -s: feels.", "will feel": "Never use will in the if-clause: feels."}}, {"t": "type", "s": "If Huda ___ (drink) coffee at night, she can't sleep.", "a": ["drinks"], "e": "Huda = she → drinks.", "hint": {"drink": "Huda = she → drinks.", "will drink": "No will in the if-clause: drinks.", "drank": "This is a general habit → present simple: drinks."}}, {"t": "comb", "src": ["Which if-clause is correct?"], "o": ["If you will press this button, the light comes on.", "If you press this button, the light comes on.", "If you pressed this button, the light comes on.", "If you pressing this button, the light comes on."], "a": 1, "e": "If + present simple: If you press."}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["If the sun shine, the beach get crowded.", "If the sun shines, the beach gets crowded.", "If the sun will shine, the beach gets crowded.", "If the sun shined, the beach gets crowded."], "a": 1, "e": "the sun = it → shines; the beach = it → gets."}, {"t": "comb", "src": ["Which sentence means the same as:", "When I wake up late, I take a taxi."], "o": ["If I wake up late, I take a taxi.", "If I will wake up late, I take a taxi.", "If I woke up late, I would take a taxi.", "If I wake up late, I took a taxi."], "a": 0, "e": "In the zero conditional, if = when."}]}, {"id": "s2", "chip": "result", "short": "main clause", "title": "The main clause (the result)", "use": "The main clause gives the result that always happens. It also uses the present simple (or an imperative for instructions).", "qs": [{"t": "mc", "s": "If you mix blue and yellow, you ___ green.", "o": ["get", "will get", "got", "would get"], "a": "get", "e": "A fact → present simple in both clauses."}, {"t": "mc", "s": "If people don't drink water, they ___ thirsty.", "o": ["get", "gets", "will got", "getting"], "a": "get", "e": "people = they → get."}, {"t": "mc", "s": "If the alarm rings, ___ the building.", "o": ["leave", "you will leave", "left", "leaving"], "a": "leave", "e": "Instructions: If + present simple, + imperative."}, {"t": "mc", "s": "If you drop an egg, it ___.", "o": ["breaks", "break", "will broke", "broken"], "a": "breaks", "e": "it → breaks (present simple)."}, {"t": "type", "s": "If you heat butter, it ___ (melt).", "a": ["melts"], "e": "A scientific fact: it melts.", "hint": {"melt": "it → add -s: melts.", "will melt": "For a scientific fact use the present simple: melts."}}, {"t": "type", "s": "If plants get enough sunlight, they ___ (grow) quickly.", "a": ["grow"], "e": "they → grow.", "hint": {"grows": "plants = they → grow (no -s).", "will grow": "Facts use the present simple: grow."}}, {"t": "type", "s": "If you feel sick, ___ (see) a doctor. (instruction)", "a": ["see"], "e": "Instructions use the imperative: see.", "hint": {"you see": "For an instruction use the imperative only: see.", "will see": "For an instruction use the imperative: see.", "sees": "The imperative is the base verb: see."}}, {"t": "comb", "src": ["Which sentence is correct for a scientific fact?"], "o": ["If you heat ice, it will melt.", "If you heat ice, it melts.", "If you heat ice, it melted.", "If you heat ice, it would melt."], "a": 1, "e": "Scientific facts → present simple in both clauses."}, {"t": "comb", "src": ["Which sentence gives an instruction?"], "o": ["If you see a fire, call 998.", "If you see a fire, you called 998.", "If you see a fire, you would call 998.", "If you will see a fire, call 998."], "a": 0, "e": "If + present simple, + imperative (call)."}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["If my sister is tired, she go to bed early.", "If my sister is tired, she goes to bed early.", "If my sister is tired, she going to bed early.", "If my sister is tired, she will goes to bed early."], "a": 1, "e": "she → goes."}]}, {"id": "s3", "chip": "− / ?", "short": "neg & questions", "title": "Negatives and questions", "use": "Negatives: don't / doesn't + base verb. Questions: What happens if …? or Do / Does + subject + verb … if …?", "qs": [{"t": "mc", "s": "If you ___ water plants, they die.", "o": ["don't", "doesn't", "won't", "didn't"], "a": "don't", "e": "you → don't + base verb."}, {"t": "mc", "s": "If Ali ___ sleep well, he isn't happy in the morning.", "o": ["doesn't", "don't", "isn't", "won't"], "a": "doesn't", "e": "Ali = he → doesn't."}, {"t": "mc", "s": "What ___ if you mix red and white?", "o": ["happens", "happen", "does happen", "will happens"], "a": "happens", "e": "What happens if …? (what is the subject → happens)."}, {"t": "mc", "s": "“Does ice melt if you heat it?” “Yes, it ___.”", "o": ["does", "do", "melts", "is"], "a": "does", "e": "Short answer: Yes, it does."}, {"t": "type", "s": "Plants ___ (not / grow) if they don't get sunlight.", "a": ["don't grow", "do not grow"], "e": "plants = they → don't grow.", "hint": {"doesn't grow": "Plants = they → don't grow.", "won't grow": "Zero conditional: present simple → don't grow.", "not grow": "You need don't: don't grow."}}, {"t": "type", "s": "If my brother ___ (not / eat) breakfast, he feels hungry at school.", "a": ["doesn't eat", "does not eat"], "e": "he → doesn't + base verb.", "hint": {"don't eat": "My brother = he → doesn't eat.", "doesn't eats": "After doesn't use the base verb: eat.", "won't eat": "Use the present simple: doesn't eat."}}, {"t": "type", "s": "If you don't eat breakfast, ___ you feel hungry? (Type one word.)", "a": ["do"], "e": "Question with you → do.", "hint": {"does": "With you use do.", "will": "Zero conditional questions use do / does."}}, {"t": "comb", "src": ["Which question is correct?"], "o": ["What happen if you drop a glass?", "What happens if you drop a glass?", "What does happens if you drop a glass?", "What will happens if you drop a glass?"], "a": 1, "e": "What happens if …?"}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["If she doesn't drink water, she gets a headache.", "If she don't drink water, she gets a headache.", "If she doesn't drinks water, she gets a headache.", "If she won't drink water, she gets a headache."], "a": 0, "e": "she → doesn't + base verb drink."}, {"t": "comb", "src": ["Answer: “Does metal expand if you heat it?”"], "o": ["Yes, it expands.", "Yes, it does.", "Yes, it do.", "Yes, it will."], "a": 1, "e": "Short answer: Yes, it does."}]}, {"id": "s4", "chip": "use", "short": "meaning", "title": "Meaning, use and word order", "use": "Use the zero conditional for facts, general truths, habits and instructions. If = when. Put a comma after the if-clause when it comes first; no comma when the main clause comes first.", "qs": [{"t": "mc", "s": "In the zero conditional, if means the same as ___.", "o": ["when", "unless", "although", "because"], "a": "when", "e": "If = when / whenever in the zero conditional."}, {"t": "mc", "s": "The zero conditional is used for ___.", "o": ["facts that are always true", "imaginary situations", "past regrets", "unlikely future events"], "a": "facts that are always true", "e": "Zero = always true: facts, truths and habits."}, {"t": "mc", "s": "Which word can replace if? “___ I'm late, I take a taxi.”", "o": ["When", "Unless", "So", "But"], "a": "When", "e": "If = when, and the meaning stays the same."}, {"t": "mc", "s": "Water boils ___ it reaches 100°C.", "o": ["if", "if,", ", if", "unless"], "a": "if", "e": "Main clause first → no comma before if."}, {"t": "type", "s": "___ you heat ice, it melts. (Type the word that means the same as if.)", "a": ["when", "whenever"], "e": "In the zero conditional, if = when (or whenever).", "hint": {"unless": "Unless means if … not. Use when.", "because": "Use when: it means the same as if here."}}, {"t": "type", "s": "If the traffic is bad, I ___ (leave) home early. (a habit)", "a": ["leave"], "e": "A habit → present simple: leave.", "hint": {"will leave": "This is a habit that always happens → leave.", "leaves": "With I use the base verb: leave."}}, {"t": "type", "s": "If you touch fire, you ___ (burn) yourself. (a general truth)", "a": ["burn"], "e": "General truth → present simple: burn.", "hint": {"will burn": "A general truth uses the present simple: burn.", "burns": "With you, no -s: burn."}}, {"t": "comb", "src": ["Which sentence has the correct punctuation?"], "o": ["If it rains the ground gets wet.", "If it rains, the ground gets wet.", "The ground gets wet, if it rains.", "If, it rains the ground gets wet."], "a": 1, "e": "If-clause first → comma after it."}, {"t": "comb", "src": ["Which sentence is a zero conditional?"], "o": ["If I see Omar, I will tell him.", "If you heat iron, it gets hot.", "If I had wings, I would fly.", "If I had known, I would have come."], "a": 1, "e": "A fact with present simple in both clauses = zero conditional."}, {"t": "comb", "src": ["Which sentence describes a personal habit?"], "o": ["If I finish work early, I go to the gym.", "If I finish work early tomorrow, I will go to the gym.", "If I finished work early, I would go to the gym.", "If I had finished early, I would have gone to the gym."], "a": 0, "e": "Something that always happens for me = zero conditional."}]}, {"id": "s5", "chip": "mixed", "short": "mixed", "title": "Mixed review and common mistakes", "use": "Check everything: present simple in both clauses, -s / -es with he, she, it, no will, and the comma rule.", "qs": [{"t": "mc", "s": "If you ___ this button, the machine starts.", "o": ["press", "will press", "pressed", "presses"], "a": "press", "e": "If + present simple: press."}, {"t": "mc", "s": "When people ___ sleep, they feel tired.", "o": ["don't", "doesn't", "won't", "aren't"], "a": "don't", "e": "people = they → don't."}, {"t": "mc", "s": "If it ___ very hot, we stay indoors.", "o": ["is", "will be", "was", "be"], "a": "is", "e": "Present simple: it is."}, {"t": "mc", "s": "If you mix oil and water, they ___ mix.", "o": ["don't", "doesn't", "won't", "didn't"], "a": "don't", "e": "A fact → present simple: they don't."}, {"t": "type", "s": "If the ground ___ (get) wet, it becomes slippery.", "a": ["gets"], "e": "the ground = it → gets.", "hint": {"get": "The ground = it → gets.", "will get": "No will in the if-clause: gets."}}, {"t": "type", "s": "If you ___ (see) a fire, call 998.", "a": ["see"], "e": "If + present simple, + imperative.", "hint": {"will see": "No will in the if-clause: see.", "saw": "Use the present simple: see."}}, {"t": "type", "s": "If my mother ___ (not / feel) well, she rests.", "a": ["doesn't feel", "does not feel"], "e": "she → doesn't + base verb.", "hint": {"don't feel": "My mother = she → doesn't feel.", "doesn't feels": "After doesn't use the base verb: feel."}}, {"t": "comb", "src": ["Find the sentence with NO mistakes."], "o": ["If you will heat ice, it melts.", "If you heat ice, it melts.", "If you heat ice, it melt.", "If you heats ice, it melts."], "a": 1, "e": "Present simple in both clauses, -s with it."}, {"t": "comb", "src": ["Find the sentence with NO mistakes."], "o": ["If it rain, the ground get wet.", "If it rains, the ground gets wet.", "If it rains, the ground will gets wet.", "If it raining, the ground gets wet."], "a": 1, "e": "it → rains; the ground → gets."}, {"t": "comb", "src": ["Find the sentence with NO mistakes."], "o": ["Plants die, if they don't get water.", "Plants die if they don't get water.", "Plants dies if they don't get water.", "Plants die if they doesn't get water."], "a": 1, "e": "Main clause first → no comma; plants/they → die, don't."}]}];
+const TOTAL = 50;
+const STORE = "lis-conditionals-zero-conditional-v1";
+const TOPIC = "The Zero Conditional";
+let state = {name:"", ans:{}, attempt:1, history:[]};
+try { const s = JSON.parse(localStorage.getItem(STORE) || "null"); if (s && s.ans) state = Object.assign(state, s); } catch(e) {}
+try { if (!state.name) state.name = localStorage.getItem("lis-student-name") || ""; } catch(e) {}
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); localStorage.setItem("lis-student-name", state.name || ""); } catch(e) {} };
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => s.trim().toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+/g," ").replace(/[.,!?]+$/,"");
+function seeded(key){ let h=0; for (const c of key) h=(h*31+c.charCodeAt(0))>>>0; return () => (h=(h*1664525+1013904223)>>>0)/4294967296; }
+function shuffle(arr, key){ const r=seeded(key), a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+const kVar = id => `var(--c-${id})`;
+
+document.getElementById("jump").innerHTML = SETS.map((s,i) => `<a href="#set-${s.id}" style="--k:${kVar(s.id)}">${i+1} · ${s.short}</a>`).join("");
+
+let n = 0;
+const holder = document.getElementById("sets");
+const ALL = [];
+SETS.forEach((set, si) => {
+  const sec = document.createElement("section");
+  sec.className = "set"; sec.id = "set-" + set.id; sec.style.setProperty("--k", kVar(set.id));
+  sec.innerHTML = `<div class="wrap"><div class="sethead"><span class="pron">${esc(set.chip)}</span><h2>Part ${si+1} · ${esc(set.title)}</h2><span class="setscore" id="ss-${set.id}">0 / ${set.qs.length}</span><span class="use">${esc(set.use)}</span></div><div class="qlist"></div></div>`;
+  holder.appendChild(sec);
+  set.qs.forEach((q, qi) => { n++; q.id = `${set.id}-${qi}`; q.n = n; q.set = set.id; ALL.push(q); });
+});
+
+function build(){
+  SETS.forEach(set => {
+    const list = document.querySelector(`#set-${set.id} .qlist`); list.innerHTML = "";
+    set.qs.forEach(q => {
+      const id = q.id, key = id + "#" + state.attempt;
+      const el = document.createElement("div"); el.className = "q"; el.id = "q-" + id;
+      const kind = q.t === "mc" ? "Choose the correct answer" : q.t === "type" ? "Type the missing words" : "Choose the correct sentence";
+      let body = "";
+      if (q.t === "comb") {
+        body = `<div class="src">${q.src.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`;
+        body += `<div class="opts long">${shuffle(q.o.map((t,i)=>({t,i})), key).map(o=>`<button class="opt" type="button" data-i="${o.i}">${esc(o.t)}</button>`).join("")}</div>`;
+      } else {
+        body = `<p class="stem">${esc(q.s).replace("___", `<span class="gap" id="g-${id}">&nbsp;?&nbsp;</span>`)}</p>`;
+        if (q.t === "mc") body += `<div class="opts${q.o.some(o=>o.length>16)?" long":""}">${shuffle(q.o, key).map(o=>`<button class="opt" type="button" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+        else body += `<div class="typerow"><input id="in-${id}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Question ${q.n} answer" placeholder="Type your answer"><button class="btn" type="button" id="ck-${id}">Check</button></div>`;
+      }
+      el.innerHTML = `<div class="qtop"><span class="num">Q${q.n}</span><span class="kind">${kind}</span></div>${body}<div class="fb" id="fb-${id}" hidden></div>`;
+      list.appendChild(el);
+      if (q.t === "type") {
+        const inp = el.querySelector("input"), btn = el.querySelector("button");
+        const go = () => { if (inp.value.trim()) answer(q, inp.value); };
+        btn.addEventListener("click", go);
+        inp.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+      } else el.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => answer(q, q.t === "mc" ? b.dataset.v : +b.dataset.i)));
+    });
+  });
+  ALL.forEach(paint);
+}
+
+function correctOf(q, v){ return q.t === "type" ? q.a.map(norm).includes(norm(String(v))) : v === q.a; }
+function rightText(q){ return q.t === "comb" ? q.o[q.a] : q.t === "type" ? (q.show || q.a[0]) : q.a; }
+
+function paint(q){
+  const v = state.ans[q.id]; if (v === undefined) return;
+  const el = document.getElementById("q-" + q.id), fb = document.getElementById("fb-" + q.id);
+  const ok = correctOf(q, v);
+  el.classList.toggle("ok", ok); el.classList.toggle("no", !ok);
+  if (q.t === "type") {
+    const inp = document.getElementById("in-" + q.id);
+    inp.value = v; inp.disabled = true; inp.classList.add(ok ? "right" : "wrong");
+    document.getElementById("ck-" + q.id).disabled = true;
+  } else el.querySelectorAll(".opt").forEach(b => {
+    const val = q.t === "mc" ? b.dataset.v : +b.dataset.i;
+    b.disabled = true;
+    if (val === q.a) b.classList.add("right"); else if (val === v) b.classList.add("wrong");
+  });
+  const g = document.getElementById("g-" + q.id); if (g) g.textContent = rightText(q);
+  let extra = "";
+  if (!ok && q.t === "type" && q.hint) { const h = q.hint[norm(String(v))]; if (h) extra = " " + h; }
+  fb.hidden = false; fb.className = "fb " + (ok ? "ok" : "no");
+  fb.innerHTML = ok ? `<strong>Correct!</strong> ${esc(q.e)}` : `<strong>Not quite.</strong> The answer is <b>${esc(rightText(q))}</b>.${esc(extra)} ${esc(q.e)}`;
+}
+
+function answer(q, v){
+  if (state.ans[q.id] !== undefined) return;
+  state.ans[q.id] = v; save(); paint(q);
+  const r = tally();
+  if (r.done === TOTAL) finish(r);
+}
+
+const BANDS = [[90,"Excellent","You have mastered the " + TOPIC.toLowerCase() + "."],[75,"Very good","Review the questions in red, then retake to aim for 90%+."],[60,"Good","Read the language focus again for the parts you missed, then retake."],[0,"Keep practising","Study the form tables and examples carefully, then retake the worksheet."]];
+const bandOf = pct => BANDS.find(b => pct >= b[0]);
+
+function scores(){
+  let total = 0, done = 0;
+  const per = SETS.map(s => { let c=0,d=0; s.qs.forEach(q => { const v = state.ans[q.id]; if (v !== undefined){ d++; if (correctOf(q, v)) c++; } }); total+=c; done+=d; return {s,c,d}; });
+  return {total, done, per, pct: Math.round(total/TOTAL*100)};
+}
+
+function tally(){
+  const r = scores();
+  r.per.forEach(p => document.getElementById("ss-"+p.s.id).textContent = `${p.c} / ${p.s.qs.length}`);
+  document.getElementById("totalScore").textContent = `${r.total} / ${TOTAL}`;
+  document.getElementById("fill").style.width = (r.done/TOTAL*100) + "%";
+  const pct = r.done ? r.pct : 0;
+  document.getElementById("resPct").textContent = pct + "%";
+  document.getElementById("resLine").textContent = `${r.total} of ${TOTAL} correct · ${r.done} answered · Attempt ${state.attempt}`;
+  const name = state.name.trim();
+  document.getElementById("resTitle").textContent = name ? `Results for ${name}` : "Your results";
+  document.getElementById("resBand").textContent = r.done === TOTAL ? `${bandOf(pct)[1]} — ${bandOf(pct)[2]}` : r.done ? `${TOTAL-r.done} questions left to answer. Your final mark appears when you finish.` : "Answer the questions to see your band.";
+  document.getElementById("resGrid").innerHTML = r.per.map((p,i) => `<div class="mini" style="--k:${kVar(p.s.id)}"><b>Part ${i+1} · ${p.s.short}</b><span>${p.c} / ${p.s.qs.length}</span><small style="color:var(--muted)">${p.d} answered</small></div>`).join("");
+  document.getElementById("showMark").hidden = r.done !== TOTAL;
+  const att = document.getElementById("attempts");
+  if (state.history.length) {
+    const best = Math.max(...state.history.map(h => h.score));
+    att.hidden = false;
+    att.innerHTML = `<h3>Your attempts</h3>` + state.history.map(h => `<div class="att"><b>Attempt ${h.n}</b><span>${h.score} / ${TOTAL} (${Math.round(h.score/TOTAL*100)}%)</span><span>${esc(h.band)}</span><span style="color:var(--muted)">${esc(h.date)}</span>${h.score === best ? '<span class="best">★ Best</span>' : ""}</div>`).join("");
+  } else att.hidden = true;
+  return r;
+}
+
+const modal = document.getElementById("modal");
+function openModal(r){
+  const b = bandOf(r.pct), name = state.name.trim();
+  document.getElementById("mTitle").textContent = name ? `Well done, ${name}!` : "Well done — you have finished!";
+  document.getElementById("mWho").textContent = `Attempt ${state.attempt} · ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}`;
+  document.getElementById("mPct").textContent = r.pct + "%";
+  document.getElementById("mMark").textContent = `Your mark: ${r.total} / ${TOTAL}`;
+  const st = document.getElementById("mStamp"); st.textContent = b[1];
+  st.style.setProperty("--k", r.pct >= 75 ? "var(--good)" : r.pct >= 60 ? "var(--teal)" : "var(--bad)");
+  document.getElementById("mBand").textContent = b[2];
+  document.getElementById("mGrid").innerHTML = r.per.map((p,i) => `<div class="mini" style="--k:${kVar(p.s.id)}"><b>Part ${i+1}</b><span>${p.c} / ${p.s.qs.length}</span><small style="color:var(--muted)">${esc(p.s.title)}</small></div>`).join("");
+  const best = state.history.length ? Math.max(...state.history.map(h => h.score)) : r.total;
+  document.getElementById("mAtt").textContent = state.history.length > 1 ? `Best score so far: ${best} / ${TOTAL} across ${state.history.length} attempts. You can retake as many times as you like.` : "You can retake the worksheet as many times as you like — the options are shuffled each time.";
+  modal.hidden = false; document.getElementById("mRetake").focus();
+}
+function finish(r){
+  if (!state.history.some(h => h.n === state.attempt)) {
+    state.history.push({n: state.attempt, score: r.total, band: bandOf(r.pct)[1], date: new Date().toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})});
+    save(); tally();
+  }
+  setTimeout(() => openModal(r), 500);
+}
+function retake(){
+  state.ans = {}; state.attempt = (state.history.length ? Math.max(...state.history.map(h=>h.n)) : state.attempt) + 1;
+  save(); modal.hidden = true; document.getElementById("confirmBox").hidden = true;
+  build(); tally();
+  document.getElementById("set-s1").scrollIntoView({behavior:"smooth"});
+}
+
+const nameIn = document.getElementById("studentName");
+nameIn.value = state.name || "";
+nameIn.addEventListener("input", () => { state.name = nameIn.value; save(); tally(); });
+
+document.getElementById("toFirst").addEventListener("click", () => {
+  const q = ALL.find(q => state.ans[q.id] === undefined);
+  const el = q ? document.getElementById("q-" + q.id) : document.getElementById("set-s1");
+  el.scrollIntoView({behavior:"smooth", block:"center"});
+  if (q && q.t === "type") setTimeout(() => document.getElementById("in-" + q.id).focus(), 400);
+});
+document.getElementById("showMark").addEventListener("click", () => openModal(scores()));
+const box = document.getElementById("confirmBox");
+document.getElementById("resetBtn").addEventListener("click", () => { if (scores().done === TOTAL) retake(); else box.hidden = false; });
+document.getElementById("noReset").addEventListener("click", () => box.hidden = true);
+document.getElementById("yesReset").addEventListener("click", retake);
+document.getElementById("mRetake").addEventListener("click", retake);
+document.getElementById("mReview").addEventListener("click", () => { modal.hidden = true; document.getElementById("set-s1").scrollIntoView({behavior:"smooth"}); });
+modal.addEventListener("click", e => { if (e.target === modal) modal.hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") modal.hidden = true; });
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+build(); tally();
+</script>
+</body>
+</html>

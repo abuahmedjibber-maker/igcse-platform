@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Present Perfect Lab · Dr. Jibber Ahmed Mohammed</title>
+<meta name="description" content="Interactive grammar lesson: Present Perfect — Past actions connected to now. Language focus, timeline and 50 auto-marked questions.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: coursebook-style language focus page — navy header band, sticky score bar, pronoun table, five colour-coded parts, results pop-up with retakes. */
+:root{
+  --bg:#f3f6f9; --paper:#ffffff; --ink:#152033; --muted:#5a6678; --line:#d9e0e8;
+  --navy:#1d2a6b; --teal:#0b8a8a; --sun:#f2c230; --good:#1f8a4c; --good-bg:#e6f4ec; --bad:#c23b3b; --bad-bg:#fbeaea;
+  --c-subj:#1d6fd1; --c-padj:#7046c9; --c-ppro:#c2571a; --c-refl:#0b8a8a; --c-mix:#b8336a;
+  --chip-ink:#ffffff; --head-ink:#ffffff; --shadow:0 1px 2px rgba(21,32,51,.06),0 6px 18px rgba(21,32,51,.06);
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1420; --paper:#161e2d; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3548;
+  --navy:#22306f; --teal:#2fb3b3; --sun:#f2c230; --good:#4cc47e; --good-bg:#16301f; --bad:#ef7a7a; --bad-bg:#3a1c1f;
+  --c-subj:#5b9cf0; --c-padj:#a184ec; --c-ppro:#ef8a4f; --c-refl:#2fb3b3; --c-mix:#ec6fa0;
+  --chip-ink:#0e1420; --head-ink:#ffffff; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1420; --paper:#161e2d; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3548;
+  --navy:#22306f; --teal:#2fb3b3; --sun:#f2c230; --good:#4cc47e; --good-bg:#16301f; --bad:#ef7a7a; --bad-bg:#3a1c1f;
+  --c-subj:#5b9cf0; --c-padj:#a184ec; --c-ppro:#ef8a4f; --c-refl:#2fb3b3; --c-mix:#ec6fa0;
+  --chip-ink:#0e1420; --head-ink:#ffffff; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* Header band */
+.band{background:var(--navy);color:var(--head-ink)}
+.band .wrap{padding-block:28px 26px;display:grid;gap:14px}
+.school{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.crest{width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--navy);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:14px;letter-spacing:0}
+.band h1{font-size:clamp(30px,6vw,46px);font-weight:800}
+.band h1 em{font-style:normal;color:var(--sun)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;opacity:.92}
+.meta b{font-weight:700}
+.idrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+.idrow label{font-size:14px;opacity:.9}
+.idrow input{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:8px 12px;color:var(--head-ink);min-width:0;width:min(320px,100%)}
+.idrow input::placeholder{color:rgba(255,255,255,.65)}
+
+/* Sticky score bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar .wrap{padding-block:10px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.score{font-family:var(--f-display);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{flex:1 1 160px;height:10px;border-radius:99px;background:var(--line);overflow:hidden;min-width:120px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--good));transition:width .35s}
+.jump{display:flex;flex-wrap:wrap;gap:6px}
+.jump a{font-family:var(--f-mono);font-size:13px;text-decoration:none;padding:4px 9px;border-radius:99px;background:var(--k);color:var(--chip-ink);white-space:nowrap}
+
+/* Intro / rules */
+.intro{padding-block:26px 8px;display:grid;gap:16px}
+.focus{background:var(--paper);border:2px solid var(--navy);border-radius:4px;box-shadow:var(--shadow)}
+.focus h2{background:var(--navy);color:var(--head-ink);font-size:16px;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px}
+.focus .in{padding:14px 16px;display:grid;gap:10px}
+.focus p{margin:0}
+.ex{font-style:italic}
+.ex u{text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.rule{border-left:5px solid var(--k);background:var(--bg);padding:8px 12px;border-radius:0 6px 6px 0}
+.rule b{font-family:var(--f-mono);color:var(--k)}
+.tip{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px dashed var(--teal);border-radius:8px;padding:12px 14px}
+.tip .dot{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sun);color:var(--navy);display:grid;place-items:center;font-weight:800;font-family:var(--f-display)}
+.howto{display:flex;flex-wrap:wrap;gap:8px}
+.howto span{font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--muted)}
+
+/* Sections */
+section.set{padding-block:26px 6px;scroll-margin-top:70px}
+.sethead{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.pron{font-family:var(--f-mono);font-size:22px;background:var(--k);color:var(--chip-ink);padding:4px 14px;border-radius:8px}
+.sethead h2{font-size:24px;flex:1 1 260px;min-width:0}
+.sethead .use{color:var(--muted);font-size:15px;flex-basis:100%}
+.setscore{font-family:var(--f-display);font-weight:700;font-variant-numeric:tabular-nums;color:var(--k)}
+.qlist{display:grid;gap:12px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);display:grid;gap:10px}
+.q.ok{border-color:var(--good)} .q.no{border-color:var(--bad)}
+.qtop{display:flex;gap:10px;align-items:baseline}
+.num{flex:none;font-family:var(--f-mono);font-size:13px;color:var(--k);border:1.5px solid var(--k);border-radius:6px;padding:1px 7px}
+.kind{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stem{margin:0;font-size:18px}
+.gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--k);text-align:center;font-weight:700;color:var(--k)}
+.src{display:grid;gap:2px;font-size:17px;padding-left:12px;border-left:3px solid var(--line)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.opts.long{grid-template-columns:1fr}
+.opt{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;transition:border-color .15s,transform .1s}
+.opt:hover:not(:disabled){border-color:var(--k)}
+.opt:active:not(:disabled){transform:scale(.99)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--good-bg);border-color:var(--good);font-weight:700}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);text-decoration:line-through}
+.opts:not(.long) .opt{font-family:var(--f-mono);text-align:center}
+.typerow{display:flex;flex-wrap:wrap;gap:8px}
+.typerow input{flex:1 1 180px;min-width:0;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-family:var(--f-mono)}
+.typerow input.right{border-color:var(--good);background:var(--good-bg)}
+.typerow input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.btn{border:0;border-radius:10px;padding:10px 18px;background:var(--k,var(--teal));color:var(--chip-ink);font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{border-radius:8px;padding:9px 12px;font-size:15.5px}
+.fb.ok{background:var(--good-bg);color:var(--ink);border-left:4px solid var(--good)}
+.fb.no{background:var(--bad-bg);color:var(--ink);border-left:4px solid var(--bad)}
+.fb strong{font-family:var(--f-display)}
+
+/* Results */
+.results{padding-block:30px 40px}
+.card{background:var(--paper);border:2px solid var(--navy);border-radius:14px;box-shadow:var(--shadow);padding:20px;display:grid;gap:16px}
+.card h2{font-size:26px}
+.big{font-family:var(--f-display);font-weight:800;font-size:54px;line-height:1;font-variant-numeric:tabular-nums;color:var(--teal)}
+.grid6{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.mini{border:1.5px solid var(--k);border-radius:10px;padding:8px 10px;display:grid;gap:2px}
+.mini b{font-family:var(--f-mono);color:var(--k)}
+.mini span{font-variant-numeric:tabular-nums;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+[hidden]{display:none!important}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+/* Watermark: once, centred on the screen */
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5;overflow:hidden}
+.wm span{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,7vw,72px);color:var(--ink);opacity:.07;transform:rotate(-30deg);white-space:nowrap;user-select:none}
+.author{display:grid;gap:0;line-height:1.3}
+.author b{color:var(--ink);font-family:var(--f-display);font-size:16px}
+.byline{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:15px;opacity:.95}
+.byline b{font-family:var(--f-display)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:520px){body{font-size:16px}.stem{font-size:17px}.jump{display:none}}
+/* Pronoun table */
+.ptable{width:100%;border-collapse:collapse;font-size:16px;background:var(--paper)}
+.ptable th,.ptable td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+.ptable th{font-family:var(--f-display);font-size:14px;color:#fff;background:var(--k)}
+.ptable td{font-family:var(--f-mono);font-size:15px}
+.ptable td:nth-child(2){color:var(--c-subj)} .ptable td:nth-child(3){color:var(--c-padj)} .ptable td:nth-child(4){color:var(--c-ppro)} .ptable td:nth-child(5){color:var(--c-refl)}
+.ptable td:first-child{font-family:var(--f-body);color:var(--muted);font-size:14px}
+.tscroll{overflow-x:auto;border-radius:6px}
+/* Attempts + results pop-up */
+.attempts{display:grid;gap:6px}
+.attempts h3{font-size:17px}
+.att{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:4px;font-variant-numeric:tabular-nums}
+.att b{font-family:var(--f-display)}
+.best{color:var(--good);font-weight:700}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(10,15,30,.62);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--paper);border:3px solid var(--navy);border-radius:16px;max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mhead{background:var(--navy);color:#fff;padding:16px 20px;display:grid;gap:4px}
+.mhead small{opacity:.85;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.mhead h2{font-size:24px}
+.mbody{padding:18px 20px;display:grid;gap:14px}
+.ring{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ring .big{font-size:60px}
+.mark{font-family:var(--f-display);font-weight:800;font-size:26px}
+.stamp{display:inline-block;font-family:var(--f-display);font-weight:800;padding:4px 12px;border-radius:99px;color:#fff;background:var(--k)}
+@media print{.bar,.actions,.modal,.typerow .btn{display:none!important}.q{break-inside:avoid;box-shadow:none}body{background:#fff}}
+
+:root{--c-s1:#1d6fd1;--c-s2:#7046c9;--c-s3:#c2571a;--c-s4:#0b8a8a;--c-s5:#b8336a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-s1:#5b9cf0;--c-s2:#a184ec;--c-s3:#ef8a4f;--c-s4:#2fb3b3;--c-s5:#ec6fa0}}
+:root[data-theme="dark"]{--c-s1:#5b9cf0;--c-s2:#a184ec;--c-s3:#ef8a4f;--c-s4:#2fb3b3;--c-s5:#ec6fa0}
+:root{--accent:#0b8a8a}
+
+/* Lesson additions: uses table, form cards, timeline, signal words, mistakes, navigation */
+.kicker{display:inline-flex;gap:8px;align-items:center;font-family:var(--f-mono);font-size:13px;background:var(--sun);color:var(--navy);padding:3px 10px;border-radius:99px;width:max-content;font-weight:700}
+.sub{font-size:18px;opacity:.92;margin-top:-6px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.crumbs a{color:var(--head-ink);opacity:.85}
+.key{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-left:5px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0}
+.key .ic{font-size:22px;line-height:1}
+.utab{width:100%;border-collapse:collapse;font-size:16px}
+.utab td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.utab td:first-child{font-weight:700;width:38%}
+.utab td:first-child::before{content:"✔ ";color:var(--good)}
+.utab td:last-child{font-style:italic}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.fcard{border:1.5px solid var(--k);border-radius:10px;overflow:hidden;background:var(--paper)}
+.fcard h3{background:var(--k);color:#fff;font-size:15px;padding:6px 12px;letter-spacing:.04em;text-transform:uppercase}
+.fcard .pat{font-family:var(--f-mono);font-size:14px;padding:8px 12px;border-bottom:1px dashed var(--line);color:var(--k)}
+.fcard ul{margin:0;padding:8px 12px 10px 28px;display:grid;gap:3px;font-size:15.5px}
+.ifgrid{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--accent);border-radius:10px;overflow:hidden}
+.ifgrid div{padding:10px 14px}
+.ifgrid .h{background:var(--accent);color:#fff;font-family:var(--f-display);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+.ifgrid .h small{display:block;font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:400;opacity:.9}
+.ifgrid .p{font-family:var(--f-mono);font-size:15px;font-weight:700;color:var(--accent);border-top:1px solid var(--line)}
+.ifgrid .p+.p{border-left:1px solid var(--line)}
+.ifgrid .x{grid-column:1/-1;border-top:1px solid var(--line);font-style:italic;background:var(--bg)}
+.note{font-size:15.5px;color:var(--muted)}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.order div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);display:grid;gap:4px}
+.order b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.order i{font-size:16px}.order small{color:var(--muted)}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:13.5px;text-align:center}
+.scale span{padding:8px 4px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.scale span.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.scale span.on::before{content:"● "}
+.tl{width:100%;height:auto;display:block;background:var(--bg);border-radius:8px}
+.tlkey{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--muted)}
+.sig{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sig b{margin-right:4px}
+.sig span{font-family:var(--f-mono);font-size:13.5px;border:1.5px solid var(--accent);color:var(--accent);border-radius:99px;padding:2px 10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.rem{background:var(--paper);border:1px dashed var(--teal);border-radius:8px;padding:12px 14px}
+.rem ul,.mis ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.mis{background:var(--paper);border:1px dashed var(--bad);border-radius:8px;padding:12px 14px}
+.mis li{list-style:none;margin-left:-20px}
+.mis .w{color:var(--bad);text-decoration:line-through}
+.mis .r{color:var(--good);font-weight:700}
+.lnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.lnav a{flex:1 1 220px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--paper);display:grid;gap:2px}
+.lnav a:hover{border-color:var(--accent)}
+.lnav small{color:var(--muted);font-size:13px}
+.lnav a.nx{text-align:right}
+.same{background:var(--bg);border-radius:8px;padding:10px 14px;display:grid;gap:4px;font-size:15.5px}
+@media (max-width:520px){.ifgrid{grid-template-columns:1fr}.ifgrid .p+.p{border-left:0}.scale{grid-template-columns:repeat(2,1fr)}}
+
+</style>
+</head>
+<body>
+
+<div class="wm" aria-hidden="true"><span>Dr. Jibber Ahmed Mohammed</span></div>
+<header class="band">
+  <div class="wrap">
+    <div class="school"><span class="crest">LIS</span>London International Schools · IGCSE English as a Second Language</div>
+    <div class="crumbs"><a href="../">← The English Tenses: all lessons</a></div>
+    <span class="kicker">Tense 3 of 12 · Present tenses</span>
+    <h1>Present Perfect <em>Lab</em></h1>
+    <div class="sub">Past actions connected to now</div>
+    <div class="byline"><span>Prepared by</span><b>Dr. Jibber Ahmed Mohammed</b><span>· English Language Trainer &amp; Instructor</span></div>
+    <div class="meta"><span><b>Grammar focus</b></span><span>Present Perfect · form · use · questions · common mistakes</span><span>50 questions · 5 parts</span></div>
+    <div class="idrow">
+      <label for="studentName">Student name</label>
+      <input id="studentName" type="text" placeholder="Type your full name" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="score" id="totalScore">0 / 50</div>
+    <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+    <nav class="jump" id="jump" aria-label="Jump to part"></nav>
+  </div>
+</div>
+
+<main>
+  <div class="wrap intro">
+    <div class="focus" style="--k:var(--navy)"><h2>Language focus: Present Perfect</h2><div class="in"><div class="key"><span class="ic">💡</span><div><b>Key idea:</b> We use the present perfect for a past action that is connected to the present: it has a result now, it is a life experience, or it continues up to now. The exact time is not important.</div></div><svg class="tl" viewBox="0 0 600 150" role="img" aria-label="A past action at an unknown time connected to now"><line x1="20" y1="92" x2="575" y2="92" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/><path d="M575 86 L588 92 L575 98Z" fill="currentColor" fill-opacity=".45"/><line x1="300" y1="22" x2="300" y2="106" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="4 4"/><text x="300" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">NOW</text><text x="40" y="124" font-size="12" fill="currentColor" fill-opacity=".6">PAST</text><text x="560" y="124" text-anchor="end" font-size="12" fill="currentColor" fill-opacity=".6">FUTURE</text><path d="M142 84 L158 100 M158 84 L142 100" stroke="#0b8a8a" stroke-width="3.5" stroke-linecap="round"/><text x="150" y="74" text-anchor="middle" font-size="12.5" fill="currentColor">time not important</text><path d="M160 68 Q226.0 34 292 68" fill="none" stroke="#0b8a8a" stroke-width="2" stroke-dasharray="5 4"/><path d="M285 60 L292 70 L296 58" fill="none" stroke="#0b8a8a" stroke-width="2"/><text x="226.0" y="42" text-anchor="middle" font-size="12.5" fill="currentColor">result / experience now</text></svg><div class="tlkey"><span>✕ = an action at one point in time</span><span>∿∿ = an action in progress</span><span>▬ = an action that lasts for some time</span><span>┆ = a point in time (by …)</span></div><h3 style="font-size:17px">When do we use it?</h3><div class="tscroll"><table class="utab"><tr><td>Past action with a result now</td><td>I have lost my keys. (I can&#x27;t open the door.)</td></tr><tr><td>Life experiences</td><td>She has visited London twice.</td></tr><tr><td>Unfinished time (for / since)</td><td>We have lived here since 2019.</td></tr><tr><td>Recent actions (just, already, yet)</td><td>He has just finished his homework.</td></tr></table></div><h3 style="font-size:17px">Form and examples</h3><div class="forms"><div class="fcard" style="--k:var(--good)"><h3>+ Affirmative</h3><div class="pat">subject + have / has + past participle</div><ul><li>I have finished my work.</li><li>She has been to Egypt.</li><li>They have bought a new car.</li></ul></div><div class="fcard" style="--k:var(--bad)"><h3>− Negative</h3><div class="pat">subject + haven&#x27;t / hasn&#x27;t + past participle</div><ul><li>I haven&#x27;t seen that film.</li><li>He hasn&#x27;t called yet.</li><li>We haven&#x27;t eaten lunch.</li></ul></div><div class="fcard" style="--k:var(--navy)"><h3>? Question</h3><div class="pat">Have / Has + subject + past participle …?</div><ul><li>Have you ever been to Japan? → No, I haven&#x27;t.</li><li>Has she finished? → Yes, she has.</li><li>How long have you known him? → For five years.</li></ul></div></div><div class="sig"><b>Signal words:</b><span>just</span><span>already</span><span>yet</span><span>ever</span><span>never</span><span>for</span><span>since</span><span>so far</span><span>recently</span><span>twice</span></div></div></div>
+    <div class="two"><div class="rem"><b>⭐ Remember</b><ul><li>for + a period (for two years) · since + a starting point (since 2019).</li><li>Do not use it with a finished time: yesterday, last year, in 2020 → use the past simple.</li></ul></div><div class="mis"><b>⚠ Common mistakes</b><ul><li><span class="w">✗ I have seen him yesterday.</span><br><span class="r">✓ I saw him yesterday.</span></li><li><span class="w">✗ She has went home.</span><br><span class="r">✓ She has gone home.</span></li></ul></div></div>
+    <div class="howto"><span>Choose the correct answer</span><span>Type the missing words</span><span>Choose the correct sentence</span><span>Marked instantly</span><span>See your mark at the end</span><span>Retake as many times as you like</span></div>
+  </div>
+
+  <div id="sets"></div>
+
+  <div class="wrap results" id="results">
+    <div class="card">
+      <h2 id="resTitle">Your results</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end">
+        <div class="big" id="resPct">0%</div>
+        <div><div id="resLine" style="font-weight:700">0 of 50 correct · 0 answered</div><div id="resBand" style="color:var(--muted)">Answer the questions to see your band.</div></div>
+      </div>
+      <div class="grid6" id="resGrid"></div>
+      <div class="attempts" id="attempts" hidden></div>
+      <div class="actions">
+        <button class="btn" id="toFirst" type="button" style="--k:var(--navy)">Go to first unanswered question</button>
+        <button class="btn" id="showMark" type="button" style="--k:var(--teal)" hidden>Show my mark</button>
+        <button class="btn ghost" id="resetBtn" type="button">Retake the worksheet</button>
+        <button class="btn ghost" id="printBtn" type="button">Print / save as PDF</button>
+      </div>
+      <div class="confirm" id="confirmBox" hidden>
+        <span>Clear all 50 answers and start a new attempt?</span>
+        <button class="btn" id="yesReset" type="button" style="--k:var(--bad)">Yes, retake</button>
+        <button class="btn ghost" id="noReset" type="button">Cancel</button>
+      </div>
+      <div class="lnav"><a href="../present-continuous/"><small>← Previous</small><b>Present Continuous</b></a><a class="nx" href="../present-perfect-continuous/"><small>Next →</small><b>Present Perfect Continuous</b></a></div>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox">
+    <div class="mhead"><small>London International Schools · Present Perfect Lab · Prepared by Dr. Jibber Ahmed Mohammed</small><h2 id="mTitle">Well done — you have finished!</h2><span id="mWho"></span></div>
+    <div class="mbody">
+      <div class="ring"><div class="big" id="mPct">0%</div><div><div class="mark" id="mMark">0 / 50</div><span class="stamp" id="mStamp" style="--k:var(--teal)">Band</span></div></div>
+      <div id="mBand" style="font-weight:700"></div>
+      <div class="grid6" id="mGrid"></div>
+      <div id="mAtt" style="color:var(--muted);font-size:15px"></div>
+      <div class="actions">
+        <button class="btn" id="mRetake" type="button" style="--k:var(--navy)">Retake the worksheet</button>
+        <button class="btn ghost" id="mReview" type="button">Review my answers</button>
+        <a class="btn" style="--k:var(--teal);text-decoration:none" href="../present-perfect-continuous/">Next: Present Perfect Continuous →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap"><div class="author"><span>Prepared by</span><b>Dr. Jibber Ahmed Mohammed</b><span>English Language Trainer &amp; Instructor</span></div><span>London International Schools · IGCSE ESL · The English Tenses · Present Perfect</span></div></footer>
+
+<script>
+const SETS = [{"id": "s1", "chip": "+ form", "short": "affirmative", "title": "Affirmative sentences", "use": "Use have with I, you, we, they and has with he, she, it, then the past participle (V3): finished, gone, seen, written.", "qs": [{"t": "mc", "s": "Hurry up! The bus ___ already left.", "o": ["has", "have", "is", "had"], "a": "has", "e": "The bus = it → has + past participle."}, {"t": "mc", "s": "I have ___ my homework, so I can play now.", "o": ["finished", "finish", "finishing", "finishes"], "a": "finished", "e": "After have we use the past participle: finished."}, {"t": "mc", "s": "My cousins ___ to Turkey three times.", "o": ["have been", "has been", "have be", "has gone"], "a": "have been", "e": "My cousins = they → have + been (a life experience)."}, {"t": "mc", "s": "Noura has ___ a new laptop.", "o": ["bought", "buyed", "buy", "boughted"], "a": "bought", "e": "buy → bought → bought (irregular)."}, {"t": "type", "s": "Faisal ___ (write) three emails this morning.", "a": ["has written", "'s written"], "e": "he → has + written (write → wrote → written).", "hint": {"has wrote": "Use the past participle: written.", "have written": "Faisal = he → has.", "has writen": "Spelling: written has two t's."}}, {"t": "type", "s": "We ___ (live) in Madinah since 2019.", "a": ["have lived", "'ve lived"], "e": "Unfinished time with since → have lived.", "hint": {"live": "Since 2019 up to now → have lived.", "has lived": "With we use have.", "lived": "Add the helper: have lived."}}, {"t": "type", "s": "Oh no! I ___ (lose) my wallet.", "a": ["have lost", "'ve lost"], "e": "A past action with a result now → have lost.", "hint": {"has lost": "With I use have.", "have losed": "lose → lost → lost.", "lost": "The result matters now → have lost."}}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["She has went home.", "She has gone home.", "She have gone home.", "She has go home."], "a": 1, "e": "go → went → gone. After has use gone."}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["They have eaten all the dates.", "They has eaten all the dates.", "They have ate all the dates.", "They have eat all the dates."], "a": 0, "e": "they + have + eaten (eat → ate → eaten)."}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["He has just arrive.", "He have just arrived.", "He has just arrived.", "He just has arrived."], "a": 2, "e": "has + just + past participle."}]}, {"id": "s2", "chip": "− form", "short": "negative", "title": "Negative sentences", "use": "Use haven't (have not) or hasn't (has not) + past participle. Yet often goes at the end of negative sentences.", "qs": [{"t": "mc", "s": "I ___ seen that film. Is it good?", "o": ["haven't", "hasn't", "didn't", "don't"], "a": "haven't", "e": "With I → haven't + past participle."}, {"t": "mc", "s": "Ahmed hasn't ___ me yet.", "o": ["called", "call", "calling", "calls"], "a": "called", "e": "After hasn't use the past participle: called."}, {"t": "mc", "s": "The guests ___ arrived yet.", "o": ["haven't", "hasn't", "didn't", "aren't"], "a": "haven't", "e": "The guests = they → haven't."}, {"t": "mc", "s": "She has ___ been to Europe.", "o": ["never", "ever", "yet", "not ever"], "a": "never", "e": "has never been = not at any time in her life."}, {"t": "type", "s": "We ___ (not / eat) lunch. We're very hungry.", "a": ["haven't eaten", "have not eaten"], "e": "we + haven't + eaten.", "hint": {"hasn't eaten": "With we use haven't.", "haven't ate": "Use the past participle: eaten.", "didn't eat": "The result is now (we're hungry) → haven't eaten."}}, {"t": "type", "s": "My brother ___ (not / finish) his project yet.", "a": ["hasn't finished", "has not finished"], "e": "he + hasn't + finished.", "hint": {"haven't finished": "My brother = he → hasn't.", "hasn't finish": "Use the past participle: finished.", "didn't finish": "With yet use the present perfect: hasn't finished."}}, {"t": "type", "s": "I ___ (not / see) Omar since Ramadan.", "a": ["haven't seen", "have not seen"], "e": "Unfinished time with since → haven't seen.", "hint": {"didn't see": "Since Ramadan up to now → haven't seen.", "haven't saw": "see → saw → seen: haven't seen.", "hasn't seen": "With I use haven't."}}, {"t": "comb", "src": ["Make this sentence negative:", "The shop has opened."], "o": ["The shop hasn't opened yet.", "The shop haven't opened yet.", "The shop hasn't open yet.", "The shop didn't opened yet."], "a": 0, "e": "has → hasn't + past participle; yet goes at the end."}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["I haven't never been to China.", "I have never been to China.", "I have not never been to China.", "I never have been to China."], "a": 1, "e": "Never is already negative: have never been (no double negative)."}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["They hasn't taken the test.", "They haven't took the test.", "They haven't taken the test.", "They didn't have taken the test."], "a": 2, "e": "they + haven't + taken (take → took → taken)."}]}, {"id": "s3", "chip": "? form", "short": "questions", "title": "Questions and short answers", "use": "Have / Has + subject + past participle? Use ever for life experiences and How long …? with for / since. Short answers: Yes, I have. / No, she hasn't.", "qs": [{"t": "mc", "s": "___ you ever been to Japan?", "o": ["Have", "Has", "Did", "Are"], "a": "Have", "e": "With you → Have + subject + past participle."}, {"t": "mc", "s": "___ Mona finished her report yet?", "o": ["Has", "Have", "Did", "Is"], "a": "Has", "e": "Mona = she → Has."}, {"t": "mc", "s": "How long have you ___ Khalid?", "o": ["known", "knew", "know", "knowing"], "a": "known", "e": "know → knew → known."}, {"t": "mc", "s": "“Has the plane landed?” “Yes, it ___.”", "o": ["has", "have", "did", "is"], "a": "has", "e": "Short answer with it → Yes, it has."}, {"t": "type", "s": "“Have you done your homework?” “No, I ___.” (Type one word.)", "a": ["haven't"], "e": "Negative short answer → No, I haven't.", "hint": {"didn't": "The question uses have → No, I haven't.", "hasn't": "With I use haven't.", "have not": "Short answers use the short form: haven't."}}, {"t": "type", "s": "___ (she / ever / ride) a camel? (Type the helper verb, the subject, ever and the verb.)", "a": ["has she ever ridden"], "show": "Has she ever ridden", "e": "Has + she + ever + ridden (ride → rode → ridden).", "hint": {"has she ever rode": "Use the past participle: ridden.", "have she ever ridden": "With she use Has.", "did she ever ride": "For life experience use the present perfect: Has she ever ridden."}}, {"t": "type", "s": "How long ___ (they / work) here? (Type the helper verb, the subject and the verb.)", "a": ["have they worked"], "e": "How long + have + they + worked.", "hint": {"has they worked": "With they use have.", "they have worked": "In a question, put have before the subject.", "did they work": "Up to now → have they worked."}}, {"t": "comb", "src": ["Which question is correct?"], "o": ["Have you ever eat sushi?", "Have you ever eaten sushi?", "Did you ever eaten sushi?", "Has you ever eaten sushi?"], "a": 1, "e": "Have + you + ever + eaten."}, {"t": "comb", "src": ["Which question is correct?"], "o": ["How long have you lived in Riyadh?", "How long you have lived in Riyadh?", "How long did you lived in Riyadh?", "How long have you live in Riyadh?"], "a": 0, "e": "How long + have + you + lived."}, {"t": "comb", "src": ["Answer: “Have your parents visited Abha?”"], "o": ["Yes, they did.", "Yes, they has.", "Yes, they have.", "Yes, they visited."], "a": 2, "e": "The question uses have → Yes, they have."}]}, {"id": "s4", "chip": "use", "short": "when to use", "title": "When do we use it?", "use": "Present perfect = no finished time (ever, never, just, already, yet, for, since, so far). Past simple = a finished time (yesterday, last year, in 2020, ago). For + a period · since + a starting point.", "qs": [{"t": "mc", "s": "I ___ him yesterday at the mall.", "o": ["saw", "have seen", "has seen", "have saw"], "a": "saw", "e": "Yesterday = finished time → past simple, not present perfect."}, {"t": "mc", "s": "We have lived in this house ___ ten years.", "o": ["for", "since", "ago", "during"], "a": "for", "e": "Ten years is a period → for."}, {"t": "mc", "s": "She has worked at the hospital ___ 2018.", "o": ["since", "for", "ago", "from"], "a": "since", "e": "2018 is a starting point → since."}, {"t": "mc", "s": "I can't open the door. I ___ my key.", "o": ["have lost", "lost", "lose", "am losing"], "a": "have lost", "e": "A past action with a result now (I can't open the door) → present perfect."}, {"t": "type", "s": "Mansour ___ (visit) Egypt twice in his life.", "a": ["has visited", "'s visited"], "e": "A life experience, no time given → has visited.", "hint": {"visited": "In his life (no finished time) → has visited.", "have visited": "Mansour = he → has."}}, {"t": "type", "s": "They ___ (move) to Jeddah in 2021.", "a": ["moved"], "e": "In 2021 = a finished time → past simple: moved.", "hint": {"have moved": "In 2021 is a finished time → use the past simple: moved.", "has moved": "In 2021 is a finished time → moved."}}, {"t": "type", "s": "The match is over. Our team ___ (just / win)! (Type the helper verb, just and the verb.)", "a": ["has just won", "'s just won"], "e": "A very recent action → has just won.", "hint": {"just won": "Use has: has just won.", "has just win": "win → won → won.", "have just won": "Our team = it → has."}}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["I have seen him yesterday.", "I saw him yesterday.", "I have saw him yesterday.", "I seen him yesterday."], "a": 1, "e": "Yesterday = finished time → past simple."}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["She has been a teacher since five years.", "She has been a teacher for five years.", "She is a teacher for five years.", "She was a teacher since five years."], "a": 1, "e": "Five years is a period → for. Up to now → present perfect."}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["Have you finished the report yet?", "Have you finished yet the report?", "Did you finish yet the report?", "Have you yet finished the report?"], "a": 0, "e": "Yet usually goes at the end of the question."}]}, {"id": "s5", "chip": "mixed", "short": "mixed", "title": "Mixed review and common mistakes", "use": "Check have / has, the past participle (V3), for / since, and finished-time words that need the past simple.", "qs": [{"t": "mc", "s": "Abdullah ___ in this company since he graduated.", "o": ["has worked", "worked", "works", "have worked"], "a": "has worked", "e": "Since + a starting point, up to now → has worked."}, {"t": "mc", "s": "I've ___ finished. Let's go!", "o": ["already", "yet", "ever", "since"], "a": "already", "e": "Already = sooner than expected, in positive sentences."}, {"t": "mc", "s": "How many cups of coffee ___ today?", "o": ["have you drunk", "did you drank", "have you drank", "you have drunk"], "a": "have you drunk", "e": "Today is unfinished → present perfect: have you drunk (drink → drank → drunk)."}, {"t": "mc", "s": "My grandfather ___ in 2015.", "o": ["retired", "has retired", "have retired", "has retire"], "a": "retired", "e": "In 2015 = finished time → past simple."}, {"t": "type", "s": "So far this year, Hessa ___ (read) twelve books.", "a": ["has read", "'s read"], "e": "So far = up to now → has read.", "hint": {"read": "So far → present perfect: has read.", "has readed": "read → read → read.", "have read": "Hessa = she → has."}}, {"t": "type", "s": "___ (you / ever / meet) a famous person? (Type the helper verb, the subject, ever and the verb.)", "a": ["have you ever met"], "show": "Have you ever met", "e": "Have + you + ever + met (meet → met → met).", "hint": {"did you ever meet": "For life experience use: Have you ever met.", "have you ever meet": "Use the past participle: met.", "has you ever met": "With you use Have."}}, {"t": "type", "s": "The children ___ (not / do) their homework yet.", "a": ["haven't done", "have not done"], "e": "they + haven't + done.", "hint": {"haven't did": "do → did → done: haven't done.", "hasn't done": "The children = they → haven't.", "didn't do": "With yet use the present perfect."}}, {"t": "comb", "src": ["Find the sentence with NO mistakes."], "o": ["I have went to Makkah many times.", "I have been to Makkah many times.", "I has been to Makkah many times.", "I was been to Makkah many times."], "a": 1, "e": "have + been (go → went → gone/been)."}, {"t": "comb", "src": ["Find the sentence with NO mistakes."], "o": ["We have known each other since ten years.", "We know each other for ten years.", "We have known each other for ten years.", "We have knew each other for ten years."], "a": 2, "e": "have + known + for + a period."}, {"t": "comb", "src": ["Find the sentence with NO mistakes."], "o": ["Did you ever been to Oman?", "Have you ever been to Oman?", "Have you ever went to Oman?", "Has you ever been to Oman?"], "a": 1, "e": "Have + you + ever + been."}]}];
+const TOTAL = 50;
+const STORE = "lis-tenses-present-perfect-v1";
+const TOPIC = "Present Perfect";
+let state = {name:"", ans:{}, attempt:1, history:[]};
+try { const s = JSON.parse(localStorage.getItem(STORE) || "null"); if (s && s.ans) state = Object.assign(state, s); } catch(e) {}
+try { if (!state.name) state.name = localStorage.getItem("lis-student-name") || ""; } catch(e) {}
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); localStorage.setItem("lis-student-name", state.name || ""); } catch(e) {} };
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => s.trim().toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+/g," ").replace(/[.,!?]+$/,"");
+function seeded(key){ let h=0; for (const c of key) h=(h*31+c.charCodeAt(0))>>>0; return () => (h=(h*1664525+1013904223)>>>0)/4294967296; }
+function shuffle(arr, key){ const r=seeded(key), a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+const kVar = id => `var(--c-${id})`;
+
+document.getElementById("jump").innerHTML = SETS.map((s,i) => `<a href="#set-${s.id}" style="--k:${kVar(s.id)}">${i+1} · ${s.short}</a>`).join("");
+
+let n = 0;
+const holder = document.getElementById("sets");
+const ALL = [];
+SETS.forEach((set, si) => {
+  const sec = document.createElement("section");
+  sec.className = "set"; sec.id = "set-" + set.id; sec.style.setProperty("--k", kVar(set.id));
+  sec.innerHTML = `<div class="wrap"><div class="sethead"><span class="pron">${esc(set.chip)}</span><h2>Part ${si+1} · ${esc(set.title)}</h2><span class="setscore" id="ss-${set.id}">0 / ${set.qs.length}</span><span class="use">${esc(set.use)}</span></div><div class="qlist"></div></div>`;
+  holder.appendChild(sec);
+  set.qs.forEach((q, qi) => { n++; q.id = `${set.id}-${qi}`; q.n = n; q.set = set.id; ALL.push(q); });
+});
+
+function build(){
+  SETS.forEach(set => {
+    const list = document.querySelector(`#set-${set.id} .qlist`); list.innerHTML = "";
+    set.qs.forEach(q => {
+      const id = q.id, key = id + "#" + state.attempt;
+      const el = document.createElement("div"); el.className = "q"; el.id = "q-" + id;
+      const kind = q.t === "mc" ? "Choose the correct answer" : q.t === "type" ? "Type the missing words" : "Choose the correct sentence";
+      let body = "";
+      if (q.t === "comb") {
+        body = `<div class="src">${q.src.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`;
+        body += `<div class="opts long">${shuffle(q.o.map((t,i)=>({t,i})), key).map(o=>`<button class="opt" type="button" data-i="${o.i}">${esc(o.t)}</button>`).join("")}</div>`;
+      } else {
+        body = `<p class="stem">${esc(q.s).replace("___", `<span class="gap" id="g-${id}">&nbsp;?&nbsp;</span>`)}</p>`;
+        if (q.t === "mc") body += `<div class="opts${q.o.some(o=>o.length>16)?" long":""}">${shuffle(q.o, key).map(o=>`<button class="opt" type="button" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+        else body += `<div class="typerow"><input id="in-${id}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Question ${q.n} answer" placeholder="Type your answer"><button class="btn" type="button" id="ck-${id}">Check</button></div>`;
+      }
+      el.innerHTML = `<div class="qtop"><span class="num">Q${q.n}</span><span class="kind">${kind}</span></div>${body}<div class="fb" id="fb-${id}" hidden></div>`;
+      list.appendChild(el);
+      if (q.t === "type") {
+        const inp = el.querySelector("input"), btn = el.querySelector("button");
+        const go = () => { if (inp.value.trim()) answer(q, inp.value); };
+        btn.addEventListener("click", go);
+        inp.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+      } else el.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => answer(q, q.t === "mc" ? b.dataset.v : +b.dataset.i)));
+    });
+  });
+  ALL.forEach(paint);
+}
+
+function correctOf(q, v){ return q.t === "type" ? q.a.map(norm).includes(norm(String(v))) : v === q.a; }
+function rightText(q){ return q.t === "comb" ? q.o[q.a] : q.t === "type" ? (q.show || q.a[0]) : q.a; }
+
+function paint(q){
+  const v = state.ans[q.id]; if (v === undefined) return;
+  const el = document.getElementById("q-" + q.id), fb = document.getElementById("fb-" + q.id);
+  const ok = correctOf(q, v);
+  el.classList.toggle("ok", ok); el.classList.toggle("no", !ok);
+  if (q.t === "type") {
+    const inp = document.getElementById("in-" + q.id);
+    inp.value = v; inp.disabled = true; inp.classList.add(ok ? "right" : "wrong");
+    document.getElementById("ck-" + q.id).disabled = true;
+  } else el.querySelectorAll(".opt").forEach(b => {
+    const val = q.t === "mc" ? b.dataset.v : +b.dataset.i;
+    b.disabled = true;
+    if (val === q.a) b.classList.add("right"); else if (val === v) b.classList.add("wrong");
+  });
+  const g = document.getElementById("g-" + q.id); if (g) g.textContent = rightText(q);
+  let extra = "";
+  if (!ok && q.t === "type" && q.hint) { const h = q.hint[norm(String(v))]; if (h) extra = " " + h; }
+  fb.hidden = false; fb.className = "fb " + (ok ? "ok" : "no");
+  fb.innerHTML = ok ? `<strong>Correct!</strong> ${esc(q.e)}` : `<strong>Not quite.</strong> The answer is <b>${esc(rightText(q))}</b>.${esc(extra)} ${esc(q.e)}`;
+}
+
+function answer(q, v){
+  if (state.ans[q.id] !== undefined) return;
+  state.ans[q.id] = v; save(); paint(q);
+  const r = tally();
+  if (r.done === TOTAL) finish(r);
+}
+
+const BANDS = [[90,"Excellent","You have mastered the " + TOPIC.toLowerCase() + "."],[75,"Very good","Review the questions in red, then retake to aim for 90%+."],[60,"Good","Read the language focus again for the parts you missed, then retake."],[0,"Keep practising","Study the form tables and examples carefully, then retake the worksheet."]];
+const bandOf = pct => BANDS.find(b => pct >= b[0]);
+
+function scores(){
+  let total = 0, done = 0;
+  const per = SETS.map(s => { let c=0,d=0; s.qs.forEach(q => { const v = state.ans[q.id]; if (v !== undefined){ d++; if (correctOf(q, v)) c++; } }); total+=c; done+=d; return {s,c,d}; });
+  return {total, done, per, pct: Math.round(total/TOTAL*100)};
+}
+
+function tally(){
+  const r = scores();
+  r.per.forEach(p => document.getElementById("ss-"+p.s.id).textContent = `${p.c} / ${p.s.qs.length}`);
+  document.getElementById("totalScore").textContent = `${r.total} / ${TOTAL}`;
+  document.getElementById("fill").style.width = (r.done/TOTAL*100) + "%";
+  const pct = r.done ? r.pct : 0;
+  document.getElementById("resPct").textContent = pct + "%";
+  document.getElementById("resLine").textContent = `${r.total} of ${TOTAL} correct · ${r.done} answered · Attempt ${state.attempt}`;
+  const name = state.name.trim();
+  document.getElementById("resTitle").textContent = name ? `Results for ${name}` : "Your results";
+  document.getElementById("resBand").textContent = r.done === TOTAL ? `${bandOf(pct)[1]} — ${bandOf(pct)[2]}` : r.done ? `${TOTAL-r.done} questions left to answer. Your final mark appears when you finish.` : "Answer the questions to see your band.";
+  document.getElementById("resGrid").innerHTML = r.per.map((p,i) => `<div class="mini" style="--k:${kVar(p.s.id)}"><b>Part ${i+1} · ${p.s.short}</b><span>${p.c} / ${p.s.qs.length}</span><small style="color:var(--muted)">${p.d} answered</small></div>`).join("");
+  document.getElementById("showMark").hidden = r.done !== TOTAL;
+  const att = document.getElementById("attempts");
+  if (state.history.length) {
+    const best = Math.max(...state.history.map(h => h.score));
+    att.hidden = false;
+    att.innerHTML = `<h3>Your attempts</h3>` + state.history.map(h => `<div class="att"><b>Attempt ${h.n}</b><span>${h.score} / ${TOTAL} (${Math.round(h.score/TOTAL*100)}%)</span><span>${esc(h.band)}</span><span style="color:var(--muted)">${esc(h.date)}</span>${h.score === best ? '<span class="best">★ Best</span>' : ""}</div>`).join("");
+  } else att.hidden = true;
+  return r;
+}
+
+const modal = document.getElementById("modal");
+function openModal(r){
+  const b = bandOf(r.pct), name = state.name.trim();
+  document.getElementById("mTitle").textContent = name ? `Well done, ${name}!` : "Well done — you have finished!";
+  document.getElementById("mWho").textContent = `Attempt ${state.attempt} · ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}`;
+  document.getElementById("mPct").textContent = r.pct + "%";
+  document.getElementById("mMark").textContent = `Your mark: ${r.total} / ${TOTAL}`;
+  const st = document.getElementById("mStamp"); st.textContent = b[1];
+  st.style.setProperty("--k", r.pct >= 75 ? "var(--good)" : r.pct >= 60 ? "var(--teal)" : "var(--bad)");
+  document.getElementById("mBand").textContent = b[2];
+  document.getElementById("mGrid").innerHTML = r.per.map((p,i) => `<div class="mini" style="--k:${kVar(p.s.id)}"><b>Part ${i+1}</b><span>${p.c} / ${p.s.qs.length}</span><small style="color:var(--muted)">${esc(p.s.title)}</small></div>`).join("");
+  const best = state.history.length ? Math.max(...state.history.map(h => h.score)) : r.total;
+  document.getElementById("mAtt").textContent = state.history.length > 1 ? `Best score so far: ${best} / ${TOTAL} across ${state.history.length} attempts. You can retake as many times as you like.` : "You can retake the worksheet as many times as you like — the options are shuffled each time.";
+  modal.hidden = false; document.getElementById("mRetake").focus();
+}
+function finish(r){
+  if (!state.history.some(h => h.n === state.attempt)) {
+    state.history.push({n: state.attempt, score: r.total, band: bandOf(r.pct)[1], date: new Date().toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})});
+    save(); tally();
+  }
+  setTimeout(() => openModal(r), 500);
+}
+function retake(){
+  state.ans = {}; state.attempt = (state.history.length ? Math.max(...state.history.map(h=>h.n)) : state.attempt) + 1;
+  save(); modal.hidden = true; document.getElementById("confirmBox").hidden = true;
+  build(); tally();
+  document.getElementById("set-s1").scrollIntoView({behavior:"smooth"});
+}
+
+const nameIn = document.getElementById("studentName");
+nameIn.value = state.name || "";
+nameIn.addEventListener("input", () => { state.name = nameIn.value; save(); tally(); });
+
+document.getElementById("toFirst").addEventListener("click", () => {
+  const q = ALL.find(q => state.ans[q.id] === undefined);
+  const el = q ? document.getElementById("q-" + q.id) : document.getElementById("set-s1");
+  el.scrollIntoView({behavior:"smooth", block:"center"});
+  if (q && q.t === "type") setTimeout(() => document.getElementById("in-" + q.id).focus(), 400);
+});
+document.getElementById("showMark").addEventListener("click", () => openModal(scores()));
+const box = document.getElementById("confirmBox");
+document.getElementById("resetBtn").addEventListener("click", () => { if (scores().done === TOTAL) retake(); else box.hidden = false; });
+document.getElementById("noReset").addEventListener("click", () => box.hidden = true);
+document.getElementById("yesReset").addEventListener("click", retake);
+document.getElementById("mRetake").addEventListener("click", retake);
+document.getElementById("mReview").addEventListener("click", () => { modal.hidden = true; document.getElementById("set-s1").scrollIntoView({behavior:"smooth"}); });
+modal.addEventListener("click", e => { if (e.target === modal) modal.hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") modal.hidden = true; });
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+build(); tally();
+</script>
+</body>
+</html>

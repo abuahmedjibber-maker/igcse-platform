@@ -15,3 +15,8 @@ Designed by Mr. Jibber Ahmed Mohammed - B.Ed, M.A, TKT and TESOL certified.
 All 20 coursebook units as interactive lessons: https://abuahmedjibber-maker.github.io/igcse-platform/lessons/
 
 Each unit has click-to-reveal answers, a lesson menu, Word Lab (flashcards, meaning match, spelling), an auto-marked Unit Challenge with certificate, a classroom timer, teacher notes, links to the live listening, reading and writing pages, and a downloadable interactive PowerPoint. Live worksheets for every unit are in `worksheets/`.
+
+## Interactive grammar: tenses and conditionals
+
+- The 12 English tenses (one interactive lesson each, 50 auto-marked questions): https://abuahmedjibber-maker.github.io/igcse-platform/grammar/tenses/
+- Conditional sentences, zero to third: https://abuahmedjibber-maker.github.io/igcse-platform/grammar/conditionals/

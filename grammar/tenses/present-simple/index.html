@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Present Simple Lab · Dr. Jibber Ahmed Mohammed</title>
+<meta name="description" content="Interactive grammar lesson: Present Simple — Habits, routines and facts. Language focus, timeline and 50 auto-marked questions.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: coursebook-style language focus page — navy header band, sticky score bar, pronoun table, five colour-coded parts, results pop-up with retakes. */
+:root{
+  --bg:#f3f6f9; --paper:#ffffff; --ink:#152033; --muted:#5a6678; --line:#d9e0e8;
+  --navy:#1d2a6b; --teal:#0b8a8a; --sun:#f2c230; --good:#1f8a4c; --good-bg:#e6f4ec; --bad:#c23b3b; --bad-bg:#fbeaea;
+  --c-subj:#1d6fd1; --c-padj:#7046c9; --c-ppro:#c2571a; --c-refl:#0b8a8a; --c-mix:#b8336a;
+  --chip-ink:#ffffff; --head-ink:#ffffff; --shadow:0 1px 2px rgba(21,32,51,.06),0 6px 18px rgba(21,32,51,.06);
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1420; --paper:#161e2d; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3548;
+  --navy:#22306f; --teal:#2fb3b3; --sun:#f2c230; --good:#4cc47e; --good-bg:#16301f; --bad:#ef7a7a; --bad-bg:#3a1c1f;
+  --c-subj:#5b9cf0; --c-padj:#a184ec; --c-ppro:#ef8a4f; --c-refl:#2fb3b3; --c-mix:#ec6fa0;
+  --chip-ink:#0e1420; --head-ink:#ffffff; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1420; --paper:#161e2d; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3548;
+  --navy:#22306f; --teal:#2fb3b3; --sun:#f2c230; --good:#4cc47e; --good-bg:#16301f; --bad:#ef7a7a; --bad-bg:#3a1c1f;
+  --c-subj:#5b9cf0; --c-padj:#a184ec; --c-ppro:#ef8a4f; --c-refl:#2fb3b3; --c-mix:#ec6fa0;
+  --chip-ink:#0e1420; --head-ink:#ffffff; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* Header band */
+.band{background:var(--navy);color:var(--head-ink)}
+.band .wrap{padding-block:28px 26px;display:grid;gap:14px}
+.school{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.crest{width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--navy);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:14px;letter-spacing:0}
+.band h1{font-size:clamp(30px,6vw,46px);font-weight:800}
+.band h1 em{font-style:normal;color:var(--sun)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;opacity:.92}
+.meta b{font-weight:700}
+.idrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+.idrow label{font-size:14px;opacity:.9}
+.idrow input{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:8px 12px;color:var(--head-ink);min-width:0;width:min(320px,100%)}
+.idrow input::placeholder{color:rgba(255,255,255,.65)}
+
+/* Sticky score bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar .wrap{padding-block:10px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.score{font-family:var(--f-display);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{flex:1 1 160px;height:10px;border-radius:99px;background:var(--line);overflow:hidden;min-width:120px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--good));transition:width .35s}
+.jump{display:flex;flex-wrap:wrap;gap:6px}
+.jump a{font-family:var(--f-mono);font-size:13px;text-decoration:none;padding:4px 9px;border-radius:99px;background:var(--k);color:var(--chip-ink);white-space:nowrap}
+
+/* Intro / rules */
+.intro{padding-block:26px 8px;display:grid;gap:16px}
+.focus{background:var(--paper);border:2px solid var(--navy);border-radius:4px;box-shadow:var(--shadow)}
+.focus h2{background:var(--navy);color:var(--head-ink);font-size:16px;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px}
+.focus .in{padding:14px 16px;display:grid;gap:10px}
+.focus p{margin:0}
+.ex{font-style:italic}
+.ex u{text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.rule{border-left:5px solid var(--k);background:var(--bg);padding:8px 12px;border-radius:0 6px 6px 0}
+.rule b{font-family:var(--f-mono);color:var(--k)}
+.tip{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px dashed var(--teal);border-radius:8px;padding:12px 14px}
+.tip .dot{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sun);color:var(--navy);display:grid;place-items:center;font-weight:800;font-family:var(--f-display)}
+.howto{display:flex;flex-wrap:wrap;gap:8px}
+.howto span{font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--muted)}
+
+/* Sections */
+section.set{padding-block:26px 6px;scroll-margin-top:70px}
+.sethead{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.pron{font-family:var(--f-mono);font-size:22px;background:var(--k);color:var(--chip-ink);padding:4px 14px;border-radius:8px}
+.sethead h2{font-size:24px;flex:1 1 260px;min-width:0}
+.sethead .use{color:var(--muted);font-size:15px;flex-basis:100%}
+.setscore{font-family:var(--f-display);font-weight:700;font-variant-numeric:tabular-nums;color:var(--k)}
+.qlist{display:grid;gap:12px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);display:grid;gap:10px}
+.q.ok{border-color:var(--good)} .q.no{border-color:var(--bad)}
+.qtop{display:flex;gap:10px;align-items:baseline}
+.num{flex:none;font-family:var(--f-mono);font-size:13px;color:var(--k);border:1.5px solid var(--k);border-radius:6px;padding:1px 7px}
+.kind{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stem{margin:0;font-size:18px}
+.gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--k);text-align:center;font-weight:700;color:var(--k)}
+.src{display:grid;gap:2px;font-size:17px;padding-left:12px;border-left:3px solid var(--line)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.opts.long{grid-template-columns:1fr}
+.opt{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;transition:border-color .15s,transform .1s}
+.opt:hover:not(:disabled){border-color:var(--k)}
+.opt:active:not(:disabled){transform:scale(.99)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--good-bg);border-color:var(--good);font-weight:700}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);text-decoration:line-through}
+.opts:not(.long) .opt{font-family:var(--f-mono);text-align:center}
+.typerow{display:flex;flex-wrap:wrap;gap:8px}
+.typerow input{flex:1 1 180px;min-width:0;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-family:var(--f-mono)}
+.typerow input.right{border-color:var(--good);background:var(--good-bg)}
+.typerow input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.btn{border:0;border-radius:10px;padding:10px 18px;background:var(--k,var(--teal));color:var(--chip-ink);font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{border-radius:8px;padding:9px 12px;font-size:15.5px}
+.fb.ok{background:var(--good-bg);color:var(--ink);border-left:4px solid var(--good)}
+.fb.no{background:var(--bad-bg);color:var(--ink);border-left:4px solid var(--bad)}
+.fb strong{font-family:var(--f-display)}
+
+/* Results */
+.results{padding-block:30px 40px}
+.card{background:var(--paper);border:2px solid var(--navy);border-radius:14px;box-shadow:var(--shadow);padding:20px;display:grid;gap:16px}
+.card h2{font-size:26px}
+.big{font-family:var(--f-display);font-weight:800;font-size:54px;line-height:1;font-variant-numeric:tabular-nums;color:var(--teal)}
+.grid6{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.mini{border:1.5px solid var(--k);border-radius:10px;padding:8px 10px;display:grid;gap:2px}
+.mini b{font-family:var(--f-mono);color:var(--k)}
+.mini span{font-variant-numeric:tabular-nums;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+[hidden]{display:none!important}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+/* Watermark: once, centred on the screen */
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5;overflow:hidden}
+.wm span{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,7vw,72px);color:var(--ink);opacity:.07;transform:rotate(-30deg);white-space:nowrap;user-select:none}
+.author{display:grid;gap:0;line-height:1.3}
+.author b{color:var(--ink);font-family:var(--f-display);font-size:16px}
+.byline{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:15px;opacity:.95}
+.byline b{font-family:var(--f-display)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:520px){body{font-size:16px}.stem{font-size:17px}.jump{display:none}}
+/* Pronoun table */
+.ptable{width:100%;border-collapse:collapse;font-size:16px;background:var(--paper)}
+.ptable th,.ptable td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+.ptable th{font-family:var(--f-display);font-size:14px;color:#fff;background:var(--k)}
+.ptable td{font-family:var(--f-mono);font-size:15px}
+.ptable td:nth-child(2){color:var(--c-subj)} .ptable td:nth-child(3){color:var(--c-padj)} .ptable td:nth-child(4){color:var(--c-ppro)} .ptable td:nth-child(5){color:var(--c-refl)}
+.ptable td:first-child{font-family:var(--f-body);color:var(--muted);font-size:14px}
+.tscroll{overflow-x:auto;border-radius:6px}
+/* Attempts + results pop-up */
+.attempts{display:grid;gap:6px}
+.attempts h3{font-size:17px}
+.att{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:4px;font-variant-numeric:tabular-nums}
+.att b{font-family:var(--f-display)}
+.best{color:var(--good);font-weight:700}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(10,15,30,.62);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--paper);border:3px solid var(--navy);border-radius:16px;max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mhead{background:var(--navy);color:#fff;padding:16px 20px;display:grid;gap:4px}
+.mhead small{opacity:.85;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.mhead h2{font-size:24px}
+.mbody{padding:18px 20px;display:grid;gap:14px}
+.ring{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ring .big{font-size:60px}
+.mark{font-family:var(--f-display);font-weight:800;font-size:26px}
+.stamp{display:inline-block;font-family:var(--f-display);font-weight:800;padding:4px 12px;border-radius:99px;color:#fff;background:var(--k)}
+@media print{.bar,.actions,.modal,.typerow .btn{display:none!important}.q{break-inside:avoid;box-shadow:none}body{background:#fff}}
+
+:root{--c-s1:#1d6fd1;--c-s2:#7046c9;--c-s3:#c2571a;--c-s4:#0b8a8a;--c-s5:#b8336a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-s1:#5b9cf0;--c-s2:#a184ec;--c-s3:#ef8a4f;--c-s4:#2fb3b3;--c-s5:#ec6fa0}}
+:root[data-theme="dark"]{--c-s1:#5b9cf0;--c-s2:#a184ec;--c-s3:#ef8a4f;--c-s4:#2fb3b3;--c-s5:#ec6fa0}
+:root{--accent:#0b8a8a}
+
+/* Lesson additions: uses table, form cards, timeline, signal words, mistakes, navigation */
+.kicker{display:inline-flex;gap:8px;align-items:center;font-family:var(--f-mono);font-size:13px;background:var(--sun);color:var(--navy);padding:3px 10px;border-radius:99px;width:max-content;font-weight:700}
+.sub{font-size:18px;opacity:.92;margin-top:-6px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.crumbs a{color:var(--head-ink);opacity:.85}
+.key{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-left:5px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0}
+.key .ic{font-size:22px;line-height:1}
+.utab{width:100%;border-collapse:collapse;font-size:16px}
+.utab td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.utab td:first-child{font-weight:700;width:38%}
+.utab td:first-child::before{content:"✔ ";color:var(--good)}
+.utab td:last-child{font-style:italic}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.fcard{border:1.5px solid var(--k);border-radius:10px;overflow:hidden;background:var(--paper)}
+.fcard h3{background:var(--k);color:#fff;font-size:15px;padding:6px 12px;letter-spacing:.04em;text-transform:uppercase}
+.fcard .pat{font-family:var(--f-mono);font-size:14px;padding:8px 12px;border-bottom:1px dashed var(--line);color:var(--k)}
+.fcard ul{margin:0;padding:8px 12px 10px 28px;display:grid;gap:3px;font-size:15.5px}
+.ifgrid{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--accent);border-radius:10px;overflow:hidden}
+.ifgrid div{padding:10px 14px}
+.ifgrid .h{background:var(--accent);color:#fff;font-family:var(--f-display);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+.ifgrid .h small{display:block;font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:400;opacity:.9}
+.ifgrid .p{font-family:var(--f-mono);font-size:15px;font-weight:700;color:var(--accent);border-top:1px solid var(--line)}
+.ifgrid .p+.p{border-left:1px solid var(--line)}
+.ifgrid .x{grid-column:1/-1;border-top:1px solid var(--line);font-style:italic;background:var(--bg)}
+.note{font-size:15.5px;color:var(--muted)}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.order div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);display:grid;gap:4px}
+.order b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.order i{font-size:16px}.order small{color:var(--muted)}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:13.5px;text-align:center}
+.scale span{padding:8px 4px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.scale span.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.scale span.on::before{content:"● "}
+.tl{width:100%;height:auto;display:block;background:var(--bg);border-radius:8px}
+.tlkey{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--muted)}
+.sig{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sig b{margin-right:4px}
+.sig span{font-family:var(--f-mono);font-size:13.5px;border:1.5px solid var(--accent);color:var(--accent);border-radius:99px;padding:2px 10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.rem{background:var(--paper);border:1px dashed var(--teal);border-radius:8px;padding:12px 14px}
+.rem ul,.mis ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.mis{background:var(--paper);border:1px dashed var(--bad);border-radius:8px;padding:12px 14px}
+.mis li{list-style:none;margin-left:-20px}
+.mis .w{color:var(--bad);text-decoration:line-through}
+.mis .r{color:var(--good);font-weight:700}
+.lnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.lnav a{flex:1 1 220px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--paper);display:grid;gap:2px}
+.lnav a:hover{border-color:var(--accent)}
+.lnav small{color:var(--muted);font-size:13px}
+.lnav a.nx{text-align:right}
+.same{background:var(--bg);border-radius:8px;padding:10px 14px;display:grid;gap:4px;font-size:15.5px}
+@media (max-width:520px){.ifgrid{grid-template-columns:1fr}.ifgrid .p+.p{border-left:0}.scale{grid-template-columns:repeat(2,1fr)}}
+
+</style>
+</head>
+<body>
+
+<div class="wm" aria-hidden="true"><span>Dr. Jibber Ahmed Mohammed</span></div>
+<header class="band">
+  <div class="wrap">
+    <div class="school"><span class="crest">LIS</span>London International Schools · IGCSE English as a Second Language</div>
+    <div class="crumbs"><a href="../">← The English Tenses: all lessons</a></div>
+    <span class="kicker">Tense 1 of 12 · Present tenses</span>
+    <h1>Present Simple <em>Lab</em></h1>
+    <div class="sub">Habits, routines and facts</div>
+    <div class="byline"><span>Prepared by</span><b>Dr. Jibber Ahmed Mohammed</b><span>· English Language Trainer &amp; Instructor</span></div>
+    <div class="meta"><span><b>Grammar focus</b></span><span>Present Simple · form · use · questions · common mistakes</span><span>50 questions · 5 parts</span></div>
+    <div class="idrow">
+      <label for="studentName">Student name</label>
+      <input id="studentName" type="text" placeholder="Type your full name" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="score" id="totalScore">0 / 50</div>
+    <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+    <nav class="jump" id="jump" aria-label="Jump to part"></nav>
+  </div>
+</div>
+
+<main>
+  <div class="wrap intro">
+    <div class="focus" style="--k:var(--navy)"><h2>Language focus: Present Simple</h2><div class="in"><div class="key"><span class="ic">💡</span><div><b>Key idea:</b> We use the present simple for things that happen regularly, things that are always true, and states, such as feelings and opinions.</div></div><svg class="tl" viewBox="0 0 600 150" role="img" aria-label="Repeated actions across past, present and future"><line x1="20" y1="92" x2="575" y2="92" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/><path d="M575 86 L588 92 L575 98Z" fill="currentColor" fill-opacity=".45"/><line x1="300" y1="22" x2="300" y2="106" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="4 4"/><text x="300" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">NOW</text><text x="40" y="124" font-size="12" fill="currentColor" fill-opacity=".6">PAST</text><text x="560" y="124" text-anchor="end" font-size="12" fill="currentColor" fill-opacity=".6">FUTURE</text><path d="M102 84 L118 100 M118 84 L102 100" stroke="#0b8a8a" stroke-width="3.5" stroke-linecap="round"/><path d="M197 84 L213 100 M213 84 L197 100" stroke="#0b8a8a" stroke-width="3.5" stroke-linecap="round"/><path d="M292 84 L308 100 M308 84 L292 100" stroke="#0b8a8a" stroke-width="3.5" stroke-linecap="round"/><text x="300" y="74" text-anchor="middle" font-size="12.5" fill="currentColor">every day</text><path d="M387 84 L403 100 M403 84 L387 100" stroke="#0b8a8a" stroke-width="3.5" stroke-linecap="round"/><path d="M482 84 L498 100 M498 84 L482 100" stroke="#0b8a8a" stroke-width="3.5" stroke-linecap="round"/></svg><div class="tlkey"><span>✕ = an action at one point in time</span><span>∿∿ = an action in progress</span><span>▬ = an action that lasts for some time</span><span>┆ = a point in time (by …)</span></div><h3 style="font-size:17px">When do we use it?</h3><div class="tscroll"><table class="utab"><tr><td>Habits and routines</td><td>I drink tea every morning.</td></tr><tr><td>Facts and general truths</td><td>The sun rises in the east.</td></tr><tr><td>Timetables and schedules</td><td>The train leaves at 7:30.</td></tr><tr><td>States (like, know, want, need)</td><td>She loves chocolate.</td></tr></table></div><h3 style="font-size:17px">Form and examples</h3><div class="forms"><div class="fcard" style="--k:var(--good)"><h3>+ Affirmative</h3><div class="pat">I / you / we / they + verb · he / she / it + verb + s / es</div><ul><li>I work in a hospital.</li><li>She goes to school by bus.</li><li>Water boils at 100°C.</li></ul></div><div class="fcard" style="--k:var(--bad)"><h3>− Negative</h3><div class="pat">subject + don&#x27;t / doesn&#x27;t + base verb</div><ul><li>I don&#x27;t eat meat.</li><li>He doesn&#x27;t like football.</li><li>They don&#x27;t live here.</li></ul></div><div class="fcard" style="--k:var(--navy)"><h3>? Question</h3><div class="pat">Do / Does + subject + base verb …?</div><ul><li>Do you speak English? → Yes, I do.</li><li>Does she work here? → No, she doesn&#x27;t.</li><li>Where do they live? → In Madinah.</li></ul></div></div><div class="sig"><b>Signal words:</b><span>always</span><span>usually</span><span>often</span><span>sometimes</span><span>rarely</span><span>never</span><span>every day</span><span>on Mondays</span><span>once a week</span></div></div></div>
+    <div class="two"><div class="rem"><b>⭐ Remember</b><ul><li>With he / she / it add -s or -es: works, watches, goes, studies.</li><li>After does / doesn&#x27;t use the base verb: Does he play? (not plays)</li></ul></div><div class="mis"><b>⚠ Common mistakes</b><ul><li><span class="w">✗ She don&#x27;t like coffee.</span><br><span class="r">✓ She doesn&#x27;t like coffee.</span></li><li><span class="w">✗ Does he plays tennis?</span><br><span class="r">✓ Does he play tennis?</span></li></ul></div></div>
+    <div class="howto"><span>Choose the correct answer</span><span>Type the missing words</span><span>Choose the correct sentence</span><span>Marked instantly</span><span>See your mark at the end</span><span>Retake as many times as you like</span></div>
+  </div>
+
+  <div id="sets"></div>
+
+  <div class="wrap results" id="results">
+    <div class="card">
+      <h2 id="resTitle">Your results</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end">
+        <div class="big" id="resPct">0%</div>
+        <div><div id="resLine" style="font-weight:700">0 of 50 correct · 0 answered</div><div id="resBand" style="color:var(--muted)">Answer the questions to see your band.</div></div>
+      </div>
+      <div class="grid6" id="resGrid"></div>
+      <div class="attempts" id="attempts" hidden></div>
+      <div class="actions">
+        <button class="btn" id="toFirst" type="button" style="--k:var(--navy)">Go to first unanswered question</button>
+        <button class="btn" id="showMark" type="button" style="--k:var(--teal)" hidden>Show my mark</button>
+        <button class="btn ghost" id="resetBtn" type="button">Retake the worksheet</button>
+        <button class="btn ghost" id="printBtn" type="button">Print / save as PDF</button>
+      </div>
+      <div class="confirm" id="confirmBox" hidden>
+        <span>Clear all 50 answers and start a new attempt?</span>
+        <button class="btn" id="yesReset" type="button" style="--k:var(--bad)">Yes, retake</button>
+        <button class="btn ghost" id="noReset" type="button">Cancel</button>
+      </div>
+      <div class="lnav"><a href="../"><small>← Back to</small><b>All tenses</b></a><a class="nx" href="../present-continuous/"><small>Next →</small><b>Present Continuous</b></a></div>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox">
+    <div class="mhead"><small>London International Schools · Present Simple Lab · Prepared by Dr. Jibber Ahmed Mohammed</small><h2 id="mTitle">Well done — you have finished!</h2><span id="mWho"></span></div>
+    <div class="mbody">
+      <div class="ring"><div class="big" id="mPct">0%</div><div><div class="mark" id="mMark">0 / 50</div><span class="stamp" id="mStamp" style="--k:var(--teal)">Band</span></div></div>
+      <div id="mBand" style="font-weight:700"></div>
+      <div class="grid6" id="mGrid"></div>
+      <div id="mAtt" style="color:var(--muted);font-size:15px"></div>
+      <div class="actions">
+        <button class="btn" id="mRetake" type="button" style="--k:var(--navy)">Retake the worksheet</button>
+        <button class="btn ghost" id="mReview" type="button">Review my answers</button>
+        <a class="btn" style="--k:var(--teal);text-decoration:none" href="../present-continuous/">Next: Present Continuous →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap"><div class="author"><span>Prepared by</span><b>Dr. Jibber Ahmed Mohammed</b><span>English Language Trainer &amp; Instructor</span></div><span>London International Schools · IGCSE ESL · The English Tenses · Present Simple</span></div></footer>
+
+<script>
+const SETS = [{"id": "s1", "chip": "+ form", "short": "affirmative", "title": "Affirmative sentences", "use": "Use the base verb with I, you, we and they. With he, she and it add -s or -es (works, watches, goes, studies).", "qs": [{"t": "mc", "s": "My brother ___ in a bank in Riyadh.", "o": ["works", "work", "working", "is work"], "a": "works", "e": "My brother = he, so the verb takes -s: works."}, {"t": "mc", "s": "We ___ football every Friday afternoon.", "o": ["play", "plays", "playing", "to play"], "a": "play", "e": "With we we use the base verb: play."}, {"t": "mc", "s": "The museum ___ at nine o'clock every morning.", "o": ["opens", "open", "opening", "is open to"], "a": "opens", "e": "A timetable fact about one thing (it) → opens."}, {"t": "mc", "s": "Sara ___ her homework after dinner.", "o": ["does", "do", "dos", "doing"], "a": "does", "e": "With she, do becomes does (add -es)."}, {"t": "type", "s": "Water ___ (boil) at 100°C.", "a": ["boils"], "e": "A scientific fact with it (water) → boils.", "hint": {"boil": "Water = it, so add -s: boils.", "is boiling": "This is a general fact, not something happening now → boils."}}, {"t": "type", "s": "My little sister ___ (watch) cartoons every evening.", "a": ["watches"], "e": "Verbs ending in -ch add -es with he/she/it: watches.", "hint": {"watchs": "Verbs ending in -ch add -es: watches.", "watch": "My sister = she, so the verb needs -es: watches."}}, {"t": "type", "s": "Ahmed ___ (study) English at Qitaf Institute.", "a": ["studies"], "e": "Consonant + y → change y to i and add -es: studies.", "hint": {"studys": "Consonant + y → -ies: studies.", "study": "Ahmed = he → studies."}}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["She go to school by bus.", "She goes to school by bus.", "She gos to school by bus.", "She going to school by bus."], "a": 1, "e": "go → goes with he/she/it."}, {"t": "comb", "src": ["Which sentence is a general truth?"], "o": ["The sun rises in the east.", "The sun is rising in the east now.", "The sun rose in the east.", "The sun will rise in the east."], "a": 0, "e": "General truths and facts use the present simple."}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["My parents lives in Jeddah.", "My parents live in Jeddah.", "My parents is living in Jeddah.", "My parents living in Jeddah."], "a": 1, "e": "My parents = they → base verb live."}]}, {"id": "s2", "chip": "− form", "short": "negative", "title": "Negative sentences", "use": "Use don't with I, you, we, they and doesn't with he, she, it. After don't / doesn't always use the base verb (no -s).", "qs": [{"t": "mc", "s": "I ___ eat meat. I'm a vegetarian.", "o": ["don't", "doesn't", "not", "am not"], "a": "don't", "e": "With I we use don't + base verb."}, {"t": "mc", "s": "Khalid ___ like spicy food.", "o": ["doesn't", "don't", "isn't", "not"], "a": "doesn't", "e": "Khalid = he → doesn't + base verb."}, {"t": "mc", "s": "The shop doesn't ___ on Fridays.", "o": ["open", "opens", "opening", "opened"], "a": "open", "e": "After doesn't we use the base verb: open."}, {"t": "mc", "s": "My friends ___ live near the school.", "o": ["don't", "doesn't", "aren't", "isn't"], "a": "don't", "e": "My friends = they → don't."}, {"t": "type", "s": "He ___ (not / drive) to work. He takes the metro.", "a": ["doesn't drive", "does not drive"], "e": "he + doesn't + base verb: doesn't drive.", "hint": {"don't drive": "With he we use doesn't: doesn't drive.", "doesn't drives": "After doesn't use the base verb: doesn't drive.", "not drive": "You need the helper verb: doesn't drive."}}, {"t": "type", "s": "We ___ (not / have) classes on Saturday.", "a": ["don't have", "do not have"], "e": "we + don't + base verb: don't have.", "hint": {"doesn't have": "With we use don't: don't have.", "haven't": "In the present simple, use don't have."}}, {"t": "type", "s": "It ___ (not / rain) much in Madinah in summer.", "a": ["doesn't rain", "does not rain"], "e": "it + doesn't + base verb: doesn't rain.", "hint": {"don't rain": "With it use doesn't.", "doesn't rains": "After doesn't use the base verb: rain.", "isn't rain": "Use doesn't, not isn't, with a main verb."}}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["She don't like coffee.", "She doesn't likes coffee.", "She doesn't like coffee.", "She not like coffee."], "a": 2, "e": "she + doesn't + base verb (like)."}, {"t": "comb", "src": ["Make this sentence negative:", "They watch TV in the morning."], "o": ["They don't watch TV in the morning.", "They doesn't watch TV in the morning.", "They don't watches TV in the morning.", "They aren't watch TV in the morning."], "a": 0, "e": "they + don't + base verb."}, {"t": "comb", "src": ["Make this sentence negative:", "My father reads the newspaper."], "o": ["My father don't read the newspaper.", "My father doesn't reads the newspaper.", "My father isn't read the newspaper.", "My father doesn't read the newspaper."], "a": 3, "e": "he + doesn't + read (the -s moves to does)."}]}, {"id": "s3", "chip": "? form", "short": "questions", "title": "Questions and short answers", "use": "Use Do with I, you, we, they and Does with he, she, it: Do / Does + subject + base verb? Short answers: Yes, I do. / No, she doesn't.", "qs": [{"t": "mc", "s": "___ you speak Arabic and English?", "o": ["Do", "Does", "Are", "Is"], "a": "Do", "e": "With you → Do + base verb."}, {"t": "mc", "s": "___ your sister work in a hospital?", "o": ["Does", "Do", "Is", "Has"], "a": "Does", "e": "Your sister = she → Does."}, {"t": "mc", "s": "Where ___ your cousins live?", "o": ["do", "does", "are", "is"], "a": "do", "e": "Your cousins = they → do."}, {"t": "mc", "s": "“Does Omar like football?” “Yes, he ___.”", "o": ["does", "do", "likes", "is"], "a": "does", "e": "Short answer with he → Yes, he does."}, {"t": "type", "s": "___ the train leave at 7:30? (Type the helper verb.)", "a": ["does"], "e": "The train = it → Does.", "hint": {"do": "The train = it → Does.", "is": "With a main verb (leave) use Does."}}, {"t": "type", "s": "“Do you live in Madinah?” “No, I ___.” (Type one word.)", "a": ["don't"], "e": "Negative short answer with I → No, I don't.", "hint": {"doesn't": "With I use don't.", "not": "Short answer: No, I don't.", "do not": "In short answers we use the short form: don't."}}, {"t": "type", "s": "What time ___ (she / start) work? (Type the helper verb, the subject and the verb.)", "a": ["does she start"], "e": "Wh- word + does + she + base verb.", "hint": {"does she starts": "After does use the base verb: start.", "do she start": "With she use does.", "she starts": "In a question, put does before the subject."}}, {"t": "comb", "src": ["Which question is correct?"], "o": ["Does he plays tennis?", "Does he play tennis?", "Do he play tennis?", "He plays tennis does?"], "a": 1, "e": "Does + he + base verb (play)."}, {"t": "comb", "src": ["Which question is correct?"], "o": ["What do you do in the evening?", "What you do in the evening?", "What does you do in the evening?", "What are you do in the evening?"], "a": 0, "e": "Wh- + do + you + base verb."}, {"t": "comb", "src": ["Answer: “Does your father speak French?”"], "o": ["Yes, he speaks.", "Yes, he do.", "Yes, he does.", "Yes, he is."], "a": 2, "e": "Short answers repeat the helper: Yes, he does."}]}, {"id": "s4", "chip": "use", "short": "when to use", "title": "When do we use it?", "use": "Present simple = habits, facts, timetables and states. Signal words: always, usually, often, sometimes, rarely, never, every day, once a week. Do not use it for actions happening right now.", "qs": [{"t": "mc", "s": "I ___ tea every morning before work.", "o": ["drink", "am drinking", "drank", "will drink"], "a": "drink", "e": "Every morning = a habit → present simple."}, {"t": "mc", "s": "She ___ chocolate. It's her favourite food.", "o": ["loves", "is loving", "loving", "love"], "a": "loves", "e": "Love is a state verb → present simple, not continuous."}, {"t": "mc", "s": "Look! The children ___ in the garden.", "o": ["are playing", "play", "plays", "played"], "a": "are playing", "e": "Look! = happening now → present continuous, not present simple."}, {"t": "mc", "s": "The flight to Cairo ___ at 6:15 tomorrow morning.", "o": ["leaves", "leave", "is leave", "left"], "a": "leaves", "e": "Timetables use the present simple, even for the future."}, {"t": "type", "s": "He ___ (never / be) late for class.", "a": ["is never"], "e": "Frequency adverbs go after be: is never.", "hint": {"never is": "With be, the adverb goes after the verb: is never.", "never be": "He → is: is never."}}, {"t": "type", "s": "I ___ (know) the answer to this question.", "a": ["know"], "e": "Know is a state verb → present simple.", "hint": {"am knowing": "Know is a state verb. Don't use it in the continuous: I know.", "knows": "With I use the base verb: know."}}, {"t": "type", "s": "My mother ___ (usually / cook) lunch on Fridays. (Type the adverb and the verb.)", "a": ["usually cooks"], "e": "Frequency adverbs go before the main verb: usually cooks.", "hint": {"cooks usually": "Put usually before the main verb: usually cooks.", "usually cook": "My mother = she → cooks."}}, {"t": "comb", "src": ["Which sentence describes a habit?"], "o": ["I go to the gym three times a week.", "I am going to the gym now.", "I went to the gym yesterday.", "I have gone to the gym."], "a": 0, "e": "Three times a week = a routine → present simple."}, {"t": "comb", "src": ["Which sentence has the adverb in the correct place?"], "o": ["She always is happy.", "She is always happy.", "Always she is happy.", "She is happy always."], "a": 1, "e": "Frequency adverbs come after be: is always."}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["I am wanting a new phone.", "I want a new phone.", "I wanting a new phone.", "I wants a new phone."], "a": 1, "e": "Want is a state verb → present simple: I want."}]}, {"id": "s5", "chip": "mixed", "short": "mixed", "title": "Mixed review and common mistakes", "use": "Check everything: the -s / -es ending, don't / doesn't, Do / Does questions, and the base verb after does.", "qs": [{"t": "mc", "s": "Nurses ___ long hours in this hospital.", "o": ["work", "works", "working", "is working"], "a": "work", "e": "Nurses = they → base verb."}, {"t": "mc", "s": "How often ___ Fatima visit her grandparents?", "o": ["does", "do", "is", "has"], "a": "does", "e": "Fatima = she → does."}, {"t": "mc", "s": "My phone ___ work. I need to fix it.", "o": ["doesn't", "don't", "isn't", "not"], "a": "doesn't", "e": "My phone = it → doesn't + base verb."}, {"t": "mc", "s": "Engineers ___ bridges and roads.", "o": ["design", "designs", "designing", "are design"], "a": "design", "e": "Engineers = they → design (a general fact about their job)."}, {"t": "type", "s": "The baby ___ (cry) when she is hungry.", "a": ["cries"], "e": "Consonant + y → -ies: cries.", "hint": {"crys": "Consonant + y → -ies: cries.", "cry": "The baby = she → cries."}}, {"t": "type", "s": "___ (you / like) Indian food? (Type the helper verb, the subject and the verb.)", "a": ["do you like"], "e": "Do + you + base verb.", "hint": {"does you like": "With you use Do.", "you like": "Questions need Do before the subject."}}, {"t": "type", "s": "Yousef ___ (not / understand) the question.", "a": ["doesn't understand", "does not understand"], "e": "he + doesn't + base verb.", "hint": {"don't understand": "Yousef = he → doesn't.", "doesn't understands": "After doesn't use the base verb."}}, {"t": "comb", "src": ["Find the sentence with NO mistakes."], "o": ["He don't work on Fridays.", "He doesn't works on Fridays.", "He doesn't work on Fridays.", "He not work on Fridays."], "a": 2, "e": "he + doesn't + base verb."}, {"t": "comb", "src": ["Find the sentence with NO mistakes."], "o": ["Does she speaks English?", "Do she speak English?", "Does she speak English?", "She does speaks English?"], "a": 2, "e": "Does + she + base verb."}, {"t": "comb", "src": ["Find the sentence with NO mistakes."], "o": ["The bus leave at eight every day.", "The bus leaves at eight every day.", "The bus is leave at eight every day.", "The bus leaving at eight every day."], "a": 1, "e": "The bus = it → leaves."}]}];
+const TOTAL = 50;
+const STORE = "lis-tenses-present-simple-v1";
+const TOPIC = "Present Simple";
+let state = {name:"", ans:{}, attempt:1, history:[]};
+try { const s = JSON.parse(localStorage.getItem(STORE) || "null"); if (s && s.ans) state = Object.assign(state, s); } catch(e) {}
+try { if (!state.name) state.name = localStorage.getItem("lis-student-name") || ""; } catch(e) {}
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); localStorage.setItem("lis-student-name", state.name || ""); } catch(e) {} };
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => s.trim().toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+/g," ").replace(/[.,!?]+$/,"");
+function seeded(key){ let h=0; for (const c of key) h=(h*31+c.charCodeAt(0))>>>0; return () => (h=(h*1664525+1013904223)>>>0)/4294967296; }
+function shuffle(arr, key){ const r=seeded(key), a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+const kVar = id => `var(--c-${id})`;
+
+document.getElementById("jump").innerHTML = SETS.map((s,i) => `<a href="#set-${s.id}" style="--k:${kVar(s.id)}">${i+1} · ${s.short}</a>`).join("");
+
+let n = 0;
+const holder = document.getElementById("sets");
+const ALL = [];
+SETS.forEach((set, si) => {
+  const sec = document.createElement("section");
+  sec.className = "set"; sec.id = "set-" + set.id; sec.style.setProperty("--k", kVar(set.id));
+  sec.innerHTML = `<div class="wrap"><div class="sethead"><span class="pron">${esc(set.chip)}</span><h2>Part ${si+1} · ${esc(set.title)}</h2><span class="setscore" id="ss-${set.id}">0 / ${set.qs.length}</span><span class="use">${esc(set.use)}</span></div><div class="qlist"></div></div>`;
+  holder.appendChild(sec);
+  set.qs.forEach((q, qi) => { n++; q.id = `${set.id}-${qi}`; q.n = n; q.set = set.id; ALL.push(q); });
+});
+
+function build(){
+  SETS.forEach(set => {
+    const list = document.querySelector(`#set-${set.id} .qlist`); list.innerHTML = "";
+    set.qs.forEach(q => {
+      const id = q.id, key = id + "#" + state.attempt;
+      const el = document.createElement("div"); el.className = "q"; el.id = "q-" + id;
+      const kind = q.t === "mc" ? "Choose the correct answer" : q.t === "type" ? "Type the missing words" : "Choose the correct sentence";
+      let body = "";
+      if (q.t === "comb") {
+        body = `<div class="src">${q.src.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`;
+        body += `<div class="opts long">${shuffle(q.o.map((t,i)=>({t,i})), key).map(o=>`<button class="opt" type="button" data-i="${o.i}">${esc(o.t)}</button>`).join("")}</div>`;
+      } else {
+        body = `<p class="stem">${esc(q.s).replace("___", `<span class="gap" id="g-${id}">&nbsp;?&nbsp;</span>`)}</p>`;
+        if (q.t === "mc") body += `<div class="opts${q.o.some(o=>o.length>16)?" long":""}">${shuffle(q.o, key).map(o=>`<button class="opt" type="button" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+        else body += `<div class="typerow"><input id="in-${id}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Question ${q.n} answer" placeholder="Type your answer"><button class="btn" type="button" id="ck-${id}">Check</button></div>`;
+      }
+      el.innerHTML = `<div class="qtop"><span class="num">Q${q.n}</span><span class="kind">${kind}</span></div>${body}<div class="fb" id="fb-${id}" hidden></div>`;
+      list.appendChild(el);
+      if (q.t === "type") {
+        const inp = el.querySelector("input"), btn = el.querySelector("button");
+        const go = () => { if (inp.value.trim()) answer(q, inp.value); };
+        btn.addEventListener("click", go);
+        inp.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+      } else el.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => answer(q, q.t === "mc" ? b.dataset.v : +b.dataset.i)));
+    });
+  });
+  ALL.forEach(paint);
+}
+
+function correctOf(q, v){ return q.t === "type" ? q.a.map(norm).includes(norm(String(v))) : v === q.a; }
+function rightText(q){ return q.t === "comb" ? q.o[q.a] : q.t === "type" ? (q.show || q.a[0]) : q.a; }
+
+function paint(q){
+  const v = state.ans[q.id]; if (v === undefined) return;
+  const el = document.getElementById("q-" + q.id), fb = document.getElementById("fb-" + q.id);
+  const ok = correctOf(q, v);
+  el.classList.toggle("ok", ok); el.classList.toggle("no", !ok);
+  if (q.t === "type") {
+    const inp = document.getElementById("in-" + q.id);
+    inp.value = v; inp.disabled = true; inp.classList.add(ok ? "right" : "wrong");
+    document.getElementById("ck-" + q.id).disabled = true;
+  } else el.querySelectorAll(".opt").forEach(b => {
+    const val = q.t === "mc" ? b.dataset.v : +b.dataset.i;
+    b.disabled = true;
+    if (val === q.a) b.classList.add("right"); else if (val === v) b.classList.add("wrong");
+  });
+  const g = document.getElementById("g-" + q.id); if (g) g.textContent = rightText(q);
+  let extra = "";
+  if (!ok && q.t === "type" && q.hint) { const h = q.hint[norm(String(v))]; if (h) extra = " " + h; }
+  fb.hidden = false; fb.className = "fb " + (ok ? "ok" : "no");
+  fb.innerHTML = ok ? `<strong>Correct!</strong> ${esc(q.e)}` : `<strong>Not quite.</strong> The answer is <b>${esc(rightText(q))}</b>.${esc(extra)} ${esc(q.e)}`;
+}
+
+function answer(q, v){
+  if (state.ans[q.id] !== undefined) return;
+  state.ans[q.id] = v; save(); paint(q);
+  const r = tally();
+  if (r.done === TOTAL) finish(r);
+}
+
+const BANDS = [[90,"Excellent","You have mastered the " + TOPIC.toLowerCase() + "."],[75,"Very good","Review the questions in red, then retake to aim for 90%+."],[60,"Good","Read the language focus again for the parts you missed, then retake."],[0,"Keep practising","Study the form tables and examples carefully, then retake the worksheet."]];
+const bandOf = pct => BANDS.find(b => pct >= b[0]);
+
+function scores(){
+  let total = 0, done = 0;
+  const per = SETS.map(s => { let c=0,d=0; s.qs.forEach(q => { const v = state.ans[q.id]; if (v !== undefined){ d++; if (correctOf(q, v)) c++; } }); total+=c; done+=d; return {s,c,d}; });
+  return {total, done, per, pct: Math.round(total/TOTAL*100)};
+}
+
+function tally(){
+  const r = scores();
+  r.per.forEach(p => document.getElementById("ss-"+p.s.id).textContent = `${p.c} / ${p.s.qs.length}`);
+  document.getElementById("totalScore").textContent = `${r.total} / ${TOTAL}`;
+  document.getElementById("fill").style.width = (r.done/TOTAL*100) + "%";
+  const pct = r.done ? r.pct : 0;
+  document.getElementById("resPct").textContent = pct + "%";
+  document.getElementById("resLine").textContent = `${r.total} of ${TOTAL} correct · ${r.done} answered · Attempt ${state.attempt}`;
+  const name = state.name.trim();
+  document.getElementById("resTitle").textContent = name ? `Results for ${name}` : "Your results";
+  document.getElementById("resBand").textContent = r.done === TOTAL ? `${bandOf(pct)[1]} — ${bandOf(pct)[2]}` : r.done ? `${TOTAL-r.done} questions left to answer. Your final mark appears when you finish.` : "Answer the questions to see your band.";
+  document.getElementById("resGrid").innerHTML = r.per.map((p,i) => `<div class="mini" style="--k:${kVar(p.s.id)}"><b>Part ${i+1} · ${p.s.short}</b><span>${p.c} / ${p.s.qs.length}</span><small style="color:var(--muted)">${p.d} answered</small></div>`).join("");
+  document.getElementById("showMark").hidden = r.done !== TOTAL;
+  const att = document.getElementById("attempts");
+  if (state.history.length) {
+    const best = Math.max(...state.history.map(h => h.score));
+    att.hidden = false;
+    att.innerHTML = `<h3>Your attempts</h3>` + state.history.map(h => `<div class="att"><b>Attempt ${h.n}</b><span>${h.score} / ${TOTAL} (${Math.round(h.score/TOTAL*100)}%)</span><span>${esc(h.band)}</span><span style="color:var(--muted)">${esc(h.date)}</span>${h.score === best ? '<span class="best">★ Best</span>' : ""}</div>`).join("");
+  } else att.hidden = true;
+  return r;
+}
+
+const modal = document.getElementById("modal");
+function openModal(r){
+  const b = bandOf(r.pct), name = state.name.trim();
+  document.getElementById("mTitle").textContent = name ? `Well done, ${name}!` : "Well done — you have finished!";
+  document.getElementById("mWho").textContent = `Attempt ${state.attempt} · ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}`;
+  document.getElementById("mPct").textContent = r.pct + "%";
+  document.getElementById("mMark").textContent = `Your mark: ${r.total} / ${TOTAL}`;
+  const st = document.getElementById("mStamp"); st.textContent = b[1];
+  st.style.setProperty("--k", r.pct >= 75 ? "var(--good)" : r.pct >= 60 ? "var(--teal)" : "var(--bad)");
+  document.getElementById("mBand").textContent = b[2];
+  document.getElementById("mGrid").innerHTML = r.per.map((p,i) => `<div class="mini" style="--k:${kVar(p.s.id)}"><b>Part ${i+1}</b><span>${p.c} / ${p.s.qs.length}</span><small style="color:var(--muted)">${esc(p.s.title)}</small></div>`).join("");
+  const best = state.history.length ? Math.max(...state.history.map(h => h.score)) : r.total;
+  document.getElementById("mAtt").textContent = state.history.length > 1 ? `Best score so far: ${best} / ${TOTAL} across ${state.history.length} attempts. You can retake as many times as you like.` : "You can retake the worksheet as many times as you like — the options are shuffled each time.";
+  modal.hidden = false; document.getElementById("mRetake").focus();
+}
+function finish(r){
+  if (!state.history.some(h => h.n === state.attempt)) {
+    state.history.push({n: state.attempt, score: r.total, band: bandOf(r.pct)[1], date: new Date().toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})});
+    save(); tally();
+  }
+  setTimeout(() => openModal(r), 500);
+}
+function retake(){
+  state.ans = {}; state.attempt = (state.history.length ? Math.max(...state.history.map(h=>h.n)) : state.attempt) + 1;
+  save(); modal.hidden = true; document.getElementById("confirmBox").hidden = true;
+  build(); tally();
+  document.getElementById("set-s1").scrollIntoView({behavior:"smooth"});
+}
+
+const nameIn = document.getElementById("studentName");
+nameIn.value = state.name || "";
+nameIn.addEventListener("input", () => { state.name = nameIn.value; save(); tally(); });
+
+document.getElementById("toFirst").addEventListener("click", () => {
+  const q = ALL.find(q => state.ans[q.id] === undefined);
+  const el = q ? document.getElementById("q-" + q.id) : document.getElementById("set-s1");
+  el.scrollIntoView({behavior:"smooth", block:"center"});
+  if (q && q.t === "type") setTimeout(() => document.getElementById("in-" + q.id).focus(), 400);
+});
+document.getElementById("showMark").addEventListener("click", () => openModal(scores()));
+const box = document.getElementById("confirmBox");
+document.getElementById("resetBtn").addEventListener("click", () => { if (scores().done === TOTAL) retake(); else box.hidden = false; });
+document.getElementById("noReset").addEventListener("click", () => box.hidden = true);
+document.getElementById("yesReset").addEventListener("click", retake);
+document.getElementById("mRetake").addEventListener("click", retake);
+document.getElementById("mReview").addEventListener("click", () => { modal.hidden = true; document.getElementById("set-s1").scrollIntoView({behavior:"smooth"}); });
+modal.addEventListener("click", e => { if (e.target === modal) modal.hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") modal.hidden = true; });
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+build(); tally();
+</script>
+</body>
+</html>

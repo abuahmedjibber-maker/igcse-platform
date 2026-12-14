@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Past Perfect Continuous Lab · Dr. Jibber Ahmed Mohammed</title>
+<meta name="description" content="Interactive grammar lesson: Past Perfect Continuous — How long an action went on before a past point. Language focus, timeline and 50 auto-marked questions.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: coursebook-style language focus page — navy header band, sticky score bar, pronoun table, five colour-coded parts, results pop-up with retakes. */
+:root{
+  --bg:#f3f6f9; --paper:#ffffff; --ink:#152033; --muted:#5a6678; --line:#d9e0e8;
+  --navy:#1d2a6b; --teal:#0b8a8a; --sun:#f2c230; --good:#1f8a4c; --good-bg:#e6f4ec; --bad:#c23b3b; --bad-bg:#fbeaea;
+  --c-subj:#1d6fd1; --c-padj:#7046c9; --c-ppro:#c2571a; --c-refl:#0b8a8a; --c-mix:#b8336a;
+  --chip-ink:#ffffff; --head-ink:#ffffff; --shadow:0 1px 2px rgba(21,32,51,.06),0 6px 18px rgba(21,32,51,.06);
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1420; --paper:#161e2d; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3548;
+  --navy:#22306f; --teal:#2fb3b3; --sun:#f2c230; --good:#4cc47e; --good-bg:#16301f; --bad:#ef7a7a; --bad-bg:#3a1c1f;
+  --c-subj:#5b9cf0; --c-padj:#a184ec; --c-ppro:#ef8a4f; --c-refl:#2fb3b3; --c-mix:#ec6fa0;
+  --chip-ink:#0e1420; --head-ink:#ffffff; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1420; --paper:#161e2d; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3548;
+  --navy:#22306f; --teal:#2fb3b3; --sun:#f2c230; --good:#4cc47e; --good-bg:#16301f; --bad:#ef7a7a; --bad-bg:#3a1c1f;
+  --c-subj:#5b9cf0; --c-padj:#a184ec; --c-ppro:#ef8a4f; --c-refl:#2fb3b3; --c-mix:#ec6fa0;
+  --chip-ink:#0e1420; --head-ink:#ffffff; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* Header band */
+.band{background:var(--navy);color:var(--head-ink)}
+.band .wrap{padding-block:28px 26px;display:grid;gap:14px}
+.school{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.crest{width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--navy);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:14px;letter-spacing:0}
+.band h1{font-size:clamp(30px,6vw,46px);font-weight:800}
+.band h1 em{font-style:normal;color:var(--sun)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;opacity:.92}
+.meta b{font-weight:700}
+.idrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+.idrow label{font-size:14px;opacity:.9}
+.idrow input{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:8px 12px;color:var(--head-ink);min-width:0;width:min(320px,100%)}
+.idrow input::placeholder{color:rgba(255,255,255,.65)}
+
+/* Sticky score bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar .wrap{padding-block:10px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.score{font-family:var(--f-display);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{flex:1 1 160px;height:10px;border-radius:99px;background:var(--line);overflow:hidden;min-width:120px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--good));transition:width .35s}
+.jump{display:flex;flex-wrap:wrap;gap:6px}
+.jump a{font-family:var(--f-mono);font-size:13px;text-decoration:none;padding:4px 9px;border-radius:99px;background:var(--k);color:var(--chip-ink);white-space:nowrap}
+
+/* Intro / rules */
+.intro{padding-block:26px 8px;display:grid;gap:16px}
+.focus{background:var(--paper);border:2px solid var(--navy);border-radius:4px;box-shadow:var(--shadow)}
+.focus h2{background:var(--navy);color:var(--head-ink);font-size:16px;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px}
+.focus .in{padding:14px 16px;display:grid;gap:10px}
+.focus p{margin:0}
+.ex{font-style:italic}
+.ex u{text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.rule{border-left:5px solid var(--k);background:var(--bg);padding:8px 12px;border-radius:0 6px 6px 0}
+.rule b{font-family:var(--f-mono);color:var(--k)}
+.tip{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px dashed var(--teal);border-radius:8px;padding:12px 14px}
+.tip .dot{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sun);color:var(--navy);display:grid;place-items:center;font-weight:800;font-family:var(--f-display)}
+.howto{display:flex;flex-wrap:wrap;gap:8px}
+.howto span{font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--muted)}
+
+/* Sections */
+section.set{padding-block:26px 6px;scroll-margin-top:70px}
+.sethead{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.pron{font-family:var(--f-mono);font-size:22px;background:var(--k);color:var(--chip-ink);padding:4px 14px;border-radius:8px}
+.sethead h2{font-size:24px;flex:1 1 260px;min-width:0}
+.sethead .use{color:var(--muted);font-size:15px;flex-basis:100%}
+.setscore{font-family:var(--f-display);font-weight:700;font-variant-numeric:tabular-nums;color:var(--k)}
+.qlist{display:grid;gap:12px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);display:grid;gap:10px}
+.q.ok{border-color:var(--good)} .q.no{border-color:var(--bad)}
+.qtop{display:flex;gap:10px;align-items:baseline}
+.num{flex:none;font-family:var(--f-mono);font-size:13px;color:var(--k);border:1.5px solid var(--k);border-radius:6px;padding:1px 7px}
+.kind{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stem{margin:0;font-size:18px}
+.gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--k);text-align:center;font-weight:700;color:var(--k)}
+.src{display:grid;gap:2px;font-size:17px;padding-left:12px;border-left:3px solid var(--line)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.opts.long{grid-template-columns:1fr}
+.opt{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;transition:border-color .15s,transform .1s}
+.opt:hover:not(:disabled){border-color:var(--k)}
+.opt:active:not(:disabled){transform:scale(.99)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--good-bg);border-color:var(--good);font-weight:700}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);text-decoration:line-through}
+.opts:not(.long) .opt{font-family:var(--f-mono);text-align:center}
+.typerow{display:flex;flex-wrap:wrap;gap:8px}
+.typerow input{flex:1 1 180px;min-width:0;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-family:var(--f-mono)}
+.typerow input.right{border-color:var(--good);background:var(--good-bg)}
+.typerow input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.btn{border:0;border-radius:10px;padding:10px 18px;background:var(--k,var(--teal));color:var(--chip-ink);font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{border-radius:8px;padding:9px 12px;font-size:15.5px}
+.fb.ok{background:var(--good-bg);color:var(--ink);border-left:4px solid var(--good)}
+.fb.no{background:var(--bad-bg);color:var(--ink);border-left:4px solid var(--bad)}
+.fb strong{font-family:var(--f-display)}
+
+/* Results */
+.results{padding-block:30px 40px}
+.card{background:var(--paper);border:2px solid var(--navy);border-radius:14px;box-shadow:var(--shadow);padding:20px;display:grid;gap:16px}
+.card h2{font-size:26px}
+.big{font-family:var(--f-display);font-weight:800;font-size:54px;line-height:1;font-variant-numeric:tabular-nums;color:var(--teal)}
+.grid6{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.mini{border:1.5px solid var(--k);border-radius:10px;padding:8px 10px;display:grid;gap:2px}
+.mini b{font-family:var(--f-mono);color:var(--k)}
+.mini span{font-variant-numeric:tabular-nums;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+[hidden]{display:none!important}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+/* Watermark: once, centred on the screen */
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5;overflow:hidden}
+.wm span{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,7vw,72px);color:var(--ink);opacity:.07;transform:rotate(-30deg);white-space:nowrap;user-select:none}
+.author{display:grid;gap:0;line-height:1.3}
+.author b{color:var(--ink);font-family:var(--f-display);font-size:16px}
+.byline{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:15px;opacity:.95}
+.byline b{font-family:var(--f-display)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:520px){body{font-size:16px}.stem{font-size:17px}.jump{display:none}}
+/* Pronoun table */
+.ptable{width:100%;border-collapse:collapse;font-size:16px;background:var(--paper)}
+.ptable th,.ptable td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+.ptable th{font-family:var(--f-display);font-size:14px;color:#fff;background:var(--k)}
+.ptable td{font-family:var(--f-mono);font-size:15px}
+.ptable td:nth-child(2){color:var(--c-subj)} .ptable td:nth-child(3){color:var(--c-padj)} .ptable td:nth-child(4){color:var(--c-ppro)} .ptable td:nth-child(5){color:var(--c-refl)}
+.ptable td:first-child{font-family:var(--f-body);color:var(--muted);font-size:14px}
+.tscroll{overflow-x:auto;border-radius:6px}
+/* Attempts + results pop-up */
+.attempts{display:grid;gap:6px}
+.attempts h3{font-size:17px}
+.att{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:4px;font-variant-numeric:tabular-nums}
+.att b{font-family:var(--f-display)}
+.best{color:var(--good);font-weight:700}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(10,15,30,.62);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--paper);border:3px solid var(--navy);border-radius:16px;max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mhead{background:var(--navy);color:#fff;padding:16px 20px;display:grid;gap:4px}
+.mhead small{opacity:.85;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.mhead h2{font-size:24px}
+.mbody{padding:18px 20px;display:grid;gap:14px}
+.ring{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ring .big{font-size:60px}
+.mark{font-family:var(--f-display);font-weight:800;font-size:26px}
+.stamp{display:inline-block;font-family:var(--f-display);font-weight:800;padding:4px 12px;border-radius:99px;color:#fff;background:var(--k)}
+@media print{.bar,.actions,.modal,.typerow .btn{display:none!important}.q{break-inside:avoid;box-shadow:none}body{background:#fff}}
+
+:root{--c-s1:#1d6fd1;--c-s2:#7046c9;--c-s3:#c2571a;--c-s4:#0b8a8a;--c-s5:#b8336a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-s1:#5b9cf0;--c-s2:#a184ec;--c-s3:#ef8a4f;--c-s4:#2fb3b3;--c-s5:#ec6fa0}}
+:root[data-theme="dark"]{--c-s1:#5b9cf0;--c-s2:#a184ec;--c-s3:#ef8a4f;--c-s4:#2fb3b3;--c-s5:#ec6fa0}
+:root{--accent:#c2571a}
+
+/* Lesson additions: uses table, form cards, timeline, signal words, mistakes, navigation */
+.kicker{display:inline-flex;gap:8px;align-items:center;font-family:var(--f-mono);font-size:13px;background:var(--sun);color:var(--navy);padding:3px 10px;border-radius:99px;width:max-content;font-weight:700}
+.sub{font-size:18px;opacity:.92;margin-top:-6px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.crumbs a{color:var(--head-ink);opacity:.85}
+.key{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-left:5px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0}
+.key .ic{font-size:22px;line-height:1}
+.utab{width:100%;border-collapse:collapse;font-size:16px}
+.utab td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.utab td:first-child{font-weight:700;width:38%}
+.utab td:first-child::before{content:"✔ ";color:var(--good)}
+.utab td:last-child{font-style:italic}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.fcard{border:1.5px solid var(--k);border-radius:10px;overflow:hidden;background:var(--paper)}
+.fcard h3{background:var(--k);color:#fff;font-size:15px;padding:6px 12px;letter-spacing:.04em;text-transform:uppercase}
+.fcard .pat{font-family:var(--f-mono);font-size:14px;padding:8px 12px;border-bottom:1px dashed var(--line);color:var(--k)}
+.fcard ul{margin:0;padding:8px 12px 10px 28px;display:grid;gap:3px;font-size:15.5px}
+.ifgrid{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--accent);border-radius:10px;overflow:hidden}
+.ifgrid div{padding:10px 14px}
+.ifgrid .h{background:var(--accent);color:#fff;font-family:var(--f-display);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+.ifgrid .h small{display:block;font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:400;opacity:.9}
+.ifgrid .p{font-family:var(--f-mono);font-size:15px;font-weight:700;color:var(--accent);border-top:1px solid var(--line)}
+.ifgrid .p+.p{border-left:1px solid var(--line)}
+.ifgrid .x{grid-column:1/-1;border-top:1px solid var(--line);font-style:italic;background:var(--bg)}
+.note{font-size:15.5px;color:var(--muted)}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.order div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);display:grid;gap:4px}
+.order b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.order i{font-size:16px}.order small{color:var(--muted)}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:13.5px;text-align:center}
+.scale span{padding:8px 4px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.scale span.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.scale span.on::before{content:"● "}
+.tl{width:100%;height:auto;display:block;background:var(--bg);border-radius:8px}
+.tlkey{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--muted)}
+.sig{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sig b{margin-right:4px}
+.sig span{font-family:var(--f-mono);font-size:13.5px;border:1.5px solid var(--accent);color:var(--accent);border-radius:99px;padding:2px 10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.rem{background:var(--paper);border:1px dashed var(--teal);border-radius:8px;padding:12px 14px}
+.rem ul,.mis ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.mis{background:var(--paper);border:1px dashed var(--bad);border-radius:8px;padding:12px 14px}
+.mis li{list-style:none;margin-left:-20px}
+.mis .w{color:var(--bad);text-decoration:line-through}
+.mis .r{color:var(--good);font-weight:700}
+.lnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.lnav a{flex:1 1 220px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--paper);display:grid;gap:2px}
+.lnav a:hover{border-color:var(--accent)}
+.lnav small{color:var(--muted);font-size:13px}
+.lnav a.nx{text-align:right}
+.same{background:var(--bg);border-radius:8px;padding:10px 14px;display:grid;gap:4px;font-size:15.5px}
+@media (max-width:520px){.ifgrid{grid-template-columns:1fr}.ifgrid .p+.p{border-left:0}.scale{grid-template-columns:repeat(2,1fr)}}
+
+</style>
+</head>
+<body>
+
+<div class="wm" aria-hidden="true"><span>Dr. Jibber Ahmed Mohammed</span></div>
+<header class="band">
+  <div class="wrap">
+    <div class="school"><span class="crest">LIS</span>London International Schools · IGCSE English as a Second Language</div>
+    <div class="crumbs"><a href="../">← The English Tenses: all lessons</a></div>
+    <span class="kicker">Tense 8 of 12 · Past tenses</span>
+    <h1>Past Perfect Continuous <em>Lab</em></h1>
+    <div class="sub">How long an action went on before a past point</div>
+    <div class="byline"><span>Prepared by</span><b>Dr. Jibber Ahmed Mohammed</b><span>· English Language Trainer &amp; Instructor</span></div>
+    <div class="meta"><span><b>Grammar focus</b></span><span>Past Perfect Continuous · form · use · questions · common mistakes</span><span>50 questions · 5 parts</span></div>
+    <div class="idrow">
+      <label for="studentName">Student name</label>
+      <input id="studentName" type="text" placeholder="Type your full name" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="score" id="totalScore">0 / 50</div>
+    <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+    <nav class="jump" id="jump" aria-label="Jump to part"></nav>
+  </div>
+</div>
+
+<main>
+  <div class="wrap intro">
+    <div class="focus" style="--k:var(--navy)"><h2>Language focus: Past Perfect Continuous</h2><div class="in"><div class="key"><span class="ic">💡</span><div><b>Key idea:</b> We use the past perfect continuous for an action that continued for some time up to another point in the past. It focuses on the duration or the cause of a past situation.</div></div><svg class="tl" viewBox="0 0 600 150" role="img" aria-label="An action that continued up to a point in the past"><line x1="20" y1="92" x2="575" y2="92" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/><path d="M575 86 L588 92 L575 98Z" fill="currentColor" fill-opacity=".45"/><line x1="300" y1="22" x2="300" y2="106" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="4 4"/><text x="300" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">NOW</text><text x="40" y="124" font-size="12" fill="currentColor" fill-opacity=".6">PAST</text><text x="560" y="124" text-anchor="end" font-size="12" fill="currentColor" fill-opacity=".6">FUTURE</text><path d="M60 78 q6.0 -10 12 0 q6.0 10 12 0 q6.0 -10 12 0 q6.0 10 12 0 q6.0 -10 12 0 q6.0 10 12 0 q6.0 -10 12 0 q6.0 10 12 0 q6.0 -10 12 0 q6.0 10 12 0 q6.0 -10 12 0 q6.0 10 12 0 q3.0 -10 6 0" fill="none" stroke="#c2571a" stroke-width="3" stroke-linecap="round"/><text x="135.0" y="58" text-anchor="middle" font-size="12.5" fill="currentColor">had been + -ing</text><rect x="60" y="87" width="150" height="10" rx="5" fill="#c2571a" fill-opacity=".85"/><line x1="210" y1="46" x2="210" y2="102" stroke="#c2571a" stroke-width="2.5" stroke-dasharray="2 3"/><text x="210" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2571a">past point</text></svg><div class="tlkey"><span>✕ = an action at one point in time</span><span>∿∿ = an action in progress</span><span>▬ = an action that lasts for some time</span><span>┆ = a point in time (by …)</span></div><h3 style="font-size:17px">When do we use it?</h3><div class="tscroll"><table class="utab"><tr><td>Duration up to a past point</td><td>She had been working there for ten years when she retired.</td></tr><tr><td>Cause of a past situation</td><td>His eyes were red because he had been crying.</td></tr><tr><td>With for / since / how long</td><td>We had been waiting since 6 a.m.</td></tr><tr><td>Action before an interruption</td><td>I had been reading for an hour when the light went out.</td></tr></table></div><h3 style="font-size:17px">Form and examples</h3><div class="forms"><div class="fcard" style="--k:var(--good)"><h3>+ Affirmative</h3><div class="pat">subject + had + been + verb-ing</div><ul><li>I had been studying for hours.</li><li>It had been raining all night.</li><li>They had been living in Dubai before they moved.</li></ul></div><div class="fcard" style="--k:var(--bad)"><h3>− Negative</h3><div class="pat">subject + hadn&#x27;t + been + verb-ing</div><ul><li>I hadn&#x27;t been sleeping well.</li><li>She hadn&#x27;t been working long.</li><li>We hadn&#x27;t been waiting long.</li></ul></div><div class="fcard" style="--k:var(--navy)"><h3>? Question</h3><div class="pat">Had + subject + been + verb-ing …?</div><ul><li>How long had you been waiting? → For two hours.</li><li>Had he been running? → Yes, he had.</li><li>What had they been doing? → Playing football.</li></ul></div></div><div class="sig"><b>Signal words:</b><span>for</span><span>since</span><span>how long</span><span>before</span><span>by the time</span><span>all day</span><span>when</span></div></div></div>
+    <div class="two"><div class="rem"><b>⭐ Remember</b><ul><li>It is the past form of the present perfect continuous: have been → had been.</li><li>Do not use state verbs: I had known him (not had been knowing).</li></ul></div><div class="mis"><b>⚠ Common mistakes</b><ul><li><span class="w">✗ I was waiting for two hours when he came.</span><br><span class="r">✓ I had been waiting for two hours when he came.</span></li><li><span class="w">✗ She had been work all day.</span><br><span class="r">✓ She had been working all day.</span></li></ul></div></div>
+    <div class="howto"><span>Choose the correct answer</span><span>Type the missing words</span><span>Choose the correct sentence</span><span>Marked instantly</span><span>See your mark at the end</span><span>Retake as many times as you like</span></div>
+  </div>
+
+  <div id="sets"></div>
+
+  <div class="wrap results" id="results">
+    <div class="card">
+      <h2 id="resTitle">Your results</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end">
+        <div class="big" id="resPct">0%</div>
+        <div><div id="resLine" style="font-weight:700">0 of 50 correct · 0 answered</div><div id="resBand" style="color:var(--muted)">Answer the questions to see your band.</div></div>
+      </div>
+      <div class="grid6" id="resGrid"></div>
+      <div class="attempts" id="attempts" hidden></div>
+      <div class="actions">
+        <button class="btn" id="toFirst" type="button" style="--k:var(--navy)">Go to first unanswered question</button>
+        <button class="btn" id="showMark" type="button" style="--k:var(--teal)" hidden>Show my mark</button>
+        <button class="btn ghost" id="resetBtn" type="button">Retake the worksheet</button>
+        <button class="btn ghost" id="printBtn" type="button">Print / save as PDF</button>
+      </div>
+      <div class="confirm" id="confirmBox" hidden>
+        <span>Clear all 50 answers and start a new attempt?</span>
+        <button class="btn" id="yesReset" type="button" style="--k:var(--bad)">Yes, retake</button>
+        <button class="btn ghost" id="noReset" type="button">Cancel</button>
+      </div>
+      <div class="lnav"><a href="../past-perfect/"><small>← Previous</small><b>Past Perfect</b></a><a class="nx" href="../future-simple/"><small>Next →</small><b>Future Simple (will)</b></a></div>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox">
+    <div class="mhead"><small>London International Schools · Past Perfect Continuous Lab · Prepared by Dr. Jibber Ahmed Mohammed</small><h2 id="mTitle">Well done — you have finished!</h2><span id="mWho"></span></div>
+    <div class="mbody">
+      <div class="ring"><div class="big" id="mPct">0%</div><div><div class="mark" id="mMark">0 / 50</div><span class="stamp" id="mStamp" style="--k:var(--teal)">Band</span></div></div>
+      <div id="mBand" style="font-weight:700"></div>
+      <div class="grid6" id="mGrid"></div>
+      <div id="mAtt" style="color:var(--muted);font-size:15px"></div>
+      <div class="actions">
+        <button class="btn" id="mRetake" type="button" style="--k:var(--navy)">Retake the worksheet</button>
+        <button class="btn ghost" id="mReview" type="button">Review my answers</button>
+        <a class="btn" style="--k:var(--teal);text-decoration:none" href="../future-simple/">Next: Future Simple (will) →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap"><div class="author"><span>Prepared by</span><b>Dr. Jibber Ahmed Mohammed</b><span>English Language Trainer &amp; Instructor</span></div><span>London International Schools · IGCSE ESL · The English Tenses · Past Perfect Continuous</span></div></footer>
+
+<script>
+const SETS = [{"id": "s1", "chip": "+ form", "short": "affirmative", "title": "Affirmative sentences", "use": "had + been + verb-ing for all subjects: had been working, had been raining. Short form: I'd been, they'd been.", "qs": [{"t": "mc", "s": "Khalid ___ for three hours when he finally found the address.", "o": ["had been driving", "had been drive", "has been driving", "had driving"], "a": "had been driving", "e": "Duration up to a past point → had been + driving."}, {"t": "mc", "s": "The ground was wet. It ___ all night.", "o": ["had been raining", "had been rain", "has been raining", "was been raining"], "a": "had been raining", "e": "The cause of a past situation → had been raining."}, {"t": "mc", "s": "We ___ in the queue since 7 a.m.", "o": ["had been standing", "had been stood", "had standing", "have been stand"], "a": "had been standing", "e": "had + been + standing."}, {"t": "mc", "s": "Mona was tired because she ___ all afternoon.", "o": ["had been cleaning", "had been cleaned", "had clean", "has been clean"], "a": "had been cleaning", "e": "Cause of tiredness → had been cleaning."}, {"t": "type", "s": "His eyes were red because he ___ (cry).", "a": ["had been crying", "'d been crying"], "e": "had been + crying explains the red eyes.", "hint": {"had cried": "Focus on the activity that caused the result → had been crying.", "has been crying": "In the past use had been.", "had been cry": "Add -ing: crying."}}, {"t": "type", "s": "I ___ (read) for an hour when the electricity went off.", "a": ["had been reading", "'d been reading"], "e": "Duration before an interruption → had been reading.", "hint": {"was reading": "With a duration (for an hour) up to a past point → had been reading.", "had read": "Focus on the duration → had been reading."}}, {"t": "type", "s": "They ___ (live) in Jeddah for five years before they moved to Tabuk.", "a": ["had been living", "'d been living"], "e": "had been + living.", "hint": {"have been living": "In the past use had been.", "had been live": "Add -ing: living."}}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["She had been work all day.", "She had been working all day.", "She had working all day.", "She has been worked all day."], "a": 1, "e": "had been + verb-ing."}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["The players had been training for months before the final.", "The players had been train for months before the final.", "The players had training for months before the final.", "The players have been trained for months before the final."], "a": 0, "e": "had been + training."}, {"t": "comb", "src": ["Which sentence explains the result?", "Nasser was out of breath."], "o": ["He had been running.", "He has been running.", "He had running.", "He been running."], "a": 0, "e": "had been running = the activity that caused the past result."}]}, {"id": "s2", "chip": "− form", "short": "negative", "title": "Negative sentences", "use": "hadn't (had not) + been + verb-ing: hadn't been sleeping, hadn't been waiting.", "qs": [{"t": "mc", "s": "I ___ well, so I felt tired at work.", "o": ["hadn't been sleeping", "hadn't been sleep", "didn't been sleeping", "haven't been sleeping"], "a": "hadn't been sleeping", "e": "hadn't + been + sleeping."}, {"t": "mc", "s": "She ___ there long when she got promoted.", "o": ["hadn't been working", "hadn't working", "wasn't been working", "hasn't been working"], "a": "hadn't been working", "e": "hadn't been + working."}, {"t": "mc", "s": "We hadn't been ___ long when the bus arrived.", "o": ["waiting", "wait", "waited", "waits"], "a": "waiting", "e": "After hadn't been use verb-ing."}, {"t": "mc", "s": "The engine stopped because the mechanics ___ it properly.", "o": ["hadn't been checking", "hadn't been check", "didn't been checking", "hasn't been checking"], "a": "hadn't been checking", "e": "hadn't been + checking (a past cause)."}, {"t": "type", "s": "Turki failed because he ___ (not / study) regularly.", "a": ["hadn't been studying", "had not been studying"], "e": "hadn't been + studying.", "hint": {"didn't study": "A continuing past cause → hadn't been studying.", "hadn't been study": "Add -ing: studying."}}, {"t": "type", "s": "The plants died because nobody ___ (water) them.", "a": ["had been watering", "had watered"], "e": "Nobody is already negative → had been watering (the activity over time).", "hint": {"hadn't been watering": "Nobody is already negative, so use had been watering."}}, {"t": "type", "s": "They ___ (not / play) for long when it started to rain.", "a": ["hadn't been playing", "had not been playing"], "e": "hadn't been + playing.", "hint": {"weren't playing": "A duration up to a past point → hadn't been playing.", "hadn't been play": "Add -ing: playing."}}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["She hadn't been feel well.", "She hadn't been feeling well.", "She didn't been feeling well.", "She hadn't feeling well."], "a": 1, "e": "hadn't been + verb-ing."}, {"t": "comb", "src": ["Make this sentence negative:", "He had been exercising regularly."], "o": ["He hadn't been exercising regularly.", "He hadn't exercising regularly.", "He didn't been exercising regularly.", "He hadn't been exercise regularly."], "a": 0, "e": "had → hadn't; keep been + -ing."}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["I hadn't been waiting long when Sami arrived.", "I wasn't been waiting long when Sami arrived.", "I hadn't been waited long when Sami arrived.", "I haven't been waiting long when Sami arrived."], "a": 0, "e": "hadn't been + waiting."}]}, {"id": "s3", "chip": "? form", "short": "questions", "title": "Questions and short answers", "use": "Had + subject + been + verb-ing …? Short answers: Yes, he had. / No, they hadn't. Use How long … ? to ask about duration.", "qs": [{"t": "mc", "s": "How long ___ you been waiting when the doctor called you?", "o": ["had", "did", "have", "were"], "a": "had", "e": "How long + had + subject + been + -ing."}, {"t": "mc", "s": "Had he been ___? His face was red.", "o": ["running", "run", "ran", "runs"], "a": "running", "e": "had been + verb-ing."}, {"t": "mc", "s": "“Had they been arguing?” “Yes, they ___.”", "o": ["had", "did", "were", "have"], "a": "had", "e": "Short answer → Yes, they had."}, {"t": "mc", "s": "What ___ before the guests arrived?", "o": ["had they been doing", "had they been do", "did they been doing", "have they doing"], "a": "had they been doing", "e": "What + had + they + been + doing."}, {"t": "type", "s": "How long ___ (you / study) English before you came to Qitaf? (Type the helper verb, the subject and the rest.)", "a": ["had you been studying"], "e": "How long + had + you + been + studying.", "hint": {"have you been studying": "Before a past event use had.", "did you study": "Ask about duration up to a past point → had you been studying."}}, {"t": "type", "s": "“Had she been working there long?” “No, she ___.” (Type one word.)", "a": ["hadn't"], "e": "Negative short answer → No, she hadn't.", "hint": {"didn't": "The question uses had → hadn't.", "wasn't": "The question uses had → hadn't.", "had not": "Use the short form: hadn't."}}, {"t": "type", "s": "Why ___ (the baby / cry)? (Type the helper verb, the subject and the rest.)", "a": ["had the baby been crying"], "e": "Why + had + the baby + been + crying.", "hint": {"was the baby crying": "Asking about the cause up to a past point → had the baby been crying.", "the baby had been crying": "Put had before the subject."}}, {"t": "comb", "src": ["Which question is correct?"], "o": ["Had you been sleep before I called?", "Had you been sleeping before I called?", "Did you been sleeping before I called?", "Have you been sleeping before I called?"], "a": 1, "e": "Had + you + been + sleeping."}, {"t": "comb", "src": ["Which question is correct?"], "o": ["How long had they been living there?", "How long they had been living there?", "How long did they been living there?", "How long had they living there?"], "a": 0, "e": "How long + had + subject + been + -ing."}, {"t": "comb", "src": ["Answer: “Had Ahmed been working all day?”"], "o": ["Yes, he did.", "Yes, he had.", "Yes, he was.", "Yes, he been."], "a": 1, "e": "Short answer → Yes, he had."}]}, {"id": "s4", "chip": "use", "short": "when to use", "title": "When do we use it?", "use": "Use it for HOW LONG an action went on up to a past point, or for the activity that caused a past result. With a past duration, don't use the past continuous. With state verbs (know, like, own) use the past perfect.", "qs": [{"t": "mc", "s": "I ___ for two hours when he finally came.", "o": ["had been waiting", "was waiting", "have been waiting", "waited"], "a": "had been waiting", "e": "Duration (for two hours) up to a past point → had been waiting."}, {"t": "mc", "s": "They ___ each other for ten years before they became business partners.", "o": ["had known", "had been knowing", "have known", "were knowing"], "a": "had known", "e": "Know is a state verb → past perfect, not continuous."}, {"t": "mc", "s": "She ___ there for ten years when she retired.", "o": ["had been working", "is working", "has been working", "works"], "a": "had been working", "e": "Duration up to a past point (retired) → had been working."}, {"t": "mc", "s": "The kitchen smelled of smoke. Someone ___ fish.", "o": ["had been frying", "has been frying", "fries", "is frying"], "a": "had been frying", "e": "The activity that caused a past result → had been frying."}, {"t": "type", "s": "By the time the match ended, the fans ___ (sing) for 90 minutes.", "a": ["had been singing", "'d been singing"], "e": "Duration up to a past point → had been singing.", "hint": {"were singing": "For 90 minutes up to a past point → had been singing.", "had sung": "Focus on the duration → had been singing."}}, {"t": "type", "s": "We ___ (wait) since 6 a.m., so we were very hungry.", "a": ["had been waiting", "'d been waiting"], "e": "since + past starting point → had been waiting.", "hint": {"were waiting": "With since up to a past point → had been waiting.", "have been waiting": "The situation is in the past → had been waiting."}}, {"t": "type", "s": "He ___ (own) the shop for years before he sold it.", "a": ["had owned", "'d owned"], "e": "Own is a state verb → past perfect: had owned.", "hint": {"had been owning": "Own is a state verb. Use had owned."}}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["I was waiting for two hours when he came.", "I had been waiting for two hours when he came.", "I have been waiting for two hours when he came.", "I am waiting for two hours when he came."], "a": 1, "e": "Duration up to a past point → past perfect continuous."}, {"t": "comb", "src": ["Which sentence is correct?"], "o": ["She had been knowing him for years.", "She had known him for years.", "She has been knowing him for years.", "She was knowing him for years."], "a": 1, "e": "Know is a state verb → had known."}, {"t": "comb", "src": ["Which sentence focuses on HOW LONG?"], "o": ["He had written three reports before lunch.", "He had been writing reports all morning before lunch.", "He wrote three reports.", "He writes reports every day."], "a": 1, "e": "all morning = duration → had been writing."}]}, {"id": "s5", "chip": "mixed", "short": "mixed", "title": "Mixed review and common mistakes", "use": "Check everything: had + been + verb-ing, hadn't been, Had … been questions, for / since, and state verbs.", "qs": [{"t": "mc", "s": "The students were tired because they ___ since early morning.", "o": ["had been studying", "had been study", "has been studying", "were been studying"], "a": "had been studying", "e": "had been + studying (cause + since)."}, {"t": "mc", "s": "How long ___ the engineers been working on the bridge before it opened?", "o": ["had", "have", "did", "were"], "a": "had", "e": "How long + had + subject + been + -ing."}, {"t": "mc", "s": "I ___ the answer for a long time before the teacher told us.", "o": ["had known", "had been knowing", "was knowing", "have been knowing"], "a": "had known", "e": "Know is a state verb → had known."}, {"t": "mc", "s": "My hands were dirty because I ___ in the garden.", "o": ["had been working", "had been work", "have been working", "had working"], "a": "had been working", "e": "The activity that caused the dirty hands → had been working."}, {"t": "type", "s": "It ___ (snow) for days when we arrived in the mountains.", "a": ["had been snowing", "'d been snowing"], "e": "had been + snowing.", "hint": {"was snowing": "With for days up to a past point → had been snowing.", "had snowed": "Focus on the duration → had been snowing."}}, {"t": "type", "s": "Abdullah ___ (not / feel) well for a week before he saw a doctor.", "a": ["hadn't been feeling", "had not been feeling"], "e": "hadn't been + feeling.", "hint": {"didn't feel": "Duration up to a past point → hadn't been feeling.", "hadn't been feel": "Add -ing: feeling."}}, {"t": "type", "s": "___ (you / run)? You were all sweaty when you came in. (Type the helper verb, the subject and the rest.)", "a": ["had you been running"], "show": "Had you been running", "e": "Had + you + been + running.", "hint": {"were you running": "The activity caused the past result → had you been running.", "have you been running": "Use the past: had you been running."}}, {"t": "comb", "src": ["Find the sentence with NO mistakes."], "o": ["She had been work there for two years.", "She had been working there for two years.", "She has been working there for two years when she left.", "She had working there for two years."], "a": 1, "e": "had been + working."}, {"t": "comb", "src": ["Find the sentence with NO mistakes."], "o": ["We were waiting for an hour when the train came.", "We had been waiting for an hour when the train came.", "We have been waiting for an hour when the train came.", "We had been wait for an hour when the train came."], "a": 1, "e": "Duration up to a past point → had been waiting."}, {"t": "comb", "src": ["Find the sentence with NO mistakes."], "o": ["How long had you been living in Abha before you moved?", "How long you had been living in Abha before you moved?", "How long had you been live in Abha before you moved?", "How long did you been living in Abha before you moved?"], "a": 0, "e": "How long + had + you + been + living."}]}];
+const TOTAL = 50;
+const STORE = "lis-tenses-past-perfect-continuous-v1";
+const TOPIC = "Past Perfect Continuous";
+let state = {name:"", ans:{}, attempt:1, history:[]};
+try { const s = JSON.parse(localStorage.getItem(STORE) || "null"); if (s && s.ans) state = Object.assign(state, s); } catch(e) {}
+try { if (!state.name) state.name = localStorage.getItem("lis-student-name") || ""; } catch(e) {}
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); localStorage.setItem("lis-student-name", state.name || ""); } catch(e) {} };
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => s.trim().toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+/g," ").replace(/[.,!?]+$/,"");
+function seeded(key){ let h=0; for (const c of key) h=(h*31+c.charCodeAt(0))>>>0; return () => (h=(h*1664525+1013904223)>>>0)/4294967296; }
+function shuffle(arr, key){ const r=seeded(key), a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+const kVar = id => `var(--c-${id})`;
+
+document.getElementById("jump").innerHTML = SETS.map((s,i) => `<a href="#set-${s.id}" style="--k:${kVar(s.id)}">${i+1} · ${s.short}</a>`).join("");
+
+let n = 0;
+const holder = document.getElementById("sets");
+const ALL = [];
+SETS.forEach((set, si) => {
+  const sec = document.createElement("section");
+  sec.className = "set"; sec.id = "set-" + set.id; sec.style.setProperty("--k", kVar(set.id));
+  sec.innerHTML = `<div class="wrap"><div class="sethead"><span class="pron">${esc(set.chip)}</span><h2>Part ${si+1} · ${esc(set.title)}</h2><span class="setscore" id="ss-${set.id}">0 / ${set.qs.length}</span><span class="use">${esc(set.use)}</span></div><div class="qlist"></div></div>`;
+  holder.appendChild(sec);
+  set.qs.forEach((q, qi) => { n++; q.id = `${set.id}-${qi}`; q.n = n; q.set = set.id; ALL.push(q); });
+});
+
+function build(){
+  SETS.forEach(set => {
+    const list = document.querySelector(`#set-${set.id} .qlist`); list.innerHTML = "";
+    set.qs.forEach(q => {
+      const id = q.id, key = id + "#" + state.attempt;
+      const el = document.createElement("div"); el.className = "q"; el.id = "q-" + id;
+      const kind = q.t === "mc" ? "Choose the correct answer" : q.t === "type" ? "Type the missing words" : "Choose the correct sentence";
+      let body = "";
+      if (q.t === "comb") {
+        body = `<div class="src">${q.src.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`;
+        body += `<div class="opts long">${shuffle(q.o.map((t,i)=>({t,i})), key).map(o=>`<button class="opt" type="button" data-i="${o.i}">${esc(o.t)}</button>`).join("")}</div>`;
+      } else {
+        body = `<p class="stem">${esc(q.s).replace("___", `<span class="gap" id="g-${id}">&nbsp;?&nbsp;</span>`)}</p>`;
+        if (q.t === "mc") body += `<div class="opts${q.o.some(o=>o.length>16)?" long":""}">${shuffle(q.o, key).map(o=>`<button class="opt" type="button" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+        else body += `<div class="typerow"><input id="in-${id}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Question ${q.n} answer" placeholder="Type your answer"><button class="btn" type="button" id="ck-${id}">Check</button></div>`;
+      }
+      el.innerHTML = `<div class="qtop"><span class="num">Q${q.n}</span><span class="kind">${kind}</span></div>${body}<div class="fb" id="fb-${id}" hidden></div>`;
+      list.appendChild(el);
+      if (q.t === "type") {
+        const inp = el.querySelector("input"), btn = el.querySelector("button");
+        const go = () => { if (inp.value.trim()) answer(q, inp.value); };
+        btn.addEventListener("click", go);
+        inp.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+      } else el.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => answer(q, q.t === "mc" ? b.dataset.v : +b.dataset.i)));
+    });
+  });
+  ALL.forEach(paint);
+}
+
+function correctOf(q, v){ return q.t === "type" ? q.a.map(norm).includes(norm(String(v))) : v === q.a; }
+function rightText(q){ return q.t === "comb" ? q.o[q.a] : q.t === "type" ? (q.show || q.a[0]) : q.a; }
+
+function paint(q){
+  const v = state.ans[q.id]; if (v === undefined) return;
+  const el = document.getElementById("q-" + q.id), fb = document.getElementById("fb-" + q.id);
+  const ok = correctOf(q, v);
+  el.classList.toggle("ok", ok); el.classList.toggle("no", !ok);
+  if (q.t === "type") {
+    const inp = document.getElementById("in-" + q.id);
+    inp.value = v; inp.disabled = true; inp.classList.add(ok ? "right" : "wrong");
+    document.getElementById("ck-" + q.id).disabled = true;
+  } else el.querySelectorAll(".opt").forEach(b => {
+    const val = q.t === "mc" ? b.dataset.v : +b.dataset.i;
+    b.disabled = true;
+    if (val === q.a) b.classList.add("right"); else if (val === v) b.classList.add("wrong");
+  });
+  const g = document.getElementById("g-" + q.id); if (g) g.textContent = rightText(q);
+  let extra = "";
+  if (!ok && q.t === "type" && q.hint) { const h = q.hint[norm(String(v))]; if (h) extra = " " + h; }
+  fb.hidden = false; fb.className = "fb " + (ok ? "ok" : "no");
+  fb.innerHTML = ok ? `<strong>Correct!</strong> ${esc(q.e)}` : `<strong>Not quite.</strong> The answer is <b>${esc(rightText(q))}</b>.${esc(extra)} ${esc(q.e)}`;
+}
+
+function answer(q, v){
+  if (state.ans[q.id] !== undefined) return;
+  state.ans[q.id] = v; save(); paint(q);
+  const r = tally();
+  if (r.done === TOTAL) finish(r);
+}
+
+const BANDS = [[90,"Excellent","You have mastered the " + TOPIC.toLowerCase() + "."],[75,"Very good","Review the questions in red, then retake to aim for 90%+."],[60,"Good","Read the language focus again for the parts you missed, then retake."],[0,"Keep practising","Study the form tables and examples carefully, then retake the worksheet."]];
+const bandOf = pct => BANDS.find(b => pct >= b[0]);
+
+function scores(){
+  let total = 0, done = 0;
+  const per = SETS.map(s => { let c=0,d=0; s.qs.forEach(q => { const v = state.ans[q.id]; if (v !== undefined){ d++; if (correctOf(q, v)) c++; } }); total+=c; done+=d; return {s,c,d}; });
+  return {total, done, per, pct: Math.round(total/TOTAL*100)};
+}
+
+function tally(){
+  const r = scores();
+  r.per.forEach(p => document.getElementById("ss-"+p.s.id).textContent = `${p.c} / ${p.s.qs.length}`);
+  document.getElementById("totalScore").textContent = `${r.total} / ${TOTAL}`;
+  document.getElementById("fill").style.width = (r.done/TOTAL*100) + "%";
+  const pct = r.done ? r.pct : 0;
+  document.getElementById("resPct").textContent = pct + "%";
+  document.getElementById("resLine").textContent = `${r.total} of ${TOTAL} correct · ${r.done} answered · Attempt ${state.attempt}`;
+  const name = state.name.trim();
+  document.getElementById("resTitle").textContent = name ? `Results for ${name}` : "Your results";
+  document.getElementById("resBand").textContent = r.done === TOTAL ? `${bandOf(pct)[1]} — ${bandOf(pct)[2]}` : r.done ? `${TOTAL-r.done} questions left to answer. Your final mark appears when you finish.` : "Answer the questions to see your band.";
+  document.getElementById("resGrid").innerHTML = r.per.map((p,i) => `<div class="mini" style="--k:${kVar(p.s.id)}"><b>Part ${i+1} · ${p.s.short}</b><span>${p.c} / ${p.s.qs.length}</span><small style="color:var(--muted)">${p.d} answered</small></div>`).join("");
+  document.getElementById("showMark").hidden = r.done !== TOTAL;
+  const att = document.getElementById("attempts");
+  if (state.history.length) {
+    const best = Math.max(...state.history.map(h => h.score));
+    att.hidden = false;
+    att.innerHTML = `<h3>Your attempts</h3>` + state.history.map(h => `<div class="att"><b>Attempt ${h.n}</b><span>${h.score} / ${TOTAL} (${Math.round(h.score/TOTAL*100)}%)</span><span>${esc(h.band)}</span><span style="color:var(--muted)">${esc(h.date)}</span>${h.score === best ? '<span class="best">★ Best</span>' : ""}</div>`).join("");
+  } else att.hidden = true;
+  return r;
+}
+
+const modal = document.getElementById("modal");
+function openModal(r){
+  const b = bandOf(r.pct), name = state.name.trim();
+  document.getElementById("mTitle").textContent = name ? `Well done, ${name}!` : "Well done — you have finished!";
+  document.getElementById("mWho").textContent = `Attempt ${state.attempt} · ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}`;
+  document.getElementById("mPct").textContent = r.pct + "%";
+  document.getElementById("mMark").textContent = `Your mark: ${r.total} / ${TOTAL}`;
+  const st = document.getElementById("mStamp"); st.textContent = b[1];
+  st.style.setProperty("--k", r.pct >= 75 ? "var(--good)" : r.pct >= 60 ? "var(--teal)" : "var(--bad)");
+  document.getElementById("mBand").textContent = b[2];
+  document.getElementById("mGrid").innerHTML = r.per.map((p,i) => `<div class="mini" style="--k:${kVar(p.s.id)}"><b>Part ${i+1}</b><span>${p.c} / ${p.s.qs.length}</span><small style="color:var(--muted)">${esc(p.s.title)}</small></div>`).join("");
+  const best = state.history.length ? Math.max(...state.history.map(h => h.score)) : r.total;
+  document.getElementById("mAtt").textContent = state.history.length > 1 ? `Best score so far: ${best} / ${TOTAL} across ${state.history.length} attempts. You can retake as many times as you like.` : "You can retake the worksheet as many times as you like — the options are shuffled each time.";
+  modal.hidden = false; document.getElementById("mRetake").focus();
+}
+function finish(r){
+  if (!state.history.some(h => h.n === state.attempt)) {
+    state.history.push({n: state.attempt, score: r.total, band: bandOf(r.pct)[1], date: new Date().toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})});
+    save(); tally();
+  }
+  setTimeout(() => openModal(r), 500);
+}
+function retake(){
+  state.ans = {}; state.attempt = (state.history.length ? Math.max(...state.history.map(h=>h.n)) : state.attempt) + 1;
+  save(); modal.hidden = true; document.getElementById("confirmBox").hidden = true;
+  build(); tally();
+  document.getElementById("set-s1").scrollIntoView({behavior:"smooth"});
+}
+
+const nameIn = document.getElementById("studentName");
+nameIn.value = state.name || "";
+nameIn.addEventListener("input", () => { state.name = nameIn.value; save(); tally(); });
+
+document.getElementById("toFirst").addEventListener("click", () => {
+  const q = ALL.find(q => state.ans[q.id] === undefined);
+  const el = q ? document.getElementById("q-" + q.id) : document.getElementById("set-s1");
+  el.scrollIntoView({behavior:"smooth", block:"center"});
+  if (q && q.t === "type") setTimeout(() => document.getElementById("in-" + q.id).focus(), 400);
+});
+document.getElementById("showMark").addEventListener("click", () => openModal(scores()));
+const box = document.getElementById("confirmBox");
+document.getElementById("resetBtn").addEventListener("click", () => { if (scores().done === TOTAL) retake(); else box.hidden = false; });
+document.getElementById("noReset").addEventListener("click", () => box.hidden = true);
+document.getElementById("yesReset").addEventListener("click", retake);
+document.getElementById("mRetake").addEventListener("click", retake);
+document.getElementById("mReview").addEventListener("click", () => { modal.hidden = true; document.getElementById("set-s1").scrollIntoView({behavior:"smooth"}); });
+modal.addEventListener("click", e => { if (e.target === modal) modal.hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") modal.hidden = true; });
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+build(); tally();
+</script>
+</body>
+</html>
