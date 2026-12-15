@@ -178,8 +178,8 @@ function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ans)re
 const Q=[];DATA.forEach((s,si)=>s.qs.forEach(q=>{q.sec=si;q.note=q.n;q.n=Q.length+1;q.max=q.m||1;Q.push(q)}));
 const secMax=DATA.map(s=>s.qs.reduce((a,q)=>a+(q.m||1),0));
 const GRP={};Q.forEach(q=>{if((q.t==='notes'||q.t==='short')&&(q.m||1)===1&&q.pts&&q.pts.length){const k=q.sec+'|'+JSON.stringify(q.pts);(GRP[k]=GRP[k]||[]).push(q);q.gk=k}});
-const cw=s=>norm(s).split(/[^a-z0-9$]+/).filter(w=>w.length>3||/\d/.test(w));
-function grpMark(q){const used=new Set(),got=[];for(const o of GRP[q.gk]){const ov=norm(st.ans[o.n]||'');let hit=-1;if(ov&&!(o.reject&&new RegExp(o.reject,'i').test(ov)))hit=o.pts.findIndex((r,i)=>!(o.pts.length>1&&used.has(i))&&new RegExp(r,'i').test(ov));if(hit>=0){const w=cw(ov);if(got.some(g=>{const sh=w.filter(x=>g.includes(x)).length;return sh>0&&sh>=Math.min(w.length,g.length)*0.5}))hit=-1;else{got.push(w);used.add(hit)}}if(o===q)return hit>=0?1:0}return 0}
+const SW=new Set('they them their there these those this that with have from will would could should more most much very also than then when what which into about been being were because some such only just make made does doesn could cannot your'.split(' '));const cw=s=>norm(s).split(/[^a-z0-9$]+/).filter(w=>(w.length>3||/\d/.test(w))&&!SW.has(w));
+function grpMark(q){const used=new Set(),got=[];for(const o of GRP[q.gk]){const ov=norm(st.ans[o.n]||'');let hit=-1;if(ov&&!(o.reject&&new RegExp(o.reject,'i').test(ov)))hit=o.pts.findIndex((r,i)=>!(o.pts.length>1&&used.has(i))&&new RegExp(r,'i').test(ov));if(hit>=0){const w=cw(ov);if(got.some(g=>{const sh=w.filter(x=>g.includes(x)).length;return sh>0&&sh>=Math.max(1,Math.ceil(Math.min(w.length,g.length)*0.6))}))hit=-1;else{got.push(w);used.add(hit)}}if(o===q)return hit>=0?1:0}return 0}
 
 function mark(q){
   const v=st.ans[q.n];

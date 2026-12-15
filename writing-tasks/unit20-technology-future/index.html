@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGCSE ESL Writing Studio – Unit 20: Technology and the future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#00838F;--teal-d:#006064;--teal-l:#E0F2F1;--red:#C62828;--ok:#2E7D32;--ok-l:#E8F5E9;--bad:#C62828;--bad-l:#FFEBEE;--part:#EF6C00;--part-l:#FFF3E0;--ink:#1d2b2f;--mut:#5f6f73;--line:#d6e2e3;--bg:#F4F8F8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16.5px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;padding:28px 16px 34px}
+.hero .wrap{padding-bottom:0}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;opacity:.85}
+.hero h1{font-family:Merriweather,serif;font-size:clamp(24px,4.5vw,34px);margin:6px 0 6px;line-height:1.2}
+.hero p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.start{margin-top:-18px;position:relative}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input[type=text],textarea,select{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,131,143,.15)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{background:var(--teal-l);color:var(--teal-d);font-weight:700;font-size:13.5px;padding:5px 11px;border-radius:999px}
+ul.ins{margin:10px 0 0;padding-left:20px;color:var(--mut)} ul.ins li{margin:3px 0}
+.btn{font:inherit;font-weight:800;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:var(--teal);color:#fff;transition:.15s}
+.btn:hover{background:var(--teal-d)} .btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)} .btn.ghost:hover{background:var(--teal-l)}
+.btn.red{background:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:20px;margin-top:8px}
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.who{font-weight:800;font-size:14px;color:var(--teal-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.prog{flex:1;min-width:120px;height:9px;background:var(--teal-l);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.ptxt,.timer{font-size:13.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+.timer.low{color:var(--red)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;max-width:860px;margin:0 auto;scrollbar-width:none}
+.tab{flex:0 0 auto;font:inherit;font-size:13.5px;font-weight:800;border:1.5px solid var(--line);background:#fff;color:var(--mut);padding:6px 12px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tab .d{font-weight:700;opacity:.8;margin-left:4px}
+/* sections */
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--teal);color:#fff;border-radius:12px;padding:12px 16px;margin-top:22px}
+.sec-h h2{margin:0;font-size:19px} .sec-h .mk{font-weight:800;font-size:14px;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.sec-i{color:var(--mut);font-style:italic;margin:10px 2px 4px}
+.keybox{display:flex;flex-wrap:wrap;gap:6px 14px;background:var(--teal-l);border:1.5px solid var(--teal);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:700;color:var(--teal-d);font-size:14.5px}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;transition:border-color .2s}
+.q.done{border-left:4px solid var(--teal)}
+.q.ok{border-color:var(--ok);background:linear-gradient(0deg,#fff,#fff) padding-box}
+.q.ok{border-left:5px solid var(--ok)} .q.bad{border-left:5px solid var(--bad)} .q.part{border-left:5px solid var(--part)}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--teal-l);color:var(--teal-d);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.qt{flex:1;font-weight:600} .qm{font-size:13px;font-weight:800;color:var(--mut);white-space:nowrap}
+.where{color:var(--mut);font-weight:600;font-size:14px}
+.body{margin:12px 0 0 44px}
+@media(max-width:600px){.body{margin-left:0}}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;width:100%}
+.opt:hover{border-color:var(--teal)}
+.opt .L{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--teal);color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13.5px}
+.opt.sel{border-color:var(--teal);background:var(--teal-l)} .opt.sel .L{background:var(--teal);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-l)} .opt.right .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-l)} .opt.wrong .L{background:var(--bad);border-color:var(--bad);color:#fff}
+.tfrow{display:flex;gap:8px;flex-wrap:wrap}
+.tf{font:inherit;font-weight:800;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;cursor:pointer;color:var(--ink);min-width:96px}
+.tf:hover{border-color:var(--teal)} .tf.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.tf.right{background:var(--ok);border-color:var(--ok);color:#fff} .tf.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+button:disabled,.opt:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)} .fb.part{color:var(--part)}
+.ans{margin-top:8px;background:var(--ok-l);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:14.5px}
+.ans b{color:var(--ok)} .ans .n{color:var(--mut);font-style:italic;display:block;margin-top:2px}
+.wc{font-size:12.5px;color:var(--mut);text-align:right;margin-top:4px;font-weight:700} .wc.over{color:var(--red)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+/* results */
+.res-top{text-align:center;padding:28px 20px}
+.ring{width:170px;height:170px;margin:6px auto 10px;position:relative}
+.ring svg{transform:rotate(-90deg)} .ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .big{font-size:40px;font-weight:800;color:var(--teal-d);line-height:1} .ring .sm{color:var(--mut);font-weight:800}
+.grade{display:inline-block;font-weight:800;background:var(--teal);color:#fff;border-radius:999px;padding:5px 16px;margin-top:4px}
+.msg{margin:10px auto 0;max-width:520px;color:var(--mut)}
+.brk{display:grid;gap:10px;margin-top:6px}
+.br{display:grid;grid-template-columns:minmax(150px,1.3fr) 3fr 60px;gap:12px;align-items:center;font-weight:700;font-size:14.5px}
+.br .t{height:12px;background:var(--teal-l);border-radius:9px;overflow:hidden} .br .t i{display:block;height:100%;background:var(--teal);border-radius:9px}
+.br .s{text-align:right;color:var(--teal-d)}
+@media(max-width:600px){.br{grid-template-columns:1fr 60px}.br .t{grid-column:1/3;grid-row:2}}
+.note{font-size:13.5px;color:var(--mut);margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(10,30,32,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:22px}
+.modal h3{margin:0 0 8px;font-size:20px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:40px}
+.chk{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.chk li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+.chk li .ic{flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:var(--bad)}
+.chk li.y{border-color:var(--ok);background:var(--ok-l)} .chk li.y .ic{background:var(--ok)}
+.chk li.p{border-color:var(--part);background:var(--part-l)} .chk li.p .ic{background:var(--part)}
+.chk li .pt{margin-left:auto;font-weight:800;color:var(--mut);white-space:nowrap}
+.livehd{margin-top:14px;font-weight:800;color:var(--teal-d);font-size:14.5px}
+.warn{margin-top:10px;background:var(--part-l);border-left:4px solid var(--part);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600}
+.wchip{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:800;background:#fff;color:var(--mut);margin-left:4px}
+.wchip.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.rub{display:grid;gap:6px;margin-top:10px} .rb{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.rb input{margin-top:3px;width:18px;height:18px;accent-color:var(--teal)}
+.q .num{flex:0 0 32px}
+textarea{resize:vertical;line-height:1.55}
+.q > .keybox{margin-top:0}
+@media(max-width:600px){.q .row div[style*="grid-template-columns"]{grid-template-columns:1fr!important}}
+@media(max-width:600px){.q div[style*="repeat(5,1fr)"]{grid-template-columns:1fr 1fr!important}.q div[style*="grid-template-columns:1fr 1fr;gap:8px"]{grid-template-columns:1fr!important}}
+.cvbox{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.cvh{background:var(--teal-d);color:#fff;font-weight:800;border-radius:8px;padding:7px 12px;margin-top:14px;font-size:15px}
+.cvh:first-child{margin-top:0}
+.cvrow{display:grid;grid-template-columns:170px 1fr;gap:8px}
+.cvrow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:600px){.cvrow,.cvrow3{grid-template-columns:1fr}}
+.advert{margin-top:18px}
+.slide{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#006064,#00838F);color:#fff;padding:14px 16px;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:13.5px;overflow:hidden}
+.slide .sl-h{font-family:Merriweather,serif;font-size:16px;border-bottom:2px solid rgba(255,255,255,.4);padding-bottom:6px;margin-bottom:6px}
+.slide ul{margin:0;padding-left:18px;flex:1} .slide li{margin:3px 0}
+.slide .sl-f{font-size:11px;opacity:.75;text-align:right}
+.slide.ttl{justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#00838F,#26A69A)}
+.slide .sl-t{font-family:Merriweather,serif;font-size:19px;line-height:1.25} .slide .sl-s{margin-top:8px;opacity:.9}
+details.q summary::-webkit-details-marker{color:var(--teal)}
+</style>
+
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Cambridge IGCSE™ English as a Second Language (0510/0511)</div>
+  <h1>Writing Studio: Technology and the future</h1>
+  <p>Unit 20 · Grade 9 · Interactive writing tasks</p>
+</div></header>
+
+<!-- START SCREEN -->
+<div class="wrap" id="startScreen">
+  <div class="card start">
+    <h2 style="margin:0 0 4px">Before you begin</h2>
+    <div class="facts"><span class="chip">9 writing tasks</span><span class="chip" id="totChip">117 checklist marks</span><span class="chip">✍ live feedback</span><span class="chip">+ self-assessment</span></div>
+    <ul class="ins">
+      <li>Complete the tasks in order. Each one practises a skill from <b>Unit 20</b> of your Coursebook (pages 299–313, with the Appendix 2 texts on pages 320–328). No task needs audio or video.</li>
+      <li>As you type, the <b>live checklist</b> under each task turns green when you include what is needed. Use it to improve your writing.</li>
+      <li>Your writing is saved on this device while you work. Press <b>Submit</b> when you finish.</li>
+      <li>The checklist score is a guide only – your teacher will read your work and give the final mark.</li>
+    </ul>
+    <div class="grid2" style="margin-top:18px">
+      <div><label class="f" for="nm">Full name</label><input type="text" id="nm" autocomplete="name" placeholder="e.g. Ahmed Ali"></div>
+      <div><label class="f" for="cl">Class / Grade</label><input type="text" id="cl" placeholder="e.g. Grade 9A"></div>
+    </div>
+    <div class="err" id="startErr"></div>
+    <div class="row" style="margin-top:6px"><button class="btn" id="startBtn">Start writing →</button><span id="resumeNote" class="note"></span></div>
+  </div>
+</div>
+
+<!-- TASKS -->
+<div id="testScreen" class="hidden">
+  <div class="bar">
+    <div class="wrap"><span class="who" id="who"></span><div class="prog"><i id="progI"></i></div><span class="ptxt" id="ptxt">0/9 tasks</span><span class="timer" id="wtot">✍ 0 words</span></div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="wrap" id="qArea"></div>
+</div>
+
+<!-- RESULTS -->
+<div class="wrap hidden" id="resScreen">
+  <div class="card res-top">
+    <div class="kicker" style="color:var(--teal)">Your writing checklist score</div>
+    <h2 style="margin:4px 0 0" id="resName"></h2>
+    <div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="74" stroke="#E0F2F1" stroke-width="14" fill="none"/><circle id="ringC" cx="85" cy="85" r="74" stroke="#00838F" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465" style="transition:stroke-dashoffset 1s"/></svg>
+      <div class="c"><span class="big" id="resScore">0</span><span class="sm" id="resOut">out of 100</span></div></div>
+    <span class="grade" id="resGrade"></span>
+    <p class="msg" id="resMsg"></p>
+  </div>
+  <div class="card"><h3 style="margin:0 0 12px">Score by task</h3><div class="brk" id="brk"></div>
+    <div id="wcSum" class="note"></div>
+    <div id="selfBox" class="note"></div>
+    <p class="note">The checklist score shows how many of the required features your writing includes. <b>Your teacher will read your work and give the final mark.</b></p></div>
+  <div class="card">
+    <h3 style="margin:0 0 6px">Send your work to your teacher</h3>
+    <p class="note" style="margin-top:0">Press <b>Copy my result</b>, then paste it into a message to your teacher (WhatsApp, email or Teams). All your writing is included.</p>
+    <div class="row"><button class="btn" id="copyBtn">📋 Copy my result</button><button class="btn ghost" id="reviewBtn">Review my answers</button><button class="btn ghost" id="retryBtn">Try again</button></div>
+    <textarea id="copyArea" readonly rows="8" style="margin-top:12px;font-size:13px" class="hidden"></textarea>
+  </div>
+  <div class="card"><div class="row" style="justify-content:space-between"><span class="note" style="margin:0">Teacher only</span><button class="btn ghost" id="teachBtn" style="padding:8px 14px;font-size:14px">🔒 Show model answers</button></div></div>
+</div>
+
+<div class="modal" id="modal"><div class="box"><h3 id="mT"></h3><p id="mB" style="color:var(--mut);margin:0 0 14px"></p><input type="text" id="mIn" class="hidden" placeholder="Teacher code" style="margin-bottom:12px"><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo">Cancel</button><button class="btn" id="mYes">OK</button></div></div></div>
+<div class="toast" id="toast"></div>
+<footer class="wrap">London International Schools – IGCSE Section · Prepared by Mr. Jibber Ahmed Mohammed, English Language Trainer &amp; Instructor</footer>
+
+<script>
+const TEACHER_HASH = "3c701e64a26adab33442218fa8875a59ef40519c41cddcef7b8151efec9db91a";
+const KEY = 'igcse-u20-writing-v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => (s||'').replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-');
+const wc = s => { s=(s||'').trim(); return s ? s.split(/\s+/).length : 0; };
+let st = {name:'',cls:'',a:{},start:0,submitted:false,res:null,cur:0};
+let showModel = false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.a)return s}catch(e){}return null}
+const A = k => st.a[k] || '';
+const got = it => it[1]?it[2]:(typeof it[3]==='number'?it[3]:(it[3]&&it[2]>1?1:0));
+const sum = items => items.reduce((s,it)=>s+got(it),0);
+const R = (a,b) => [...Array(b-a).keys()].map(x=>x+a);
+
+
+/* ---------- shared word lists ---------- */
+const LK={
+ 'Sequence':['first of all','to begin with','firstly','secondly','thirdly','after that','afterwards','in addition','moreover','furthermore','besides','finally','lastly','to sum up','in conclusion','as well as','also','then','next','first'],
+ 'Contrast / comparison':['on the other hand','in spite of','in contrast','even though','compared with','compared to','nevertheless','nonetheless','however','although','whereas','despite','similarly','likewise','unlike','though','while','but','yet'],
+ 'Cause / effect':['as a result','for this reason','because of','that is why','due to','consequently','therefore','because','since','thus','so','as']};
+const LCAT=Object.keys(LK);
+function links(t){
+  const out={};let s=' '+t+' ';
+  LCAT.forEach(c=>out[c]=new Set());
+  const all=[];LCAT.forEach(c=>LK[c].forEach(w=>all.push([w,c])));all.sort((a,b)=>b[0].length-a[0].length);
+  all.forEach(([w,c])=>{const re=new RegExp('\\b'+w.replace(/ /g,'\\s+')+'\\b','g');if(re.test(s)){out[c].add(w);s=s.replace(re,' ## ')}});
+  return out;
+}
+const linkCount = L => LCAT.reduce((n,c)=>n+L[c].size,0);
+const REG_BAD=/\b(lol|omg|u|ur|gonna|wanna|gotta|kinda|dunno|ya|cuz|coz|stupid|rubbish|sucks)\b|!!|\?\?/;
+const paras = raw => (raw||'').split(/\n\s*\n|\n/).map(x=>x.trim()).filter(x=>wc(x)>=5);
+const sents = raw => norm(raw).split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+
+const REASON=/\b(because|as|since|so|that's\s+why|the\s+reason|this\s+(helps|means|makes)|which\s+(helps|means|makes)|it\s+helps|helps\s+me)\b/;
+const lc_ = s => norm(s).toLowerCase();
+const nrm = s => norm(s).toLowerCase().replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
+const E0 = {ok:false,empty:true,msg:''};
+const capOk = raw => /^[A-Z"']/.test(raw)&&/[.!?]$/.test(raw);
+const CONTR=/\b(\w+n't|i'm|you're|we're|they're|i've|we've|you've|they've|i'll|we'll|you'll|they'll|it'll|i'd|we'd|you'd|they'd|it's|that's|there's|what's|let's|he's|she's|who's|here's|gonna|wanna)\b/;
+const EMOJI=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]|:\)|:\(|:D/u;
+const distinct = (t,re) => new Set((lc_(t).match(new RegExp(re.source,'g'))||[]).map(x=>x.replace(/\s+/g,' ').replace(/s$/,''))).size;
+const OPIN=/\b(i\s+(really\s+|strongly\s+|honestly\s+|also\s+|do\s+|firmly\s+)?(think|believe|feel|reckon|guess|suppose|admire)|in\s+my\s+(opinion|view)|personally|as\s+far\s+as\s+i'm\s+concerned|it\s+seems\s+to\s+me|from\s+my\s+point\s+of\s+view|for\s+me)\b/;
+const PASTW=new Set(('was were had did didn\'t could couldn\'t went came saw knew got made took spoke wrote won lost left met became began bought brought thought taught found gave spent sent felt kept chose grew ran sat stood understood told said paid ate drove flew wore fell forgot heard held built caught drew threw woke rode sang swam broke led meant sold slept lent fought drank sank froze rose beat overcame set put hit hurt struck spun dug shot stole wasn\'t weren\'t learnt spelt').split(' '));
+const EDX=/^(need|feed|speed|succeed|proceed|exceed|bleed|seed|indeed|bed|red|shed|breed|weed|reed|embed|hundred|sacred|wicked|naked|ted|wed|led|fled|bred|sled|shred|biped|interested|excited|tired|bored|talented|skilled|educated|advanced|crowded|detailed|complicated|limited|based|related|connected|concerned|determined|dedicated|committed|motivated|qualified|experienced|ashamed|amazed|surprised|scared|worried|pleased|frightened|relaxed|confused|disappointed|stressed|embarrassed|varied|united|isolated|disadvantaged|underprivileged|involved|prepared|used|supposed|organised|impaired|disabled|frustrated|talented)$/;
+function pastSet(t){const s=new Set();(lc_(t).match(/[a-z']+/g)||[]).forEach(w=>{if(PASTW.has(w)||(/^[a-z]{3,}ed$/.test(w)&&!EDX.test(w)))s.add(w)});return s}
+const CONCL=/\b(in\s+conclusion|to\s+sum\s+up|in\s+summary|to\s+conclude|overall|all\s+in\s+all|in\s+short|on\s+balance|for\s+all\s+these\s+reasons|that\s+is\s+why|finally)\b/;
+function art(raw0){const r=norm(raw0||''),lines=r.split('\n').map(x=>x.trim()).filter(Boolean),t=r.toLowerCase();
+  const title=lines.length>1&&wc(lines[0])>=2&&wc(lines[0])<=12&&!/[.,]$/.test(lines[0]);
+  const bodyL=lines.slice(title?1:0),PL=bodyL.filter(l=>wc(l)>=12),P=PL.length;
+  return {r,t,title,P,PL,W:wc(r),bodyL}}
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+const togSet = k => (A(k)||'').split('|').filter(Boolean);
+const toks = s => lc_(s).replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
+
+
+/* ---------- Unit 20 shared helpers ---------- */
+const okS = raw => capOk(raw);
+const sents2 = raw => norm(raw).split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+const vlist = (t,re) => [...new Set((t.match(re)||[]).map(x=>x.replace(/\s+/g,' ')))];
+const has = (re,t) => {re.lastIndex=0;const r=re.test(t);re.lastIndex=0;return r};
+const VOC20=/\b(technolog(y|ies|ical)|innovations?|inventions?|gadgets?|devices?|indispensable|novelt(y|ies)|futuristic|artificial\s+intelligence|robots?|holograms?|screenless|virtual\s+reality|batter(y|ies)|recharg\w*|renewable|solar\s+(energy|power|panels?)|satellites?|orbit\w*|sustainable|digital|wireless|bluetooth|the\s+cloud|apps?|smartphones?|tablets?|data|privacy|convenien(t|ce)|rely|relies|relying|depend(s|ent|ence|ing)?|transmit\w*|phenomen(on|a)|comparable|isolation|vertical|runways?|evaluated|principles|inconvenience|innovative|advanced|high[\s-]tech|internet|online)\b/g;
+const OTHERS=/\b(however|on\s+the\s+other\s+hand|although|even\s+though|but|nevertheless|while)\b/;
+const EXW=/\b(for\s+example|for\s+instance|such\s+as|e\.g\.)\b/;
+const OPIN20=new RegExp(OPIN.source+'|\\bi\\s+(do\\s+not|don\'t)\\s+(think|believe|feel)\\b|\\bas\\s+far\\s+as\\s+i(\\s+am|\'m)\\s+concerned\\b|\\bmy\\s+(own\\s+)?view\\b|\\bi\\s+(would|strongly)\\s+(argue|say)\\b');
+const TECHN=/\b(flying\s+(cars?|vehicles?)|air\s+taxis?|solar\s+(power\s+|panel\s+)?discs?|solar\s+(power\s+)?stations?|discs?\s+in\s+space|underwater\s+(research\s+)?station|research\s+station|proteus|new\s+material|material|brain[\s-]+computer|mind[\s-]+machine|interfaces?|heart[\s-]monitoring|t[\s-]?shirts?|floating\s+farms?|screenless|holograms?|space\s+balloons?|spaceship\s+neptune|neptune)\b/;
+
+/* ---------- future forms (Language focus pp. 303–304) ---------- */
+const DAYS='monday|tuesday|wednesday|thursday|friday|saturday|sunday';
+const MONTHS='january|february|march|april|june|july|august|september|october|november|december';
+const FUT_T=new RegExp(`\\b(tomorrow|tonight|next\\s+[a-z]+|this\\s+(evening|afternoon|morning|weekend|summer|winter|spring|autumn|term|semester|year|month|week|${DAYS})|on\\s+the\\s+\\d+|at\\s+\\d+|at\\s+(noon|midnight|the\\s+weekend)|in\\s+(${MONTHS}|may)|in\\s+(an?|one|two|three|four|five|six|ten|\\d+|a\\s+few)\\s+(minutes?|hours?|days?|weeks?|months?|years?)|later|soon|o'clock|after\\s+(school|lunch|dinner|class|the\\s+[a-z]+)|before\\s+(school|lunch|dinner)|\\d{1,2}(:\\d\\d)?\\s*(a\\.?m|p\\.?m)|${DAYS}|${MONTHS}|from\\s+\\d+|until\\s+\\d+|during\\s+the\\s+[a-z]+)\\b`);
+const EXING=/^(interesting|amazing|boring|exciting|annoying|surprising|confusing|frightening|relaxing|tiring|missing|nothing|something|everything|anything|thing|king|ring|spring|sing|bring|string|wing|evening|morning|building|ceiling|during|shocking|disappointing|inspiring|terrifying|worrying|charming|interesting|challenging|amusing|satisfying|refreshing|fascinating|encouraging|embarrassing|thrilling|outstanding|willing|darling|pudding|wedding|clothing|ping|sibling|duckling)$/;
+const PERS='(i|we|you|he|she|they|it|[a-z]+)';
+const PPX=/^(been|done|gone|made|seen|taken|given|written|become|begun|grown|known|flown|driven|won|built|bought|brought|taught|thought|found|kept|left|met|sold|spent|told|understood|got|gotten|had|read|run|put|set|chosen|spoken|eaten|fallen|forgotten|ridden|swum|broken|woken|worn|drawn|thrown|risen|shown|sung|felt|heard|held|lost|paid|sent|slept|stood|sat|learnt|achieved|[a-z]+ed)$/;
+const DETS=/^(the|a|an|my|your|his|her|our|their|this|that|these|those|some|school|university|college|work|bed|church|mosque|town|hospital|class|lessons?|practice|training|parties|party|dinner|lunch|breakfast|visit\w+|see\s+)$/;
+function fut(raw){const n=norm(raw||''),t=' '+n.toLowerCase()+' ',f=new Set();let m;
+  const W=/(?:\b(will|shall|won't)|'ll)\s+(?:not\s+)?(?:(?:really|probably|definitely|certainly|surely|never|always|also|soon|still|just|even|only|easily|all|both|actually|then|now|finally)\s+)?([a-z']+)(?:\s+([a-z']+))?/g;
+  while((m=W.exec(t))){const v=m[2],nx=m[3]||'';if(v==='be'&&/ing$/.test(nx)&&!EXING.test(nx))f.add('fc');else if(v==='have'&&PPX.test(nx))f.add('fp');else f.add('will')}
+  const G=/\b(am|is|are|was|were|be|'m|'re|'s)\s+(?:not\s+)?(?:(?:really|probably|definitely|certainly|also|never|just|all|both|soon|now|still)\s+)?going\s+to\s+([A-Za-z']+)/gi;
+  while((m=G.exec(n))){const w=m[2];if(/^[A-Z]/.test(w)&&w!=='I'||DETS.test(w.toLowerCase())){f.add('pcgo')}else f.add('goingto')}
+  if(f.has('pcgo')){f.delete('pcgo');f.add(FUT_T.test(t)?'pc':'pcnow')}
+  const P=/(?:\b(am|is|are)|'m|'re|'s)\s+(?:not\s+)?(?:(?:also|still|really|just|definitely|probably|all|both|now|soon|finally|only)\s+)?([a-z]+ing)\b/g;
+  while((m=P.exec(t))){const v=m[2];if(v==='going'){const after=t.slice(m.index+m[0].length);if(/^\s+to\s+[a-z]/.test(after)&&f.has('goingto'))continue}if(EXING.test(v))continue;f.add(FUT_T.test(t)?'pc':'pcnow')}
+  if(FUT_T.test(t)&&!f.has('will')&&!f.has('goingto')&&!f.has('pc')&&!f.has('fc')&&!f.has('fp')&&/(?:\b(starts?|begins?|leaves?|arrives?|departs?|opens?|closes?|finishes?|ends?|is|are|takes\s+off|take\s+off|lands?|runs?|returns?|has|have|comes?\s+back|goes|go|flies|fly|sets?\s+off|kicks?\s+off|launch(es)?|meets?|boards?|sails?|stops?|starts?)\b|'s\b)/.test(t))f.add('ps');
+  if(/\b(could|might|may)\s+(not\s+)?(well\s+|even\s+|also\s+|one\s+day\s+)?(be|become|have|live|work|play|study|win|travel|move|join|go|get|start|open|own|run|teach|design|build|make|perform|compete|ride|represent|train|help|find|change|use|do)\b/.test(t))f.add('modal');
+  return f}
+const FN={will:'will',goingto:'going to',pc:'present continuous + a future time',pcnow:'present continuous (now)',ps:'present simple + a timetable time',fc:'future continuous (will be + -ing)',fp:'future perfect (will have + past participle)',modal:'could / might / may'};
+const fnames = f => [...f].map(x=>FN[x]).join(', ');
+const BELIEF=/\b(i\s+(really\s+|strongly\s+|honestly\s+)?(think|believe|expect|hope|guess|suppose|reckon|imagine|predict|doubt|feel)|i'm\s+(sure|certain|convinced)|i\s+am\s+(sure|certain|convinced)|sure|probably|definitely|certainly|perhaps|maybe|in\s+my\s+opinion|personally|in\s+the\s+future|one\s+day|by\s+(20\d\d|the\s+year)|in\s+\d+\s+years|in\s+(ten|twenty|fifty|a\s+hundred)\s+years|no\s+doubt|i\s+bet|soon)\b/;
+const OFFER=/\b(i|we)('ll|\s+will|\s+shall)\b|\bshall\s+(i|we)\b|\bi\s+promise\b/;
+const EVID=/\b(look|looks|listen|watch\s+out|careful|clouds?|sky|dark|already|nearly|almost|at\s+this\s+rate|so\s+much|so\s+many|evidence|signs?|because|since|so|the\s+way|judging|score|left|battery|low|tired|empty|full|late|fast|slow|too|can\s+see|see|hear)\b|!|\s[-–—:]\s/;
+const WEATHER=/\b(rain|snow|storm|thunder|wind|sun|weather)\b/;
+const WSX=/^(always|perhaps|sometimes|us|this|thus|plus|focus|nevertheless|also|tennis|bonus|bus|less|unless|across|yes|its|his|hers|ours|theirs|yours|famous|various|serious|nervous|previous|obvious|ourselves|themselves|yourselves|afterwards|towards|as|was)$/;
+function tipErrs(raw){const t=lc_(raw),out=[];const re=/(?:\bwill|'ll)\s+(?:not\s+)?([a-z]+)\b/g;let m;
+  while((m=re.exec(t))){const w=m[1];if(/^(has|does|goes|is)$/.test(w)||(/[^s]s$/.test(w)&&!WSX.test(w)&&w.length>2))out.push('“will '+w+'”')}
+  const u=[...new Set(out)];return u.length?['Language tip p.304: after will use the base form – '+u.slice(0,3).join(', ')+' → e.g. “will arrive”, or the present simple “arrives” for a timetable.']:[]}
+const futErrs = raw => tipErrs(raw);
+
+/* ---------- Task 1: Future technology in pictures (B1–B2) ---------- */
+const PIC1=[['A bright orange three-wheeled car with a folded rotor mast on its roof, in a showroom at night',/\b(cars?|vehicles?|flying|fly|rotors?|propellers?|blades?|helicopters?|gyrocopters?|three[\s-]wheel\w*|wheels?|orange|black|futuristic|showroom|fast|sports|modern|air\s+taxis?|aircraft|transport|mast)\b/],
+ ['A huge round, transparent purple disc floating in space above the Earth, with a satellite and solar panels below it',/\b(space|orbit\w*|satellites?|discs?|disks?|solar|panels?|earth|planet|energy|sun|purple|transparent|round|circle|huge|giant|power|stars?|dark|light|floating)\b/],
+ ['A cluster of large blue pods on long legs on the sea bed, with a small submarine and a diver nearby',/\b(underwater|sea|ocean|sea\s?bed|pods?|legs|submarines?|divers?|fish|research|station|laborator(y|ies)|blue|water|marine|deep|base|habitat|building)\b/],
+ ['A spinning metal cutting disc pressing against a dark metal plate, with orange sparks behind',/\b(cutting|cutters?|discs?|disks?|saws?|grinders?|angle\s+grinders?|blades?|sparks?|metal|steel|plate|tools?|machines?|hard|tough|strong|material|orange|spinning|sharp|iron)\b/]];
+const TECH1=['a flying car','solar power discs in space','an underwater research station','a new material that is almost impossible to cut'];
+const OPT1=['flying car','solar power discs','underwater station','new material'];
+const nItems = raw => {let it=norm(raw).split(/[,;\/\n]|\s+and\s+|\s*·\s*/).map(x=>x.trim()).filter(x=>/[a-z]{2,}/i.test(x));if(it.length<2&&wc(raw)>=2&&wc(raw)<=4)it=norm(raw).trim().split(/\s+/);return it};
+function p1w(k){const raw=norm(A('t1w'+k)).trim();if(!raw)return E0;const it=nItems(raw);
+  if(it.length<2)return {ok:false,msg:'Write at least two words (nouns or adjectives), separated by commas – e.g. rotor, futuristic.'};
+  if(it.some(x=>wc(x)>3))return {ok:false,msg:'Just words or short phrases – no full sentences here.'};
+  if(!has(PIC1[k][1],lc_(raw)))return {ok:false,msg:'Look at picture '+(k+1)+' again – write words for what you can see.'};
+  return {ok:true,msg:it.length+' words: '+it.slice(0,5).join(', ')+'.'}}
+function p1m(k){const v=A('t1m'+k);if(!v)return E0;
+  return v===OPT1[k]?{ok:true,msg:'Correct – picture '+(k+1)+' shows '+TECH1[k]+'.'}:{ok:false,msg:'Look again – which of the four B2 technologies does picture '+(k+1)+' show?'}}
+const MOST1=/\b(most\s+(interesting|exciting|useful|important|amazing|impressive|helpful)|the\s+best|my\s+favourite|i\s+(would\s+)?(choose|pick|prefer))\b/;
+const IMP1=/\b(impact|affect\w*|change\s+my\s+life|my\s+(daily\s+|everyday\s+|own\s+)?li(fe|ves)|everyday\s+life|daily\s+life|for\s+me|in\s+my\s+life)\b/;
+const RELY1=/\b(rely|relies|relying|reliance|depend\w*|too\s+much|addict\w*|without\s+(it|technology|them))\b/;
+const STOP1=/\b(stops?\s+working|stopped\s+working|power\s+cuts?|breaks?\s+down|broken|fails?|failure|crash\w*|no\s+electricity|lose|lost|loss|hack\w*|cyber[\s-]?attacks?|lazy|forget|cannot|can't|unable|dangerous|accidents?|chaos|panic|disadvantages?|problems?|drawbacks?)\b/;
+function chk1(){
+  const nw=R(0,4).filter(k=>p1w(k).ok).length,nm=R(0,4).filter(k=>p1m(k).ok).length;
+  const raw=A('t1txt'),t=lc_(raw),w=wc(raw),voc=vlist(t,VOC20),L=linkCount(links(t));
+  const mo=MOST1.test(t)&&TECHN.test(t),ry=RELY1.test(t),sp=STOP1.test(t);
+  const items=[[`B1: at least two words for each picture (${nw}/4)`,nw===4,3,Math.min(2,Math.floor(nw*3/4))],
+   [`B2: the technology each picture shows (${nm}/4)`,nm===4,2,nm>=2?1:0],
+   [`B2 paragraph: 80–100 words (${w})`,w>=80&&w<=100,1],
+   ['B2b: the most interesting / exciting technology – with a reason',mo&&REASON.test(t),2,mo?1:0],
+   ['B2b: which one would have the greatest impact on your life',IMP1.test(t)&&TECHN.test(t),1],
+   ['B2c: a disadvantage of relying too much on technology (what if it stops working?)',ry&&sp,2,ry||sp?1:0],
+   [`Linking words – 2+ (${L})`,L>=2,1],
+   [`Technology vocabulary – 2+ (${voc.length})`+(voc.length?': '+voc.slice(0,5).join(', '):''),voc.length>=2,1]];
+  return {items,score:sum(items),errs:futErrs(raw)};
+}
+
+/* ---------- Task 2: Technology words in context (B3–B5) ---------- */
+const B3=[['A','runway',['noun']],['A','recharge',['verb']],['A','vertical',['adjective']],['A','shortens',['verb']],
+ ['B','evaluated',['verb']],['B','cover up',['phrasal verb','verb']],['B','phenomenon',['noun']],['B','transmitted',['verb']],
+ ['C','neglect',['noun','verb']],['C','detached',['verb','adjective']],['C','dock',['verb','noun']],['C','isolation',['noun']],
+ ['D','angle',['noun']],['D','principles',['noun']],['D','comparable',['adjective']],['D','inconvenience',['noun','verb']]];
+const POS=['noun','verb','phrasal verb','adjective','adverb'];
+function p2(k){const v=A('t2p'+k);if(!v)return E0;const x=B3[k];
+  if(x[2].includes(v))return {ok:true,msg:'Correct'+(x[2].length>1?' – it can also be a '+x[2].filter(y=>y!==v)[0]+'.':'.')};
+  const H={shortens:'The -s ending shows a verb: it shortens.',evaluated:'An -ed form: The results were evaluated.',transmitted:'An -ed form: The match was transmitted live.',recharge:'An action: I need to recharge my phone.',vertical:'It describes a noun: a vertical drop.',comparable:'It describes a noun: comparable prices.',isolation:'The -tion ending shows a noun.',inconvenience:'The -ence ending shows a noun: a minor inconvenience.',phenomenon:'A thing: a natural phenomenon.',principles:'Things (plural -s): the principles of electromagnetics.'};
+  return {ok:false,msg:H[x[1]]||'Check a dictionary – how is the word used in the unit’s texts?'}}
+const B4=[['a','As you grow older, your spine ',' by a few centimetres.',['shortens']],['b','Gravity is a natural ','.',['phenomenon']],['c','Hundreds of people turned up to see the ship ',' in the new marina.',['dock','docked']],['d','She looked over the building and saw she was standing at the edge of a ',' drop.',['vertical']],['e','The match started late, but it was a minor ','.',['inconvenience']],['f','The plants died as a result of ','. They needed more care and attention.',['neglect']],['g','The results were ',' and we found several errors in the calculations.',['evaluated']],['h','The machine works according to the ',' of electromagnetics.',['principles']]];
+const B3W=B3.map(x=>x[1]);
+function g2(k){const v=nrm(A('t2g'+k));if(!v)return E0;const x=B4[k];
+  if(x[3].includes(v))return {ok:true,msg:'Correct.'};
+  if(k===0&&v==='shorten')return {ok:false,msg:'Nearly – your spine (it) … → add -s.'};
+  if(k===7&&v==='principle')return {ok:false,msg:'Nearly – the … of electromagnetics (plural).'};
+  if(k===1&&v==='phenomena')return {ok:false,msg:'Nearly – a natural … (singular).'};
+  if(B3W.includes(v))return {ok:false,msg:'This word is in the table, but it does not fit here – check the meaning.'};
+  return {ok:false,msg:'Use one of the 16 words from the B3 table.'}}
+const B5=[['runway',/\brunways?\b/],['recharge',/\brecharg(e|es|ed|ing)\b/],['cover up',/\bcover(s|ed|ing)?\s+([a-z']+\s+){0,2}up\b/],['transmitted',/\btransmit(s|ted|ting)?\b/],['detached',/\bdetach(ed|es|ing)?\b/],['isolation',/\bisolation\b/],['angle',/\bangles?\b/],['comparable',/\bcomparable\b/]];
+function b5(k){const raw=norm(A('t2s'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(!B5[k][1].test(t))return {ok:false,msg:'Use the word “'+B5[k][0]+'” in your sentence.'};
+  if(wc(raw)<6)return {ok:false,msg:'Write a full sentence (6+ words) that shows the meaning.'};
+  if(!okS(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  for(let j=0;j<k;j++)if(nrm(A('t2s'+j))===nrm(raw))return {ok:false,msg:'Write a different sentence.'};
+  return {ok:true,msg:'Good sentence with “'+B5[k][0]+'”.'}}
+function chk2(){
+  const np=R(0,16).filter(k=>p2(k).ok).length,ng=R(0,8).filter(k=>g2(k).ok).length,ns=R(0,8).filter(k=>b5(k).ok).length;
+  const items=[[`B3: the part of speech of each word (${np}/16)`,np===16,4,Math.floor(np/4)],
+   [`B4: sentences a–h completed with words from the table (${ng}/8)`,ng===8,4,Math.floor(ng/2)],
+   [`B5: a sentence of your own for each of the eight unused words (${ns}/8)`,ns===8,4,Math.floor(ns/2)]];
+  return {items,score:sum(items),errs:futErrs(R(0,8).map(k=>A('t2s'+k)).join(' '))};
+}
+
+/* ---------- Task 3: Summarising a future technology (C4–C7) ---------- */
+const TX3={
+ A:{title:'Flying cars are landing soon',pp:'pp. 320–321',sub:['Is the future already with us?','Power failure','Is it a ’copter or a plane?','Costly luxury'],
+  re:[/\b(air\s+taxis?|jetpacks?|already\s+(here|with\s+us|exist\w*|a\s+reality)|improv\w*|navigation|reality|films?|futuristic|traffic)\b/,/\bbatter(y|ies)\b/,/\b(helicopters?|vertical\w*|vtols?|rotors?|runways?|wings?|manoeuvr\w*|smaller|planes?)\b/,/\b(expensive|luxury|costs?|costly|price|afford\w*|rich|wealthy|very\s+few|gap|division|divide)\b/],
+  cp:['a car flying over rush hour traffic','personal air taxis as well as commercial jetpacks','it is the battery itself that ultimately limits','batteries are heavy and cannot store large quantities of energy','a mixture of a helicopter and a small plane','they do not need access to a runway','widen the division between those who can afford','a very expensive luxury like super yachts']},
+ B:{title:'Solar panel discs in space',pp:'pp. 324–325',sub:['It’s not really science fiction','Solar power generated in space','Challenges and possible solutions','Developments across the world'],
+  re:[/\b(beam\w*|renewable|constant|stor(e|ed|age)|science\s+fiction|power\s+stations?|energy\s+demands?|generations)\b/,/\b(orbit\w*|atmosphere|clouds?|fac(e|es|ing)\s+the\s+sun|more\s+(sunlight|energy)|filter\w*)\b/,/\b(1400|football\s+fields?|launch\w*|assembl\w*|satellites?|280|lightweight|3d|solar\s+sails?|expens\w*|challenges?)\b/,/\b(china|omega|2050|2\s?gw|climate\s+change|all\s+over\s+the\s+world|around\s+the\s+world|countries|international|worldwide)\b/],
+  cp:['tap into solar energy and beam it back to earth','fail to provide a constant supply','facing the sun all the time','filtered by the atmosphere and absorbed by clouds','how to assemble launch and deploy the large station','can cover up to 1400 football fields','predicted to be operational by 2050','the commitment to resolve climate change']},
+ C:{title:'Underwater research station',pp:'pp. 326–327',sub:['The oceans are unexplored','Not 20 000 leagues','Just like home','You’re not alone'],
+  re:[/\b(5\s?%|five\s+per\s?cent|unexplored|explor\w*|space\s+station|99\s?%|aquarius|long\s+periods?|collaborat\w*)\b/,/\b(275|12\s+people|twelve|legs|pods?|spiral|laborator(y|ies)|sea\s?bed|ocean\s+floor|dock\w*)\b/,/\b(greenhouse|ramp|comfort\w*|home|kitchen|living\s+room|fresh\s+(plant\s+)?food|vegetables|open\s+flames?|exercise|physical\s+activity)\b/,/\b(isolat\w*|lonely|loneliness|alone|natural\s+light|daylight|windows?|social)\b/],
+  cp:['the underwater version of the international space station','only about 5% of them have been explored','accommodating up to 12 people at once','attached to the ocean floor by legs','connected by a spiral ramp to encourage physical activity','the first underwater greenhouse so residents can grow','the social isolation and lack of natural light','gather as much light as possible from windows']},
+ D:{title:'Material (almost) impossible to cut',pp:'pp. 327–328',sub:['Diamonds meet their match','Grapefruit and shellfish','Destroy or be destroyed','New fashion gear?'],
+  re:[/\b(hardest|intruders?|thieves|theft|burglars?|cannot\s+be\s+cut|can't\s+be\s+cut|impossible\s+to\s+cut|hardened\s+steel|synthetic|diamonds?|sapphires?)\b/,/\b(grapefruits?|abalone|shells?|seashells?|nature|natural\s+sources?|2000|ceramic)\b/,/\b(destroy\w*|damag\w*|water\s+jets?|45\s+seconds|drills?|grinders?|self[\s-]destruct\w*|useless|break\w*)\b/,/\b(protective|helmets?|shoes|clothing|clothes|gear|arm\s+pads|construction|cheaper|practical|bike\s+locks?)\b/],
+  cp:['two of the hardest naturally occurring materials on earth','it destroys any saw cutter or other tool','the tough cellular skin of grapefruit','made up of thousands of ceramic bricks','eats away at any tool used on it','turns the strength of the tool back on itself','an ideal option for protective gear and clothing','diamonds and sapphires are the only comparable alternatives']}};
+const C3Q={
+ A:[['b','What ability do batteries lose over time?',t=>/charg/.test(t)&&/\b(quick\w*|fast|retain\w*|keep|hold)\b/.test(t),'They lose their ability to charge quickly and to retain the charge.'],
+    ['e','What do flying vehicles currently look like?',t=>/helicopter/.test(t)&&/\b(plane|aeroplane|aircraft)\b/.test(t),'They look like a mixture of a helicopter and a small plane.'],
+    ['j','Why do VTOLs need spinning rotors rather than wings?',t=>/\b(vertical\w*|vtols?|straight\s+up|without\s+(a\s+)?runway|no\s+runway|need\s+a\s+runway|helicopter)\b/.test(t),'So that they can take off and land vertically, like a helicopter, without a runway.']],
+ B:[['c','What are two problems associated with large solar stations in space?',t=>[/assembl/,/launch/,/deploy/,/\b(size|huge|large|1400|big|football)\b/,/\b(expens\w*|costs?|costly|money)\b/].filter(r=>r.test(t)).length>=2,'It is difficult to assemble, launch and deploy such a large station, and launching it is very expensive.'],
+    ['f','What filters the sun’s radiation?',t=>/atmosphere/.test(t),'The Earth’s atmosphere filters the sun’s radiation.'],
+    ['k','Why does energy need to be stored before it can be transmitted?',t=>/\b(constant|continuous|all\s+the\s+time|not\s+always|fail\w*|stop\w*|supply)\b/.test(t)&&/\b(renewable|energy|sources?|supply|power)\b/.test(t),'Because the present sources of renewable energy do not provide a constant supply.']],
+ C:[['a','How will the underwater research station advance scientific and oceanic research?',t=>/\b(long(er)?\s+(periods?|time)|viable|possible|stay\s+underwater|live\s+underwater|work\s+underwater|missions?|projects?)\b/.test(t),'It will make it possible for scientists to work underwater for long periods of time.'],
+    ['h','What will be used to fix the underwater station to the sea floor?',t=>/\blegs?\b/.test(t),'Legs that adapt to different seabed conditions will fix it to the sea floor.'],
+    ['l','How will the underwater scientists obtain fresh plant food?',t=>/greenhouse/.test(t),'They will grow it in the first underwater greenhouse.']],
+ D:[['d','What disadvantages do diamonds and sapphires have?',t=>/\b(expensive|costs?|costly|prices?|can\s+be\s+cut|fractur\w*)\b/.test(t),'They are both extremely expensive.'],
+    ['g','Why are locks, safes and doors often made from very strong materials?',t=>/\b(secur\w*|protect\w*|theft|thieves|steal\w*|intruders?|burglars?|robbers?|safe\s+from)\b/.test(t),'To provide security and protection from theft.'],
+    ['i','Which two natural objects inspired the new material?',t=>/grapefruit/.test(t)&&/\b(abalone|shells?|seashells?|shellfish)\b/.test(t),'Grapefruit skin and seashells – the shell of the abalone.']]};
+const flat3 = s => lc_(s).replace(/[^a-z0-9%' ]+/g,' ').replace(/\s+/g,' ').trim();
+const copied3 = (x,raw) => {const f=' '+flat3(raw)+' ';return TX3[x].cp.filter(p=>f.includes(' '+p+' '))};
+function q3(j){const x=A('t3x'),raw=norm(A('t3q'+j)).trim();if(!raw)return E0;if(!x)return {ok:false,msg:'First choose your text (A, B, C or D).'};
+  const q=C3Q[x][j],t=raw.toLowerCase();
+  if(wc(raw)<4||!okS(raw))return {ok:false,msg:'Answer in a full sentence with a capital letter and a full stop.'};
+  return q[2](t)?{ok:true,msg:'Correct – the answer is in your text.'}:{ok:false,msg:'Read your text again – look for the answer to question '+q[0]+'.'}}
+const TXN3=[['A',/\b(text\s+a|flying\s+(cars?|vehicles?)|air\s+taxis?)\b/],['B',/\b(text\s+b|solar|discs?\s+in\s+space)\b/],['C',/\b(text\s+c|underwater|ocean|research\s+station)\b/],['D',/\b(text\s+d|material|proteus|impossible\s+to\s+cut)\b/]];
+function c73(){const raw=norm(A('t3c7')).trim(),t=raw.toLowerCase(),x=A('t3x');if(!raw)return E0;
+  const nm=TXN3.filter(y=>y[0]!==x&&y[1].test(t)).map(y=>y[0]);
+  if(!nm.length)return {ok:false,msg:'Name one of the other three texts (Text '+['A','B','C','D'].filter(y=>y!==x).join(', ')+').'};
+  if(!REASON.test(t)&&!/\b(want\s+to\s+(know|find\s+out|learn)|interested|curious|wonder)\b/.test(t))return {ok:false,msg:'Give a reason – because …, I want to find out …'};
+  if(sents2(raw).length<2)return {ok:false,msg:'Write two sentences.'};
+  if(!okS(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok:true,msg:'Text '+nm[0]+' – with a reason.'}}
+function chk3(){
+  const x=A('t3x'),raw=A('t3txt'),t=lc_(raw),w=wc(raw),L=linkCount(links(t));
+  const pp=x?TX3[x].re.map(r=>r.test(t)):[false,false,false,false],np=pp.filter(Boolean).length,cp=x?copied3(x,raw):[];
+  const miss=x?TX3[x].sub.filter((s,k)=>!pp[k]).map((s,k)=>s):[],nq=R(0,3).filter(j=>q3(j).ok).length,c7=c73();
+  const items=[['C4: the text you read – Text A, B, C or D',!!x,0],
+   [`Summary: 80–100 words (${w})`,w>=80&&w<=100,1],
+   [`The main idea of each of the four sub-headed paragraphs (${np}/4)`+(x&&miss.length&&w>=20?' – check: '+miss.join(' · '):''),np===4,4,np],
+   ['In your own words – no long phrases copied from the text'+(cp.length?' – copied: “'+cp[0]+'”':''),x&&w>=40&&!cp.length,1],
+   [`Linking words – 2+ (${L})`,L>=2,1],
+   [`C3 / C5: your three questions answered in full sentences (${nq}/3)`,nq===3,3,nq],
+   ['C7: which other text you would like to read next, and why',c7.ok===true,2,!c7.empty&&!/^Name one/.test(c7.msg)?1:0]];
+  return {items,score:sum(items),errs:futErrs(raw)};
+}
+
+/* ---------- Task 4: Describing future events (Language focus + Language tip) ---------- */
+const USE4=[['A','Present simple – a scheduled or timetabled event','We have an Italian lesson at 11 o’clock. · Our holiday starts next week.'],
+ ['B','Present continuous – a future plan or arrangement','We are meeting outside the park. · She is having a big party for her birthday.'],
+ ['C','will – a belief or an opinion','I’m sure United will win the match.'],
+ ['D','will – an offer or a promise','I’ll call you later. · We’ll help with the preparations for the party.'],
+ ['E','going to – a prediction based on current evidence','It’s definitely going to snow.'],
+ ['F','going to – a plan or intention','I’m going to take the bus to school.']];
+const UL=USE4.map(x=>x[0]);
+const LF1=[['a','It’s my birthday tomorrow.','A'],['b','He’s going to score with that kick!','E'],['c','I’ll be available if you need me.','D'],['d','They’re coming to see us.','B'],['e','They’re going to move to Spain.','F'],['f','It’ll get better I’m sure.','C']];
+function l1(k){const v=A('t4a'+k);if(!v)return E0;const x=LF1[k];if(v===x[2])return {ok:true,msg:'Correct – '+USE4[UL.indexOf(v)][1]+'.'};
+  const H=['A birthday is a fixed date – like a timetable.','You can see the kick – evidence now.','An offer to help.','They have arranged it.','They have decided – a plan.','“I’m sure” – an opinion.'];return {ok:false,msg:H[k]}}
+const LF2=[['a','Next August, the company ',['decides','will decide'],' what to do.',1,['C'],'Nobody has decided yet – it is not a timetable, so use will.'],
+ ['b','Listen! I think Christina ',['is arriving','arrives'],'.',0,['B','E'],'Listen! – it is already happening / arranged: the present continuous.'],
+ ['c','There’s so much to do. How ',['are we going to finish','are we finishing'],' on time?',0,['E'],'So much to do = evidence now → going to.'],
+ ['d','The film ',['is finishing','finishes'],' at 11 o’clock and then we can get a taxi home.',1,['A'],'A film has a fixed timetable → the present simple.'],
+ ['e','She ',['meets','is going to meet'],' her teacher during the second break.',1,['F'],'A plan she has decided on → going to.'],
+ ['f','Look at the sky! I think it ',['is going to rain','is raining'],'.',0,['E'],'Look at the sky! = evidence → going to.'],
+ ['g','So I ',['read','will read'],' this and you do the planning, okay?',1,['D'],'An offer → will.']];
+function l2(k){const f=A('t4b'+k),u=A('t4u'+k),x=LF2[k];if(!f&&!u)return E0;
+  if(!f)return {ok:false,msg:'Choose the best form first.'};
+  if(f!==x[2][x[4]])return {ok:false,msg:x[6]};
+  if(!u)return {ok:true,two:true,msg:'Correct form – now choose its use (A–F).'};
+  if(!x[5].includes(u))return {ok:true,two:true,msg:'Correct form, but check the use – '+x[6]};
+  return {ok:true,msg:'Correct – '+USE4[UL.indexOf(u)][1]+'.'}}
+const LT4=[['He will arrives later this week.','he arrives later this week','Using will instead of the present tense – a timetable needs the present simple.'],
+ ['I’m so happy that I will visit you next weekend.','i am so happy that i am going to visit you next weekend','Using will instead of going to – a plan or intention.'],
+ ['I can’t come because I will go to Canada with my parents.','i cannot come because i am going to canada with my parents','Using will instead of the present continuous – an arrangement.']];
+const exp4 = s => nrm(s).replace(/\bi'm\b/g,'i am').replace(/\bcan't\b/g,'cannot').replace(/\bcan not\b/g,'cannot').replace(/\bhe's\b/g,'he is').replace(/[,]/g,'');
+function c4(k){const raw=norm(A('t4c'+k)).trim();if(!raw)return E0;const v=exp4(raw);
+  if(v===LT4[k][1])return {ok:true,msg:'Correct.'};
+  if(/\bwill\b/.test(v))return {ok:false,msg:LT4[k][2]};
+  return {ok:false,msg:'Change only the future form and copy the rest of the sentence exactly.'}}
+const PH4=['The new school year starts on 20 August.','The train to Riyadh leaves at 8 a.m. tomorrow.','We are flying to Riyadh on Thursday.','I am meeting my cousin after school today.','I think robots will do most housework in the future.','I’m sure people will travel in flying cars one day.','I’ll help you with your project.','I promise I will charge your tablet tonight.','Look at those clouds – it’s going to rain.','My phone battery is at 2% – it’s going to die!','I’m going to study engineering at university.','We are going to buy a new laptop next month.'];
+function s4(k){const raw=norm(A('t4s'+k)).trim();if(!raw)return E0;const u=Math.floor(k/2),f=fut(raw),t=lc_(raw),nm=fnames(f);
+  if(wc(raw)<4)return {ok:false,msg:'Write a full sentence (4+ words).'};
+  const te=tipErrs(raw);if(te.length)return {ok:false,msg:te[0]};
+  if(k%2===1&&nrm(A('t4s'+(k-1)))===nrm(raw))return {ok:false,msg:'Write a different sentence.'};
+  const used=nm?'You used '+nm+'. ':'';let ok=false,m='';
+  const W=f.has('will')||f.has('fc')||f.has('fp');
+  if(u===0){ok=f.has('ps');m=ok?'Present simple + a timetable time – A.':!FUT_T.test(t)?'Add a time or date from a timetable (at 9 o’clock, next week, on Monday …).':used+'For a timetable use the present simple: The train leaves at 8 o’clock.'}
+  else if(u===1){ok=f.has('pc');m=ok?'Present continuous + a future time – an arrangement (B).':f.has('pcnow')?'Add a future time to show an arrangement (… tomorrow / on Friday / next week).':used+'Use am / is / are + -ing for an arrangement: We are meeting at 5 p.m. tomorrow.'}
+  else if(u===2){ok=W&&BELIEF.test(t);m=ok?'will + a belief or opinion – C.':W?'Show that it is a belief or an opinion: I think … / I’m sure … / Perhaps …':used+'Use will for a belief or an opinion: I think robots will …'}
+  else if(u===3){ok=W&&OFFER.test(t);m=ok?'will – an offer or a promise (D).':W?'An offer or a promise starts with I or we: I’ll … / We’ll … / I promise I will …':used+'Use will for an offer or a promise: I’ll help you …'}
+  else if(u===4){ok=f.has('goingto')&&EVID.test(t);m=ok?'going to – a prediction from evidence (E).':f.has('goingto')?'Show the evidence for your prediction: Look at the sky – it’s going to rain.':used+'For a prediction from evidence you can see now, use going to.'}
+  else {ok=f.has('goingto')&&!WEATHER.test(t);m=ok?'going to – a plan or intention (F).':f.has('goingto')?'That sounds like a prediction – write about a plan or intention: I’m going to …':W?'For a plan already decided, use going to, not will (Language tip p.304).':used+'Use going to for a plan or intention: I’m going to …'}
+  if(ok&&!okS(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  return {ok,msg:m}}
+function chk4(){
+  const n1=R(0,6).filter(k=>l1(k).ok).length,nf=R(0,7).filter(k=>A('t4b'+k)===LF2[k][2][LF2[k][4]]).length,nu=R(0,7).filter(k=>A('t4b'+k)===LF2[k][2][LF2[k][4]]&&LF2[k][5].includes(A('t4u'+k))).length;
+  const nc=R(0,3).filter(k=>c4(k).ok).length,ns=R(0,12).filter(k=>s4(k).ok).length,per=R(0,6).filter(u=>s4(2*u).ok&&s4(2*u+1).ok).length;
+  const all=R(0,12).map(k=>A('t4s'+k)).join(' '),te=tipErrs(all),filled=R(0,12).filter(k=>A('t4s'+k).trim()).length;
+  const items=[[`Activity 1: the way A–F each phrase uses (${n1}/6)`,n1===6,3,Math.floor(n1/2)],
+   [`Activity 2: the best future form (${nf}/7)`,nf===7,2,nf>=4?1:0],
+   [`Activity 2: the use of each future form (${nu}/7)`,nu===7,2,nu>=4?1:0],
+   [`Language tip: the three common errors corrected (${nc}/3)`,nc===3,3,nc],
+   [`Activity 3: twelve sentences, each using its way A–F (${ns}/12 · ${per}/6 ways complete)`,ns===12,6,Math.floor(ns/2)],
+   ['No Language-tip errors in your sentences (will + base form, not “will arrives”)',filled>=6&&!te.length,1]];
+  return {items,score:sum(items),errs:te};
+}
+
+/* ---------- Task 5: Notes for a technology discussion (D1 – no audio) ---------- */
+const P5=[['1','Technology you could not do without',/\b(phones?|smartphones?|mobiles?|laptops?|computers?|internet|wi[\s-]?fi|tablets?|apps?|calculators?|cars?|electricity|fridges?|air[\s-]condition\w*|maps?|gps|headphones?|tv|television|games?|consoles?|cameras?|watch\w*|e-?mail|social\s+media|whatsapp|cannot|can't|without|need|every\s+day|daily|use)\b/,'e.g. my phone – maps, messages, the Quran app'],
+ ['2','Skills you need to use technology effectively',/\b(skills?|typ\w*|keyboard|passwords?|search\w*|read\w*|english|cod(e|ing)|program\w*|patien\w*|safe\w*|secur\w*|learn\w*|understand\w*|updat\w*|install\w*|problem[\s-]solving|critical|check\w*|organi[sz]\w*|digital|computers?|apps?|settings|instructions|spell\w*|maths?|creativ\w*|know\s+how|careful)\b/,'e.g. typing fast; checking if a website is reliable'],
+ ['3','What you think the greatest technological development is, and why',/\b(internet|phones?|smartphones?|computers?|electricity|ai|artificial\s+intelligence|robots?|vaccines?|medic\w*|planes?|aeroplanes?|cars?|engines?|printing|wheel|satellites?|gps|solar|space|because|changed?|connect\w*|greatest|best|important|invent\w*)\b/,'e.g. the internet – it connects the whole world'],
+ ['4','Positive and negative effects of technology on our lives',/\b(positive|negative|good|bad|advantages?|disadvantages?|help\w*|easier|faster|quicker|connect\w*|learn\w*|health\w*|addict\w*|lazy|lonel\w*|eyes|sleep|exercise|time|waste\w*|bully\w*|distract\w*|communicat\w*|jobs?|safer|dangerous)\b/,'e.g. + fast communication; – less sleep'],
+ ['5','The suggestion that technology destroys privacy',/\b(privacy|private|personal|data|information|hack\w*|passwords?|secrets?|track\w*|cameras?|location|spy\w*|shar\w*|social\s+media|companies|governments?|safe\w*|secur\w*|strangers?|online|photos?|agree|disagree)\b/,'e.g. apps collect our location and data']];
+function n5(p,j){const raw=norm(A('t5n'+p+'_'+j)).trim(),t=raw.toLowerCase();if(!raw)return E0;
+  if(wc(raw)<2)return {ok:false,msg:'A note needs at least two words.'};
+  if(wc(raw)>20)return {ok:false,msg:'Notes are short – up to about 20 words.'};
+  for(let i=0;i<j;i++)if(nrm(A('t5n'+p+'_'+i))===nrm(raw))return {ok:false,msg:'Write a different idea or an example.'};
+  if(!P5[p][2].test(t))return {ok:false,msg:'Keep to prompt '+(p+1)+': '+P5[p][1].toLowerCase()+'.'};
+  return {ok:true,msg:'Good note.'}}
+const pOk5 = p => R(0,3).filter(j=>n5(p,j).ok).length>=2;
+function ml5(){const a=A('t5most'),b=A('t5least'),raw=norm(A('t5why')).trim();if(!a&&!b&&!raw)return E0;
+  if(!a||!b)return {ok:false,msg:'Choose the most and the least challenging prompt.'};
+  if(a===b)return {ok:false,msg:'Choose two different prompts.'};
+  if(wc(raw)<6||!(REASON.test(lc_(raw))||/\b(difficult|easy|hard|know|never|not\s+sure)\b/.test(lc_(raw))))return {ok:false,msg:'Say why (6+ words – because …).'};
+  return {ok:true,msg:'Most challenging: '+a+' · least challenging: '+b+'.'}}
+function chk5(){
+  const np=R(0,5).filter(pOk5).length,ml=ml5(),pk=A('t5pick'),raw=A('t5txt'),t=lc_(raw),w=wc(raw),L=linkCount(links(t));
+  const on=pk&&P5[+pk-1][2].test(t)&&(+pk!==3||/\b(greatest|best|most\s+important|biggest)\b/.test(t))&&(+pk!==4||/\b(positive|good|advantages?|benefits?|help\w*)\b/.test(t)&&/\b(negative|bad|disadvantages?|problems?|harm\w*)\b/.test(t));
+  const rs=REASON.test(t),ex=EXW.test(t);
+  const items=[[`Notes: two or three ideas for each of the five prompts (${np}/5)`,np===5,5,np],
+   ['D1: the most and the least challenging prompt for you – and why',ml.ok===true,2,A('t5most')&&A('t5least')&&A('t5most')!==A('t5least')?1:0],
+   [`Paragraph: 80–100 words (${w})`,w>=80&&w<=100,1],
+   ['The paragraph develops the prompt you chose'+(pk?' ('+pk+')':' – choose one'),!!on,1],
+   ['A reason and an example (because … For example, …)',rs&&ex,2,rs||ex?1:0],
+   ['Your own opinion (I believe … / In my opinion, …)',OPIN20.test(t),1],
+   [`Linking words – 2+ (${L})`,L>=2,1]];
+  return {items,score:sum(items),errs:futErrs(raw)};
+}
+
+/* ---------- Task 6: Expressing an opinion (D6 + Speaking tip) ---------- */
+const D6=[['a','What might you do to survive without your phone?',/\b(phones?|without|survive|books?|friends?|family|landline|computers?|laptops?|letters?|talk\w*|visit\w*|read\w*|watch|outside|sports?|football|paper|maps?|clocks?|alarm|walk\w*|people)\b/,'e.g. I would read more and visit my friends.'],
+ ['b','Tell me about the specific skills you need to use a mobile phone.',/\b(skills?|typ\w*|text\w*|swip\w*|touch\w*|screen|passwords?|apps?|download\w*|install\w*|settings|cameras?|search\w*|read\w*|spell\w*|charg\w*|updat\w*|privacy|secur\w*|know\s+how|careful)\b/,'e.g. You need to type fast and protect your password.'],
+ ['c','Describe your favourite app to me.',/\b(apps?|application|favourite|whatsapp|snapchat|instagram|youtube|tiktok|duolingo|maps?|quran|games?|calendar|weather|music|translat\w*|notes|camera|lets\s+me|allows|helps\s+me)\b/,'e.g. My favourite app is … because it lets me …'],
+ ['d','What would you do if there was a power cut?',/\b(power\s+cuts?|electricity|candles?|torch\w*|dark|batter(y|ies)|generators?|lights?|read\w*|sleep\w*|talk\w*|family|wait\w*|board\s+games?|outside|charg\w*|fridge|air[\s-]condition\w*|phones?)\b/,'e.g. I would light a candle and talk to my family.'],
+ ['e','Which people in society might need to have secrets from others?',/\b(doctors?|lawyers?|police|banks?|governments?|soldiers?|army|spies|business\w*|compan(y|ies)|celebrit\w*|famous|politicians?|judges?|scientists?|journalists?|teachers?|parents|everyone|ordinary\s+people|patients?|secrets?|private|privacy|personal)\b/,'e.g. Doctors must keep their patients’ information secret.']];
+const TIP6=[['But I believe that …',/\bi\s+believe\s+that\b/],['And the great thing is …',/\bthe\s+great\s+thing\s+is\b/],['I can’t think of …',/\bi\s+(can't|cannot|can\s+not)\s+think\s+of\b/],['The point nowadays is that …',/\bthe\s+point\s+nowadays\s+is\s+that\b/],['I don’t have a problem if …',/\bi\s+(don't|do\s+not)\s+have\s+a\s+problem\s+if\b/],['I don’t even think …',/\bi\s+(don't|do\s+not)\s+even\s+think\b/]];
+const tips6 = t => TIP6.filter(x=>x[1].test(t)).map(x=>x[0]);
+function a6(k){const raw=norm(A('t6a'+k)).trim(),t=raw.toLowerCase();if(!raw)return E0;const s=sents2(raw).length;
+  if(wc(raw)<12)return {ok:false,msg:'Develop your answer: two or three sentences (12+ words).'};
+  if(s<2)return {ok:false,msg:'Write two or three sentences.'};if(s>3)return {ok:false,msg:'Two or three sentences only – keep it focused.'};
+  if(!D6[k][2].test(t))return {ok:false,msg:'Answer the question – '+D6[k][3]};
+  if((k===0||k===3)&&!/\b(would|could|might)\b|'d\b/.test(t))return {ok:false,msg:'The question asks what you would / might do – use would: I would …'};
+  if(!okS(raw))return {ok:false,msg:'Start with a capital letter and end with a full stop.'};
+  const tp=tips6(t);return {ok:true,msg:'A developed answer.'+(tp.length?' Speaking-tip phrase: '+tp.join(', '):'')}}
+function chk6(){
+  const na=R(0,5).filter(k=>a6(k).ok).length,all=lc_(R(0,5).map(k=>A('t6a'+k)).join(' \n')),tp=tips6(all),nr=R(0,5).filter(k=>REASON.test(lc_(A('t6a'+k)))).length;
+  const items=[[`D6 a–e: a developed answer (two or three sentences) to each question (${na}/5)`,na===5,5,na],
+   [`Speaking tip: at least three different introductory phrases (${tp.length})`+(tp.length?': '+tp.join(' · '):''),tp.length>=3,3,Math.min(2,tp.length)],
+   [`Reasons in at least four answers (because, so, as …) (${nr}/5)`,nr>=4,1],
+   ['d: what you would do if there was a power cut – with would',/\b(would|'d)\b/.test(lc_(A('t6a3')))&&a6(3).ok===true,1]];
+  return {items,score:sum(items),errs:futErrs(all)};
+}
+
+/* ---------- Task 7: The most useful future technology (Text 20.1, F4 + F7) ---------- */
+const T7=['brain–computer interface','heart-monitoring T-shirt','floating farm','screenless displays','space balloon'];
+const FACT7=[['9.7 billion people by 2050',/\b9\.7\s+billion\b/],['70% increase in food demand',/\b70\s?(%|per\s?cent)/],['80% in urban areas',/\b80\s?(%|per\s?cent)|\burban\b/],['3300 tonnes of vegetables',/\b(3\s?300|3\.3\s+million)\b/],['1700 tonnes of fish',/\b(1\s?700|1\.7\s+million)\b|\bfish\b/],['Dubai imports 11 000 tonnes a day',/\b11\s?000\b|\bdubai\b/],['food miles',/\bfood\s+miles\b/],['nutrients, not soil',/\bnutrients?\b|\bwithout\s+soil\b|\bnot\s+soil\b/],['solar panels on top',/\bsolar\s+panels?\b/],['three tiers / 350 × 200 m',/\b(three[\s-]tier\w*|tiers?|350|24[\s-]metres?)\b/],['people with quadriplegia',/\bquadripleg\w*|\bparaly[sz]\w*/],['no keyboard or mouse',/\b(keyboard|mouse)\b/],['thoughts appear on a screen',/\bthink\b.*\bscreen\b|\bthoughts?\b/],['an ECG wire in the fabric',/\b(ecg|electrocardiograph|wire)\b/],['data uploaded by Bluetooth',/\b(bluetooth|the\s+cloud|uploaded)\b/],['could save lives',/\bsav(e|es|ing)\s+(someone's\s+|people's\s+|a\s+|their\s+|many\s+)?li(fe|ves)\b/],['information for athletes',/\bathletes?\b/],['watch readings not accurate',/\b(readings?|not\s+(always\s+)?accurate|accurate)\b/],['images into the eye’s retina or brain',/\b(retina|open\s+spaces?|contact\s+lenses?)\b/],['holograms',/\bholograms?\b/],['visually challenged people / no laser eye surgery',/\b(visually\s+(challenged|impaired)|laser\s+eye|blind)\b/],['entertainment industry',/\bentertainment\b/],['eight passengers plus a captain',/\b(eight|8|nine|9)\s+(passengers|people)\b|\bcaptain\b/],['a six-hour journey',/\b(six|6)[\s-]hours?\b/],['30 km / over 30 000 metres',/\b(30\s?km|20\s+miles|30\s?000)\b/],['360-degree view / Earth’s curvature',/\b360\b|\bcurvature\b/],['no special training',/\bno\s+special\s+training\b|\bg[\s-]forces?\b/]];
+const MOST7=/\b(most\s+(useful|important|helpful|practical|valuable)|the\s+best)\b/,LEAST7=/\b(least\s+(useful|important|helpful|practical)|less\s+useful|not\s+(very\s+|really\s+|so\s+)?(useful|necessary|important)|useless)\b/;
+function chk7(){
+  const raw=A('t7txt'),t=lc_(raw),w=wc(raw),L=linkCount(links(t)),fc=FACT7.filter(f=>f[1].test(t)).map(f=>f[0]);
+  const mo=MOST7.test(t)&&TECHN.test(t),le=LEAST7.test(t)&&TECHN.test(t),rs=REASON.test(t);
+  const items=[[`F7 paragraph: 100–120 words (${w})`,w>=100&&w<=120,1],
+   ['F7a: the most useful technology – with a reason',mo&&rs,2,mo?1:0],
+   ['F7a: the least useful technology – with a reason',le&&rs,2,le?1:0],
+   ['F7c: which technology would make your life easier or more convenient – and how',/\b(easier|convenien\w*|simpler|save\s+(me\s+)?time)\b/.test(t)&&TECHN.test(t),1],
+   [`Facts from Text 20.1 – 3+ (${fc.length})`+(fc.length?': '+fc.slice(0,4).join(' · '):''),fc.length>=3,3,Math.min(2,fc.length)],
+   ['F7: has your opinion changed since F4? (Before reading, I thought … Now …)',/\b(changed?|the\s+same|still|before\s+(reading|i\s+read)|at\s+first|now\s+(i\s+)?(think|believe|feel)|my\s+(answer|opinion|mind|view))\b/.test(t)&&/\b(f4|before|at\s+first|first|earlier|now|still|changed?|same)\b/.test(t),1],
+   [`Linking words – 2+ (${L})`,L>=2,1]];
+  return {items,score:sum(items),errs:futErrs(raw)};
+}
+
+/* ---------- Task 8: Teenagers in ten years’ time (Project) ---------- */
+const ACT8=['doing a science experiment in a school lab','playing a musical instrument','riding a horse','running – like the girl on p.312'];
+const NOW8=/\b(is|are)\s+(\w+\s+)?\w+ing\b|'s\s+\w+ing\b|\b(looks?|seems?|must\s+be|appears?|probably|interested\s+in|enjoys?|loves?|likes?|is\s+(very\s+|really\s+)?(good|talented|fit|healthy|keen))\b/;
+const TEN8=/\b(ten|10)\s+years\b|\b(in|by)\s+20[3-4]\d\b/;
+const GOT8=/\b(after|by\s+\w+ing|because|moved|studied|trained|won|joined|went|practi[sc]ed|worked|finished|graduated|had|became|started|got|took|spent|learned|learnt|passed|chose|entered|received|will\s+have\s+\w+)\b/;
+const FF8 = f => ['will','goingto','fc','fp','modal'].filter(x=>f.has(x)||(x==='will'&&(f.has('fc')||f.has('fp'))));
+function p8(k){const a=norm(A('t8a'+k)).trim(),raw=norm(A('t8p'+k)).trim(),t=raw.toLowerCase(),w=wc(raw);if(!a&&!raw)return E0;
+  if(!a)return {ok:false,msg:'Write the activity this teenager is doing in your picture.'};
+  if(!raw)return {ok:false,msg:'Now write the paragraph about this teenager (40–60 words).'};
+  const f=fut(raw),ff=FF8(f),te=tipErrs(raw);
+  if(te.length)return {ok:false,msg:te[0]};
+  if(!NOW8.test(t))return {ok:false,msg:'Describe the teenager now: She is … / He looks … / must be interested in …'};
+  if(!TEN8.test(t))return {ok:false,msg:'Predict the future: In ten years’ time, …'};
+  if(!ff.length)return {ok:false,msg:'Use future forms for your predictions: will, going to, will be + -ing, could / might.'};
+  if(w<40||w>60)return {ok:false,msg:'40–60 words – you have '+w+'.'};
+  return {ok:true,msg:'Future forms: '+ff.map(x=>({will:'will',goingto:'going to',fc:'will be + -ing',fp:'will have + past participle',modal:'could / might'})[x]).join(', ')+'.'}}
+function chk8(){
+  const ac=R(0,4).map(k=>nrm(A('t8a'+k))).filter(Boolean),dif=new Set(ac).size===4;
+  const P=R(0,4).map(k=>norm(A('t8p'+k))),T=P.map(lc_);
+  const nw=P.filter(p=>wc(p)>=40&&wc(p)<=60).length,nn=T.filter(t=>NOW8.test(t)).length,nt=T.filter(t=>TEN8.test(t)&&FF8(fut(t)).length).length,ng=T.filter(t=>TEN8.test(t)&&GOT8.test(t)).length;
+  const ff=new Set();P.forEach(p=>FF8(fut(p)).forEach(x=>ff.add(x)));const fc=P.some(p=>fut(p).has('fc'));
+  const fl={will:'will',goingto:'going to',fc:'will be + -ing',fp:'will have + past participle',modal:'could / might'};
+  const items=[['Steps 1–2: four teenagers doing different activities',dif,1],
+   [`Step 4: four short paragraphs of 40–60 words (${nw}/4)`,nw===4,2,nw>=2?1:0],
+   [`Now: where they are, what they are doing and what their interests might be (${nn}/4)`,nn===4,2,nn>=2?1:0],
+   [`In ten years’ time: where they will be and what they will be doing (${nt}/4)`,nt===4,2,nt>=2?1:0],
+   [`How they got there (moved, studied, trained, after …) (${ng}/4)`,ng===4,2,ng>=2?1:0],
+   [`At least three different future forms (${ff.size})`+(ff.size?': '+[...ff].map(x=>fl[x]).join(', '):''),ff.size>=3,2,ff.size>=2?1:0],
+   ['The future continuous at least once (She will be playing …)',fc,1]];
+  return {items,score:sum(items),errs:futErrs(P.join(' '))};
+}
+
+/* ---------- Task 9: exam-style essay – time online (written for this unit) ---------- */
+const QUOTES20=['without limits, many teenagers spend hours on their phones instead of sleeping or studying','without limits','many teenagers spend hours on their phones instead of sleeping or studying','we need the internet for homework, research and keeping in touch with our friends','we need the internet for homework, research and keeping in touch with our friends','keeping in touch with our friends'];
+const stripQ = raw => {let s=lc_(raw).replace(/"[^"\n]*"/g,' ');QUOTES20.forEach(q=>{s=s.split(q).join(' ')});return s};
+const CONTRG=new RegExp(CONTR.source,'g');
+const REG20=/\b(lol|omg|u|ur|gonna|wanna|gotta|kinda|dunno|ya|cuz|coz|stupid|sucks|kids|stuff|awesome|guys|loads\s+of|super\s+cool|cool\s+stuff|btw|idk|brb|tbh)\b|!!|\?\?/g;
+const VOC9=/\b(indispensable|gadgets?|devices?|screen\s+time|social\s+media|privacy|convenien(t|ce)|rely|relies|relying|reliance|depend\w*|digital|apps?|innovations?|scroll\w*|notifications?|data|online\s+safety|wi[\s-]?fi|smartphones?|tablets?|addict\w*|cyberbully\w*|platforms?|technolog(y|ies|ical))\b/g;
+const CONCLX=/\b(in\s+conclusion|to\s+conclude|to\s+sum\s+up|in\s+summary|overall|all\s+in\s+all|on\s+balance|to\s+summari[sz]e|for\s+all\s+these\s+reasons)\b/;
+const FORL=/\b(on\s+the\s+one\s+hand|firstly|first\s+of\s+all|to\s+begin\s+with|one\s+(main\s+|major\s+)?(advantage|benefit|argument|reason)|supporters|those\s+in\s+favour|in\s+favour)\b/;
+const CONTRL=/\b(on\s+the\s+other\s+hand|however|in\s+contrast|nevertheless|nonetheless|although|even\s+though|despite|in\s+spite\s+of|whereas|while|critics|opponents|but)\b/;
+const startC = p => CONTRL.test(p.split(/\s+/).slice(0,10).join(' '));
+function ess(raw0){const r=norm(raw0||''),lines=r.split('\n').map(x=>x.trim()).filter(Boolean),t=r.toLowerCase();
+  const title=lines.length>1&&wc(lines[0])>=2&&wc(lines[0])<=12&&/^[A-Z0-9"']/.test(lines[0])&&!/[.,;:!]$/.test(lines[0])&&wc(lines[1])>=10;
+  const body=lines.slice(title?1:0),bj=body.join('\n'),P=body.filter(l=>wc(l)>=12),WB=body.reduce((n,l)=>n+wc(l),0);
+  const bt=lc_(bj),sq=stripQ(bj),contr=vlist(sq,CONTRG),slang=vlist(sq,REG20).concat(EMOJI.test(r)?['emoji']:[]);
+  const intro=P.length?lc_(P[0]):'',concl=P.length>1?lc_(P[P.length-1]):'',mid=P.slice(1,-1).map(lc_);
+  return {r,t,bt,title,body,P,WB,W:wc(r),contr,slang,intro,concl,mid,formal:wc(r)>0&&!contr.length&&!slang.length,L:linkCount(links(bt)),q:/\?/.test(stripQ(r)),voc:vlist(bt,VOC9)}}
+function essErrs(a){const e=[];if(a.contr.length)e.push('Formal tone: avoid contractions – '+a.contr.slice(0,4).map(x=>'“'+x+'”').join(', ')+' → write the words in full (do not, it is, I am …).');
+  if(a.slang.length)e.push('Formal tone: no slang, text-speak, emojis or !! – '+a.slang.slice(0,3).join(', '));
+  if(a.W>=60&&a.P.length<3)e.push('Organisation: write separate paragraphs – press Enter between your introduction, discussion paragraphs and conclusion.');
+  if(a.WB>160)e.push('Length: you have written '+a.WB+' words (not counting the title) – the task says about 120 to 160.');
+  return e.concat(tipErrs(a.r))}
+function essEnd(a){const op=OPIN20.test(a.concl),cm=CONCLX.test(a.concl);return [`Conclusion: a final paragraph with your own opinion (In my opinion, … To sum up, …)`,a.P.length>=4&&op,2,a.P.length>=3&&(op||cm)?1:0]}
+function essLang(a){return [
+  ['Formal / neutral tone: no contractions, slang or emojis'+(a.contr.length?' – found: '+a.contr.slice(0,3).join(', '):''),a.W>=40&&a.formal,1],
+  ['A direct question to engage the reader',a.q,1],
+  [`Linking words – 4+ (${a.L}): On the one hand, Furthermore, However, To sum up …`,a.L>=4,1],
+  [`Length: about 120–160 words, not counting the title (${a.WB})`,a.WB>=120&&a.WB<=160,1]]}
+const ADV9=/\b(sleep\w*|tired\w*|health\w*|eyes?|eyesight|posture|exercis\w*|sports?|outdoors?|outside|famil(y|ies)|concentrat\w*|focus\w*|stud(y|ying|ies)|grades|marks|safe\w*|danger\w*|protect\w*|strangers?|addict\w*|waste|wasting|bully\w*|cyberbully\w*|pressure|screen\s+time|real\s+life|face[\s-]to[\s-]face)\b/g;
+const DIS9=/\b(homework|research|learn\w*|information|keep\s+in\s+touch|in\s+touch|friends?|relatives|communicat\w*|digital\s+skills|skills|future\s+jobs?|careers?|trust\w*|self[\s-]control|responsib\w*|independen\w*|freedom|decide\s+for\s+themselves|rebel\w*|secret\w*|hide|lie|lying|education\w*)\b/g;
+const COM9=/\b(sleep\w*|instead\s+of\s+studying|homework|research|keep\s+in\s+touch|in\s+touch\s+with)\b/;
+function chk9(){
+  const a=ess(A('t9txt')),t=a.bt,ad=vlist(t,ADV9),di=vlist(t,DIS9),f=fut(a.r);
+  const fa=a.mid.length>=2&&a.mid.slice(1).some(startC),fa1=a.mid.length>=1&&CONTRL.test(a.mid.join(' '));
+  const ff=['will','goingto','pc','fc','fp'].filter(x=>f.has(x));
+  const items=[[`Content: advantages of parents limiting time online – 2+ (${ad.length})`+(ad.length?': '+ad.slice(0,4).join(', '):''),ad.length>=2,2,ad.length?1:0],
+   [`Content: disadvantages of limits – 2+ (${di.length})`+(di.length?': '+di.slice(0,4).join(', '):''),di.length>=2,2,di.length?1:0],
+   ['You use at least one of the comments (sleeping or studying / homework, research, keeping in touch)',COM9.test(t),1],
+   ['An example to support an idea (For example, … such as … especially …)',EXW.test(t)||/\bespecially\b/.test(t),1],
+   ['Introduction: a first paragraph that introduces the topic of time online',a.P.length>=3&&/\b(online|internet|screens?|screen\s+time|phones?|smartphones?|devices?|social\s+media|technology)\b/.test(a.intro),1],
+   [`Advantages and disadvantages in separate paragraphs, the second opened with a contrast linker (On the other hand, However …) – ${a.mid.length} found`,fa,2,fa1?1:0],
+   essEnd(a),
+   ...essLang(a),
+   [`Language focus: a range of future forms – 2+ (${ff.length})`+(ff.length?': '+ff.map(x=>FN[x]).join(', '):''),ff.length>=2,1],
+   [`Unit vocabulary – 3+ (${a.voc.length})`+(a.voc.length?': '+a.voc.slice(0,5).join(', '):''),a.voc.length>=3,1]];
+  return {items,score:sum(items),errs:essErrs(a)};
+}
+const RUB9=[['c1','Content','I explained the advantages of parents limiting their children’s time online, with examples',2],['c2','Content','I explained the disadvantages, using the comments and ideas of my own',2],['c3','Content','My own opinion is clear, and my essay suits readers of the school website',2],
+ ['l1','Language','Organisation: an introduction, developed paragraphs and a conclusion',2],['l2','Language','A range of linking words and a direct question to engage the reader',2],['l3','Language','A range of future forms used accurately (will, going to, the present continuous) and technology vocabulary',2],['l4','Language','A suitable formal / neutral tone – no contractions or slang',1],['l5','Language','My spelling, grammar and punctuation are accurate; about 120–160 words',2]];
+function selfScore(RB,p){let c=0,l=0;RB.forEach(r=>{if(st.a[p+r[0]]){if(r[1]==='Content')c+=r[3];else l+=r[3]}});return [c,l]}
+const RBP={rub9_:RUB9};
+const WS = keys => keys.reduce((s,k)=>s+wc(A(k)),0);
+const CYP=['use a range of vocabulary related to the topic of new technology','understand ideas and connections in different reading texts about futuristic technology','understand and use different ways of describing future events','take part in a developed discussion as part of a speaking task','identify details for a specific purpose and understand implied meaning in a text about new technologies'];
+const RFL8=['Thinking about your learning, what are you most proud of?','In which areas do you still face challenges?','Which of your achievements are you most proud of?','What are your next steps?'];
+
+/* ---------- task definitions ---------- */
+const MODEL1=`In my opinion, the most exciting technology is the underwater research station, because the oceans are still a mystery and scientists could discover new medicines and food there. However, a flying car would have the greatest impact on my life, as I could fly over traffic jams and reach school in minutes. On the other hand, if we rely too much on technology, we may forget how to do simple things ourselves. For example, if the electricity stops working, people cannot pay in shops, travel or even contact their families.`;
+const MODEL3=`Text C describes PROTEUS™, a planned underwater research station. Although oceans form most of the planet’s living space, very little of them has been explored, so the station will let scientists live and work under the sea for long periods. It will stand on adjustable legs on the seabed, and its pods can be added or removed for laboratories, bedrooms and storage. Inside, a ramp will link two comfortable levels, and a greenhouse will provide fresh vegetables. Finally, large windows and shared spaces will reduce loneliness and the lack of daylight.`;
+const MODEL5=`I believe that the greatest technological development is the internet, because it has connected the whole world. In the past, people waited weeks for a letter, but now we can send a message to another country in a second. For example, my uncle in Sudan can see photos of our family in Madinah immediately. Furthermore, the internet has changed education: students can watch lessons, do research and practise English online. Of course, it also has problems, such as fake news, but I can’t think of another invention that has changed our daily lives so much.`;
+const MODEL7=`Before reading, I thought the space balloon was the most useful technology, but now I have changed my mind. In my opinion, the floating farm is the most useful, because the world’s population will be around 9.7 billion by 2050 and food demand will rise by 70%. One farm could produce 3300 tonnes of vegetables a year, which would help Gulf countries such as the UAE, since Dubai imports 11 000 tonnes of fruit and vegetables every day. However, the space balloon is the least useful, as only eight passengers can travel on each trip. Finally, heart-monitoring T-shirts would make life easier and safer for my grandfather, because they could save lives.`;
+const MODEL9=`<i>Should Parents Limit Their Children’s Time Online?</i><br>Smartphones and tablets have become indispensable in our daily lives. But should parents decide how long their children spend online?<br>On the one hand, limits can protect young people. Without them, many teenagers stay up late scrolling through social media, so they feel tired at school. Furthermore, if they spend less time on their devices, they will have more time for exercise, reading and their families.<br>On the other hand, the internet is a vital learning tool. We need it for homework and research, and it helps us keep in touch with friends and relatives. In addition, young people are going to need strong digital skills for their future jobs.<br>In my opinion, parents should set some limits, especially for younger children, but they should agree the rules with their children. For example, no phones at meal times. That way, technology will remain a helpful servant, not a master.`;
+const TASKS=[
+ {id:1,title:'Future technology in pictures',icon:'🚁',max:13,lesson:'Lesson 20.1 · A Watch and talk & B1–B2 Speaking and vocabulary, Coursebook pp. 299–300',chk:chk1,
+  done:()=>R(0,4).filter(k=>A('t1m'+k)).length>=3&&wc(A('t1txt'))>=50,
+  words:()=>WS([...R(0,4).map(k=>'t1w'+k),'t1txt']),
+  model:`<b>B1 (useful words):</b> 1 flying car, rotor, propeller, three-wheeler, futuristic, showroom · 2 space, orbit, satellite, disc, solar panels, Earth, energy · 3 underwater, sea bed, pods, legs, submarine, diver, research station, laboratory · 4 cutting disc, saw, angle grinder, sparks, metal, blade, tough material.<br><b>B2 technologies:</b> 1 a flying car · 2 solar power discs in space · 3 an underwater research station · 4 a new material that is almost impossible to cut.<br><b>B2b–c paragraph (example, about 90 words):</b> ${MODEL1}<br><span class="n">B2c ideas: power cuts, internet failure, loss of data, people unable to do simple tasks without technology, dependence, cyber-attacks, accidents with self-driving cars.</span>`},
+ {id:2,title:'Technology words in context',icon:'🔤',max:12,lesson:'Lesson 20.2 · B3–B5 Vocabulary: the jigsaw word table, Coursebook pp. 300–301',chk:chk2,
+  done:()=>R(0,16).filter(k=>A('t2p'+k)).length>=12&&R(0,8).filter(k=>A('t2g'+k).trim()).length>=6,
+  words:()=>WS([...R(0,8).map(k=>'t2g'+k),...R(0,8).map(k=>'t2s'+k)]),
+  model:`<b>B3 (parts of speech as used in the unit’s texts):</b> runway (noun) · recharge (verb) · vertical (adjective) · shortens (verb) · evaluated (verb, past participle) · cover up (phrasal verb – in Text B <i>cover up to 1400 football fields</i>) · phenomenon (noun, plural <i>phenomena</i>) · transmitted (verb, past participle) · neglect (noun / verb) · detached (verb / adjective) · dock (verb / noun) · isolation (noun) · angle (noun) · principles (noun, plural) · comparable (adjective) · inconvenience (noun).<br><b>B4:</b> a shortens · b phenomenon · c dock (accept <i>docked</i>) · d vertical · e inconvenience · f neglect · g evaluated · h principles.<br><b>B5 (examples):</b> The plane waited at the end of the runway. · I need to recharge my phone before the trip. · They tried to cover up the mistake. · The match was transmitted live around the world. · The trailer became detached from the lorry. · Astronauts must cope with long periods of isolation. · Look at the problem from a different angle. · The two phones are comparable in price.`},
+ {id:3,title:'Summarising a future technology',icon:'📰',max:12,lesson:'Lesson 20.4 · C4–C7 Reading: jigsaw texts – report, find answers and after reading (Appendix 2, pp. 320–328), Coursebook pp. 302–303',chk:chk3,
+  done:()=>!!A('t3x')&&wc(A('t3txt'))>=50,
+  words:()=>WS(['t3txt','t3q0','t3q1','t3q2','t3c7']),
+  model:`<b>Summary – Text C (example, about 90 words):</b> ${MODEL3}<br><span class="n">Credit the main idea of each sub-headed paragraph, in the student’s own words. Text A: flying vehicles are already being developed thanks to better batteries, materials and navigation [1]; batteries are heavy, slow to recharge and lose their charge [2]; most look like a mix of helicopter and small plane, take off vertically and need no runway [3]; they will be an expensive luxury and may widen the gap between rich and poor [4]. Text B: beamed solar power from space could solve the problem that renewable energy is not constant [1]; a station in orbit faces the sun all the time and receives unfiltered sunlight [2]; it is huge and expensive to launch, so smaller satellites, light discs, 3D printing and solar sails are being tested [3]; countries such as China (Omega, by 2050) are developing it to fight climate change [4]. Text D: Proteus is the first synthetic material that cannot be cut [1]; it was inspired by grapefruit skin and abalone shells [2]; it destroys the tools that try to cut it, even water jets [3]; it could be used for protective gear, construction materials and locks, and is cheaper than diamonds [4].</span><br><b>C3 / C5 answers:</b> <i>Text A</i> – b to charge quickly and to retain the charge · e a mixture of a helicopter and a small plane · j so that they can take off and land vertically, like a helicopter, without a runway. <i>Text B</i> – c how to assemble, launch and deploy such a large station (up to 1400 football fields); the huge expense of launching it · f the atmosphere (and clouds absorb it) · k because the present sources of renewable energy fail to provide a constant supply. <i>Text C</i> – a by making it viable for scientists to work underwater for long periods of time · h legs designed to adapt to different seabed conditions · l from the first underwater greenhouse. <i>Text D</i> – d they are both extremely expensive · g to provide security and protection from theft · i grapefruit (its tough skin) and seashells – the shell of the abalone.<br><b>C7 (example):</b> Next, I would like to read Text D about the material that is almost impossible to cut. I want to find out how a material can destroy the tools that try to cut it.`},
+ {id:4,title:'Describing future events',icon:'⏳',max:17,lesson:'Lesson 20.5 · Language focus: Describing future events (Activities 1–3) & Language tip: Expressing the future, Coursebook pp. 303–304',chk:chk4,
+  done:()=>R(0,6).filter(k=>A('t4a'+k)).length>=5&&R(0,12).filter(k=>A('t4s'+k).trim()).length>=8,
+  words:()=>WS([...R(0,3).map(k=>'t4c'+k),...R(0,12).map(k=>'t4s'+k)]),
+  model:`<b>Activity 1:</b> a A (a fixed date) · b E (evidence – you can see the kick) · c D (an offer) · d B (an arrangement) · e F (a plan) · f C (an opinion – <i>I’m sure</i>).<br><b>Activity 2:</b> a will decide – C · b is arriving – B (accept E) · c are we going to finish – E · d finishes – A · e is going to meet – F · f is going to rain – E · g will read – D.<br><b>Language tip:</b> He arrives later this week. · I’m so happy that I’m going to visit you next weekend. · I can’t come because I am going to Canada with my parents.<br><b>Activity 3 (examples):</b> A The new school year starts on 20 August. / The train to Riyadh leaves at 8 a.m. tomorrow. · B We are flying to Riyadh on Thursday. / I am meeting my cousin after school today. · C I think robots will do most housework in the future. / I’m sure people will travel in flying cars one day. · D I’ll help you with your project. / I promise I will charge your tablet tonight. · E Look at those clouds – it’s going to rain. / My phone battery is at 2% – it’s going to die! · F I’m going to study engineering at university. / We are going to buy a new laptop next month.`},
+ {id:5,title:'Notes for a technology discussion',icon:'🗒️',max:13,lesson:'Lesson 20.6 · D1 Listening and speaking: the Technology prompt card (no audio needed for this task), Coursebook p. 305',chk:chk5,
+  done:()=>R(0,5).filter(p=>A('t5n'+p+'_0').trim()).length>=4&&wc(A('t5txt'))>=50,
+  words:()=>WS([...R(0,5).flatMap(p=>R(0,3).map(j=>'t5n'+p+'_'+j)),'t5why','t5txt']),
+  model:`<b>Notes (examples):</b> 1 my phone – maps, messages and the Quran app · my laptop for homework · 2 typing fast · checking whether a website is reliable · protecting passwords · 3 the internet – connects the whole world · medicine and vaccines save lives · 4 + fast communication, online learning · – less sleep and exercise, addiction · 5 apps collect our location and data · strong passwords and privacy settings help.<br><b>Most / least challenging (example):</b> 5 is the most challenging because privacy is a complex topic; 1 is the least challenging because I use my phone every day.<br><b>Paragraph – prompt 3 (example, about 95 words):</b> ${MODEL5}<br><span class="n">This is a speaking-preparation task – no details from the audio (audioscript, Appendix 3) are needed.</span>`},
+ {id:6,title:'Expressing an opinion',icon:'💬',max:10,lesson:'Lesson 20.7 · D6 Follow-up questions & Speaking tip (no audio or video needed for this task), Coursebook p. 306',chk:chk6,
+  done:()=>R(0,5).filter(k=>wc(A('t6a'+k))>=8).length>=4,words:()=>WS(R(0,5).map(k=>'t6a'+k)),
+  model:`<b>Example answers:</b><br>a I can’t think of a day without my phone, but I believe that I could survive. I would read more books and visit my friends instead of messaging them.<br>b You need to type quickly and spell correctly. The point nowadays is that you must also protect your password, because hackers can steal your data.<br>c My favourite app is a dictionary app. And the great thing is that it works offline, so I can check new English words anywhere.<br>d I would light a candle and talk to my family. I don’t even think it would be boring, because we rarely spend time together without screens.<br>e Doctors and lawyers need to keep secrets, because their clients trust them. I don’t have a problem if ordinary people keep their personal data private, too.`},
+ {id:7,title:'The most useful future technology',icon:'🌍',max:11,lesson:'Lesson 20.9 · Text 20.1 ‘Coming soon’ – F4 & F7 After reading, Coursebook pp. 308–311',chk:chk7,
+  done:()=>wc(A('t7txt'))>=60,words:()=>WS(['t7txt']),
+  model:`<b>F7 paragraph (example, about 115 words):</b> ${MODEL7}<br><span class="n">Other facts from Text 20.1: brain–computer interfaces help people with quadriplegia, and a keyboard and mouse may no longer be needed [2] · an ECG wire printed in a T-shirt gives an accurate heartbeat, uploaded by Bluetooth, and could save lives [3] · screenless displays will put images into open spaces, the eye’s retina and even the brain; visually challenged people will be able to see things without laser eye surgery [5] · Spaceship Neptune: eight passengers plus a captain, a six-hour trip to over 30 000 metres with a 360-degree view [6].</span>`},
+ {id:8,title:'Teenagers in ten years’ time',icon:'🔮',max:12,lesson:'Lesson 20.10 · Project: Make predictions & Reflection, Coursebook pp. 311–312',chk:chk8,
+  done:()=>R(0,4).filter(k=>wc(A('t8p'+k))>=25).length>=3,
+  words:()=>WS([...R(0,4).map(k=>'t8a'+k),...R(0,4).map(k=>'t8p'+k)]),
+  model:`<b>Example paragraphs:</b><br><i>Running (the girl on p.312):</i> This girl is running in the park. She looks fit and healthy, so she must be interested in sport. In ten years’ time, I think she will be competing for her country. After winning races at school, she joined a sports academy and trained every day. She is going to win a medal one day.<br><i>Doing a science experiment:</i> This boy is doing an experiment in the school lab, and he seems very curious. In ten years’ time, he will be working as a scientist at a university. He studied chemistry after school and won a scholarship. He might even discover a new medicine.<br><i>Playing a musical instrument:</i> This girl is playing the violin, and she must practise for hours. In ten years’ time, she will probably be teaching music in her own school. She studied at a music college and gave concerts. She could also write music for films.<br><i>Riding a horse:</i> This boy is riding a horse on a farm. He looks confident and calm. In ten years’ time, he will be training horses for races. He worked on his uncle’s farm every summer and learnt a lot. He is going to open his own stables.`},
+ {id:9,title:'Exam-style essay: time online',icon:'🎓',max:17,lesson:'Lesson 20.11 · Exam-style writing task written for this unit (not printed in the book) & Check your progress, Coursebook p. 313',chk:chk9,
+  done:()=>wc(A('t9txt'))>=80,words:()=>WS(['t9p0','t9p1','t9p2','t9txt']),
+  model:`<b>Suggested model answer (about 150 words – written for this platform, not printed in the book):</b><br>${MODEL9}<br><br><b>Marking guidance:</b> Content (6) – an essay suitable for the school website (students, teachers, parents – neutral / semi-formal register) with a clear sense of purpose and audience; both parts addressed and developed: advantages of limits (more sleep and better health – eyes, posture, exercise; more time for study and family; less pressure from social media; protection from online dangers and from wasting hours on games and apps) and disadvantages (the internet is needed for homework, research and learning; keeping in touch with friends and relatives; developing the digital skills needed for the future; teenagers need to learn self-control and trust) – plus a clear personal opinion supported with examples (e.g. limits for younger children, but rules agreed together, such as no phones at meal times or after 10 p.m.). Language (9) – introduction, developed paragraphs and a conclusion; linking words; a direct question; a range of future forms used accurately (<i>will</i> for beliefs and predictions, <i>going to</i> for predictions from evidence and intentions, the present continuous for arrangements – avoid the Language-tip errors); unit vocabulary (indispensable, gadgets, devices, screen time, social media, privacy, convenient, rely on); accuracy; 120–160 words.`}
+];
+
+/* ---------- task pages ---------- */
+const gapQ=(key,k,letter,pre,post,w=150)=>`<div class="q"><div class="qh"><span class="num">${letter}</span><span class="qt" style="font-weight:600;line-height:2.2">${esc(pre)}<span data-q="${key}${k}" style="display:inline-block;border:1.5px solid var(--line);border-radius:10px;padding:2px 4px;line-height:1.4">${inp(key+k,'…','width:'+w+'px;padding:5px 8px')}</span>${esc(post)}</span><span class="qm">[½]</span></div><div class="body">${fbDiv(key+k)}</div></div>`;
+function body(i){
+  const t=TASKS[i];
+  if(i===0){
+    let h=head(t,'For each of the four B1 pictures, write <b>at least two words you know</b> (nouns or adjectives) and choose the <b>B2 technology</b> it shows. Then write a paragraph of <b>80–100 words</b> answering B2b–c.');
+    h+=`<div class="keybox"><span>🎬 A Watch and talk: the video about the future is in the Digital Coursebook – your teacher will give you a task in class. You do not need it for this task.</span></div>`;
+    h+=subh('B2 – The four technologies')+`<div class="keybox">${TECH1.map(x=>`<span>• ${x}</span>`).join('')}</div>`;
+    PIC1.forEach((p,k)=>{h+=`<div class="q"><div class="qh"><span class="num">${k+1}</span><span class="qt">Picture ${k+1} (p.300): ${p[0]}</span><span class="qm">[¾ + ½]</span></div><div class="body" style="display:grid;gap:8px">${box('t1w'+k,'Words you know (nouns / adjectives)',inp('t1w'+k,['rotor, orange, futuristic','space, disc, satellite','underwater, pods, diver','sparks, metal, blade'][k]))}${box('t1m'+k,'Which technology does it show?',pick('t1m'+k,OPT1,true))}</div></div>`});
+    h+=`${subh('B2b–c – Your opinion')}<div class="q"><label class="f">B2b–c: <i>Which of the technologies do you think is the most interesting and exciting? Which would have the greatest impact on your life? If we rely too much on technology, what disadvantages might there be? For example, what might happen if technology stops working?</i> (80–100 words)</label>${ta('t1txt',8,'In my opinion, the most exciting technology is … because … However, … would have the greatest impact on my life, as … On the other hand, if we rely too much on technology, …')}<div class="wc" data-wc="t1txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===1){
+    let h=head(t,'Choose the <b>part of speech</b> of each of the 16 words in the B3 table. Complete <b>B4</b> sentences a–h (two words from each column). Then write <b>one sentence of your own</b> for each of the eight words not used in B4 (B5).');
+    h+=subh('B3 – Part of speech')+`<div class="keybox"><span>Student A: <b>runway · recharge · vertical · shortens</b></span><span>Student B: <b>evaluated · cover up · phenomenon · transmitted</b></span><span>Student C: <b>neglect · detached · dock · isolation</b></span><span>Student D: <b>angle · principles · comparable · inconvenience</b></span></div>`;
+    h+=gridW(190,B3.map((x,k)=>box('t2p'+k,`${x[0]} · <b>${x[1]}</b>`,sel('t2p'+k,POS,'part of speech …'))).join(''));
+    h+=subh('B4 – Complete the sentences with words from the table');
+    B4.forEach((x,k)=>{h+=gapQ('t2g',k,x[0],x[1],x[2])});
+    h+=subh('B5 – Sentences with the eight words not used in B4');
+    B5.forEach((x,k)=>{h+=qk('t2s'+k,qn(k+1,`A sentence with <b>${x[0]}</b>`,inp('t2s'+k,['The plane waited at the end of the runway.','I need to recharge …','…','…','…','…','…','…'][k]),'[½]'))});
+    h+=`<div class="q"><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===2){
+    const x=A('t3x'),T=x?TX3[x]:null;
+    let h=head(t,'Choose the Appendix 2 text you read in C4 (<b>Text A, B, C or D</b>). Write a <b>summary of 80–100 words</b> in your own words for a classmate who has not read it – one or two sentences for each of its four sub-headed paragraphs. Then answer your three <b>C3</b> questions in full sentences, and say which text you would like to read next (<b>C7</b>).');
+    h+=`<div class="q" data-q="t3x" data-x="${x}"><b>C4 – The text I read</b><div class="tfrow" style="margin-top:8px">${['A','B','C','D'].map(y=>`<button type="button" class="tf ${x===y?'sel':''}" data-pk="t3x" data-pv="${y}" ${st.submitted?'disabled':''} style="min-width:0;padding:8px 12px;font-size:14px;text-align:left">Text ${y} – ${esc(TX3[y].title)}</button>`).join('')}</div></div>`;
+    if(T){h+=`<div class="keybox"><span>📖 Text ${x} ‘${esc(T.title)}’, Appendix 2, ${T.pp} · four paragraphs: ${T.sub.map((s,k)=>'['+(k+1)+'] '+esc(s)).join(' · ')}</span><span>Use your own words – do not copy long phrases from the text. Link your ideas (However, Furthermore, As a result, Finally …).</span></div>`;
+      h+=`<div class="q"><label class="f">Summary of Text ${x} (80–100 words)</label>${ta('t3txt',8,'Text '+x+' describes … Firstly, … However, … Finally, …')}<div class="wc" data-wc="t3txt"></div></div>`;
+      h+=subh('C3 / C5 – Answer your three questions');
+      C3Q[x].forEach((q,j)=>{h+=qk('t3q'+j,qn(q[0],esc(q[1]),inp('t3q'+j,'Full sentence …'),'[1]'))});
+      h+=qk('t3c7',qn('C7','<i>Which of the other three texts would you now like to read? Why?</i> (two sentences)',ta('t3c7',2,'Next, I would like to read Text … because …')),'');
+      h+=`<div class="q"><div data-live></div></div>`;}
+    else h+=`<div class="q"><p class="note" style="margin:0">Choose your text above to see the summary box and your three C3 questions.</p><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===3){
+    let h=head(t,'Say which way A–F each Activity 1 phrase uses. Choose the best future form in Activity 2 and give its use. Correct the three <b>Language tip</b> errors. Then write <b>two sentences of your own for each way A–F</b> (12 sentences – Activity 3), about technology and your own future where possible. The live feedback tells you which future form it finds.');
+    h+=subh('Language focus – Describing future events (pp. 303–304)')+`<div class="keybox">${USE4.map(x=>`<span><b>${x[0]}</b> ${x[1]}: <i>${x[2]}</i></span>`).join('')}</div>`;
+    h+=subh('Activity 1 – Which way (A–F) does each phrase use?');
+    LF1.forEach((x,k)=>{h+=qk('t4a'+k,qn(x[0],`<i>${esc(x[1])}</i>`,pick('t4a'+k,UL,true),'[½]'))});
+    h+=subh('Activity 2 – Choose the best future form, then give its use')+`<div class="keybox"><span>Example: <i>Marios <u>is going to study</u> / studies medicine in Italy next year.</i> → a plan or intention (F)</span></div>`;
+    LF2.forEach((x,k)=>{h+=qk('t4b'+k,qn(x[0],`<i>${esc(x[1])}<b>${esc(x[2][0])} / ${esc(x[2][1])}</b>${esc(x[3])}</i>`,`<div style="display:grid;gap:6px">${pick('t4b'+k,x[2],true)}<div class="row"><span class="where">Use:</span>${pick('t4u'+k,UL,true)}</div></div>`,'[½ + ½]'))});
+    h+=subh('Language tip – Expressing the future (p.304): correct the errors');
+    LT4.forEach((x,k)=>{h+=qk('t4c'+k,qn('★','Correct this sentence: <i>'+esc(x[0])+'</i>',inp('t4c'+k,x[0].split(' ').slice(0,2).join(' ')+' …'),'[1]'))});
+    h+=subh('Activity 3 – Two sentences of your own for each way A–F');
+    R(0,12).forEach(k=>{const u=USE4[Math.floor(k/2)];h+=qk('t4s'+k,qn(u[0]+(k%2+1),`<b>${u[1]}</b>`,inp('t4s'+k,'e.g. '+PH4[k]),'[½]'))});
+    h+=`<div class="q"><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===4){
+    let h=head(t,'Prepare for a discussion on the D1 prompt card. Write <b>two or three notes</b> (ideas and an example) for each of the five prompts. Say which prompt is the <b>most</b> and the <b>least challenging</b> for you, and why. Then write a paragraph (<b>80–100 words</b>) developing <b>one</b> prompt. <b>No audio is needed for this task.</b>');
+    h+=`<div class="keybox" style="background:#fff"><span style="font-size:16px"><b>Technology</b> — Discuss this topic: <b>Technology is having more and more impact on people’s lives.</b></span>${P5.map(x=>`<span>${x[0]} ${x[1]}</span>`).join('')}</div>`;
+    P5.forEach((x,p)=>{h+=`<div class="q"><div class="qh"><span class="num">${x[0]}</span><span class="qt">${x[1]}</span><span class="qm">[1]</span></div><div class="body" style="display:grid;gap:8px">${R(0,3).map(j=>box('t5n'+p+'_'+j,'Note '+(j+1)+(j===2?' (optional)':''),inp('t5n'+p+'_'+j,j===0?x[3]:'…'))).join('')}</div></div>`});
+    h+=`<div class="q" data-q="t5why"><b>D1 – Most and least challenging for me</b><div style="display:grid;gap:8px;margin-top:8px"><div class="row"><span class="where" style="min-width:140px">Most challenging:</span>${pick('t5most',['1','2','3','4','5'],true)}</div><div class="row"><span class="where" style="min-width:140px">Least challenging:</span>${pick('t5least',['1','2','3','4','5'],true)}</div>${inp('t5why','Prompt … is the most challenging for me because …')}</div>${fbDiv('t5why')}</div>`;
+    h+=`${subh('Develop one prompt')}<div class="q"><div class="row" style="margin-bottom:8px"><span class="where">The prompt I am developing:</span>${pick('t5pick',['1','2','3','4','5'],true)}</div><label class="f">Your paragraph – an opinion, reasons and an example (80–100 words)</label>${ta('t5txt',8,'I believe that … because … For example, … Furthermore, … However, …')}<div class="wc" data-wc="t5txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===5){
+    let h=head(t,'Answer the five <b>D6</b> follow-up questions in <b>two or three sentences</b> each, as if you were speaking in a discussion. Use at least <b>three</b> of the Speaking-tip phrases. <b>No audio or video is needed for this task.</b>');
+    h+=subh('Speaking tip (p.306) – introductory phrases for giving opinions')+`<div class="keybox">${TIP6.map(x=>`<span>${x[0]}</span>`).join('')}</div><div class="keybox"><span>🎬 Video 20B <i>Expressing an opinion</i> and E Watch and talk are in the Digital Coursebook – your teacher will play them in class.</span></div>`;
+    D6.forEach((x,k)=>{h+=qk('t6a'+k,qn(x[0],`<i>${esc(x[1])}</i>`,ta('t6a'+k,3,k===0?'I can’t think of a day without my phone, but I believe that …':'…'),'[1]'))});
+    h+=`<div class="q"><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===6){
+    let h=head(t,'Now that you have read Text 20.1, write a paragraph (<b>100–120 words</b>) answering <b>F7a</b> and <b>F7c</b>. Use at least <b>three facts</b> from the text and say whether your opinion has changed since <b>F4</b>.');
+    h+=`<div class="keybox"><span>📖 Text 20.1 ‘Coming soon’, pp. 309–310 · [2] brain–computer interface · [3] heart-monitoring T-shirts · [4] floating farm · [5] screenless displays · [6] space balloon (Spaceship Neptune)</span><span>F7a <i>Which of the five technologies do you think is the most useful? Why? Which do you think is the least useful? Why?</i> · F7c <i>Which ones do you think will make your own life easier and more convenient? In what ways?</i></span></div>`;
+    h+=`<div class="q"><div class="row"><span class="where">F4 – before reading, I thought the most useful was:</span>${pick('t7f4',T7,true)}<span class="where">(optional – not marked)</span></div></div>`;
+    h+=`<div class="q"><label class="f">Your F7 paragraph (100–120 words)</label>${ta('t7txt',9,'Before reading, I thought … but now … In my opinion, the most useful technology is … because … According to Text 20.1, … However, the least useful is … Finally, … would make my life easier because …')}<div class="wc" data-wc="t7txt"></div><div data-live></div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===7){
+    let h=head(t,'Choose <b>four teenagers</b> doing different activities. For each one, write a short paragraph (<b>40–60 words</b>): what they are doing now and what their interests might be, then where they will be in ten years’ time, what they will be doing and how they got there. Use at least <b>three different future forms</b> (<i>will, going to, will be doing, could / might</i>).');
+    h+=`<div class="keybox"><span>Example (p.312): the girl <i>looks fit and healthy, must be interested in sport, could become a professional athlete …</i> In ten years’ time she will be … <i>in America, playing NBL, moved from playing basketball in Turkey …</i></span><span>🎬 Students Speak: the video about technology is in the Digital Coursebook – your teacher will play it in class.</span></div>`;
+    R(0,4).forEach(k=>{h+=`<div class="q" data-q="t8p${k}"><div class="qh"><span class="num">${k+1}</span><span class="qt">Teenager ${k+1}</span><span class="qm">[3]</span></div><div class="body" style="display:grid;gap:8px"><div><label class="f">The activity in your picture</label>${inp('t8a'+k,'e.g. '+ACT8[k])}</div><div><label class="f">Paragraph – now and in ten years’ time (40–60 words)</label>${ta('t8p'+k,4,k===3?'This girl is running in the park. She looks … In ten years’ time, she will be … After …':'This teenager is … He / She must be interested in … In ten years’ time, …')}<div class="wc" data-wc="t8p${k}"></div></div></div>${fbDiv('t8p'+k)}</div>`});
+    h+=`<div class="q"><div data-live></div></div>`;
+    h+=`<div class="q"><b>Reflection (p.312)</b> <span class="where">– now that you are almost at the end of this course (optional – not marked)</span><div style="display:grid;gap:8px;margin-top:8px">${RFL8.map((x,k)=>`<div><label class="f" style="font-weight:600">${x}</label>${inp('t8rf'+k,'…')}</div>`).join('')}</div></div>`;
+    return h+modelBox(t);
+  }
+  if(i===8){
+    let h=head(t,'The book has no writing question in Unit 20, so this <b>exam-style essay was written for this unit</b> on a question from the p.313 discussion box. Write an essay for your school website with an introduction, developed paragraphs and a conclusion. Then assess your essay with the Content/Language self-assessment and complete Check your progress.');
+    h+=examBox('EXAM-STYLE QUESTION · Writing, formal writing (written for this unit – not printed in the book)',['Your class has been discussing technology and the future, including how much time young people spend online. You decide to write an essay for your school website.','<b>In your essay, explain the advantages and disadvantages of parents limiting the time their children spend online, and give your own opinion.</b>','Here are some comments from your classmates:'],['💬 <i>‘Without limits, many teenagers spend hours on their phones instead of sleeping or studying.’</i>','💬 <i>‘We need the internet for homework, research and keeping in touch with our friends.’</i>'],'<b>Now write an essay for your school website.</b><br>The comments above may give you some ideas, and you should also use some ideas of your own.<br><b>Write about 120 to 160 words.</b><br><i>You will receive up to 6 marks for the content of your essay, and up to 9 marks for the language used. [Total: 15]</i>');
+    h+=`<div class="keybox"><span>✍ Use ideas from the unit: D1 prompt card (skills, positive and negative effects, privacy) · D3 (<i>there’s an app for everything</i>) · Text 20.1 (<i>indispensable</i>, gadgets) · Language focus (future forms: <i>will · going to · the present continuous</i>) · Language tip (avoid <i>will arrives</i>)</span></div>
+      <div class="q"><b>Planner</b> <span class="where">(optional – not marked)</span><div style="display:grid;gap:8px;margin-top:8px">${[['Advantages of limits','e.g. more sleep; more time for study, exercise and family; protection from online dangers'],['Disadvantages of limits','e.g. the internet is needed for homework and research; keeping in touch; digital skills for future jobs'],['My opinion','e.g. limits for younger children, but rules agreed together – no phones at meal times']].map((x,k)=>`<div><label class="f">${x[0]}</label>${inp('t9p'+k,x[1])}</div>`).join('')}</div></div>
+      <div class="q"><label class="f">Your essay (leave a line between paragraphs)</label>${ta('t9txt',18,'Should Parents Limit Their Children’s Time Online?\n\nSmartphones and tablets … But should …?\n\nOn the one hand, …\n\nOn the other hand, …\n\nIn my opinion, …')}<div class="wc" data-wc="t9txt"></div><div data-live></div></div>`;
+    h+=rubBox(RUB9,'rub9_','essay');
+    h+=`<div class="q"><b>Check your progress (p.313)</b> <span class="where">– give yourself a score from 1 (still need a lot of practice) to 5 (feeling very confident about this), with an example; not marked</span><div style="display:grid;gap:10px;margin-top:8px">${CYP.map((x,k)=>`<div><label class="f" style="font-weight:600">Now I can ${x}.</label>${pick('t9cp'+k,['1','2','3','4','5'],true)}<div style="margin-top:6px">${inp('t9ce'+k,'Example …')}</div></div>`).join('')}<div><label class="f">My personal goal for Unit 20</label>${inp('t9goal','e.g. I will use going to for plans and will for opinions when I speak.')}</div></div></div>`;
+    return h+modelBox(t);
+  }
+}
+
+function setFb(k,r,qsel){const A_=$('#qArea'),e=A_.querySelector(`[data-fb="${k}"]`);if(!e)return;const q=qsel?A_.querySelector(qsel):null;
+  if(r.empty||r.ex){e.className='fb';e.innerHTML='';if(q&&q.classList.contains('q'))q.className='q';else if(q)q.style.borderColor='';return}
+  const cls=r.ok?(r.two?'part':'ok'):'bad';e.className='fb '+cls;e.innerHTML=(r.ok?'✔ ':'✘ ')+esc(r.msg);
+  if(q){if(q.classList.contains('q'))q.className='q '+cls;else q.style.borderColor=`var(--${cls==='ok'?'ok':cls==='part'?'part':'bad'})`}}
+const WR={t1txt:[80,100],t3txt:[80,100],t5txt:[80,100],t7txt:[100,120],t8p0:[40,60],t8p1:[40,60],t8p2:[40,60],t8p3:[40,60],t9txt:[120,160]};
+const FB=[()=>[...R(0,4).map(k=>['t1w'+k,p1w(k)]),...R(0,4).map(k=>['t1m'+k,p1m(k)])],
+ ()=>[...R(0,16).map(k=>['t2p'+k,p2(k)]),...R(0,8).map(k=>['t2g'+k,g2(k)]),...R(0,8).map(k=>['t2s'+k,b5(k)])],
+ ()=>[...R(0,3).map(j=>['t3q'+j,q3(j)]),['t3c7',c73()]],
+ ()=>[...R(0,6).map(k=>['t4a'+k,l1(k)]),...R(0,7).map(k=>['t4b'+k,l2(k)]),...R(0,3).map(k=>['t4c'+k,c4(k)]),...R(0,12).map(k=>['t4s'+k,s4(k)])],
+ ()=>[...R(0,5).flatMap(p=>R(0,3).map(j=>['t5n'+p+'_'+j,n5(p,j)])),['t5why',ml5()]],
+ ()=>R(0,5).map(k=>['t6a'+k,a6(k)]),
+ ()=>[],
+ ()=>R(0,4).map(k=>['t8p'+k,p8(k)]),
+ ()=>[]];
+const HOOK={2:()=>{const e=$('#qArea [data-x]');if(e&&e.dataset.x!==(A('t3x')||''))renderTask(2)}};
+
+function live(i){
+  const A_=$('#qArea');
+  A_.querySelectorAll('[data-wc]').forEach(e=>{const k=e.dataset.wc,w=wc(A(k)),rng=WR[k];
+    const es=k==='t9txt',wb=es?ess(A(k)).WB:w;e.textContent=es?w+' words in total · '+wb+' in the essay, not counting the title (aim for '+rng[0]+'–'+rng[1]+')':w+' words (aim for '+rng[0]+'–'+rng[1]+')';e.classList.toggle('over',wb>rng[1])});
+  FB[i]().forEach(([k,r])=>setFb(k,r,`[data-q="${k}"]`));
+  if(HOOK[i])HOOK[i]();
+  A_.querySelectorAll('[data-pk]').forEach(b=>b.classList.toggle('sel',A(b.dataset.pk)===b.dataset.pv));
+  A_.querySelectorAll('[data-tg]').forEach(b=>b.classList.toggle('sel',togSet(b.dataset.tg).includes(b.dataset.tv)));
+  const L=A_.querySelector('[data-live]');
+  if(L){const c=TASKS[i].chk();let h='<div class="livehd">Live checklist · '+c.score+'/'+TASKS[i].max+'</div>'+checklist(c.items);
+    if(c.errs&&c.errs.length)h+='<div class="warn">'+c.errs.map(x=>'⚠ '+esc(x)).join('<br>')+'</div>';L.innerHTML=h}
+  A_.querySelectorAll('[data-self]').forEach(e=>{const p=e.dataset.self,[c,l]=selfScore(RBP[p],p);e.innerHTML=`Your self-assessment: <b>Content ${c}/6 · Language ${l}/9 · Total ${c+l}/15</b>`});
+  updBar();
+}
+
+
+const TOTAL=TASKS.reduce((s,t)=>s+t.max,0);
+$('#totChip').textContent=TOTAL+' checklist marks';
+
+
+/* ---------- UI helpers ---------- */
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+function modal(title,body,{input=false,ok='OK',cancel=true}={}){return new Promise(res=>{
+  $('#mT').textContent=title;$('#mB').innerHTML=body;$('#mIn').value='';$('#mIn').classList.toggle('hidden',!input);
+  $('#mYes').textContent=ok;$('#mNo').classList.toggle('hidden',!cancel);$('#modal').classList.add('on');if(input)setTimeout(()=>$('#mIn').focus(),50);
+  const done=r=>{$('#modal').classList.remove('on');$('#mYes').onclick=$('#mNo').onclick=null;res(r)};
+  $('#mYes').onclick=()=>done(input?$('#mIn').value:true);$('#mNo').onclick=()=>done(false);})}
+function checklist(items){return '<ul class="chk">'+items.map(it=>{const part=!it[1]&&(typeof it[3]==='number'?it[3]>0:!!it[3]);const g=got(it);
+  return `<li class="${it[1]?'y':(part?'p':'n')}"><span class="ic">${it[1]?'✔':(part?'◐':'✘')}</span><span>${it[0]}</span>${it[2]?`<span class="pt">${g}/${it[2]}</span>`:''}</li>`}).join('')+'</ul>'}
+function ta(key,rows,ph,extra=''){return `<textarea data-k="${key}" rows="${rows}" placeholder="${esc(ph)}" ${st.submitted?'disabled':''} ${extra}>${esc(A(key))}</textarea>`}
+function inp(key,ph,style=''){return `<input type="text" data-k="${key}" value="${esc(A(key))}" placeholder="${esc(ph)}" ${st.submitted?'disabled':''} style="${style}" autocomplete="off">`}
+function sel(key,opts,ph,style=''){return `<select data-k="${key}" ${st.submitted?'disabled':''} style="${style}"><option value="">${ph}</option>${opts.map(o=>`<option ${A(key)===o?'selected':''}>${o}</option>`).join('')}</select>`}
+
+/* ---------- render ---------- */
+function renderTabs(){
+  $('#tabs').innerHTML=TASKS.map((t,i)=>`<button class="tab ${i===st.cur?'on':''}" data-i="${i}">${t.id}. ${esc(t.title)}<span class="d">${t.done()?'✓':''}</span></button>`).join('');
+  $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{renderTask(+b.dataset.i);scrollTo({top:0,behavior:'smooth'})});
+  updBar();
+}
+function updBar(){const d=TASKS.filter(t=>t.done()).length;$('#ptxt').textContent=d+'/'+TASKS.length+' tasks';$('#progI').style.width=(d/TASKS.length*100)+'%';
+  $('#wtot').textContent='✍ '+TASKS.reduce((s,t)=>s+t.words(),0)+' words';
+  $('#tabs').querySelectorAll('.tab').forEach((b,i)=>{const e=b.querySelector('.d');if(e)e.textContent=TASKS[i].done()?'✓':''})}
+function head(t,instr){return `<div class="sec-h"><h2>${t.icon} Task ${t.id} – ${esc(t.title)}</h2><span class="mk">${t.max} marks</span></div><p class="sec-i">${t.lesson}. ${instr}</p>`}
+function modelBox(t){return st.submitted&&showModel?`<div class="ans"><b>Model answer:</b><br>${t.model}</div>`:''}
+const fbDiv=k=>`<div class="fb" data-fb="${k}"></div>`;
+
+
+function pick(key,opts,small=false){return `<div class="tfrow" data-pkw="${key}">${opts.map(o=>`<button type="button" class="tf ${A(key)===o?'sel':''}" data-pk="${key}" data-pv="${esc(o)}" ${st.submitted?'disabled':''} style="${small?'min-width:0;padding:7px 11px;font-size:14px':''}">${esc(o)}</button>`).join('')}</div>`}
+
+
+function tog(key,opts,allowed){const s=(A(key)||'').split('|');return `<div class="tfrow">${opts.map(o=>`<button type="button" class="tf ${s.includes(o)?'sel':''}" data-tg="${key}" data-tv="${esc(o)}" ${st.submitted?'disabled':''} style="min-width:0;padding:7px 11px;font-size:14px">${esc(o)}</button>`).join('')}</div>`}
+const subh = t => `<div class="sec-i" style="margin-top:18px;font-style:normal;font-weight:800;color:var(--teal-d)">${t}</div>`;
+function advert(title,lines,foot,col){return `<div class="q advert" style="border:2px solid ${col};background:${col}0d"><div style="font-weight:800;font-size:18px;color:${col};letter-spacing:.04em">${title}</div>${lines.map(l=>`<p style="margin:6px 0">${l}</p>`).join('')}<p class="where" style="margin:6px 0 0;font-style:italic">${foot}</p></div>`}
+function examBox(title,lines,bubbles,foot){return `<div class="q" style="border:2px solid var(--teal)"><div style="font-weight:800;color:var(--teal-d);letter-spacing:.04em;margin-bottom:6px">${title}</div>${lines.map(l=>`<p style="margin:6px 0">${l}</p>`).join('')}<div class="keybox" style="margin:8px 0">${bubbles.map(b=>`<span>${b}</span>`).join('')}</div><p style="margin:6px 0 0">${foot}</p></div>`}
+function rubBox(RB,p,what){return `<div class="q"><b>Self-assessment</b> <span class="where">– tick what is true about your ${what} (Content /6, Language /9)</span>
+      <div class="rub">${RB.map(r=>`<label class="rb"><input type="checkbox" data-rub="${p+r[0]}" ${st.a[p+r[0]]?'checked':''} ${st.submitted?'disabled':''}><span><b>${r[1]}</b> · ${r[2]} <span class="where">(${r[3]})</span></span></label>`).join('')}</div>
+      <div class="note" data-self="${p}"></div></div>`}
+const qk=(k,inner,extra='')=>`<div class="q" data-q="${k}" ${extra}>${inner}${fbDiv(k)}</div>`;
+const qn=(n,txt,inner,mk='')=>`<div class="qh"><span class="num">${n}</span><span class="qt">${txt}</span>${mk?`<span class="qm">${mk}</span>`:''}</div><div class="body">${inner}</div>`;
+const box = (k,label,inner) => `<div data-q="${k}" style="border:1.5px solid var(--line);border-radius:10px;padding:8px"><label class="f">${label}</label>${inner}${fbDiv(k)}</div>`;
+const gridW = (min,inner) => `<div class="q"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(${min}px,1fr));gap:8px">${inner}</div></div>`;
+
+function renderTask(i){
+  st.cur=i;save();renderTabs();
+  const last=i===TASKS.length-1;
+  let h=body(i);
+  h+=`<div class="nav"><button class="btn ghost" id="prevB" ${i===0?'style="visibility:hidden"':''}>← Previous</button>${st.submitted?`<button class="btn" id="toRes">Back to my result</button>`:''}${last?(st.submitted?'':`<button class="btn red" id="subB">Submit my writing ✓</button>`):`<button class="btn" id="nextB">Next task →</button>`}</div>`;
+  const A_=$('#qArea');A_.innerHTML=h;
+  A_.querySelectorAll('[data-k]').forEach(el=>{el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{st.a[el.dataset.k]=el.value;save();live(i)})});
+  A_.querySelectorAll('[data-pk]').forEach(b=>b.addEventListener('click',()=>{st.a[b.dataset.pk]=b.dataset.pv;save();live(i)}));
+  A_.querySelectorAll('[data-tg]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.tg,v=b.dataset.tv;let s=(A(k)||'').split('|').filter(Boolean);s=s.includes(v)?s.filter(x=>x!==v):[...s,v];st.a[k]=s.join('|');save();live(i)}));
+  A_.querySelectorAll('[data-c11]').forEach(el=>el.addEventListener('change',()=>{st.a['c11_'+el.dataset.c11]=el.checked;save()}));
+  A_.querySelectorAll('[data-rub]').forEach(el=>el.addEventListener('change',()=>{st.a[el.dataset.rub]=el.checked;save();live(i)}));
+  live(i);
+  if($('#prevB'))$('#prevB').onclick=()=>{renderTask(i-1);scrollTo({top:0,behavior:'smooth'})};
+  if($('#nextB'))$('#nextB').onclick=()=>{renderTask(i+1);scrollTo({top:0,behavior:'smooth'})};
+  if($('#subB'))$('#subB').onclick=()=>submit();
+  if($('#toRes'))$('#toRes').onclick=showResults;
+}
+/* ---------- flow ---------- */
+const prev=load();
+if(prev&&prev.name){st=prev;$('#nm').value=st.name;$('#cl').value=st.cls;
+  $('#resumeNote').textContent=st.submitted?'You have already submitted – press Start to see your result.':'Your saved writing will be restored.';}
+$('#startBtn').onclick=()=>{
+  const n=$('#nm').value.trim(),c=$('#cl').value.trim();
+  if(n.length<3){$('#startErr').textContent='Please write your full name.';return}
+  if(!c){$('#startErr').textContent='Please write your class or grade.';return}
+  if(st.name&&st.name!==n){st={name:'',cls:'',a:{},start:0,submitted:false,res:null,cur:0}}
+  st.name=n;st.cls=c;if(!st.start)st.start=Date.now();save();
+  $('#startScreen').classList.add('hidden');
+  if(st.submitted){showResults();return}
+  openTest();
+};
+function openTest(){$('#testScreen').classList.remove('hidden');$('#resScreen').classList.add('hidden');$('#who').textContent='👤 '+st.name+' · '+st.cls;renderTask(st.cur||0)}
+async function submit(){
+  const left=TASKS.filter(t=>!t.done()).length;
+  const ok=await modal('Submit your writing?',left?`You have <b>${left}</b> task${left>1?'s':''} not finished. You cannot change your writing after you submit.`:'You have completed every task. You cannot change your writing after you submit.',{ok:'Yes, submit'});
+  if(!ok)return;
+  st.submitted=true;
+  const secs=TASKS.map(t=>Math.min(t.max,t.chk().score));
+  st.res={total:secs.reduce((a,b)=>a+b,0),secs,time:Math.floor((Date.now()-st.start)/1000),at:new Date().toLocaleString()};
+  save();showResults();
+}
+function grade(p){return p>=85?'Excellent – your writing includes almost every required feature.':p>=70?'Very good. Check the red items in the checklist to improve further.':p>=50?'Good effort. Review each task’s checklist and add the missing features.':'Keep going! Read the checklist under each task and try again with your teacher’s help.'}
+function showResults(){
+  $('#testScreen').classList.add('hidden');$('#resScreen').classList.remove('hidden');$('#startScreen').classList.add('hidden');
+  const r=st.res,p=Math.round(r.total/TOTAL*100);
+  $('#resName').textContent=st.name+' · '+st.cls;$('#resScore').textContent=r.total;$('#resOut').textContent='out of '+TOTAL;$('#resGrade').textContent=p+'% of checklist features';$('#resMsg').textContent=grade(p);
+  setTimeout(()=>$('#ringC').style.strokeDashoffset=465-465*r.total/TOTAL,60);
+  $('#brk').innerHTML=TASKS.map((t,i)=>`<div class="br"><span>${t.id}. ${esc(t.title)}</span><span class="t"><i style="width:${r.secs[i]/t.max*100}%"></i></span><span class="s">${r.secs[i]}/${t.max}</span></div>`).join('');
+  $('#wcSum').innerHTML='<b>Words written:</b> '+TASKS.map(t=>`Task ${t.id}: ${t.words()}`).join(' · ')+' · <b>Total: '+TASKS.reduce((s,t)=>s+t.words(),0)+'</b>';
+  $('#selfBox').innerHTML='<b>Self-assessment</b> – '+SELF.map(([p,RB,lbl])=>{const [c,l]=selfScore(RB,p);return `${lbl}: Content ${c}/6 · Language ${l}/9 · Total ${c+l}/15`}).join(' · ');
+  scrollTo({top:0});
+}
+const SELF=[['rub9_',RUB9,'Task 9 essay']];
+function resultText(){
+  const r=st.res,mm=Math.floor(r.time/60),tk=ok=>ok?'✓':'✗',v=k=>A(k).trim()||'—';
+  let s=`IGCSE ESL Writing Studio – Unit 20 (Technology and the future)\nName: ${st.name}\nClass: ${st.cls}\nChecklist score: ${r.total}/${TOTAL} (${Math.round(r.total/TOTAL*100)}%)\n`+
+   TASKS.map((t,i)=>`Task ${t.id} ${t.title}: ${r.secs[i]}/${t.max} (${t.words()} words)`).join('\n')+'\n'+
+   SELF.map(([p,RB,lbl])=>{const [c,l]=selfScore(RB,p);return `Self-assessment – ${lbl}: Content ${c}/6, Language ${l}/9`}).join('\n')+
+   `\nTime: ${mm} min · Submitted: ${r.at}\n`;
+  s+='\n— Task 1: Future technology in pictures —\n'+PIC1.map((p,k)=>`Picture ${k+1} – words: ${v('t1w'+k)} ${tk(p1w(k).ok)} · technology: ${A('t1m'+k)||'—'} ${tk(p1m(k).ok)}`).join('\n')+`\n\nB2b–c paragraph:\n${v('t1txt')}`;
+  s+='\n\n— Task 2: Technology words in context —\nB3: '+B3.map((x,k)=>`${x[1]} – ${A('t2p'+k)||'—'} ${tk(p2(k).ok)}`).join(' · ')+'\nB4: '+B4.map((x,k)=>`${x[0]} ${v('t2g'+k)} ${tk(g2(k).ok)}`).join(' · ')+'\nB5:\n'+B5.map((x,k)=>`${x[0]}: ${v('t2s'+k)} ${tk(b5(k).ok)}`).join('\n');
+  const x3=A('t3x');
+  s+=`\n\n— Task 3: Summarising a future technology —\nText: ${x3?'Text '+x3+' – '+TX3[x3].title:'—'}\n\nSummary:\n${v('t3txt')}\n\nC3 / C5:\n`+R(0,3).map(j=>`${x3?C3Q[x3][j][0]+' '+C3Q[x3][j][1]:'Q'+(j+1)} → ${v('t3q'+j)} ${tk(q3(j).ok)}`).join('\n')+`\nC7: ${v('t3c7')} ${tk(c73().ok)}`;
+  s+='\n\n— Task 4: Describing future events —\nActivity 1: '+LF1.map((x,k)=>`${x[0]} ${A('t4a'+k)||'—'} ${tk(l1(k).ok)}`).join(' · ')+'\nActivity 2: '+LF2.map((x,k)=>`${x[0]} ${A('t4b'+k)||'—'} (${A('t4u'+k)||'—'}) ${tk(l2(k).ok&&!l2(k).two)}`).join(' · ')+'\nLanguage tip:\n'+R(0,3).map(k=>`★ ${v('t4c'+k)} ${tk(c4(k).ok)}`).join('\n')+'\nActivity 3:\n'+R(0,12).map(k=>`${USE4[Math.floor(k/2)][0]}${k%2+1}. ${v('t4s'+k)} ${tk(s4(k).ok)}`).join('\n');
+  s+='\n\n— Task 5: Notes for a technology discussion —\n'+P5.map((x,p)=>`${x[0]} ${x[1]}: ${R(0,3).map(j=>A('t5n'+p+'_'+j).trim()).filter(Boolean).join(' · ')||'—'} ${tk(pOk5(p))}`).join('\n')+`\nMost challenging: ${A('t5most')||'—'} · least challenging: ${A('t5least')||'—'} – ${v('t5why')} ${tk(ml5().ok)}\n\nParagraph (prompt ${A('t5pick')||'—'}):\n${v('t5txt')}`;
+  s+='\n\n— Task 6: Expressing an opinion —\n'+D6.map((x,k)=>`${x[0]} ${x[1]}\n  ${v('t6a'+k)} ${tk(a6(k).ok)}`).join('\n');
+  s+=`\n\n— Task 7: The most useful future technology —\nF4 (before reading): ${A('t7f4')||'—'}\n${v('t7txt')}`;
+  s+='\n\n— Task 8: Teenagers in ten years’ time —\n'+R(0,4).map(k=>`${k+1}. ${v('t8a'+k)} ${tk(p8(k).ok)}\n  ${v('t8p'+k)}`).join('\n')+'\nReflection:\n'+RFL8.map((x,k)=>`${x} ${v('t8rf'+k)}`).join('\n');
+  s+=`\n\n— Task 9: Exam-style essay: time online (written for this unit) —\n${v('t9txt')}\n\nCheck your progress:\n${CYP.map((x,k)=>`${A('t9cp'+k)||'—'} – ${x} (example: ${v('t9ce'+k)})`).join('\n')}\nPersonal goal: ${v('t9goal')}`;
+  return s;
+}
+
+$('#copyBtn').onclick=async()=>{const t=resultText();const ta=$('#copyArea');ta.value=t;ta.classList.remove('hidden');
+  try{await navigator.clipboard.writeText(t);toast('Result copied – paste it into a message to your teacher.')}catch(e){ta.select();toast('Select the text below and copy it.')}};
+$('#reviewBtn').onclick=()=>{openTest();renderTask(0);scrollTo({top:0})};
+$('#retryBtn').onclick=async()=>{if(!await modal('Start again?','All your writing will be cleared.',{ok:'Yes, start again'}))return;
+  const n=st.name,c=st.cls;st={name:n,cls:c,a:{},start:Date.now(),submitted:false,res:null,cur:0};showModel=false;save();openTest();scrollTo({top:0})};
+async function hsh(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.trim().toLowerCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('#teachBtn').onclick=async()=>{const c=await modal('Teacher access','Enter the teacher code to show the model answers.',{input:true,ok:'Unlock'});if(!c)return;
+  let ok=false;try{ok=(await hsh(c))===TEACHER_HASH}catch(e){}
+  if(!ok){toast('Incorrect code.');return}showModel=true;toast('Model answers unlocked.');openTest();renderTask(0)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
+</script>

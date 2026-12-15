@@ -262,7 +262,7 @@ function chk2(){
    [`At least 3 different preference phrases (${pref.length})`+(pref.length?': '+pref.join(', '):''),pref.length>=3,2,pref.length>=2],
    [`Reasons given with because / as / so / since (${reasons})`,reasons>=2,1],
    [errs.length?`Common verb-pattern mistakes found (${errs.length}) – see the warnings below`:'No common verb-pattern mistakes',errs.length===0&&labelled>=4,1]];
-  return {items,errs,score:items.reduce((s,it)=>s+(it[1]?it[2]:(it[3]?1:0)),0)};
+  return {items,errs,score:items.reduce((s,it)=>s+(it[1]?it[2]:(typeof it[3]==='number'?it[3]:(it[3]&&it[2]>1?1:0))),0)};
 }
 
 /* ---------- Task 3: speech ---------- */
@@ -344,7 +344,7 @@ function modal(title,body,{input=false,ok='OK',cancel=true}={}){return new Promi
   $('#mYes').textContent=ok;$('#mNo').classList.toggle('hidden',!cancel);$('#modal').classList.add('on');if(input)setTimeout(()=>$('#mIn').focus(),50);
   const done=r=>{$('#modal').classList.remove('on');$('#mYes').onclick=$('#mNo').onclick=null;res(r)};
   $('#mYes').onclick=()=>done(input?$('#mIn').value:true);$('#mNo').onclick=()=>done(false);})}
-function checklist(items){return '<ul class="chk">'+items.map(it=>`<li class="${it[1]?'y':(it[3]?'p':'n')}"><span class="ic">${it[1]?'✔':(it[3]?'◐':'✘')}</span><span>${it[0]}</span>${it[2]?`<span class="pt">${it[1]?it[2]:(it[3]===true?1:(typeof it[3]==='number'?it[3]:0))}/${it[2]}</span>`:''}</li>`).join('')+'</ul>'}
+function checklist(items){return '<ul class="chk">'+items.map(it=>`<li class="${it[1]?'y':(it[3]?'p':'n')}"><span class="ic">${it[1]?'✔':(it[3]?'◐':'✘')}</span><span>${it[0]}</span>${it[2]?`<span class="pt">${it[1]?it[2]:(typeof it[3]==='number'?it[3]:(it[3]===true&&it[2]>1?1:0))}/${it[2]}</span>`:''}</li>`).join('')+'</ul>'}
 function ta(key,rows,ph,extra=''){return `<textarea data-k="${key}" rows="${rows}" placeholder="${esc(ph)}" ${st.submitted?'disabled':''} ${extra}>${esc(A(key))}</textarea>`}
 function inp(key,ph,style=''){return `<input type="text" data-k="${key}" value="${esc(A(key))}" placeholder="${esc(ph)}" ${st.submitted?'disabled':''} style="${style}" autocomplete="off">`}
 
