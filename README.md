@@ -20,3 +20,4 @@ Each unit has click-to-reveal answers, a lesson menu, Word Lab (flashcards, mean
 
 - The 12 English tenses (one interactive lesson each, 50 auto-marked questions): https://abuahmedjibber-maker.github.io/igcse-platform/grammar/tenses/
 - Conditional sentences, zero to third: https://abuahmedjibber-maker.github.io/igcse-platform/grammar/conditionals/
+- Short links: /t1 … /t12 (tenses), /c0 … /c3 (conditionals), /t and /c (lesson menus)
