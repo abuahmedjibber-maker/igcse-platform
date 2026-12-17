@@ -346,7 +346,7 @@ label.lb{display:block;font-size:11.5px;font-weight:800;letter-spacing:.7px;text
 
     <div style="flex:1"></div>
     <div class="tiny" style="padding:12px 13px;line-height:1.6">
-      Designed by<br><b style="color:var(--dim)">Mr. Jibber Ahmed Mohammed</b><br>B.Ed · M.A · TKT · TESOL
+      Designed by<br><b style="color:var(--dim)">Dr. Jibber Ahmed Mohammed</b><br>B.Ed · M.A · TKT · TESOL
     </div>
   </aside>
 
@@ -2309,7 +2309,7 @@ sections:[
 /* ============================================================
    IGCSE EDUCATIONAL PLATFORM
    Cambridge IGCSE English as a Second Language 0510 / 0511
-   Designed by Mr. Jibber Ahmed Mohammed
+   Designed by Dr. Jibber Ahmed Mohammed
    Single-file web platform - no server, no accounts, no tracking.
    ============================================================ */
 
@@ -2579,7 +2579,7 @@ RENDER.welcome=function(){
     '<div class="wrapf" id="wAv">'+av+'</div>'+
     '<button class="btn pri" style="margin-top:20px" onclick="finishWelcome()">Start learning →</button>'+
   '</div>'+
-  '<p class="tiny" style="text-align:center;margin-top:16px;line-height:1.7">Designed by <b>Mr. Jibber Ahmed Mohammed</b><br>B.Ed · M.A · TKT · TESOL certified</p>';
+  '<p class="tiny" style="text-align:center;margin-top:16px;line-height:1.7">Designed by <b>Dr. Jibber Ahmed Mohammed</b><br>B.Ed · M.A · TKT · TESOL certified</p>';
   setTimeout(function(){var c=document.querySelector('#wAv .chip');if(c)c.classList.add("on");},20);
   if(DB.grade)$("wGrade").value=DB.grade;
 };
@@ -2665,7 +2665,7 @@ RENDER.home=function(){
      tile("🏆","Learning Game","Play and compete","openGame()")+
      '</div>';
 
-  h+='<p class="tiny" style="text-align:center;margin-top:26px;line-height:1.7">IGCSE Educational Platform · designed by <b>Mr. Jibber Ahmed Mohammed</b><br>B.Ed · M.A · TKT · TESOL certified</p>';
+  h+='<p class="tiny" style="text-align:center;margin-top:26px;line-height:1.7">IGCSE Educational Platform · designed by <b>Dr. Jibber Ahmed Mohammed</b><br>B.Ed · M.A · TKT · TESOL certified</p>';
   $("v-home").innerHTML=h;
 };
 function greet(){var hr=new Date().getHours();return hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";}
@@ -2938,7 +2938,7 @@ function showCert(){
     '<p>has completed <b>'+overallPct()+'%</b> of the programme of study for<br>'+
     '<b>Cambridge IGCSE English as a Second Language (0510 / 0511)</b><br>'+
     'covering reading, writing, listening and speaking,<br>with '+doneLessons()+' lessons and '+DB.badges.length+' achievements completed.</p>'+
-    '<div class="sig"><div>Mr. Jibber Ahmed Mohammed<br>Teacher of English</div>'+
+    '<div class="sig"><div>Dr. Jibber Ahmed Mohammed<br>Teacher of English</div>'+
     '<div>'+d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear()+'<br>Date of issue</div></div></div>'+
     '<div class="row noprint" style="margin-top:14px"><button class="btn pri" onclick="window.print()">🖨️ Print</button>'+
     '<button class="btn gh" onclick="closeSheet()">Close</button></div>');
@@ -3603,7 +3603,7 @@ function printReport(){
    '<table><tr><th>Area</th><th>Completed</th><th>Progress</th></tr>'+rows+'</table>'+
    (ex?'<h3 style="font-size:14px">Mock examinations</h3><table><tr><th>Paper</th><th></th><th>Score</th></tr>'+ex+'</table>':'')+
    '<h3 style="font-size:14px;margin-top:20px">Teacher comment</h3><div class="box"></div>'+
-   '<p style="margin-top:22px;font-size:11px;color:#666">Prepared by Mr. Jibber Ahmed Mohammed · B.Ed, M.A, TKT &amp; TESOL certified</p>'+
+   '<p style="margin-top:22px;font-size:11px;color:#666">Prepared by Dr. Jibber Ahmed Mohammed · B.Ed, M.A, TKT &amp; TESOL certified</p>'+
    '<button class="no" onclick="window.print()" style="margin-top:14px;padding:9px 16px">🖨️ Print</button></body></html>';
   var w=window.open("","_blank");
   if(w){w.document.write(h);w.document.close();}else{dl("IGCSE-Progress-Report.html",h,"text/html");toast("Report downloaded");}
@@ -3639,7 +3639,7 @@ function makeAssignment(){
     "Open: https://abuahmedjibber-maker.github.io/igcse-platform/app/\n\nComplete the following:\n";
   for(var i=0;i<picked.length;i++)lines+="  "+(i+1)+". "+picked[i].text+"\n";
   lines+="\nWhen you have finished, go to My Progress → Export CSV and send the file to your teacher.\n\n"+
-    "Mr. Jibber Ahmed Mohammed";
+    "Dr. Jibber Ahmed Mohammed";
   $("asOut").innerHTML='<div class="passage" style="margin-top:14px">'+esc(lines)+'</div>'+
     '<div class="row" style="margin-top:10px"><button class="btn sm pri" onclick="copyTxt(`'+lines.replace(/`/g,"")+'`)">📋 Copy</button>'+
     '<button class="btn sm" onclick="dl(\'IGCSE-Homework.txt\',`'+lines.replace(/`/g,"")+'`)">⬇️ Download</button></div>';
@@ -3668,7 +3668,7 @@ function printWorksheet(){
     else{h+='<div class="o">Answer: ____________________________</div>';key.push((i+1)+". "+q.ans[0]);}
     h+='</div>';}
   h+='<div class="key"><b>ANSWER KEY (teacher copy)</b><br>'+key.map(esc).join("<br>")+'</div>'+
-   '<p style="margin-top:18px;font-size:11px;color:#666">Mr. Jibber Ahmed Mohammed · B.Ed, M.A, TKT &amp; TESOL certified</p>'+
+   '<p style="margin-top:18px;font-size:11px;color:#666">Dr. Jibber Ahmed Mohammed · B.Ed, M.A, TKT &amp; TESOL certified</p>'+
    '<button class="no" onclick="window.print()" style="margin-top:14px;padding:9px 16px">🖨️ Print</button></body></html>';
   var w=window.open("","_blank");
   if(w){w.document.write(h);w.document.close();}else{dl("IGCSE-Worksheet.html",h,"text/html");toast("Worksheet downloaded");}

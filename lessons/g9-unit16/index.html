@@ -194,7 +194,7 @@ input.tx:focus{outline:none;border-color:var(--acc)}
   <span class="cnt" id="cnt">1 / 1</span>
   <div class="bar" id="bar"><i id="barI"></i></div>
   <span class="les" id="les"></span>
-  <span class="credit">Mr. Jibber Ahmed Mohammed · B.Ed, M.A, TKT &amp; TESOL certified</span>
+  <span class="credit">Dr. Jibber Ahmed Mohammed · B.Ed, M.A, TKT &amp; TESOL certified</span>
  </footer>
 </div>
 <div class="scrim" id="scrim"></div>
@@ -334,7 +334,7 @@ function runQuiz(name){const Q=shuffle(D.quiz).slice(0,Math.min(15,D.quiz.length
  const fin=()=>{const pc=Math.round(sc/Q.length*100),st=pc>=90?3:pc>=60?2:pc>=30?1:0;const mins=Math.max(1,Math.round((Date.now()-t0)/60000));const date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   const best=Math.max(pc,store.get(KEY+'-best',0));store.set(KEY+'-best',best);
   box.innerHTML='<div class="res"><div class="stars">'+'★'.repeat(st)+'<span style="color:#DCE2EC">'+'★'.repeat(3-st)+'</span></div><div class="pc">'+pc+'%</div><p>'+sc+' / '+Q.length+' correct · '+mins+' min · best score '+best+'%</p>'+
-  (pc>=80?'<div class="cert" id="cert"><div style="font-size:12px;letter-spacing:.12em;font-weight:800;color:#C8102E">LONDON INTERNATIONAL SCHOOLS · IGCSE SECTION</div><h3>Certificate of Achievement</h3><div>This certifies that</div><div class="nm">'+esc(name)+'</div><div>completed the <b>'+esc(D.short)+'</b> Unit Challenge with a score of <b>'+pc+'%</b>.</div><div style="margin-top:10px;font-size:13px;color:#5C667A">'+date+' · Mr. Jibber Ahmed Mohammed, English teacher</div></div><p style="font-size:13px;color:#5C667A">Take a screenshot of your certificate to show your teacher.</p>':'<p>You need <b>80%</b> for the certificate. Review the Word Lab and try again!</p>')+
+  (pc>=80?'<div class="cert" id="cert"><div style="font-size:12px;letter-spacing:.12em;font-weight:800;color:#C8102E">LONDON INTERNATIONAL SCHOOLS · IGCSE SECTION</div><h3>Certificate of Achievement</h3><div>This certifies that</div><div class="nm">'+esc(name)+'</div><div>completed the <b>'+esc(D.short)+'</b> Unit Challenge with a score of <b>'+pc+'%</b>.</div><div style="margin-top:10px;font-size:13px;color:#5C667A">'+date+' · Dr. Jibber Ahmed Mohammed, English teacher</div></div><p style="font-size:13px;color:#5C667A">Take a screenshot of your certificate to show your teacher.</p>':'<p>You need <b>80%</b> for the certificate. Review the Word Lab and try again!</p>')+
   '<div class="row"><button class="btn" id="qa">↻ New challenge</button>'+(pc>=80?'<button class="btn alt" id="qp">🖨 Print</button>':'')+'</div></div>';
   $('qa').onclick=()=>runQuiz(name);if($('qp'))$('qp').onclick=()=>window.print()};draw()}
 // keyboard

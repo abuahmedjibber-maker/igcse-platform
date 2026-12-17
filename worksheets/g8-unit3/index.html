@@ -354,7 +354,7 @@ function home() {
   const app = $('#app'); app.innerHTML = '';
   const total = LESSONS.length, done = LESSONS.filter(l => S.best[l.id]).length;
   const hero = el('section', 'hero');
-  hero.innerHTML = `<div class="eyebrow">${META.grade} · Cambridge IGCSE ESL · Mr. Jibber Ahmed Mohammed</div>
+  hero.innerHTML = `<div class="eyebrow">${META.grade} · Cambridge IGCSE ESL · Dr. Jibber Ahmed Mohammed</div>
     <h1>${META.hero}</h1>
     <p>Six live worksheets – one for every lesson of ${META.unit}. Win a medal in each lesson: <b>Gold 90%+</b>, <b>Silver 75%+</b>, <b>Bronze 50%+</b>. Collect all six and print-screen your certificate for your teacher.</p>${META.slides ? `<a class="btn dl" href="${META.slides}" download>⬇ Download the lesson slides (PowerPoint)</a>` : ''}`;
   const nb = el('form', 'namebox');
@@ -680,7 +680,7 @@ function report() {
     ${rows.map(r => `<tr><td>${r.l.num}. ${esc(r.l.title)}</td><td>${r.pct === null ? '–' : medalName[r.m]}</td><td>${r.pct === null ? '–' : r.pct + '%'}</td></tr>`).join('')}
     <tr><th>Average (completed lessons)</th><th>${Math.round(S.xp)} XP</th><th>${avg}%</th></tr></tbody></table></div>
     <div>Check code: <span class="code">${code}</span></div>
-    <p class="instr" style="font-size:14px">Take a screenshot of this certificate and send it to Mr. Jibber Ahmed Mohammed. Date: ${new Date().toLocaleDateString('en-GB')}</p>`;
+    <p class="instr" style="font-size:14px">Take a screenshot of this certificate and send it to Dr. Jibber Ahmed Mohammed. Date: ${new Date().toLocaleDateString('en-GB')}</p>`;
   const a = el('div', 'actions'); a.style.justifyContent = 'center'; a.style.border = '0';
   const b = el('button', 'btn', '← All lessons'); b.onclick = () => { location.hash = 'home'; };
   const r = el('button', 'btn ghost', 'Reset my progress'); let armed = false;
