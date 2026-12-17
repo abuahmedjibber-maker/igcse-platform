@@ -8,8 +8,8 @@
 <style>/* Layout: coursebook-style language focus page — navy header band, sticky score bar, pronoun table, five colour-coded parts, results pop-up with retakes. */
 :root{
   --bg:#f3f6f9; --paper:#ffffff; --ink:#152033; --muted:#5a6678; --line:#d9e0e8;
-  --navy:#1d2a6b; --teal:#0b8a8a; --sun:#f2c230; --good:#1f8a4c; --good-bg:#e6f4ec; --bad:#c23b3b; --bad-bg:#fbeaea;
-  --c-subj:#1d6fd1; --c-padj:#7046c9; --c-ppro:#c2571a; --c-refl:#0b8a8a; --c-mix:#b8336a;
+  --navy:#1d2a6b; --teal:#0a7c7c; --sun:#f2c230; --good:#1d7f46; --good-bg:#e6f4ec; --bad:#c23b3b; --bad-bg:#fbeaea;
+  --c-subj:#1d6fd1; --c-padj:#7046c9; --c-ppro:#b55118; --c-refl:#0a7c7c; --c-mix:#b8336a;
   --chip-ink:#ffffff; --head-ink:#ffffff; --shadow:0 1px 2px rgba(21,32,51,.06),0 6px 18px rgba(21,32,51,.06);
   --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
   --f-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -158,12 +158,12 @@ footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:6px 18px;ju
 .ring{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .ring .big{font-size:60px}
 .mark{font-family:var(--f-display);font-weight:800;font-size:26px}
-.stamp{display:inline-block;font-family:var(--f-display);font-weight:800;padding:4px 12px;border-radius:99px;color:#fff;background:var(--k)}
+.stamp{display:inline-block;font-family:var(--f-display);font-weight:800;padding:4px 12px;border-radius:99px;color:var(--chip-ink);background:var(--k)}
 @media print{.bar,.actions,.modal,.typerow .btn{display:none!important}.q{break-inside:avoid;box-shadow:none}body{background:#fff}}
 
 .hub{padding-block:26px 40px;display:grid;gap:18px}
 .tgrid{display:grid;grid-template-columns:120px repeat(3,1fr);gap:8px}
-.th{background:var(--k);color:#fff;font-family:var(--f-display);font-weight:800;text-align:center;padding:8px;border-radius:8px;letter-spacing:.08em}
+.th{background:var(--k);color:var(--chip-ink);font-family:var(--f-display);font-weight:800;text-align:center;padding:8px;border-radius:8px;letter-spacing:.08em}
 .ta{font-family:var(--f-display);font-weight:700;display:flex;align-items:center;font-size:15px}
 .tc{display:grid;gap:3px;text-decoration:none;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-top:5px solid var(--k);border-radius:10px;padding:10px 12px;box-shadow:var(--shadow);transition:transform .12s,border-color .12s}
 .tc:hover{transform:translateY(-2px);border-color:var(--k)}
@@ -174,7 +174,24 @@ footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:6px 18px;ju
 .clist{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .other a{color:var(--teal);font-weight:700}
 @media (max-width:640px){.tgrid{grid-template-columns:1fr}.th,.tgrid>div:first-child{display:none}.ta{margin-top:8px}}
-</style></head><body>
+/* Accessibility: text on navy stays white in both themes; navy text is not used on the dark-theme paper */
+.btn[style*="--k:var(--navy)"],.fcard[style*="--k:var(--navy)"] h3{color:#fff}
+.ptable th[style]{color:var(--chip-ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fcard[style*="--k:var(--navy)"] .pat{color:var(--ink)}}
+:root[data-theme="dark"] .fcard[style*="--k:var(--navy)"] .pat{color:var(--ink)}
+</style><script src="../../assets/platform.js" defer></script>
+<!-- platform-meta -->
+<link rel="canonical" href="https://abuahmedjibber-maker.github.io/igcse-platform/grammar/conditionals/">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IGCSE Educational Platform">
+<meta property="og:title" content="Conditional Sentences · Interactive Grammar Lessons">
+<meta property="og:description" content="Zero, first, second and third conditionals — form, use and 50 auto-marked questions per lesson.">
+<meta property="og:url" content="https://abuahmedjibber-maker.github.io/igcse-platform/grammar/conditionals/">
+<meta property="og:image" content="https://abuahmedjibber-maker.github.io/igcse-platform/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head><body>
 <div class="wm" aria-hidden="true"><span>Dr. Jibber Ahmed Mohammed</span></div>
 <header class="band"><div class="wrap">
 <div class="school"><span class="crest">LIS</span>London International Schools · IGCSE English as a Second Language</div>
@@ -184,7 +201,7 @@ footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:6px 18px;ju
 </div></header>
 <main><div class="wrap hub">
 <div class="tip"><span class="dot">!</span><div>Choose a lesson. Each one has a language focus (key idea, uses, form, examples, common mistakes) and <b>50 auto-marked questions in 5 parts</b>. Your name and score are saved on this device, and you can retake as many times as you like.</div></div>
-<div class="clist"><a class="tc" style="--k:#b8336a" href="zero-conditional/"><small>Type 0 · Always true</small><b>The Zero Conditional</b><span>Facts and things that are always true</span><code>If + present simple → present simple</code></a><a class="tc" style="--k:#b8336a" href="first-conditional/"><small>Type 1 · Possible / likely</small><b>The First Conditional</b><span>Real and possible situations in the future</span><code>If + present simple → will / won&#x27;t + base verb</code></a><a class="tc" style="--k:#b8336a" href="second-conditional/"><small>Type 2 · Unlikely / imaginary</small><b>The Second Conditional</b><span>Imaginary or unlikely situations: now and in the future</span><code>If + past simple → would / wouldn&#x27;t + base verb</code></a><a class="tc" style="--k:#b8336a" href="third-conditional/"><small>Type 3 · Impossible (past)</small><b>The Third Conditional</b><span>Imaginary situations in the past: regrets</span><code>If + past perfect (had + past participle) → would have + past participle</code></a></div>
+<div class="clist"><a class="tc" style="--k:var(--c-mix)" href="zero-conditional/"><small>Type 0 · Always true</small><b>The Zero Conditional</b><span>Facts and things that are always true</span><code>If + present simple → present simple</code></a><a class="tc" style="--k:var(--c-mix)" href="first-conditional/"><small>Type 1 · Possible / likely</small><b>The First Conditional</b><span>Real and possible situations in the future</span><code>If + present simple → will / won&#x27;t + base verb</code></a><a class="tc" style="--k:var(--c-mix)" href="second-conditional/"><small>Type 2 · Unlikely / imaginary</small><b>The Second Conditional</b><span>Imaginary or unlikely situations: now and in the future</span><code>If + past simple → would / wouldn&#x27;t + base verb</code></a><a class="tc" style="--k:var(--c-mix)" href="third-conditional/"><small>Type 3 · Impossible (past)</small><b>The Third Conditional</b><span>Imaginary situations in the past: regrets</span><code>If + past perfect (had + past participle) → would have + past participle</code></a></div>
 <div class="other">Also practise: <a href="../tenses/">The 12 English tenses →</a></div>
 </div></main>
 <footer><div class="wrap"><div class="author"><span>Prepared by</span><b>Dr. Jibber Ahmed Mohammed</b><span>English Language Trainer &amp; Instructor</span></div><span>London International Schools · IGCSE ESL · Conditional Sentences</span></div></footer>

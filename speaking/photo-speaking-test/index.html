@@ -12,8 +12,8 @@
 /* Layout: navy header band, sticky progress bar, photo strip, one large photo card at a time (photo left, speaking panel right on wide screens), results card and pop-up. */
 :root{
   --bg:#f3f6f9; --paper:#ffffff; --ink:#152033; --muted:#5a6678; --line:#d9e0e8;
-  --navy:#1d2a6b; --teal:#0b8a8a; --sun:#f2c230; --good:#1f8a4c; --good-bg:#e6f4ec; --bad:#c23b3b; --bad-bg:#fbeaea;
-  --q1:#1d6fd1; --q2:#c2571a; --q3:#b8336a; --rec:#d93a3a;
+  --navy:#1d2a6b; --teal:#0b8484; --sun:#f2c230; --good:#1c7d45; --good-bg:#e6f4ec; --bad:#c23b3b; --bad-bg:#fbeaea;
+  --q1:#1d6fd1; --q2:#b85319; --q3:#b8336a; --rec:#d93a3a;
   --chip-ink:#ffffff; --shadow:0 1px 2px rgba(21,32,51,.06),0 6px 18px rgba(21,32,51,.06);
   --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
   --f-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -149,14 +149,14 @@ details .in p{margin:0}
 .credits{font-size:13px;color:var(--muted)}
 .credits a{color:inherit}
 
-.modal{position:fixed;inset:0;z-index:20;background:rgba(10,15,30,.62);display:grid;place-items:center;padding:16px}
+.modal{position:fixed;inset:0;z-index:10000;background:rgba(10,15,30,.62);display:grid;place-items:center;padding:16px}
 .mbox{background:var(--paper);border:3px solid var(--navy);border-radius:16px;max-width:620px;width:100%;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .mhead{background:var(--navy);color:#fff;padding:16px 20px;display:grid;gap:4px}
 .mhead small{opacity:.85;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
 .mhead h2{font-size:24px}
 .mbody{padding:18px 20px;display:grid;gap:14px}
 .stamp{display:inline-block;font-family:var(--f-display);font-weight:800;padding:4px 12px;border-radius:99px;color:#fff;background:var(--k)}
-.lightbox{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.9);display:grid;place-items:center;padding:12px;cursor:zoom-out}
+.lightbox{position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.9);display:grid;place-items:center;padding:12px;cursor:zoom-out}
 .lightbox img{max-width:100%;max-height:100%;object-fit:contain}
 
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
@@ -166,8 +166,20 @@ footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:6px 18px;ju
 .wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5;overflow:hidden}
 .wm span{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,7vw,72px);color:var(--ink);opacity:.07;transform:rotate(-30deg);white-space:nowrap;user-select:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-color-scheme:dark){.btn,.stamp,.ask li .b,.thumb .ck{color:var(--chip-ink)}.btn.rec,.btn[style*="--k:var(--navy)"]{color:#fff}}
 @media print{.bar,.wm,.btns,.modal,.navrow,.strip,.lightbox,.photo .zoom{display:none!important}body{background:#fff}.card{break-inside:avoid;box-shadow:none}}
 </style>
+<script src="../../assets/platform.js" defer></script><!-- platform-meta -->
+<link rel="canonical" href="https://abuahmedjibber-maker.github.io/igcse-platform/speaking/photo-speaking-test/">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IGCSE Educational Platform">
+<meta property="og:title" content="Photo Speaking Test">
+<meta property="og:description" content="Interactive speaking test: describe 10 photos of different places — what can you see, where and when, and how do you feel. Timers, voice recording, model answers and marking.">
+<meta property="og:url" content="https://abuahmedjibber-maker.github.io/igcse-platform/speaking/photo-speaking-test/">
+<meta property="og:image" content="https://abuahmedjibber-maker.github.io/igcse-platform/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
@@ -188,7 +200,7 @@ footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:6px 18px;ju
   </div>
 </header>
 
-<div class="bar">
+<div class="bar" role="region" aria-label="Test progress">
   <div class="wrap">
     <div class="score" id="topScore">0 / 100</div>
     <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
@@ -213,7 +225,7 @@ footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:6px 18px;ju
     <div class="tip"><span class="dot">!</span><div><b>Tip:</b> use the <b>Chrome</b> or <b>Edge</b> browser and allow the microphone. Your words then appear on the screen as you speak, and the page checks which questions you answered. Recordings stay on your device only.</div></div>
   </div>
 
-  <div class="wrap"><div class="strip" id="strip" aria-label="Choose a photo"></div></div>
+  <div class="wrap"><div class="strip" id="strip" role="group" aria-label="Choose a photo"></div></div>
 
   <div class="wrap">
     <article class="card" id="card">
@@ -298,7 +310,7 @@ footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:6px 18px;ju
     </div>
   </div>
 </div>
-<div class="lightbox" id="lightbox" hidden><img id="lbImg" alt=""></div>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-label="Full-screen photo"><img id="lbImg" alt=""></div>
 
 <footer><div class="wrap"><div class="author"><span>Prepared by</span><b>Dr. Jibber Ahmed Mohammed</b><span>English Language Trainer &amp; Instructor</span></div><span>London International Schools · IGCSE ESL · Photo speaking test</span></div></footer>
 
@@ -462,7 +474,7 @@ function paintPhoto(){
   const wpm = p.secs ? Math.round(p.words / p.secs * 60) : 0;
   $("stats").innerHTML = p.secs ? `You spoke for <b>${p.secs} s</b>${p.words ? ` · <b>${p.words}</b> words · about <b>${wpm}</b> words per minute` : ""}. ${p.secs < 45 ? "Try to speak for the full minute." : "Good — you used the time well."} ${hasText ? `Questions answered: <b>${p.hits.filter(Boolean).length} / 3</b>.` : ""}` : "";
   $("markHint").textContent = state.marker === "teacher" ? "· marked by the teacher" : "· self-assessment — be honest!";
-  $("crits").innerHTML = CRIT.map(c => `<div class="crit"><div class="lab">${c[1]}<small>${c[2]}</small></div><div class="seg" data-c="${c[0]}">${Array.from({length:c[3]+1},(_,v)=>`<button type="button" data-v="${v}" class="${p.m[c[0]]===v?"on":""}" aria-label="${c[1]}: ${v}">${v}</button>`).join("")}</div></div>`).join("");
+  $("crits").innerHTML = CRIT.map(c => `<div class="crit"><div class="lab">${c[1]}<small>${c[2]}</small></div><div class="seg" data-c="${c[0]}">${Array.from({length:c[3]+1},(_,v)=>`<button type="button" data-v="${v}" class="${p.m[c[0]]===v?"on":""}" aria-pressed="${p.m[c[0]]===v}" aria-label="${c[1]}: ${v}">${v}</button>`).join("")}</div></div>`).join("");
   $("pTotal").textContent = `${total(i)} / 10` + (marked(i) ? " ✓" : "");
   $("prevBtn").disabled = i === 0; $("nextBtn").textContent = i === 9 ? "Finish and show my mark" : "Next photo →";
   document.querySelectorAll(".thumb").forEach((t,k) => t.classList.toggle("on", k === i));

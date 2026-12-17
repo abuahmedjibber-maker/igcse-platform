@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writing studios · IGCSE Educational Platform</title>
+<meta name="description" content="20 interactive writing studios for IGCSE English as a Second Language, Units 1–20: 131 tasks with a live checklist and exam-style writing.">
+<link rel="canonical" href="https://abuahmedjibber-maker.github.io/igcse-platform/writing-tasks/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IGCSE Educational Platform">
+<meta property="og:title" content="Writing studios · IGCSE Educational Platform">
+<meta property="og:description" content="20 interactive writing studios for IGCSE English as a Second Language, Units 1–20: 131 tasks with a live checklist and exam-style writing.">
+<meta property="og:url" content="https://abuahmedjibber-maker.github.io/igcse-platform/writing-tasks/">
+<meta property="og:image" content="https://abuahmedjibber-maker.github.io/igcse-platform/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#14213D">
+<style>
+[hidden]{display:none!important}
+.hub-intro{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin:0 0 22px}
+.hub-intro h2{font-family:var(--display);font-size:clamp(25px,3vw,32px);letter-spacing:-.015em}
+.hub-intro p{margin:6px 0 0;color:var(--muted);max-width:68ch}
+.toolbar .count{margin-left:auto}
+@media (max-width:760px){.toolbar .count{margin-left:0;width:100%}}
+.empty:not([hidden]){display:block}
+.empty p{margin:0}
+.empty .btn{margin-top:12px}
+.group{scroll-margin-top:96px}
+.item .meta-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.item .tag{font-size:10.5px;padding:3px 7px}
+.nw{white-space:nowrap}
+.items.wide{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+@media (max-width:420px){.items.wide{grid-template-columns:1fr}}
+.tag.c{background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c)}
+.howto{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));counter-reset:h}
+.howto li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 18px 64px;box-shadow:var(--sh-1)}
+.howto li::before{counter-increment:h;content:counter(h);position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
+  background:var(--c,var(--navy));color:#fff;font-weight:800;font-size:15px}
+.howto h3{font-size:16px;font-weight:800;line-height:1.3;margin:4px 0 4px}
+.howto span{display:block;color:var(--muted);font-size:14.5px;line-height:1.5}
+.fine{font-size:13.5px;color:var(--muted);margin:18px 0 0;max-width:90ch}
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 28px;padding:0;list-style:none}
+.jump a{display:inline-grid;place-items:center;min-width:38px;height:36px;padding:0 9px;border-radius:9px;border:1px solid var(--line);background:var(--surface);
+  font-size:14px;font-weight:800;color:var(--c,var(--navy));text-decoration:none;font-variant-numeric:tabular-nums}
+.jump a:hover{border-color:var(--c,var(--navy))}
+.jump .lbl{font-size:13px;font-weight:700;color:var(--muted);margin-right:4px;white-space:nowrap}
+@media (max-width:640px){.jump{flex-wrap:nowrap;overflow-x:auto;margin-left:-18px;margin-right:-18px;padding:2px 18px 6px;scrollbar-width:thin}.jump li{flex:none}}
+.ucards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));list-style:none;margin:0;padding:0}
+@media (max-width:420px){.ucards{grid-template-columns:1fr}}
+.ucard{--c:var(--navy);position:relative;display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:20px 20px 16px;box-shadow:var(--sh-1);transition:border-color .15s,box-shadow .15s,transform .15s}
+.ucard::before{content:"";position:absolute;left:20px;right:20px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--c)}
+.ucard:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line));box-shadow:var(--sh-2);transform:translateY(-2px)}
+.ucard .top{display:flex;gap:14px;align-items:flex-start}
+.ucard .num{flex:none;min-width:44px;height:44px;padding:0 8px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:16px;
+  background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c);font-variant-numeric:tabular-nums}
+.ucard .kick{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin:1px 0 3px}
+.ucard h3{font-size:18.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.ucard h3 a{color:var(--ink);text-decoration:none}
+.ucard h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--r-lg)}
+.ucard h3 a:focus-visible{outline:none}
+.ucard h3 a:focus-visible::after{outline:3px solid var(--gold);outline-offset:2px}
+.ucard .facts{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 12px;padding:0;list-style:none}
+.ucard .facts li{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+.ucard .facts li.c{background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c)}
+.ucard ol.tl{list-style:none;margin:0 0 14px;padding:0;font-size:14px;counter-reset:t}
+.ucard ol.tl li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line-2)}
+.ucard ol.tl li:first-child{border-top:0}
+.ucard ol.tl li::before{counter-increment:t;content:counter(t);flex:none;width:18px;font-size:12.5px;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums}
+.ucard ol.tl .t{flex:1;min-width:0;line-height:1.4}
+.ucard ol.tl .t small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.ucard ol.tl .m{flex:none;font-size:12.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ucard .foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line-2);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;
+  font-size:13.5px;font-weight:700}
+.ucard .go{color:var(--c);display:inline-flex;align-items:center;gap:6px}
+.ucard .go::after{content:"→";transition:transform .15s}
+.ucard:hover .go::after{transform:translateX(3px)}
+.ucard .dl{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:9px;border:1px solid var(--line);
+  background:var(--surface);color:var(--navy);text-decoration:none;font-size:13px;font-weight:700}
+.ucard .dl:hover{border-color:var(--navy)}
+.ucard .dl svg{width:15px;height:15px;flex:none}
+.ucard .dl .k{color:var(--muted);font-weight:600}
+@media print{.jump,.empty{display:none!important}.ucard{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href=".././">
+      <img src="../assets/lis-mark-96.png" alt="" width="44" height="44">
+      <span><b>IGCSE Educational Platform</b><small>London International Schools – Sudan</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../app/">Study app</a>
+      <a href="../lessons/">Lessons</a>
+      <a href="../listening/">Listening</a>
+      <a href="../reading-tests/">Reading</a>
+      <a href="../writing-tasks/" aria-current="page">Writing</a>
+      <a href="../grammar/">Grammar</a>
+      <a href="../speaking/">Speaking</a>
+      <a class="btn btn-primary btn-sm" href=".././#library">All resources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero compact">
+  <div class="wrap"><div class="hero-inner">
+    <ol class="crumbs" aria-label="Breadcrumb"><li><a href=".././">Home</a></li><li aria-current="page">Writing studios</li></ol>
+    <p class="eyebrow">Cambridge IGCSE™ English as a Second Language · 0510 / 0511</p>
+    <h1>Writing <em>studios</em></h1>
+    <p class="lead">One interactive writing studio for every unit of the Coursebook. A live checklist turns green as you include what each task needs, your work is saved on this device, and your teacher gives the final mark.</p>
+    <ul class="hero-facts"><li>20 studios</li><li>131 writing tasks</li><li>Units 1–20</li><li>Live checklist</li><li>+ self-assessment</li></ul>
+  </div></div>
+</section>
+
+  <section class="section tight" aria-labelledby="list-h"><div class="wrap">
+    <div class="hub-intro"><div><h2 id="list-h">Writing studios by unit</h2><p>Each studio follows its unit’s lessons in order and ends with an exam-style writing task.</p></div></div>
+    <div class="toolbar" id="toolbar" hidden>
+      <label class="search"><span class="sr-only">Search the writing studios</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" placeholder="Search by unit, task or text type…" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="filters" role="group" aria-label="Filter by grade"><button class="filter" type="button" data-grade="all" aria-pressed="true">All</button><button class="filter" type="button" data-grade="8" aria-pressed="false">Grade 8</button><button class="filter" type="button" data-grade="9" aria-pressed="false">Grade 9</button></div>
+      <span class="count" aria-live="polite" data-noun="studios">Showing all 20 studios</span>
+    </div>
+    <div id="list">
+    <section class="group" id="grade-8" aria-labelledby="g8-h">
+      <div class="group-head"><h3 id="g8-h">Grade 8 · Units 1–10</h3><span class="n">10 studios · 60 tasks</span></div>
+      <ul class="ucards">
+        <li data-grade="8" data-unit="1" data-k="Lesson 1.2 · Coursebook pp. 6–8 Lesson 1.3 · Coursebook pp. 8–9 Lesson 1.4 · Coursebook p. 10 Lesson 1.5 · Text 1.1, pp. 11–12 Lesson 1.7 · Coursebook p. 16 IGCSE Writing practice (informal email)"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w1">
+          <div class="top"><span class="num" aria-hidden="true">1</span><div><span class="kick">Unit 1 · Grade 8</span><h3 id="w1"><a href="unit01-sports-free-time/">Sports and free time</a></h3></div></div>
+          <ul class="facts"><li class="c">6 writing tasks</li><li class="c">42 checklist marks</li><li>Coursebook pp. 4–19</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">Verb patterns</span><span class="m">6 marks</span></li><li><span class="t">Suggestions &amp; preferences</span><span class="m">8 marks</span></li><li><span class="t">Speech: the land near our school</span><span class="m">7 marks</span></li><li><span class="t">Reading response: Fatima</span><span class="m">4 marks</span></li><li><span class="t">Project: successful people</span><span class="m">9 marks</span></li><li><span class="t">Exam-style email</span><span class="m">8 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+        <li data-grade="8" data-unit="2" data-k="Lesson 2.1 · Coursebook pp. 20–21 Lesson 2.2 · Coursebook p. 21 (B5–B6) Lesson 2.5 · Text 2.2, Coursebook pp. 26–28 Lesson 2.6 · Language focus, Coursebook pp. 29–30 Lesson 2.7 · Project, Coursebook p. 31 IGCSE Writing practice (blog post / article)"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w2">
+          <div class="top"><span class="num" aria-hidden="true">2</span><div><span class="kick">Unit 2 · Grade 8</span><h3 id="w2"><a href="unit02-digital-life/">Digital life</a></h3></div></div>
+          <ul class="facts"><li class="c">6 writing tasks</li><li class="c">57 checklist marks</li><li>Coursebook pp. 20–36</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">My digital life</span><span class="m">7 marks</span></li><li><span class="t">Online event programme</span><span class="m">8 marks</span></li><li><span class="t">Exam-style notes</span><span class="m">7 marks</span></li><li><span class="t">Adverb combinations</span><span class="m">15 marks</span></li><li><span class="t">Class survey</span><span class="m">12 marks</span></li><li><span class="t">Exam-style blog post</span><span class="m">8 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+        <li data-grade="8" data-unit="3" data-k="Lesson 3.1 · B1–B3, Coursebook pp. 37–39 Lesson 3.3 · C1–C3, Coursebook pp. 41–42 Lessons 3.3–3.5 · C task &amp; C10–C13, Coursebook pp. 41–44 Lesson 3.6 · Language focus, Coursebook pp. 44–45 Lesson 3.8 · D1–D5 &amp; Project, Coursebook pp. 46–47 Lesson 3.9 · Exam-style question, Coursebook p. 48"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w3">
+          <div class="top"><span class="num" aria-hidden="true">3</span><div><span class="kick">Unit 3 · Grade 8</span><h3 id="w3"><a href="unit03-food/">Food</a></h3></div></div>
+          <ul class="facts"><li class="c">6 writing tasks</li><li class="c">90 checklist marks</li><li>Coursebook pp. 37–48</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">Food vocabulary</span><span class="m">9 marks</span></li><li><span class="t">Review planning</span><span class="m">25 marks</span></li><li><span class="t">Restaurant review</span><span class="m">15 marks</span></li><li><span class="t">Linking devices</span><span class="m">20 marks</span></li><li><span class="t">Poster &amp; opinions</span><span class="m">10 marks</span></li><li><span class="t">Exam-style review</span><span class="m">11 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+        <li data-grade="8" data-unit="4" data-k="Lesson 4.1 · B1–B6, Coursebook pp. 49–51 Lesson 4.4 · D6–D7, Coursebook p. 54 Lesson 4.5 · E1d, E3 &amp; Language tip, Coursebook pp. 54–55 Lesson 4.6 · Language focus, Coursebook pp. 56–57 Lessons 4.7–4.8 · F5 &amp; Project, Coursebook pp. 58–60 Lesson 4.9 · Enhancement task – exam-style writing (the unit has no printed writing exam)"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w4">
+          <div class="top"><span class="num" aria-hidden="true">4</span><div><span class="kick">Unit 4 · Grade 8</span><h3 id="w4"><a href="unit04-transport/">Transport</a></h3></div></div>
+          <ul class="facts"><li class="c">6 writing tasks</li><li class="c">100 checklist marks</li><li>Coursebook pp. 49–61</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">Transport vocabulary</span><span class="m">20 marks</span></li><li><span class="t">Mystery journey</span><span class="m">13 marks</span></li><li><span class="t">Boda-boda safety</span><span class="m">20 marks</span></li><li><span class="t">Passive voice</span><span class="m">23 marks</span></li><li><span class="t">Cycle safety &amp; statistics</span><span class="m">13 marks</span></li><li><span class="t">Exam-style article</span><span class="m">11 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+        <li data-grade="8" data-unit="5" data-k="Lessons 5.1 &amp; 5.5 · B2, B4 &amp; D1, Coursebook pp. 62–64, 68 Lesson 5.2 · C1, C3 &amp; C6, Coursebook pp. 64–65 Lesson 5.3 · Language focus &amp; Language tip, Coursebook pp. 65–67 Lessons 5.6–5.7 · E3, E6 &amp; Language tip: Fillers, Coursebook pp. 69–70 Lesson 5.8 · Project: Plan a holiday, Coursebook pp. 71–72 Lesson 5.9 · Enhancement task – exam-style writing (the unit has no printed writing exam)"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w5">
+          <div class="top"><span class="num" aria-hidden="true">5</span><div><span class="kick">Unit 5 · Grade 8</span><h3 id="w5"><a href="unit05-holidays/">Holidays</a></h3></div></div>
+          <ul class="facts"><li class="c">6 writing tasks</li><li class="c">100 checklist marks</li><li>Coursebook pp. 62–73</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">Holiday vocabulary</span><span class="m">20 marks</span></li><li><span class="t">Aerial tourism</span><span class="m">16 marks</span></li><li><span class="t">Words ending in -ing</span><span class="m">20 marks</span></li><li><span class="t">Personal questions</span><span class="m">15 marks</span></li><li><span class="t">Project: Plan a holiday</span><span class="m">14 marks</span></li><li><span class="t">Exam-style email</span><span class="m">15 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+        <li data-grade="8" data-unit="6" data-k="Lesson 6.1 · B2–B5, Coursebook pp. 76–78 Lessons 6.2–6.3 · C4, Language tip &amp; C8, Coursebook pp. 78–81 Lesson 6.6 · D7–D9, Coursebook p. 84 (Text 6.2, pp. 82–83) Lesson 6.7 · Language focus Activities 1–4, Coursebook pp. 84–85 Lesson 6.8 · Project: Conduct interviews about learning, Coursebook p. 86 Lesson 6.10 · Enhancement task – exam-style writing (the unit’s exam-style question is Reading)"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w6">
+          <div class="top"><span class="num" aria-hidden="true">6</span><div><span class="kick">Unit 6 · Grade 8</span><h3 id="w6"><a href="unit06-learning-study-skills/">Learning and study skills</a></h3></div></div>
+          <ul class="facts"><li class="c">6 writing tasks</li><li class="c">100 checklist marks</li><li>Coursebook pp. 76–89</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">Quotations and approaches</span><span class="m">18 marks</span></li><li><span class="t">Active or passive learning</span><span class="m">20 marks</span></li><li><span class="t">My approach to learning</span><span class="m">16 marks</span></li><li><span class="t">Zero and first conditionals</span><span class="m">21 marks</span></li><li><span class="t">Project: Interviews</span><span class="m">10 marks</span></li><li><span class="t">Exam-style article</span><span class="m">15 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+        <li data-grade="8" data-unit="7" data-k="Lessons 7.1–7.2 · B1–B4 &amp; C1, Coursebook pp. 90–92 Lessons 7.3–7.4 · D1–D3, Coursebook pp. 94–95 Lessons 7.5–7.6 · E1–E9 &amp; Language tip, Coursebook pp. 95–97 Lessons 7.7–7.8 · F1–F7, Coursebook pp. 97–98 Lessons 7.9–7.10 · Language focus p. 101 &amp; Project p. 102 Lesson 7.10 · Exam-style question: Writing, informal writing, Coursebook p. 104"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w7">
+          <div class="top"><span class="num" aria-hidden="true">7</span><div><span class="kick">Unit 7 · Grade 8</span><h3 id="w7"><a href="unit07-interviews/">Interviews</a></h3></div></div>
+          <ul class="facts"><li class="c">6 writing tasks</li><li class="c">100 checklist marks</li><li>Coursebook pp. 90–105</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">Part-time jobs &amp; CV vocabulary</span><span class="m">18 marks</span></li><li><span class="t">My CV</span><span class="m">18 marks</span></li><li><span class="t">Interview questions &amp; answers</span><span class="m">16 marks</span></li><li><span class="t">Informal email: my interview</span><span class="m">18 marks</span></li><li><span class="t">Imperatives &amp; advice leaflet</span><span class="m">15 marks</span></li><li><span class="t">Exam-style email</span><span class="m">15 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+        <li data-grade="8" data-unit="8" data-k="Lesson 8.1 · B1–B6, Coursebook pp. 106–107 Lesson 8.3 · Language focus Activities 1–4, Language tip &amp; C6d–e, Coursebook pp. 110–112 Lessons 8.4–8.5 · D5, Language tip (accept / except), D7–D11, Coursebook pp. 113–115 Lesson 8.6 · E1, E2 &amp; E5, Coursebook pp. 115–116 Lesson 8.7 · Project: Prepare a slide presentation about careers, Coursebook pp. 116–117 Lesson 8.10 · Enhancement task – exam-style writing (the Unit 8 exam-style questions are Reading), Coursebook p. 121"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w8">
+          <div class="top"><span class="num" aria-hidden="true">8</span><div><span class="kick">Unit 8 · Grade 8</span><h3 id="w8"><a href="unit08-work/">Work</a></h3></div></div>
+          <ul class="facts"><li class="c">6 writing tasks</li><li class="c">100 checklist marks</li><li>Coursebook pp. 106–121</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">Jobs &amp; careers vocabulary</span><span class="m">18 marks</span></li><li><span class="t">Present perfect &amp; my career choice</span><span class="m">18 marks</span></li><li><span class="t">Note-taking: cosmetic scientist</span><span class="m">18 marks</span></li><li><span class="t">NASA careers interview</span><span class="m">16 marks</span></li><li><span class="t">Careers slide presentation</span><span class="m">15 marks</span></li><li><span class="t">Exam-style article (enhancement)</span><span class="m">15 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+        <li data-grade="8" data-unit="9" data-k="Lesson 9.1 · B1–B3, Coursebook pp. 122–124 Lesson 9.2 · B4–B6 &amp; Language tip: The passive voice, Coursebook p. 124 Lessons 9.4 &amp; 9.8 · C8, Language focus: Reporting verbs (Activities 1–3) &amp; Project, Coursebook pp. 128–129 and 133–134 Lessons 9.5–9.6 · D1–D5, Coursebook pp. 130–132 Lesson 9.7 · D7–D11, Coursebook pp. 132–133 Lesson 9.9 · Exam-style question: Writing, formal writing, Coursebook p. 135"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w9">
+          <div class="top"><span class="num" aria-hidden="true">9</span><div><span class="kick">Unit 9 · Grade 8</span><h3 id="w9"><a href="unit09-communication/">Communication</a></h3></div></div>
+          <ul class="facts"><li class="c">6 writing tasks</li><li class="c">100 checklist marks</li><li>Coursebook pp. 122–135</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">Forms of communication</span><span class="m">18 marks</span></li><li><span class="t">The passive &amp; communication history</span><span class="m">18 marks</span></li><li><span class="t">Reporting verbs &amp; interviews</span><span class="m">16 marks</span></li><li><span class="t">Report structure: museum trip</span><span class="m">18 marks</span></li><li><span class="t">Exam-style report: factory trip</span><span class="m">15 marks</span></li><li><span class="t">Exam-style report: digital communication</span><span class="m">15 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+        <li data-grade="8" data-unit="10" data-k="Lesson 10.1 · A–B (B1–B3), Coursebook pp. 136–138 Lessons 10.2–10.3 · C1–C3 &amp; C7, Coursebook pp. 138–139 Lessons 10.3–10.4 · Language focus: More conditionals (Activities 1–5) &amp; Language tip, Coursebook pp. 139–140 Lessons 10.5–10.6 · D1–D7, Coursebook pp. 140–141 Lessons 10.7–10.8 · E1 &amp; Project: Prepare a speech about education, Coursebook pp. 141–143 Lesson 10.9 · Enhancement task – exam-style IGCSE writing created for this platform (the Coursebook’s exam-style question on p. 144 is a speaking interview; this article uses its third question)"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w10">
+          <div class="top"><span class="num" aria-hidden="true">10</span><div><span class="kick">Unit 10 · Grade 8</span><h3 id="w10"><a href="unit10-education/">Education</a></h3></div></div>
+          <ul class="facts"><li class="c">6 writing tasks</li><li class="c">100 checklist marks</li><li>Coursebook pp. 136–145</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">Famous places of education</span><span class="m">16 marks</span></li><li><span class="t">Reading habits: printed or screen?</span><span class="m">16 marks</span></li><li><span class="t">Conditionals</span><span class="m">20 marks</span></li><li><span class="t">Speaking interview preparation</span><span class="m">18 marks</span></li><li><span class="t">Studying abroad &amp; education speech</span><span class="m">15 marks</span></li><li><span class="t">Exam-style article: university (enhancement)</span><span class="m">15 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+      </ul>
+    </section>
+    <section class="group" id="grade-9" aria-labelledby="g9-h">
+      <div class="group-head"><h3 id="g9-h">Grade 9 · Units 11–20</h3><span class="n">10 studios · 71 tasks</span></div>
+      <ul class="ucards">
+        <li data-grade="9" data-unit="11" data-k="Lessons 11.1–11.2 · B1–B7 &amp; Language tip: Superlative adjectives, Coursebook pp. 148–150 Lesson 11.4 · Language tip: Nouns as adjectives, C5 &amp; C7, Coursebook p. 153 (Text 11.1, pp. 151–152) Lesson 11.6 · Language focus: Past perfect simple and past perfect continuous (Activities 1–3), Coursebook p. 157 (Text 11.2, pp. 155–156) Lesson 11.8 · E5 &amp; Language focus Activity 4, Coursebook pp. 157 and 159–160 (Text 11.3, pp. 158–159) Lesson 11.9 · Project: Research and prepare an online profile, Coursebook pp. 160–161 Lesson 11.10 (homework) · Enhancement task – exam-style IGCSE writing created for this platform (Unit 11 has no writing exam question; its exam-style question on pp. 161–163 is Reading – multiple matching)"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w11">
+          <div class="top"><span class="num" aria-hidden="true">11</span><div><span class="kick">Unit 11 · Grade 9</span><h3 id="w11"><a href="unit11-human-achievements/">Human achievements</a></h3></div></div>
+          <ul class="facts"><li class="c">6 writing tasks</li><li class="c">100 checklist marks</li><li>Coursebook pp. 148–163</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">World records &amp; superlatives</span><span class="m">16 marks</span></li><li><span class="t">Strange Olympic sports: nouns as adjectives</span><span class="m">18 marks</span></li><li><span class="t">Past perfect simple &amp; continuous</span><span class="m">18 marks</span></li><li><span class="t">My heroes and role models</span><span class="m">16 marks</span></li><li><span class="t">Online profile of a hero</span><span class="m">17 marks</span></li><li><span class="t">Exam-style article: My hero (enhancement)</span><span class="m">15 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+        <li data-grade="9" data-unit="12" data-k="Lesson 12.1 · B1–B3: Speaking and vocabulary, Coursebook pp. 164–165 Lessons 12.2–12.3 · C1–C3 &amp; C7c, Coursebook pp. 166–167 (jigsaw texts in Appendix 2) Lessons 12.4–12.5 · D2–D3 &amp; D9b, Coursebook pp. 168–169 Lessons 12.6–12.7 · E5, E7–E8 &amp; Language focus: Non-defining relative clauses (Activities 1–3), Coursebook pp. 171–173 (Text 12.1) Lessons 12.8–12.9 · F1–F7: Writing an essay, Coursebook pp. 174–177 Lesson 12.10 (homework) · Exam-style question: Writing, formal writing, Coursebook p. 179"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w12">
+          <div class="top"><span class="num" aria-hidden="true">12</span><div><span class="kick">Unit 12 · Grade 9</span><h3 id="w12"><a href="unit12-organisations-volunteers/">Organisations and volunteers</a></h3></div></div>
+          <ul class="facts"><li class="c">6 writing tasks</li><li class="c">100 checklist marks</li><li>Coursebook pp. 164–179</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">Organisations and volunteering</span><span class="m">15 marks</span></li><li><span class="t">Volunteer destinations</span><span class="m">17 marks</span></li><li><span class="t">The World Scout Jamboree</span><span class="m">16 marks</span></li><li><span class="t">Soma Akriton &amp; non-defining relative clauses</span><span class="m">19 marks</span></li><li><span class="t">Writing an essay</span><span class="m">18 marks</span></li><li><span class="t">Exam-style essay: Raising money for charity</span><span class="m">15 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+        <li data-grade="9" data-unit="13" data-k="Lesson 13.1 · B1–B6: Speaking and vocabulary, Coursebook pp. 180–181 Lesson 13.3 · C5–C7: Note-taking (Text 13.1 ‘Eusébio da Silva Ferreira’), Coursebook pp. 184–185 Lesson 13.5 · D5c, D6 &amp; Language tip: Words ending in -ly (Text 13.2 ‘Helen Keller: Survivor’), Coursebook pp. 187–188 Lesson 13.6 · Language focus: Discourse markers showing contrast (Activities 1–3), Coursebook pp. 188–190 Lessons 13.7–13.8 · E1–E2 &amp; Project: Prepare a slide show about a Himalayan adventure, Coursebook pp. 190–192 Lesson 13.10 (homework) · Check your progress, Coursebook p. 194"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w13">
+          <div class="top"><span class="num" aria-hidden="true">13</span><div><span class="kick">Unit 13 · Grade 9</span><h3 id="w13"><a href="unit13-success-fame/">Success and fame</a></h3></div></div>
+          <ul class="facts"><li class="c">6 writing tasks</li><li class="c">100 checklist marks</li><li>Coursebook pp. 180–194</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">Famous people and their qualities</span><span class="m">16 marks</span></li><li><span class="t">Eusébio – notes and a short talk</span><span class="m">17 marks</span></li><li><span class="t">Helen Keller – word families &amp; -ly words</span><span class="m">17 marks</span></li><li><span class="t">Discourse markers showing contrast</span><span class="m">18 marks</span></li><li><span class="t">A Himalayan adventure</span><span class="m">17 marks</span></li><li><span class="t">Enhancement – exam-style essay: Success or fame?</span><span class="m">15 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+        <li data-grade="9" data-unit="14" data-k="Lessons 14.1–14.2 · B1–B6 &amp; C1–C6: Speaking and vocabulary, Listening 1, Coursebook pp. 195–198 Lesson 14.3 · D1–D6: Listening 2, Coursebook pp. 198–201 Lessons 14.5 &amp; 14.9 · E6 (Text 14.1 ‘How effective is handwashing?’) &amp; Project: a marketing campaign poster, Coursebook pp. 204–205, 209 Lesson 14.6 · Language focus: Future in the past (Activities 1–3) &amp; Language tip: Will and would, Coursebook pp. 205–206 Lessons 14.7–14.8 · F1–F8: Writing an informal email (exam-style question), Coursebook pp. 206–208 Lesson 14.10 · Exam-style questions: Writing, informal writing, Coursebook p. 212"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w14">
+          <div class="top"><span class="num" aria-hidden="true">14</span><div><span class="kick">Unit 14 · Grade 9</span><h3 id="w14"><a href="unit14-medical-care/">Medical care</a></h3></div></div>
+          <ul class="facts"><li class="c">6 writing tasks</li><li class="c">100 checklist marks</li><li>Coursebook pp. 195–212</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">Medical care and two careers</span><span class="m">16 marks</span></li><li><span class="t">Inventions, discoveries and procedures</span><span class="m">17 marks</span></li><li><span class="t">Handwashing – details, summary &amp; poster</span><span class="m">17 marks</span></li><li><span class="t">Future in the past</span><span class="m">18 marks</span></li><li><span class="t">Exam-style email: The paramedics’ visit</span><span class="m">17 marks</span></li><li><span class="t">Exam-style email: The museum exhibition</span><span class="m">15 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+        <li data-grade="9" data-unit="15" data-k="Lesson 15.1 · A Watch and talk &amp; B1–B3: Speaking and vocabulary, Coursebook pp. 213–215 Lessons 15.2–15.4 · C2 vocabulary, C4–C5 (Appendix Texts: ginger and honey) &amp; D3d, Coursebook pp. 215–217, 318–319, 322–323 Lesson 15.5 · Language focus: Quantifying phrases (Activities 1–6) &amp; Language tip: Much and many, Coursebook pp. 218–219 Lessons 15.6 &amp; 15.10 · E6 speaking card, Language tip: Linking words in speech &amp; Exam-style questions: Speaking, short talk, Coursebook pp. 219–220, 225 Lessons 15.7–15.9 · G5 (Text 15.1 ‘When you look at the glass, is it half empty or half full?’), writer’s purpose &amp; Project: Create a TV or online show, Coursebook pp. 221–224 Lesson 15.10 · Exam-style writing task written for this unit (the unit has no exam-style writing question of its own) – article for a school magazine"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w15">
+          <div class="top"><span class="num" aria-hidden="true">15</span><div><span class="kick">Unit 15 · Grade 9</span><h3 id="w15"><a href="unit15-healthy-lifestyles/">Healthy lifestyles</a></h3></div></div>
+          <ul class="facts"><li class="c">6 writing tasks</li><li class="c">100 checklist marks</li><li>Coursebook pp. 213–227</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">Pictures and benefits of a healthy lifestyle</span><span class="m">16 marks</span></li><li><span class="t">Natural foods and the cost of healthy living</span><span class="m">17 marks</span></li><li><span class="t">Quantifying phrases and much / many</span><span class="m">18 marks</span></li><li><span class="t">Short talk script</span><span class="m">17 marks</span></li><li><span class="t">A positive attitude and a healthy-living TV series</span><span class="m">17 marks</span></li><li><span class="t">Exam-style article: A healthier life</span><span class="m">15 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+        <li data-grade="9" data-unit="16" data-k="Lessons 16.1–16.2 · A Watch and talk, B1–B6: Speaking, vocabulary &amp; Text 16.1, Coursebook pp. 230–232 Lessons 16.3–16.5 · C2–C4 (Appendix Text A: crows · Text B: raccoons) &amp; D1–D2 Listening, Coursebook pp. 233–235, 320, 323–324 Lesson 16.7 · Language focus: Adjectives with nouns (Activities 1–4) &amp; Language tip: Adjective endings, Coursebook pp. 239–241 Lesson 16.8 · E7 After reading (paragraphs like Text 16.2 + a multiple-matching exercise), Coursebook pp. 236–239 Lesson 16.8 · Project: Create an animal fact file &amp; Reflection, Coursebook pp. 241–242 Lesson 16.10 · Exam-style writing task written for this unit (Unit 16 has no exam-style writing question of its own) – article for a school magazine"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w16">
+          <div class="top"><span class="num" aria-hidden="true">16</span><div><span class="kick">Unit 16 · Grade 9</span><h3 id="w16"><a href="unit16-animal-life/">Animal life</a></h3></div></div>
+          <ul class="facts"><li class="c">6 writing tasks</li><li class="c">100 checklist marks</li><li>Coursebook pp. 230–246</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">The world’s ‘ugliest’ animals</span><span class="m">16 marks</span></li><li><span class="t">Intelligent animals</span><span class="m">17 marks</span></li><li><span class="t">Adjectives with nouns</span><span class="m">18 marks</span></li><li><span class="t">Multiple-matching paragraphs</span><span class="m">17 marks</span></li><li><span class="t">Animal fact file</span><span class="m">17 marks</span></li><li><span class="t">Exam-style article: Protecting endangered animals</span><span class="m">15 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+        <li data-grade="9" data-unit="17" data-k="Lesson 17.1 · A Watch and talk, B1–B3 Speaking and vocabulary &amp; Language tip: Introductory phrases, Coursebook pp. 247–249 Lesson 17.3 · C6, Language tip: Prefixes and suffixes &amp; D1–D3 Note-taking on Text 17.1, Coursebook pp. 251–254 Lesson 17.4 · Language focus: Reference words (Activities 1–4), Coursebook pp. 254–255 Lessons 17.5–17.6 · E7–E8 on Text 17.2 ‘Europe already feeling climate change impacts – report’, Coursebook pp. 256–259 Lesson 17.7 · F1–F6 Writing: Report – exam-style question (F3), Coursebook pp. 259–261 Lesson 17.8 · F7–F10 Writing: Report – second exam-style question, Writing tip &amp; Reflection, Coursebook p. 261 Lesson 17.9 · Project: Have a group discussion &amp; Students Speak, Coursebook pp. 262–263 Lesson 17.11 · Exam-style questions: Writing, formal writing, Writing tip &amp; Check your progress, Coursebook p. 265"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w17">
+          <div class="top"><span class="num" aria-hidden="true">17</span><div><span class="kick">Unit 17 · Grade 9</span><h3 id="w17"><a href="unit17-environment/">The environment</a></h3></div></div>
+          <ul class="facts"><li class="c">8 writing tasks</li><li class="c">113 checklist marks</li><li>Coursebook pp. 247–265</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">Describing environmental problems</span><span class="m">14 marks</span></li><li><span class="t">Note-taking: India’s solar canals</span><span class="m">13 marks</span></li><li><span class="t">Reference words</span><span class="m">14 marks</span></li><li><span class="t">Climate change in Europe and at home</span><span class="m">14 marks</span></li><li><span class="t">Exam-style report: a flooded area</span><span class="m">15 marks</span></li><li><span class="t">Exam-style report: a solar-energy exhibition</span><span class="m">15 marks</span></li><li><span class="t">Project: a group discussion about water</span><span class="m">13 marks</span></li><li><span class="t">Exam-style formal report: planting trees</span><span class="m">15 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+        <li data-grade="9" data-unit="18" data-k="Lesson 18.1 · A Watch and talk &amp; B1–B4 Speaking and vocabulary, Coursebook pp. 266–267 Lesson 18.2 · C1–C2 Listening: before listening (no audio needed for this task), Coursebook pp. 268–269 Lesson 18.4 · D6 After reading &amp; Language focus: Noun phrases (Activity 4), Coursebook pp. 273–274 Lesson 18.5 · E1–E5 Writing: analysing a student’s essay and planning, Coursebook pp. 274–276 Lesson 18.6 · E6–E7 Writing: a ‘for and against’ essay (exam-style question E1) &amp; Reflection, Coursebook pp. 274–276 Lesson 18.8 · Language tip: Countable and uncountable nouns, Reading tip &amp; F5–F6, Coursebook pp. 278–279 Lesson 18.9 · G1–G7 Writing: Report – exam-style question &amp; Writing tip, Coursebook pp. 279–280 Lesson 18.10 · Project: Create a food production collage &amp; Students Speak, Coursebook p. 281 Lesson 18.11 · Exam-style question: Writing, formal writing, Writing tip &amp; Check your progress, Coursebook p. 282"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w18">
+          <div class="top"><span class="num" aria-hidden="true">18</span><div><span class="kick">Unit 18 · Grade 9</span><h3 id="w18"><a href="unit18-feeding-the-world/">Feeding the world</a></h3></div></div>
+          <ul class="facts"><li class="c">9 writing tasks</li><li class="c">123 checklist marks</li><li>Coursebook pp. 266–282</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">Farming and food in pictures</span><span class="m">15 marks</span></li><li><span class="t">Food-production vocabulary</span><span class="m">12 marks</span></li><li><span class="t">Expanded noun phrases</span><span class="m">11 marks</span></li><li><span class="t">Planning a for-and-against essay</span><span class="m">12 marks</span></li><li><span class="t">Exam-style essay: lab-grown meat</span><span class="m">17 marks</span></li><li><span class="t">Countable and uncountable nouns</span><span class="m">14 marks</span></li><li><span class="t">Exam-style report: food production and the environment</span><span class="m">16 marks</span></li><li><span class="t">Project: food production collage</span><span class="m">11 marks</span></li><li><span class="t">Exam-style essay: teenagers and food production</span><span class="m">15 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+        <li data-grade="9" data-unit="19" data-k="Lesson 19.1 · A Watch and talk &amp; B1–B3 Speaking and vocabulary, Coursebook pp. 283–285 Lesson 19.2 · C1–C3 Reading: before reading &amp; Language tip: Suffixes, Coursebook pp. 285–286 Lesson 19.4 · C8 After reading &amp; D1 Listening 1: vocabulary (no audio needed for this task), Coursebook pp. 288–289 Lesson 19.5 · E1–E4 Speaking and listening: before listening (no audio needed for this task), Coursebook pp. 290–291 Lesson 19.6 · E2 &amp; E7 Speaking: unusual lifestyles – opinion and description (no audio needed for this task), Coursebook pp. 290–292 Lesson 19.7 · Language focus: The position of adjectives (Activities 2–3), Coursebook pp. 293–294 Lesson 19.8 · F1 &amp; F3 Speaking: school uniform and ethical fashion, Coursebook pp. 294–295 Lesson 19.9 · Project: Give a slide presentation about clothes production &amp; Students Speak, Coursebook pp. 295–296 Lesson 19.11 · Exam-style writing task written for this unit (not printed in the book) &amp; Check your progress, Coursebook p. 298"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w19">
+          <div class="top"><span class="num" aria-hidden="true">19</span><div><span class="kick">Unit 19 · Grade 9</span><h3 id="w19"><a href="unit19-lifestyles/">Lifestyles</a></h3></div></div>
+          <ul class="facts"><li class="c">9 writing tasks</li><li class="c">110 checklist marks</li><li>Coursebook pp. 283–298</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">Fashion and lifestyle statements</span><span class="m">15 marks</span></li><li><span class="t">Fashion nouns and suffixes</span><span class="m">13 marks</span></li><li><span class="t">Fast fashion and me</span><span class="m">12 marks</span></li><li><span class="t">Words for unusual lifestyles</span><span class="m">13 marks</span></li><li><span class="t">An unusual lifestyle</span><span class="m">10 marks</span></li><li><span class="t">Adjectives before nouns and after verbs</span><span class="m">10 marks</span></li><li><span class="t">Ethical fashion</span><span class="m">10 marks</span></li><li><span class="t">Clothes production slides</span><span class="m">10 marks</span></li><li><span class="t">Exam-style essay: school uniform</span><span class="m">17 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+        <li data-grade="9" data-unit="20" data-k="Lesson 20.1 · A Watch and talk &amp; B1–B2 Speaking and vocabulary, Coursebook pp. 299–300 Lesson 20.2 · B3–B5 Vocabulary: the jigsaw word table, Coursebook pp. 300–301 Lesson 20.4 · C4–C7 Reading: jigsaw texts – report, find answers and after reading (Appendix 2, pp. 320–328), Coursebook pp. 302–303 Lesson 20.5 · Language focus: Describing future events (Activities 1–3) &amp; Language tip: Expressing the future, Coursebook pp. 303–304 Lesson 20.6 · D1 Listening and speaking: the Technology prompt card (no audio needed for this task), Coursebook p. 305 Lesson 20.7 · D6 Follow-up questions &amp; Speaking tip (no audio or video needed for this task), Coursebook p. 306 Lesson 20.9 · Text 20.1 ‘Coming soon’ – F4 &amp; F7 After reading, Coursebook pp. 308–311 Lesson 20.10 · Project: Make predictions &amp; Reflection, Coursebook pp. 311–312 Lesson 20.11 · Exam-style writing task written for this unit (not printed in the book) &amp; Check your progress, Coursebook p. 313"><article class="ucard" style="--c:var(--c-writing)" aria-labelledby="w20">
+          <div class="top"><span class="num" aria-hidden="true">20</span><div><span class="kick">Unit 20 · Grade 9</span><h3 id="w20"><a href="unit20-technology-future/">Technology and the future</a></h3></div></div>
+          <ul class="facts"><li class="c">9 writing tasks</li><li class="c">117 checklist marks</li><li>Coursebook pp. 299–313</li></ul>
+          <ol class="tl" aria-label="Tasks"><li><span class="t">Future technology in pictures</span><span class="m">13 marks</span></li><li><span class="t">Technology words in context</span><span class="m">12 marks</span></li><li><span class="t">Summarising a future technology</span><span class="m">12 marks</span></li><li><span class="t">Describing future events</span><span class="m">17 marks</span></li><li><span class="t">Notes for a technology discussion</span><span class="m">13 marks</span></li><li><span class="t">Expressing an opinion</span><span class="m">10 marks</span></li><li><span class="t">The most useful future technology</span><span class="m">11 marks</span></li><li><span class="t">Teenagers in ten years’ time</span><span class="m">12 marks</span></li><li><span class="t">Exam-style essay: time online</span><span class="m">17 marks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Open the writing studio</span></div>
+        </article></li>
+      </ul>
+    </section>
+    </div>
+    <div class="empty" id="empty" hidden><p>No studios match your search.</p><button class="btn btn-quiet btn-sm" type="button" id="clear">Clear search and filters</button></div>
+  </div></section>
+
+  <section class="section alt tight" aria-labelledby="how-h"><div class="wrap" style="--c:var(--c-writing)">
+    <div class="hub-intro"><div><h2 id="how-h">How a writing studio works</h2></div></div>
+    <ol class="howto">
+      <li><h3>Work through the tasks in order</h3><span>Each task practises a skill from the unit and names the Coursebook lesson and pages it comes from.</span></li>
+      <li><h3>Watch the live checklist</h3><span>As you type, the checklist under each task turns green when you include what is needed.</span></li>
+      <li><h3>Your writing is saved</h3><span>Everything you write is saved on this device while you work. Press <i>Submit</i> when you finish.</span></li>
+      <li><h3>Send it to your teacher</h3><span>Press <i>Copy my result</i> and paste it into a message to your teacher. All your writing is included.</span></li>
+    </ol>
+    <p class="fine">The checklist score is a guide only. It shows how many of the required features your writing includes; your teacher reads your work and gives the final mark.</p>
+  </div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><img src="../assets/lis-mark-96.png" alt="" width="46" height="46"><div><b>IGCSE Educational Platform</b><span>English Department · IGCSE Section</span></div></div>
+        <p>Interactive lessons, tests and practice for Cambridge IGCSE™ English as a Second Language (0510 / 0511), prepared by Jibber Ahmed Mohammed — B.Ed, M.A, TKT and TESOL certified.</p>
+      </div>
+      <div><h4>Study</h4><ul>
+        <li><a href="../app/">Study app</a></li>
+        <li><a href="../lessons/">Interactive lessons</a></li>
+        <li><a href="../worksheets/">Live worksheets</a></li>
+        <li><a href="../grammar/">Grammar labs</a></li>
+      </ul></div>
+      <div><h4>Practise</h4><ul>
+        <li><a href="../listening/">Listening tests</a></li>
+        <li><a href="../reading-tests/">Reading tests</a></li>
+        <li><a href="../writing-tasks/">Writing studios</a></li>
+        <li><a href="../speaking/">Speaking</a></li>
+        <li><a href="../geography6/">Geography 6</a></li>
+      </ul></div>
+      <div><h4>Platform</h4><ul>
+        <li><a href=".././#units">Find by unit</a></li>
+        <li><a href=".././#teachers">For teachers</a></li>
+        <li><a href=".././#about">About</a></li>
+        <li><a href="https://abuahmedjibber-maker.github.io/igcse-game/">Learning game</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <p><b>Privacy.</b> No accounts, adverts or tracking scripts. Names, answers, recordings and scores are kept only in the browser on the student’s own device.</p>
+      <p>Cambridge IGCSE™ is a trademark of Cambridge University Press &amp; Assessment. This is an independent teaching resource and is not produced, endorsed or approved by Cambridge. Coursebooks are named only to show which pages each resource matches.</p>
+      <p>© 2026 Jibber Ahmed Mohammed · London International Schools – Sudan</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var list=document.getElementById('list'), bar=document.getElementById('toolbar');
+  if(!list||!bar||!window.URLSearchParams||!''.normalize) return;
+  var q=bar.querySelector('input'), count=bar.querySelector('.count'), btns=[].slice.call(bar.querySelectorAll('.filter'));
+  var items=[].slice.call(list.querySelectorAll('[data-grade]')), groups=[].slice.call(list.querySelectorAll('.group'));
+  var jumps=[].slice.call(document.querySelectorAll('.jump a'));
+  var empty=document.getElementById('empty'), noun=count.getAttribute('data-noun'), total=items.length, grade='all';
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2018\u2019]/g,"'").replace(/[\u2013\u2014]/g,'-');}
+  items.forEach(function(el){var g=el.closest('.group'),h=g&&g.querySelector('.group-head h2,.group-head h3');el._t=norm(el.textContent+' '+(el.getAttribute('data-k')||'')+' '+(h?h.textContent:''));});
+  function apply(save){
+    var raw=norm(q.value).trim(), unit=null, m=raw.match(/\bunit\s*(\d{1,2})\b/);
+    if(m){unit=m[1];raw=raw.replace(m[0],' ');}
+    var terms=raw.split(/\s+/).filter(Boolean), n=0;
+    items.forEach(function(el){
+      var ok=(grade==='all'||el.getAttribute('data-grade')===grade)&&(!unit||el.getAttribute('data-unit')===unit)&&terms.every(function(t){return el._t.indexOf(t)>-1;});
+      el.hidden=!ok; if(ok) n++;
+    });
+    groups.forEach(function(g){g.hidden=!g.querySelector('[data-grade]:not([hidden])');});
+    jumps.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));a.parentNode.hidden=!!(t&&t.hidden);});
+    empty.hidden=n>0;
+    count.textContent=n===total?'Showing all '+total+' '+noun:'Showing '+n+' of '+total+' '+noun;
+    if(save&&history.replaceState){
+      var p=new URLSearchParams(location.search);
+      if(q.value.trim()) p.set('q',q.value.trim()); else p.delete('q');
+      if(grade!=='all') p.set('grade',grade); else p.delete('grade');
+      var s=p.toString(); history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);
+    }
+  }
+  function setGrade(g){grade=g;btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-grade')===g));});}
+  btns.forEach(function(b){b.addEventListener('click',function(){setGrade(b.getAttribute('data-grade'));apply(true);});});
+  q.addEventListener('input',function(){apply(true);});
+  var clr=document.getElementById('clear');
+  if(clr) clr.addEventListener('click',function(){q.value='';setGrade('all');apply(true);q.focus();});
+  var p=new URLSearchParams(location.search);
+  if(p.get('q')) q.value=p.get('q');
+  var g=p.get('grade'); if(g&&btns.some(function(b){return b.getAttribute('data-grade')===g;})) setGrade(g);
+  bar.hidden=false; apply(false);
+})();
+</script>
+</body>
+</html>

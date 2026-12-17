@@ -7,13 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--teal:#D84315;--teal-d:#9F2A0A;--teal-l:#FBE9E7;--red:#C62828;--ok:#2E7D32;--ok-l:#E8F5E9;--bad:#C62828;--bad-l:#FFEBEE;--part:#EF6C00;--part-l:#FFF3E0;--ink:#1d2b2f;--mut:#5f6f73;--line:#d6e2e3;--bg:#F4F8F8}
+:root{--teal:#D34215;--teal-d:#9F2A0A;--teal-l:#FBE9E7;--red:#C62828;--ok:#2E7D32;--ok-l:#E8F5E9;--bad:#C62828;--bad-l:#FFEBEE;--part:#EF6C00;--part-l:#FFF3E0;--ink:#1d2b2f;--mut:#5f6f73;--line:#d6e2e3;--bg:#F4F8F8}
 *{box-sizing:border-box}
 body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16.5px;line-height:1.5}
 .wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
 header.hero{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;padding:28px 16px 34px}
 .hero .wrap{padding-bottom:0}
-.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;opacity:.85}
+.kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;opacity:.9}
 .hero h1{font-family:Merriweather,serif;font-size:clamp(24px,4.5vw,34px);margin:6px 0 6px;line-height:1.2}
 .hero p{margin:0;opacity:.92}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
@@ -43,10 +43,10 @@ ul.ins{margin:10px 0 0;padding-left:20px;color:var(--mut)} ul.ins li{margin:3px 
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;max-width:860px;margin:0 auto;scrollbar-width:none}
 .tab{flex:0 0 auto;font:inherit;font-size:13.5px;font-weight:800;border:1.5px solid var(--line);background:#fff;color:var(--mut);padding:6px 12px;border-radius:999px;cursor:pointer}
 .tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
-.tab .d{font-weight:700;opacity:.8;margin-left:4px}
+.tab .d{font-weight:700;margin-left:4px}
 /* sections */
 .sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--teal);color:#fff;border-radius:12px;padding:12px 16px;margin-top:22px}
-.sec-h h2{margin:0;font-size:19px} .sec-h .mk{font-weight:800;font-size:14px;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.sec-h h2{margin:0;font-size:19px} .sec-h .mk{font-weight:800;font-size:14px;background:rgba(0,0,0,.2);padding:3px 10px;border-radius:999px;white-space:nowrap}
 .sec-i{color:var(--mut);font-style:italic;margin:10px 2px 4px}
 .keybox{display:flex;flex-wrap:wrap;gap:6px 14px;background:var(--teal-l);border:1.5px solid var(--teal);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:700;color:var(--teal-d);font-size:14.5px}
 .q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;transition:border-color .2s}
@@ -72,7 +72,7 @@ ul.ins{margin:10px 0 0;padding-left:20px;color:var(--mut)} ul.ins li{margin:3px 
 .tf.right{background:var(--ok);border-color:var(--ok);color:#fff} .tf.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
 button:disabled,.opt:disabled{cursor:default}
 .fb{margin-top:10px;font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:8px}
-.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)} .fb.part{color:var(--part)}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)} .fb.part{color:#BF5600}
 .ans{margin-top:8px;background:var(--ok-l);border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;font-size:14.5px}
 .ans b{color:var(--ok)} .ans .n{color:var(--mut);font-style:italic;display:block;margin-top:2px}
 .wc{font-size:12.5px;color:var(--mut);text-align:right;margin-top:4px;font-weight:700} .wc.over{color:var(--red)}
@@ -90,7 +90,7 @@ button:disabled,.opt:disabled{cursor:default}
 .br .s{text-align:right;color:var(--teal-d)}
 @media(max-width:600px){.br{grid-template-columns:1fr 60px}.br .t{grid-column:1/3;grid-row:2}}
 .note{font-size:13.5px;color:var(--mut);margin-top:12px}
-.modal{position:fixed;inset:0;background:rgba(10,30,32,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal{position:fixed;inset:0;background:rgba(10,30,32,.55);display:none;align-items:center;justify-content:center;z-index:9995;padding:16px}
 .modal.on{display:flex}
 .modal .box{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:22px}
 .modal h3{margin:0 0 8px;font-size:20px}
@@ -99,6 +99,19 @@ button:disabled,.opt:disabled{cursor:default}
 .hidden{display:none!important}
 footer{text-align:center;color:var(--mut);font-size:13px;margin-top:40px}
 </style>
+<script src="../../assets/platform.js" defer></script>
+<!-- platform-meta -->
+<meta name="description" content="Self-marking Geography 6 reading test — Lesson 1.3: Down to the coast. Read the Student Book pages, answer and see your score.">
+<link rel="canonical" href="https://abuahmedjibber-maker.github.io/igcse-platform/geography6/unit1-lesson3-down-to-the-coast/">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IGCSE Educational Platform">
+<meta property="og:title" content="Geography 6 Reading – Lesson 1.3: Down to the coast">
+<meta property="og:description" content="Self-marking Geography 6 reading test — Lesson 1.3: Down to the coast. Read the Student Book pages, answer and see your score.">
+<meta property="og:url" content="https://abuahmedjibber-maker.github.io/igcse-platform/geography6/unit1-lesson3-down-to-the-coast/">
+<meta property="og:image" content="https://abuahmedjibber-maker.github.io/igcse-platform/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
@@ -108,6 +121,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;margin-top:40px}
   <p>Lesson 1.3 · Student Book pages 8–9</p>
 </div></header>
 
+<main id="main">
 <!-- START SCREEN -->
 <div class="wrap" id="startScreen">
   <div class="card start">
@@ -123,7 +137,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;margin-top:40px}
       <div><label class="f" for="nm">Full name</label><input type="text" id="nm" autocomplete="name" placeholder="e.g. Ahmed Ali"></div>
       <div><label class="f" for="cl">Class / Grade</label><input type="text" id="cl" placeholder="e.g. Grade 6A"></div>
     </div>
-    <div class="err" id="startErr"></div>
+    <div class="err" id="startErr" role="alert"></div>
     <div class="row" style="margin-top:6px"><button class="btn" id="startBtn">Start the test →</button><span id="resumeNote" class="note"></span></div>
   </div>
 </div>
@@ -140,9 +154,9 @@ footer{text-align:center;color:var(--mut);font-size:13px;margin-top:40px}
 <!-- RESULTS -->
 <div class="wrap hidden" id="resScreen">
   <div class="card res-top">
-    <div class="kicker" style="color:var(--teal)">Your result</div>
+    <div class="kicker" style="color:var(--teal-d)">Your result</div>
     <h2 style="margin:4px 0 0" id="resName"></h2>
-    <div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="74" stroke="#FBE9E7" stroke-width="14" fill="none"/><circle id="ringC" cx="85" cy="85" r="74" stroke="#D84315" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465" style="transition:stroke-dashoffset 1s"/></svg>
+    <div class="ring"><svg width="170" height="170" aria-hidden="true" focusable="false"><circle cx="85" cy="85" r="74" stroke="#FBE9E7" stroke-width="14" fill="none"/><circle id="ringC" cx="85" cy="85" r="74" stroke="#D84315" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465" style="transition:stroke-dashoffset 1s"/></svg>
       <div class="c"><span class="big" id="resScore">0</span><span class="sm">out of 40</span></div></div>
     <span class="grade" id="resGrade"></span>
     <p class="msg" id="resMsg"></p>
@@ -153,13 +167,14 @@ footer{text-align:center;color:var(--mut);font-size:13px;margin-top:40px}
     <h3 style="margin:0 0 6px">Send your result to your teacher</h3>
     <p class="note" style="margin-top:0">Press <b>Copy my result</b>, then paste it into a message to your teacher (WhatsApp, email or Teams).</p>
     <div class="row"><button class="btn" id="copyBtn">📋 Copy my result</button><button class="btn ghost" id="reviewBtn">Review my answers</button><button class="btn ghost" id="retryBtn">Try again</button></div>
-    <textarea id="copyArea" readonly rows="6" style="margin-top:12px;font-size:13px" class="hidden"></textarea>
+    <textarea id="copyArea" aria-label="Text to copy and send to your teacher" readonly rows="6" style="margin-top:12px;font-size:13px" class="hidden"></textarea>
   </div>
   <div class="card"><div class="row" style="justify-content:space-between"><span class="note" style="margin:0">Teacher only</span><button class="btn ghost" id="teachBtn" style="padding:8px 14px;font-size:14px">🔒 Show model answers</button></div></div>
 </div>
 
-<div class="modal" id="modal"><div class="box"><h3 id="mT"></h3><p id="mB" style="color:var(--mut);margin:0 0 14px"></p><input type="text" id="mIn" class="hidden" placeholder="Teacher code" style="margin-bottom:12px"><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo">Cancel</button><button class="btn" id="mYes">OK</button></div></div></div>
-<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="box" role="dialog" aria-modal="true" aria-labelledby="mT" aria-describedby="mB"><h3 id="mT"></h3><p id="mB" style="color:var(--mut);margin:0 0 14px"></p><input type="text" id="mIn" class="hidden" aria-label="Teacher code" placeholder="Teacher code" style="margin-bottom:12px"><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo">Cancel</button><button class="btn" id="mYes">OK</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
 
 <script>
 const DATA = JSON.parse(decodeURIComponent(escape(atob("W3siaWQiOiAiQSIsICJ0aXRsZSI6ICJTaG9ydC1hbnN3ZXIgcXVlc3Rpb25zIiwgImljb24iOiAi4pyN77iPIiwgInNraWxsIjogIkZpbmRpbmcgZGV0YWlscyIsICJpbnN0ciI6ICJBbnN3ZXIgZWFjaCBxdWVzdGlvbiBicmllZmx5LCB1c2luZyBpbmZvcm1hdGlvbiBmcm9tIHRoZSB0ZXh0LCBkaWFncmFtIGFuZCBwaG90by4iLCAicXMiOiBbeyJ0IjogInNob3J0IiwgInEiOiAiV2h5IGRvZXMgYSByaXZlciBmbG93IHF1aWNrbHkgY2xvc2UgdG8gaXRzIHNvdXJjZT8iLCAibSI6IDEsICJwdHMiOiBbInN0ZWVwIl0sICJhIjogIkJlY2F1c2UgdGhlIGxhbmQgaXMgb2Z0ZW4gc3RlZXAuIiwgIm4iOiAiIn0sIHsidCI6ICJzaG9ydCIsICJxIjogIkdpdmUgVFdPIHdheXMgYSByaXZlciBjaGFuZ2VzIGFzIGl0IGdldHMgbmVhcmVyIHRvIHRoZSBjb2FzdC4iLCAibSI6IDIsICJwdHMiOiBbInNsb3ciLCAid2lkfGJyb2FkfHdpZGVyIl0sICJhIjogIkl0IHNsb3dzIGRvd24gYW5kIGl0IHdpZGVucy4iLCAibiI6ICIifSwgeyJ0IjogInNob3J0IiwgInEiOiAiT24gZmxhdHRlciBncm91bmQsIG5hbWUgT05FIHRoaW5nIGEgcml2ZXIgY2FuIHN0aWxsIGNhcnJ5LiIsICJtIjogMSwgInB0cyI6IFsic2FuZHxtdWR8c3RvbmUiXSwgImEiOiAiU2FuZCwgbXVkIG9yIHNtYWxsIHN0b25lcy4iLCAibiI6ICIifSwgeyJ0IjogInNob3J0IiwgInEiOiAiV2hhdCBhcmUgbWVhbmRlcnM/IiwgIm0iOiAxLCAicHRzIjogWyJiZW5kfFxcYnNcXGJ8Y3VydmUiXSwgImEiOiAiV2lkZSBTLXNoYXBlZCBiZW5kcyBpbiBhIHJpdmVyLiIsICJuIjogIiJ9LCB7InQiOiAic2hvcnQiLCAicSI6ICJXaGF0IGlzIGZvcm1lZCB3aGVuIHRoZSBvdXRzaWRlIGJhbmsgb2YgYSBiZW5kIGlzIHdvcm4gYXdheT8iLCAibSI6IDEsICJwdHMiOiBbImNsaWZmIl0sICJhIjogIkEgc21hbGwgY2xpZmYuIiwgIm4iOiAiIn0sIHsidCI6ICJzaG9ydCIsICJxIjogIldoYXQgZG8gb2xkIG1lYW5kZXJzIHRoYXQgYXJlIGN1dCBvZmYgZnJvbSB0aGUgbWFpbiByaXZlciBmb3JtPyIsICJtIjogMSwgInB0cyI6IFsib3hcXHM/LT9ib3ciXSwgImEiOiAiT3hib3cgbGFrZXMuIiwgIm4iOiAiIn0sIHsidCI6ICJzaG9ydCIsICJxIjogIldoYXQgYXJlIHRoZSBzbWFsbCByaXZlcnMgdGhhdCBqb2luIGEgYmlnZ2VyIHJpdmVyIGNhbGxlZD8iLCAibSI6IDEsICJwdHMiOiBbInRyaWJ1dGFyIl0sICJhIjogIlRyaWJ1dGFyaWVzLiIsICJuIjogIiJ9LCB7InQiOiAic2hvcnQiLCAicSI6ICJXaGF0IGlzIHRoZSB3aG9sZSBhcmVhIG9mIGxhbmQgZnJvbSB3aGljaCBhIHJpdmVyIGdldHMgaXRzIHdhdGVyIGNhbGxlZD8iLCAibSI6IDEsICJwdHMiOiBbImJhc2luIl0sICJhIjogIlRoZSByaXZlciBiYXNpbi4iLCAibiI6ICIifSwgeyJ0IjogInNob3J0IiwgInEiOiAiV2h5IHdpbGwgY3JvcHMgZ3JvdyB3ZWxsIG9uIGEgZmxvb2RwbGFpbj8iLCAibSI6IDEsICJwdHMiOiBbIm11ZHxmZXJ0aWxlfHNpbHQiXSwgImEiOiAiVGhlIGZpbmUgbXVkIGRlcG9zaXRlZCBieSB0aGUgcml2ZXIgbWFrZXMgaXQgdmVyeSBmZXJ0aWxlLiIsICJuIjogIiJ9LCB7InQiOiAic2hvcnQiLCAicSI6ICJIb3cgbWFueSBraWxvbWV0cmVzIGRvZXMgdGhlIGRlbHRhIG9mIHRoZSBSaXZlciBOaWxlIHNwcmVhZCBhbG9uZyB0aGUgY29hc3Qgb2YgRWd5cHQ/IiwgIm0iOiAxLCAicHRzIjogWyIyNDB8dHdvIGh1bmRyZWQgYW5kIGZvcnR5Il0sICJhIjogIjI0MCBraWxvbWV0cmVzLiIsICJuIjogIkZyb20gdGhlIOKAnERpZCB5b3Uga25vdz/igJ0gYm94LiJ9XX0sIHsiaWQiOiAiQiIsICJ0aXRsZSI6ICJUcnVlLCBGYWxzZSBvciBOb3QgR2l2ZW4iLCAiaWNvbiI6ICLimpbvuI8iLCAic2tpbGwiOiAiVW5kZXJzdGFuZGluZyBkZXRhaWwiLCAiaW5zdHIiOiAiQ2hvb3NlIFRSVUUgaWYgdGhlIHN0YXRlbWVudCBhZ3JlZXMgd2l0aCB0aGUgdGV4dCwgRkFMU0UgaWYgaXQgZGlzYWdyZWVzIHdpdGggdGhlIHRleHQsIG9yIE5PVCBHSVZFTiBpZiB0aGVyZSBpcyBubyBpbmZvcm1hdGlvbiBhYm91dCBpdC4iLCAicXMiOiBbeyJ0IjogInRmIiwgInEiOiAiQ2xvc2UgdG8gaXRzIHNvdXJjZSwgYSByaXZlciBpcyB1c3VhbGx5IG5hcnJvdy4iLCAiYSI6ICJUIiwgIm4iOiAiVGhlIHJpdmVyIGlzIG5hcnJvdyBhbmQgZmxvd3MgcXVpY2tseS4ifSwgeyJ0IjogInRmIiwgInEiOiAiT24gZmxhdHRlciBncm91bmQsIGEgcml2ZXIgY2FuIHN0aWxsIGNhcnJ5IGxhcmdlIGJvdWxkZXJzLiIsICJhIjogIkYiLCAibiI6ICJJdCBjYW4gbm8gbG9uZ2VyIGNhcnJ5IGJvdWxkZXJzIGFuZCBsYXJnZSBwaWVjZXMgb2Ygcm9jay4ifSwgeyJ0IjogInRmIiwgInEiOiAiT24gdGhlIGluc2lkZSBvZiBhIGJlbmQsIHRoZSB3YXRlciBtb3ZlcyBmYXN0ZXIgdGhhbiBvbiB0aGUgb3V0c2lkZS4iLCAiYSI6ICJGIiwgIm4iOiAiT24gdGhlIGluc2lkZSBvZiB0aGUgYmVuZCB0aGUgd2F0ZXIgbW92ZXMgbW9yZSBzbG93bHkuIn0sIHsidCI6ICJ0ZiIsICJxIjogIk94Ym93IGxha2VzIGV2ZW50dWFsbHkgZHJ5IHVwLiIsICJhIjogIlQiLCAibiI6ICIifSwgeyJ0IjogInRmIiwgInEiOiAiRXZlcnkgcml2ZXIgZmxvd3MgaW50byB0aGUgc2VhLiIsICJhIjogIkYiLCAibiI6ICJBIGZldyByaXZlcnMgZmxvdyBpbnRvIGxha2VzLiJ9LCB7InQiOiAidGYiLCAicSI6ICJBIHdpZGUgcml2ZXIgbW91dGggaXMgY2FsbGVkIGFuIGVzdHVhcnkuIiwgImEiOiAiVCIsICJuIjogIiJ9LCB7InQiOiAidGYiLCAicSI6ICJEZWx0YXMgZm9ybSB3aGVyZSB0aGUgdGlkZXMgYXJlIHZlcnkgc3Ryb25nLiIsICJhIjogIkYiLCAibiI6ICJBIGRlbHRhIGZvcm1zIGlmIHRoZSB0aWRlcyBhcmUgbm90IHN0cm9uZy4ifSwgeyJ0IjogInRmIiwgInEiOiAiVGhlIE5pbGUgZGVsdGEgaXMgdGhlIGxhcmdlc3QgZGVsdGEgaW4gdGhlIHdvcmxkLiIsICJhIjogIk5HIiwgIm4iOiAiVGhlIHRleHQgZ2l2ZXMgaXRzIHNpemUgYnV0IGRvZXMgbm90IGNvbXBhcmUgaXQgd2l0aCBvdGhlciBkZWx0YXMuIn1dfSwgeyJpZCI6ICJDIiwgInRpdGxlIjogIk11bHRpcGxlLWNob2ljZSBxdWVzdGlvbnMiLCAiaWNvbiI6ICLwn5SYIiwgInNraWxsIjogIlVuZGVyc3RhbmRpbmcgcHJvY2Vzc2VzIiwgImluc3RyIjogIkNob29zZSB0aGUgY29ycmVjdCBhbnN3ZXI6IEEsIEIsIEMgb3IgRC4iLCAicXMiOiBbeyJ0IjogIm1jcSIsICJxIjogIldoeSBkb2VzIHRoZSB3cml0ZXIgdGFsayBhYm91dCBwYXNzZW5nZXJzIGluIGEgY2FyIGdvaW5nIGFyb3VuZCBhIGJlbmQ/IiwgIm8iOiBbIlRvIHNob3cgdGhhdCByaXZlcnMgYXJlIGRhbmdlcm91cyBmb3IgY2Fycy4iLCAiVG8gZXhwbGFpbiBob3cgd2F0ZXIgYW5kIHJvY2sgYXJlIHRocm93biBhZ2FpbnN0IHRoZSBvdXRzaWRlIGJhbmsgb2YgYSByaXZlciBiZW5kLiIsICJUbyBkZXNjcmliZSBhIHJvYWQgYmVzaWRlIGEgcml2ZXIuIiwgIlRvIGV4cGxhaW4gd2h5IHJpdmVycyBhcmUgdXNlZCBmb3IgdHJhbnNwb3J0LiJdLCAiYSI6IDEsICJuIjogIkl0IGlzIGFuIGFuYWxvZ3kgKGNvbXBhcmlzb24pLiJ9LCB7InQiOiAibWNxIiwgInEiOiAiV2hhdCBoYXBwZW5zIG9uIHRoZSBpbnNpZGUgb2YgYSBtZWFuZGVyIGJlbmQ/IiwgIm8iOiBbIkEgc21hbGwgY2xpZmYgaXMgZm9ybWVkLiIsICJUaGUgd2F0ZXIgZmxvd3MgZmFzdGVzdC4iLCAiU29tZSBvZiB0aGUgbXVkLCBzYW5kIGFuZCBncmF2ZWwgc2luayB0byB0aGUgcml2ZXJiZWQuIiwgIkEgd2F0ZXJmYWxsIGZvcm1zLiJdLCAiYSI6IDIsICJuIjogIiJ9LCB7InQiOiAibWNxIiwgInEiOiAiQW4gb3hib3cgbGFrZSBpcyBmb3JtZWQgd2hlbuKApiIsICJvIjogWyJhIHJpdmVyIGN1dHMgb2ZmIGEgbWVhbmRlciBkdXJpbmcgYSBmbG9vZC4iLCAiYSBnbGFjaWVyIG1lbHRzLiIsICJ0d28gdHJpYnV0YXJpZXMgam9pbiB0b2dldGhlci4iLCAidGhlIHNlYSBmbG9vZHMgdGhlIGxhbmQuIl0sICJhIjogMCwgIm4iOiAiIn0sIHsidCI6ICJtY3EiLCAicSI6ICJBIGZsb29kcGxhaW4gZm9ybXMgd2hlbuKApiIsICJvIjogWyJhIHJpdmVyIGN1dHMgYSBWLXNoYXBlZCB2YWxsZXkuIiwgImZsb29kaW5nIGFuZCBkZXBvc2l0aW9uIGhhcHBlbiB0aG91c2FuZHMgb2YgdGltZXMgb3ZlciBtYW55IHllYXJzLiIsICJhIHJpdmVyIGRyb3BzIG92ZXIgYSBjbGlmZi4iLCAicGxhbnRzIGdyb3cgYWxvbmcgdGhlIGNvYXN0LiJdLCAiYSI6IDEsICJuIjogIiJ9LCB7InQiOiAibWNxIiwgInEiOiAiV2hlbiBtdWQgYW5kIHNhbmQgcGlsZSB1cCBhcm91bmQgYW4gZXN0dWFyeSBhbmQgcGxhbnRzIGdyb3cgaW4gdGhlbeKApiIsICJvIjogWyJ0aGUgcml2ZXIgZHJpZXMgdXAuIiwgImFuIG94Ym93IGxha2UgZm9ybXMuIiwgIm5ldyBsYW5kIGZvcm1zLiIsICJ0aGUgcml2ZXIgZmxvd3MgZmFzdGVyLiJdLCAiYSI6IDIsICJuIjogIiJ9LCB7InQiOiAibWNxIiwgInEiOiAiV2hhdCBzaGFwZSBpcyBhIGRlbHRhPyIsICJvIjogWyJyb3VuZCIsICJTLXNoYXBlZCIsICJWLXNoYXBlZCIsICJ0cmlhbmd1bGFyIl0sICJhIjogMywgIm4iOiAiQSB0cmlhbmd1bGFyLXNoYXBlZCBkZWx0YS4ifV19LCB7ImlkIjogIkQiLCAidGl0bGUiOiAiVm9jYWJ1bGFyeSBpbiBjb250ZXh0IiwgImljb24iOiAi8J+UpCIsICJza2lsbCI6ICJHZW9ncmFwaGljYWwgdm9jYWJ1bGFyeSIsICJpbnN0ciI6ICJGaW5kIE9ORSB3b3JkIGluIHRoZSB0ZXh0IHRoYXQgbWF0Y2hlcyBlYWNoIG1lYW5pbmcuIFNwZWxsaW5nIGNvdW50cy4iLCAicXMiOiBbeyJ0IjogInZvY2FiIiwgInEiOiAibGVmdCBiZWhpbmQ7IGRyb3BwZWQgKG11ZCkgaW4gYSBuZXcgcGxhY2UiLCAid2hlcmUiOiAiV2hhdCBpcyBhIGZsb29kcGxhaW4/IiwgImEiOiAiZGVwb3NpdGVkIiwgImFsdCI6IFsiZGVwb3NpdCIsICJkZXBvc2l0cyJdLCAibiI6ICIifSwgeyJ0IjogInZvY2FiIiwgInEiOiAiKG9mIGxhbmQpIGFibGUgdG8gZ3JvdyBnb29kIGNyb3BzIiwgIndoZXJlIjogIldoYXQgaXMgYSBmbG9vZHBsYWluPyIsICJhIjogImZlcnRpbGUiLCAibiI6ICIifSwgeyJ0IjogInZvY2FiIiwgInEiOiAidGhlIHBsYWNlIHdoZXJlIGEgcml2ZXIgZmxvd3MgaW50byB0aGUgc2VhIiwgIndoZXJlIjogIldoYXQgaGFwcGVucyB3aGVuIHRoZSByaXZlciByZWFjaGVzIHRoZSBjb2FzdD8iLCAiYSI6ICJtb3V0aCIsICJuIjogIiJ9LCB7InQiOiAidm9jYWIiLCAicSI6ICJ0aGUgcmVndWxhciByaXNlIGFuZCBmYWxsIG9mIHRoZSBsZXZlbCBvZiB0aGUgc2VhIiwgIndoZXJlIjogImxhc3QgcGFyYWdyYXBoLCBwYWdlIDkiLCAiYSI6ICJ0aWRlcyIsICJhbHQiOiBbInRpZGUiXSwgIm4iOiAiIn0sIHsidCI6ICJ2b2NhYiIsICJxIjogIm5hcnJvdyBwYXNzYWdlcyBvZiB3YXRlciB0aGF0IGEgcml2ZXIgc3BsaXRzIGludG8iLCAid2hlcmUiOiAibGFzdCBwYXJhZ3JhcGgsIHBhZ2UgOSIsICJhIjogImNoYW5uZWxzIiwgImFsdCI6IFsiY2hhbm5lbCJdLCAibiI6ICIifV19LCB7ImlkIjogIkUiLCAidGl0bGUiOiAiTWF0Y2hpbmc6IHJpdmVyIGZlYXR1cmVzIiwgImljb24iOiAi8J+nqSIsICJza2lsbCI6ICJMaW5raW5nIHRleHQgYW5kIGRpYWdyYW0iLCAiaW5zdHIiOiAiTWF0Y2ggZWFjaCBkZXNjcmlwdGlvbiB3aXRoIHRoZSBjb3JyZWN0IHJpdmVyIGZlYXR1cmUuIENob29zZSBhIGxldHRlci4iLCAia2V5IjogWyJBIOKAkyB0cmlidXRhcnkiLCAiQiDigJMgbWVhbmRlciIsICJDIOKAkyBveGJvdyBsYWtlIiwgIkQg4oCTIGZsb29kcGxhaW4iLCAiRSDigJMgZGVsdGEiXSwgInFzIjogW3sidCI6ICJtYXRjaCIsICJxIjogIkEgd2lkZSBTLXNoYXBlZCBiZW5kIGluIGEgcml2ZXIuIiwgImEiOiAiQiIsICJuIjogIiJ9LCB7InQiOiAibWF0Y2giLCAicSI6ICJBIHNtYWxsZXIgcml2ZXIgdGhhdCBqb2lucyBhIGxhcmdlciBvbmUuIiwgImEiOiAiQSIsICJuIjogIiJ9LCB7InQiOiAibWF0Y2giLCAicSI6ICJBbiBvbGQgYmVuZCBjdXQgb2ZmIGZyb20gdGhlIG1haW4gcml2ZXIsIHdoaWNoIGV2ZW50dWFsbHkgZHJpZXMgdXAuIiwgImEiOiAiQyIsICJuIjogIiJ9LCB7InQiOiAibWF0Y2giLCAicSI6ICJBIGxhcmdlLCBmbGF0LCBmZXJ0aWxlIGFyZWEgYmVzaWRlIGEgcml2ZXIsIGNvdmVyZWQgd2l0aCBtdWQgYWZ0ZXIgZmxvb2RzLiIsICJhIjogIkQiLCAibiI6ICIifSwgeyJ0IjogIm1hdGNoIiwgInEiOiAiQSB0cmlhbmd1bGFyIGFyZWEgb2YgbXVkIGFuZCBzYW5kIHdoZXJlIGEgcml2ZXIgc3BsaXRzIGludG8gY2hhbm5lbHMgYXQgdGhlIHNlYS4iLCAiYSI6ICJFIiwgIm4iOiAiIn1dfSwgeyJpZCI6ICJGIiwgInRpdGxlIjogIk5vdGUtbWFraW5nOiBzb3VyY2UgYW5kIGNvYXN0IGNvbXBhcmVkIiwgImljb24iOiAi8J+TnSIsICJza2lsbCI6ICJDb21wYXJpbmcgaW5mb3JtYXRpb24iLCAiaW5zdHIiOiAiQ29tcGxldGUgdGhlIG5vdGVzIGNvbXBhcmluZyBhIHJpdmVyIG5lYXIgaXRzIHNvdXJjZSBhbmQgbmVhciB0aGUgY29hc3QuIFVzZSBubyBtb3JlIHRoYW4gU0lYIHdvcmRzIGZvciBlYWNoIGFuc3dlci4iLCAicXMiOiBbeyJ0IjogIm5vdGVzIiwgInEiOiAiVGhlIGxhbmQgbmVhciB0aGUgc291cmNlOiIsICJwdHMiOiBbInN0ZWVwIl0sICJhIjogIk9mdGVuIHN0ZWVwLiIsICJuIjogIiJ9LCB7InQiOiAibm90ZXMiLCAicSI6ICJUaGUgcml2ZXIgbmVhciB0aGUgc291cmNlOiIsICJwdHMiOiBbIm5hcnJvd3xmYXN0fHF1aWNrIl0sICJhIjogIk5hcnJvdyBhbmQgZmxvd3MgcXVpY2tseS4iLCAibiI6ICIifSwgeyJ0IjogIm5vdGVzIiwgInEiOiAiVGhlIGxhbmQgbmVhciB0aGUgY29hc3Q6IiwgInB0cyI6IFsiZmxhdCJdLCAiYSI6ICJGbGF0dGVyLiIsICJuIjogIiJ9LCB7InQiOiAibm90ZXMiLCAicSI6ICJUaGUgcml2ZXIgbmVhciB0aGUgY29hc3Q6IiwgInB0cyI6IFsic2xvd3x3aWRlfHdpZGVyfHdpZGVuIl0sICJhIjogIlNsb3dzIGRvd24gYW5kIHdpZGVucy4iLCAibiI6ICIifSwgeyJ0IjogIm5vdGVzIiwgInEiOiAiV2hhdCB0aGUgcml2ZXIgZG9lcyB3aXRoIGl0cyBsb2FkIG9mIG11ZCBhbmQgc2FuZCB3aGVuIGl0IG1lZXRzIHNlYXdhdGVyOiIsICJwdHMiOiBbImRlcG9zaXR8ZHJvcHxwaWxlfGxlYXZlIl0sICJhIjogIkl0IGRlcG9zaXRzIGl0LiIsICJuIjogIiJ9XX1d"))));
@@ -194,8 +209,8 @@ function answered(q){const v=st.ans[q.n];return v!==undefined&&v!==null&&String(
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
 function modal(title,body,{input=false,ok='OK',cancel=true}={}){return new Promise(res=>{
   $('#mT').textContent=title;$('#mB').innerHTML=body;$('#mIn').value='';$('#mIn').classList.toggle('hidden',!input);
-  $('#mYes').textContent=ok;$('#mNo').classList.toggle('hidden',!cancel);$('#modal').classList.add('on');if(input)setTimeout(()=>$('#mIn').focus(),50);
-  const done=r=>{$('#modal').classList.remove('on');$('#mYes').onclick=$('#mNo').onclick=null;res(r)};
+  $('#mYes').textContent=ok;$('#mNo').classList.toggle('hidden',!cancel);$('#modal').classList.add('on');const back=document.activeElement;setTimeout(()=>(input?$('#mIn'):cancel?$('#mNo'):$('#mYes')).focus(),50);
+  const done=r=>{$('#modal').classList.remove('on');if(back&&back.focus&&back.offsetParent)back.focus();$('#mYes').onclick=$('#mNo').onclick=null;res(r)};
   $('#mYes').onclick=()=>done(input?$('#mIn').value:true);$('#mNo').onclick=()=>done(false);})}
 
 // ---------- start ----------
@@ -233,21 +248,21 @@ function renderTabs(){
   $('#tabs').innerHTML=sections.map((t,i)=>{
     let d='';if(i<DATA.length){const qs=DATA[i].qs;const a=qs.filter(q=>answered(q)).length;d=`<span class="d">${a}/${qs.length}</span>`}
     else d=st.summary.trim()?'<span class="d">✓</span>':'';
-    return `<button class="tab ${i===st.cur?'on':''}" data-i="${i}">${esc(t)}${d}</button>`}).join('');
+    return `<button class="tab ${i===st.cur?'on':''}" data-i="${i}"${i===st.cur?' aria-current="true"':''}>${esc(t)}${d}</button>`}).join('');
   $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>renderSection(+b.dataset.i));
   const a=Q.filter(answered).length;$('#ptxt').textContent=a+'/'+NQ+' answered';$('#progI').style.width=(a/NQ*100)+'%';
 }
 function qHTML(q){
   const v=st.ans[q.n],rev=st.submitted,dis=rev?'disabled':'';
   let body='';
-  if(q.t==='mcq'){body='<div class="opts">'+q.o.map((o,i)=>{let c='';if(rev){if(i===q.a&&showModel)c='right';if(v===i)c=(i===q.a?'right':'wrong')}else if(v===i)c='sel';
-    return `<button class="opt ${c}" data-v="${i}" ${dis}><span class="L">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`}).join('')+'</div>'}
-  else if(q.t==='tf'){body='<div class="tfrow">'+[['T','TRUE'],['F','FALSE'],['NG','NOT GIVEN']].map(([k,l])=>{let c='';if(rev){if(v===k)c=(k===q.a?'right':'wrong');else if(showModel&&k===q.a)c='right'}else if(v===k)c='sel';
-    return `<button class="tf ${c}" data-v="${k}" ${dis}>${l}</button>`}).join('')+'</div>'}
-  else if(q.t==='match'){body=`<select data-in ${dis} style="max-width:320px"><option value="">— choose a letter —</option>${DATA[q.sec].key.map(k=>`<option value="${k[0]}" ${v===k[0]?'selected':''}>${esc(k)}</option>`).join('')}</select>`}
-  else if(q.t==='vocab'){body=`<input type="text" data-in ${dis} value="${esc(v||'')}" placeholder="One word from the text" style="max-width:320px" autocomplete="off" autocapitalize="off" spellcheck="false">`}
-  else if(q.t==='notes'){body=`<input type="text" data-in ${dis} value="${esc(v||'')}" placeholder="Maximum six words" autocomplete="off"><div class="wc" data-wc></div>`}
-  else{body=`<textarea data-in ${dis} rows="${q.m>=3?3:2}" placeholder="Write your answer here">${esc(v||'')}</textarea>`}
+  if(q.t==='mcq'){body='<div class="opts" role="group" aria-labelledby="qt'+q.n+'">'+q.o.map((o,i)=>{let c='';if(rev){if(i===q.a&&showModel)c='right';if(v===i)c=(i===q.a?'right':'wrong')}else if(v===i)c='sel';
+    return `<button class="opt ${c}" data-v="${i}" aria-pressed="${v===i}" ${dis}><span class="L">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`}).join('')+'</div>'}
+  else if(q.t==='tf'){body='<div class="tfrow" role="group" aria-labelledby="qt'+q.n+'">'+[['T','TRUE'],['F','FALSE'],['NG','NOT GIVEN']].map(([k,l])=>{let c='';if(rev){if(v===k)c=(k===q.a?'right':'wrong');else if(showModel&&k===q.a)c='right'}else if(v===k)c='sel';
+    return `<button class="tf ${c}" data-v="${k}" aria-pressed="${v===k}" ${dis}>${l}</button>`}).join('')+'</div>'}
+  else if(q.t==='match'){body=`<select data-in ${dis} aria-labelledby="qt${q.n}" style="max-width:320px"><option value="">— choose a letter —</option>${DATA[q.sec].key.map(k=>`<option value="${k[0]}" ${v===k[0]?'selected':''}>${esc(k)}</option>`).join('')}</select>`}
+  else if(q.t==='vocab'){body=`<input type="text" data-in ${dis} aria-labelledby="qt${q.n}" value="${esc(v||'')}" placeholder="One word from the text" style="max-width:320px" autocomplete="off" autocapitalize="off" spellcheck="false">`}
+  else if(q.t==='notes'){body=`<input type="text" data-in ${dis} aria-labelledby="qt${q.n}" value="${esc(v||'')}" placeholder="Maximum six words" autocomplete="off"><div class="wc" data-wc></div>`}
+  else{body=`<textarea data-in ${dis} aria-labelledby="qt${q.n}" rows="${q.m>=3?3:2}" placeholder="Write your answer here">${esc(v||'')}</textarea>`}
   let fb='';
   if(rev){const g=mark(q);const cls=g===q.max?'ok':g>0?'part':'bad';
     fb=`<div class="fb ${cls}">${cls==='ok'?'✔ Correct':cls==='part'?'◐ Partly correct':'✘ '+(answered(q)?'Incorrect':'Not answered')} · ${g}/${q.max} mark${q.max>1?'s':''}</div>`;
@@ -255,7 +270,7 @@ function qHTML(q){
       fb+=`<div class="ans"><b>Model answer:</b> ${esc(a)}${q.note?`<span class="n">${esc(q.note)}</span>`:''}</div>`}}
   const qtext=q.t==='vocab'?`Find a word that means <b>“${esc(q.q)}”</b> <span class="where">(${esc(q.where)})</span>`:esc(q.q);
   const st_=rev?(mark(q)===q.max?'ok':mark(q)>0?'part':'bad'):(answered(q)?'done':'');
-  return `<div class="q ${st_}" data-n="${q.n}"><div class="qh"><span class="num">${q.n}</span><span class="qt">${qtext}</span><span class="qm">[${q.max}]</span></div><div class="body">${body}${fb}</div></div>`;
+  return `<div class="q ${st_}" data-n="${q.n}"><div class="qh"><span class="num">${q.n}</span><span class="qt" id="qt${q.n}">${qtext}</span><span class="qm">[${q.max}]</span></div><div class="body">${body}${fb}</div></div>`;
 }
 function renderSection(i){
   st.cur=i;save();renderTabs();
@@ -265,9 +280,9 @@ function renderSection(i){
     if(s.key)h+=`<div class="keybox">${s.key.map(esc).join('<span style="opacity:.4">|</span>')}</div>`;
     h+=s.qs.map(qHTML).join('');
   } else {
-    h+=`<div class="sec-h"><h2>📄 Section ${SUM.letter} – ${esc(SUM.title)}</h2><span class="mk">teacher-marked</span></div>
-    <p class="sec-i">${esc(SUM.prompt)}</p>
-    <div class="q"><textarea id="sumIn" rows="9" ${st.submitted?'disabled':''} placeholder="Start writing here…">${esc(st.summary)}</textarea><div class="wc" id="sumWc"></div>
+    h+=`<div class="sec-h"><h2 id="sumH">📄 Section ${SUM.letter} – ${esc(SUM.title)}</h2><span class="mk">teacher-marked</span></div>
+    <p class="sec-i" id="sumI">${esc(SUM.prompt)}</p>
+    <div class="q"><textarea id="sumIn" aria-labelledby="sumH" aria-describedby="sumI" rows="9" ${st.submitted?'disabled':''} placeholder="Start writing here…">${esc(st.summary)}</textarea><div class="wc" id="sumWc"></div>
     ${st.submitted&&showModel?`<div class="ans"><b>Model answer:</b> ${esc(SUM.model)}<span class="n">${esc(SUM.marking)}</span></div>`:''}</div>`;
   }
   const last=i===DATA.length;

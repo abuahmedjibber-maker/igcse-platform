@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live worksheets · IGCSE Educational Platform</title>
+<meta name="description" content="20 game-style unit quests for IGCSE English as a Second Language, Units 1–20: 120 live lesson worksheets with medals and a certificate.">
+<link rel="canonical" href="https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IGCSE Educational Platform">
+<meta property="og:title" content="Live worksheets · IGCSE Educational Platform">
+<meta property="og:description" content="20 game-style unit quests for IGCSE English as a Second Language, Units 1–20: 120 live lesson worksheets with medals and a certificate.">
+<meta property="og:url" content="https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/">
+<meta property="og:image" content="https://abuahmedjibber-maker.github.io/igcse-platform/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#14213D">
+<style>
+[hidden]{display:none!important}
+.hub-intro{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin:0 0 22px}
+.hub-intro h2{font-family:var(--display);font-size:clamp(25px,3vw,32px);letter-spacing:-.015em}
+.hub-intro p{margin:6px 0 0;color:var(--muted);max-width:68ch}
+.toolbar .count{margin-left:auto}
+@media (max-width:760px){.toolbar .count{margin-left:0;width:100%}}
+.empty:not([hidden]){display:block}
+.empty p{margin:0}
+.empty .btn{margin-top:12px}
+.group{scroll-margin-top:96px}
+.item .meta-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.item .tag{font-size:10.5px;padding:3px 7px}
+.nw{white-space:nowrap}
+.items.wide{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+@media (max-width:420px){.items.wide{grid-template-columns:1fr}}
+.tag.c{background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c)}
+.howto{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));counter-reset:h}
+.howto li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 18px 64px;box-shadow:var(--sh-1)}
+.howto li::before{counter-increment:h;content:counter(h);position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
+  background:var(--c,var(--navy));color:#fff;font-weight:800;font-size:15px}
+.howto h3{font-size:16px;font-weight:800;line-height:1.3;margin:4px 0 4px}
+.howto span{display:block;color:var(--muted);font-size:14.5px;line-height:1.5}
+.fine{font-size:13.5px;color:var(--muted);margin:18px 0 0;max-width:90ch}
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 28px;padding:0;list-style:none}
+.jump a{display:inline-grid;place-items:center;min-width:38px;height:36px;padding:0 9px;border-radius:9px;border:1px solid var(--line);background:var(--surface);
+  font-size:14px;font-weight:800;color:var(--c,var(--navy));text-decoration:none;font-variant-numeric:tabular-nums}
+.jump a:hover{border-color:var(--c,var(--navy))}
+.jump .lbl{font-size:13px;font-weight:700;color:var(--muted);margin-right:4px;white-space:nowrap}
+@media (max-width:640px){.jump{flex-wrap:nowrap;overflow-x:auto;margin-left:-18px;margin-right:-18px;padding:2px 18px 6px;scrollbar-width:thin}.jump li{flex:none}}
+.ucards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));list-style:none;margin:0;padding:0}
+@media (max-width:420px){.ucards{grid-template-columns:1fr}}
+.ucard{--c:var(--navy);position:relative;display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:20px 20px 16px;box-shadow:var(--sh-1);transition:border-color .15s,box-shadow .15s,transform .15s}
+.ucard::before{content:"";position:absolute;left:20px;right:20px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--c)}
+.ucard:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line));box-shadow:var(--sh-2);transform:translateY(-2px)}
+.ucard .top{display:flex;gap:14px;align-items:flex-start}
+.ucard .num{flex:none;min-width:44px;height:44px;padding:0 8px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:16px;
+  background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c);font-variant-numeric:tabular-nums}
+.ucard .kick{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin:1px 0 3px}
+.ucard h3{font-size:18.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.ucard h3 a{color:var(--ink);text-decoration:none}
+.ucard h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--r-lg)}
+.ucard h3 a:focus-visible{outline:none}
+.ucard h3 a:focus-visible::after{outline:3px solid var(--gold);outline-offset:2px}
+.ucard .facts{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 12px;padding:0;list-style:none}
+.ucard .facts li{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+.ucard .facts li.c{background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c)}
+.ucard ol.tl{list-style:none;margin:0 0 14px;padding:0;font-size:14px;counter-reset:t}
+.ucard ol.tl li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line-2)}
+.ucard ol.tl li:first-child{border-top:0}
+.ucard ol.tl li::before{counter-increment:t;content:counter(t);flex:none;width:18px;font-size:12.5px;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums}
+.ucard ol.tl .t{flex:1;min-width:0;line-height:1.4}
+.ucard ol.tl .t small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.ucard ol.tl .m{flex:none;font-size:12.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ucard .foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line-2);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;
+  font-size:13.5px;font-weight:700}
+.ucard .go{color:var(--c);display:inline-flex;align-items:center;gap:6px}
+.ucard .go::after{content:"→";transition:transform .15s}
+.ucard:hover .go::after{transform:translateX(3px)}
+.ucard .dl{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:9px;border:1px solid var(--line);
+  background:var(--surface);color:var(--navy);text-decoration:none;font-size:13px;font-weight:700}
+.ucard .dl:hover{border-color:var(--navy)}
+.ucard .dl svg{width:15px;height:15px;flex:none}
+.ucard .dl .k{color:var(--muted);font-weight:600}
+@media print{.jump,.empty{display:none!important}.ucard{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href=".././">
+      <img src="../assets/lis-mark-96.png" alt="" width="44" height="44">
+      <span><b>IGCSE Educational Platform</b><small>London International Schools – Sudan</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../app/">Study app</a>
+      <a href="../lessons/">Lessons</a>
+      <a href="../listening/">Listening</a>
+      <a href="../reading-tests/">Reading</a>
+      <a href="../writing-tasks/">Writing</a>
+      <a href="../grammar/">Grammar</a>
+      <a href="../speaking/">Speaking</a>
+      <a class="btn btn-primary btn-sm" href=".././#library">All resources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero compact">
+  <div class="wrap"><div class="hero-inner">
+    <ol class="crumbs" aria-label="Breadcrumb"><li><a href=".././">Home</a></li><li aria-current="page">Live worksheets</li></ol>
+    <p class="eyebrow">Cambridge IGCSE™ English as a Second Language · 0510 / 0511</p>
+    <h1>Live <em>worksheets</em></h1>
+    <p class="lead">A game-style quest for every unit of the Coursebook, with one live worksheet for each of its six lessons. Win a medal in each lesson and collect all six for your certificate.</p>
+    <ul class="hero-facts"><li>20 unit quests</li><li>120 lesson worksheets</li><li>421 tasks</li><li>Units 1–20</li><li>Gold · Silver · Bronze medals</li></ul>
+  </div></div>
+</section>
+
+  <section class="section tight" aria-labelledby="list-h"><div class="wrap">
+    <div class="hub-intro"><div><h2 id="list-h">Unit quests</h2><p>Each quest has six live worksheets – one for every lesson of the unit.</p></div></div>
+    <div class="toolbar" id="toolbar" hidden>
+      <label class="search"><span class="sr-only">Search the worksheets</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" placeholder="Search by unit, lesson or skill…" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="filters" role="group" aria-label="Filter by grade"><button class="filter" type="button" data-grade="all" aria-pressed="true">All</button><button class="filter" type="button" data-grade="8" aria-pressed="false">Grade 8</button><button class="filter" type="button" data-grade="9" aria-pressed="false">Grade 9</button></div>
+      <span class="count" aria-live="polite" data-noun="quests">Showing all 20 quests</span>
+    </div>
+    <div id="list">
+    <section class="group" id="grade-8" aria-labelledby="g8-h">
+      <div class="group-head"><h3 id="g8-h">Grade 8 · Units 1–10</h3><span class="n">10 quests · 60 lesson worksheets</span></div>
+      <ul class="ucards">
+        <li data-grade="8" data-unit="1"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws1">
+          <div class="top"><span class="num" aria-hidden="true">1</span><div><span class="kick">Unit 1 Sports Quest</span><h3 id="ws1"><a href="g8-unit1/">Sports &amp; Free Time</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">27 tasks</li><li>Grade 8</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">Free-time Fun<small>Speaking &amp; vocabulary</small></span><span class="m">5 tasks</span></li><li><span class="t">Let’s Do Something!<small>Suggestions &amp; preferences</small></span><span class="m">5 tasks</span></li><li><span class="t">Never Give Up<small>Reading 1 · a squash star</small></span><span class="m">4 tasks</span></li><li><span class="t">The Amazing Cube<small>Reading 2 · speedcubing</small></span><span class="m">4 tasks</span></li><li><span class="t">-ing or to?<small>Grammar · verb patterns</small></span><span class="m">5 tasks</span></li><li><span class="t">Email a Friend<small>Writing &amp; exam skills</small></span><span class="m">4 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g8-unit1/Unit-01-Sports-and-Free-Time-Grade-8-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 4.9 MB</span></a></div>
+        </article></li>
+        <li data-grade="8" data-unit="2"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws2">
+          <div class="top"><span class="num" aria-hidden="true">2</span><div><span class="kick">Unit 2 Digital Quest</span><h3 id="ws2"><a href="g8-unit2/">Digital Life</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">24 tasks</li><li>Grade 8</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">Digital Life<small>Speaking &amp; vocabulary</small></span><span class="m">4 tasks</span></li><li><span class="t">Screens &amp; Me<small>Reading 1 · four blogs</small></span><span class="m">4 tasks</span></li><li><span class="t">The TV Revolution<small>Reading 2 · notes &amp; true/false</small></span><span class="m">4 tasks</span></li><li><span class="t">Adverbs<small>Grammar · how, how often, how much</small></span><span class="m">4 tasks</span></li><li><span class="t">Gadget Reviews<small>Exam skills · matching &amp; notes</small></span><span class="m">4 tasks</span></li><li><span class="t">Write a Review<small>Writing · an app review</small></span><span class="m">4 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g8-unit2/Unit-02-Digital-Life-Grade-8-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 3.6 MB</span></a></div>
+        </article></li>
+        <li data-grade="8" data-unit="3"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws3">
+          <div class="top"><span class="num" aria-hidden="true">3</span><div><span class="kick">Unit 3 Food Quest</span><h3 id="ws3"><a href="g8-unit3/">Food, Glorious Food</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">23 tasks</li><li>Grade 8</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">Food Around the World<small>Speaking &amp; vocabulary</small></span><span class="m">5 tasks</span></li><li><span class="t">Describing Restaurants<small>Vocabulary · adjective pairs</small></span><span class="m">4 tasks</span></li><li><span class="t">Three Reviews<small>Reading · multiple matching</small></span><span class="m">4 tasks</span></li><li><span class="t">Linking Devices<small>Grammar · connecting ideas</small></span><span class="m">4 tasks</span></li><li><span class="t">What Do You Think?<small>Speaking · opinions &amp; agreeing</small></span><span class="m">3 tasks</span></li><li><span class="t">Write a Review<small>Writing · a restaurant review</small></span><span class="m">3 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g8-unit3/Unit-03-Food-Grade-8-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 5.3 MB</span></a></div>
+        </article></li>
+        <li data-grade="8" data-unit="4"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws4">
+          <div class="top"><span class="num" aria-hidden="true">4</span><div><span class="kick">Unit 4 Transport Quest</span><h3 id="ws4"><a href="g8-unit4/">Transport</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">20 tasks</li><li>Grade 8</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">On the Move<small>Speaking &amp; vocabulary</small></span><span class="m">4 tasks</span></li><li><span class="t">The Return of the Giants<small>Reading · airships</small></span><span class="m">4 tasks</span></li><li><span class="t">Unusual Journeys<small>Listening · four speakers</small></span><span class="m">3 tasks</span></li><li><span class="t">The Passive Voice<small>Grammar · be + past participle</small></span><span class="m">4 tasks</span></li><li><span class="t">Really?!<small>Speaking · showing surprise</small></span><span class="m">3 tasks</span></li><li><span class="t">Road Safety Talk<small>Exam practice · multiple choice</small></span><span class="m">2 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g8-unit4/Unit-04-Transport-Grade-8-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 3.9 MB</span></a></div>
+        </article></li>
+        <li data-grade="8" data-unit="5"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws5">
+          <div class="top"><span class="num" aria-hidden="true">5</span><div><span class="kick">Unit 5 Holiday Quest</span><h3 id="ws5"><a href="g8-unit5/">Holidays</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">18 tasks</li><li>Grade 8</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">Holidays with a Difference<small>Speaking &amp; vocabulary</small></span><span class="m">4 tasks</span></li><li><span class="t">The View from Above<small>Listening 1 · aerial tourism</small></span><span class="m">3 tasks</span></li><li><span class="t">Words Ending in -ing<small>Grammar · gerunds &amp; adjectives</small></span><span class="m">3 tasks</span></li><li><span class="t">Holiday Stories<small>Listening 2 · five speakers</small></span><span class="m">3 tasks</span></li><li><span class="t">Talk About It!<small>Speaking · longer answers</small></span><span class="m">4 tasks</span></li><li><span class="t">On Top of a Volcano<small>Exam practice · 10 questions</small></span><span class="m">1 task</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g8-unit5/Unit-05-Holidays-Grade-8-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 2.1 MB</span></a></div>
+        </article></li>
+        <li data-grade="8" data-unit="6"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws6">
+          <div class="top"><span class="num" aria-hidden="true">6</span><div><span class="kick">Unit 6 Study Skills Quest</span><h3 id="ws6"><a href="g8-unit6/">Study Smart</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">23 tasks</li><li>Grade 8</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">How Do You Learn?<small>Speaking &amp; vocabulary</small></span><span class="m">4 tasks</span></li><li><span class="t">Active or Passive?<small>Reading 1 · learning by doing</small></span><span class="m">4 tasks</span></li><li><span class="t">Note-taking Secrets<small>Reading 2 · a student blog</small></span><span class="m">4 tasks</span></li><li><span class="t">If … Then …<small>Grammar · zero &amp; first conditional</small></span><span class="m">4 tasks</span></li><li><span class="t">Study Smart<small>Listening &amp; writing · advice</small></span><span class="m">4 tasks</span></li><li><span class="t">Sleep and Learning<small>Exam practice · reading</small></span><span class="m">3 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g8-unit6/Unit-06-Learning-and-Study-Skills-Grade-8-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 1.4 MB</span></a></div>
+        </article></li>
+        <li data-grade="8" data-unit="7"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws7">
+          <div class="top"><span class="num" aria-hidden="true">7</span><div><span class="kick">Unit 7 Interview Quest</span><h3 id="ws7"><a href="g8-unit7/">Interviews</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">22 tasks</li><li>Grade 8</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">Interviews Everywhere<small>Speaking &amp; vocabulary</small></span><span class="m">4 tasks</span></li><li><span class="t">Ace Your Interview<small>Reading 1 · a survival guide</small></span><span class="m">4 tasks</span></li><li><span class="t">Do It! Don’t Do It!<small>Grammar · imperatives</small></span><span class="m">4 tasks</span></li><li><span class="t">A Summer Job Interview<small>Listening · note-taking</small></span><span class="m">4 tasks</span></li><li><span class="t">Fill in the Form<small>Writing · application forms</small></span><span class="m">3 tasks</span></li><li><span class="t">Who Gets the Job?<small>Exam practice · matching</small></span><span class="m">3 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g8-unit7/Unit-07-Interviews-Grade-8-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 1.8 MB</span></a></div>
+        </article></li>
+        <li data-grade="8" data-unit="8"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws8">
+          <div class="top"><span class="num" aria-hidden="true">8</span><div><span class="kick">Unit 8 Work Quest</span><h3 id="ws8"><a href="g8-unit8/">The World of Work</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">20 tasks</li><li>Grade 8</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">Jobs of the Future<small>Speaking &amp; vocabulary</small></span><span class="m">4 tasks</span></li><li><span class="t">How Work Has Changed<small>Reading 1 · new jobs</small></span><span class="m">4 tasks</span></li><li><span class="t">I Have Worked …<small>Grammar · present perfect</small></span><span class="m">4 tasks</span></li><li><span class="t">Tough Jobs on TV<small>Reading 2 · a TV review</small></span><span class="m">3 tasks</span></li><li><span class="t">Open-plan or Private?<small>Note-taking &amp; summary</small></span><span class="m">3 tasks</span></li><li><span class="t">A Farm in a Warehouse<small>Exam practice · open response</small></span><span class="m">2 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g8-unit8/Unit-08-Work-Grade-8-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 2.3 MB</span></a></div>
+        </article></li>
+        <li data-grade="8" data-unit="9"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws9">
+          <div class="top"><span class="num" aria-hidden="true">9</span><div><span class="kick">Unit 9 Communication Quest</span><h3 id="ws9"><a href="g8-unit9/">Communication</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">18 tasks</li><li>Grade 8</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">Ways We Communicate<small>Speaking &amp; vocabulary</small></span><span class="m">3 tasks</span></li><li><span class="t">A Phone-free Week<small>Reading 1 · digital natives</small></span><span class="m">3 tasks</span></li><li><span class="t">She Told Me To …<small>Grammar · reporting verbs</small></span><span class="m">4 tasks</span></li><li><span class="t">What Your Body Says<small>Reading 2 · body language</small></span><span class="m">3 tasks</span></li><li><span class="t">On the Radio<small>Listening · an interview</small></span><span class="m">3 tasks</span></li><li><span class="t">Be a Good Listener<small>Writing · a magazine article</small></span><span class="m">2 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g8-unit9/Unit-09-Communication-Grade-8-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 1.7 MB</span></a></div>
+        </article></li>
+        <li data-grade="8" data-unit="10"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws10">
+          <div class="top"><span class="num" aria-hidden="true">10</span><div><span class="kick">Unit 10 Education Quest</span><h3 id="ws10"><a href="g8-unit10/">Education</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">15 tasks</li><li>Grade 8</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">School Life<small>Speaking &amp; vocabulary</small></span><span class="m">3 tasks</span></li><li><span class="t">Unusual Schools<small>Reading 1 · matching</small></span><span class="m">3 tasks</span></li><li><span class="t">Word Builders<small>Language · making nouns</small></span><span class="m">3 tasks</span></li><li><span class="t">Education for All<small>Reading 2 · inclusion</small></span><span class="m">2 tasks</span></li><li><span class="t">The School Council<small>Listening · note completion</small></span><span class="m">2 tasks</span></li><li><span class="t">Write to the Head<small>Writing · a formal email</small></span><span class="m">2 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g8-unit10/Unit-10-Education-Grade-8-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 1.6 MB</span></a></div>
+        </article></li>
+      </ul>
+    </section>
+    <section class="group" id="grade-9" aria-labelledby="g9-h">
+      <div class="group-head"><h3 id="g9-h">Grade 9 · Units 11–20</h3><span class="n">10 quests · 60 lesson worksheets</span></div>
+      <ul class="ucards">
+        <li data-grade="9" data-unit="11"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws11">
+          <div class="top"><span class="num" aria-hidden="true">11</span><div><span class="kick">Unit 11 Achievement Quest</span><h3 id="ws11"><a href="g9-unit11/">Human Achievements</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">29 tasks</li><li>Grade 9</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">Breaking Records<small>Records + superlative adjectives</small></span><span class="m">5 tasks</span></li><li><span class="t">The Ten Strangest Olympic Sports<small>Reading for facts · Text 11.1</small></span><span class="m">6 tasks</span></li><li><span class="t">The Man Who Refused to Freeze<small>Survival story · Text 11.2</small></span><span class="m">5 tasks</span></li><li><span class="t">The Past Before the Past<small>Past perfect simple &amp; continuous</small></span><span class="m">5 tasks</span></li><li><span class="t">Heroes and Role Models<small>Reading, listening &amp; writing · Text 11.3</small></span><span class="m">5 tasks</span></li><li><span class="t">Exam Practice<small>Multiple matching · Text 11.4</small></span><span class="m">3 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g9-unit11/Unit-11-Human-Achievements-Grade-9-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 1.8 MB</span></a></div>
+        </article></li>
+        <li data-grade="9" data-unit="12"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws12">
+          <div class="top"><span class="num" aria-hidden="true">12</span><div><span class="kick">Unit 12 Volunteer Quest</span><h3 id="ws12"><a href="g9-unit12/">Organisations &amp; Volunteers</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">28 tasks</li><li>Grade 9</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">Organisations and Volunteers<small>Speaking &amp; vocabulary</small></span><span class="m">5 tasks</span></li><li><span class="t">Volunteer Abroad<small>Jigsaw reading · International Volunteer HQ</small></span><span class="m">4 tasks</span></li><li><span class="t">The World Scout Jamboree<small>Listening · Radio interview</small></span><span class="m">5 tasks</span></li><li><span class="t">Soma Akriton<small>Reading · A youth organisation in Cyprus</small></span><span class="m">4 tasks</span></li><li><span class="t">Non-defining Relative Clauses<small>Grammar · who, which, whose, where, when</small></span><span class="m">5 tasks</span></li><li><span class="t">Writing an Essay<small>IGCSE exam writing · 120–160 words</small></span><span class="m">5 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g9-unit12/Unit-12-Organisations-and-Volunteers-Grade-9-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 1.1 MB</span></a></div>
+        </article></li>
+        <li data-grade="9" data-unit="13"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws13">
+          <div class="top"><span class="num" aria-hidden="true">13</span><div><span class="kick">Unit 13 Fame Quest</span><h3 id="ws13"><a href="g9-unit13/">Success &amp; Fame</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">24 tasks</li><li>Grade 9</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">Success and Fame<small>Famous people &amp; qualities</small></span><span class="m">4 tasks</span></li><li><span class="t">Eusébio<small>Reading &amp; note-taking · Text 13.1</small></span><span class="m">4 tasks</span></li><li><span class="t">Helen Keller: Survivor<small>Reading · Text 13.2</small></span><span class="m">5 tasks</span></li><li><span class="t">Showing Contrast<small>Grammar · discourse markers</small></span><span class="m">4 tasks</span></li><li><span class="t">The Road to the Top of the World<small>Listening · Himalayan motorcycle ride</small></span><span class="m">4 tasks</span></li><li><span class="t">Exam Practice: Note-taking<small>Text 13.3 · David Garrett</small></span><span class="m">3 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g9-unit13/Unit-13-Success-and-Fame-Grade-9-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 1.1 MB</span></a></div>
+        </article></li>
+        <li data-grade="9" data-unit="14"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws14">
+          <div class="top"><span class="num" aria-hidden="true">14</span><div><span class="kick">Unit 14 Medical Quest</span><h3 id="ws14"><a href="g9-unit14/">Medical Care</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">26 tasks</li><li>Grade 9</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">Medical Care<small>Speaking &amp; vocabulary</small></span><span class="m">4 tasks</span></li><li><span class="t">Paramedic or Nurse?<small>Listening 1 · José and Angela</small></span><span class="m">4 tasks</span></li><li><span class="t">Medical Milestones<small>Listening 2 · inventions &amp; discoveries</small></span><span class="m">4 tasks</span></li><li><span class="t">How Effective Is Handwashing?<small>Reading · Text 14.1</small></span><span class="m">4 tasks</span></li><li><span class="t">The Future in the Past<small>Grammar · would, was going to</small></span><span class="m">4 tasks</span></li><li><span class="t">Informal Email<small>Writing + exam practice</small></span><span class="m">6 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g9-unit14/Unit-14-Medical-Care-Grade-9-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 2.1 MB</span></a></div>
+        </article></li>
+        <li data-grade="9" data-unit="15"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws15">
+          <div class="top"><span class="num" aria-hidden="true">15</span><div><span class="kick">Unit 15 Healthy Quest</span><h3 id="ws15"><a href="g9-unit15/">Healthy Lifestyles</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">25 tasks</li><li>Grade 9</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">Healthy Living<small>Speaking &amp; vocabulary</small></span><span class="m">4 tasks</span></li><li><span class="t">Ginger &amp; Honey<small>Reading · info gap (Appendix 2)</small></span><span class="m">4 tasks</span></li><li><span class="t">Healthy-Living Talk<small>Listening · four recordings</small></span><span class="m">3 tasks</span></li><li><span class="t">How Much? How Many?<small>Grammar · quantifying phrases</small></span><span class="m">5 tasks</span></li><li><span class="t">Giving a Short Talk<small>Listening &amp; speaking</small></span><span class="m">5 tasks</span></li><li><span class="t">Glass Half Full?<small>Reading Text 15.1 + exam practice</small></span><span class="m">4 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g9-unit15/Unit-15-Healthy-Lifestyles-Grade-9-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 1.5 MB</span></a></div>
+        </article></li>
+        <li data-grade="9" data-unit="16"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws16">
+          <div class="top"><span class="num" aria-hidden="true">16</span><div><span class="kick">Unit 16 Animal Quest</span><h3 id="ws16"><a href="g9-unit16/">Animal Life</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">18 tasks</li><li>Grade 9</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">The Animal Kingdom<small>Speaking &amp; vocabulary</small></span><span class="m">3 tasks</span></li><li><span class="t">Creature of the Night<small>Reading 1 · the aye-aye</small></span><span class="m">3 tasks</span></li><li><span class="t">Adjectives in Action<small>Grammar · adjectives &amp; nouns</small></span><span class="m">4 tasks</span></li><li><span class="t">Amazing Insects<small>Reading 2 · meaning from context</small></span><span class="m">3 tasks</span></li><li><span class="t">Back from the Brink<small>Listening &amp; writing · the oryx</small></span><span class="m">2 tasks</span></li><li><span class="t">Clever Creatures<small>Exam practice · multiple matching</small></span><span class="m">3 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g9-unit16/Unit-16-Animal-Life-Grade-9-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 1.1 MB</span></a></div>
+        </article></li>
+        <li data-grade="9" data-unit="17"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws17">
+          <div class="top"><span class="num" aria-hidden="true">17</span><div><span class="kick">Unit 17 Environment Quest</span><h3 id="ws17"><a href="g9-unit17/">The Environment</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">16 tasks</li><li>Grade 9</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">Our Planet in Danger<small>Speaking &amp; vocabulary</small></span><span class="m">3 tasks</span></li><li><span class="t">A Global Promise<small>Reading 1 · a climate agreement</small></span><span class="m">3 tasks</span></li><li><span class="t">Linking Ideas<small>Grammar · reference words</small></span><span class="m">3 tasks</span></li><li><span class="t">Our Beaches Are Alive!<small>Reading 2 · persuasive texts</small></span><span class="m">3 tasks</span></li><li><span class="t">Scooters: Green or Not?<small>Exam practice · note-taking</small></span><span class="m">2 tasks</span></li><li><span class="t">Make a Difference<small>Writing · a formal letter</small></span><span class="m">2 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g9-unit17/Unit-17-The-Environment-Grade-9-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 1.0 MB</span></a></div>
+        </article></li>
+        <li data-grade="9" data-unit="18"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws18">
+          <div class="top"><span class="num" aria-hidden="true">18</span><div><span class="kick">Unit 18 Hunger Quest</span><h3 id="ws18"><a href="g9-unit18/">Hunger</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">15 tasks</li><li>Grade 9</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">A Hungry World<small>Speaking &amp; vocabulary</small></span><span class="m">3 tasks</span></li><li><span class="t">Waste Not, Want Not<small>Reading 1 · food waste</small></span><span class="m">3 tasks</span></li><li><span class="t">Why and So What?<small>Grammar · purpose &amp; result</small></span><span class="m">3 tasks</span></li><li><span class="t">Feeding the Future<small>Exam practice · multiple matching</small></span><span class="m">2 tasks</span></li><li><span class="t">The Food Bank<small>Listening · an interview</small></span><span class="m">2 tasks</span></li><li><span class="t">Write a Report<small>Writing · a formal report</small></span><span class="m">2 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g9-unit18/Unit-18-Hunger-Grade-9-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 1.8 MB</span></a></div>
+        </article></li>
+        <li data-grade="9" data-unit="19"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws19">
+          <div class="top"><span class="num" aria-hidden="true">19</span><div><span class="kick">Unit 19 Fashion Quest</span><h3 id="ws19"><a href="g9-unit19/">Fashion</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">15 tasks</li><li>Grade 9</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">Fashion and Me<small>Speaking &amp; vocabulary</small></span><span class="m">3 tasks</span></li><li><span class="t">The True Cost<small>Reading 1 · fast fashion</small></span><span class="m">3 tasks</span></li><li><span class="t">We Used to Wear …<small>Grammar · used to &amp; would</small></span><span class="m">3 tasks</span></li><li><span class="t">Young Designers<small>Exam practice · multiple matching</small></span><span class="m">2 tasks</span></li><li><span class="t">Clothes with a Second Life<small>Listening · a talk</small></span><span class="m">2 tasks</span></li><li><span class="t">Is Fashion Worth It?<small>Writing · an opinion essay</small></span><span class="m">2 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g9-unit19/Unit-19-Fashion-Grade-9-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 1.1 MB</span></a></div>
+        </article></li>
+        <li data-grade="9" data-unit="20"><article class="ucard" style="--c:var(--c-worksheets)" aria-labelledby="ws20">
+          <div class="top"><span class="num" aria-hidden="true">20</span><div><span class="kick">Unit 20 Technology Quest</span><h3 id="ws20"><a href="g9-unit20/">Technology</a></h3></div></div>
+          <ul class="facts"><li class="c">6 lessons</li><li class="c">15 tasks</li><li>Grade 9</li></ul>
+          <ol class="tl" aria-label="Lessons"><li><span class="t">Tech and Me<small>Speaking &amp; vocabulary</small></span><span class="m">3 tasks</span></li><li><span class="t">AI: Friend or Threat?<small>Reading 1 · artificial intelligence</small></span><span class="m">3 tasks</span></li><li><span class="t">By 2050 …<small>Grammar · future continuous &amp; perfect</small></span><span class="m">3 tasks</span></li><li><span class="t">Teen Inventors<small>Exam practice · multiple matching</small></span><span class="m">2 tasks</span></li><li><span class="t">The Smart Home<small>Listening · a talk</small></span><span class="m">2 tasks</span></li><li><span class="t">Write a Review<small>Writing · a product review</small></span><span class="m">2 tasks</span></li></ol>
+          <div class="foot"><span class="go" aria-hidden="true">Play the quest</span><a class="dl" href="../lessons/g9-unit20/Unit-20-Technology-Grade-9-IGCSE-ESL.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Slides <span class="k">.pptx · 0.8 MB</span></a></div>
+        </article></li>
+      </ul>
+    </section>
+    </div>
+    <div class="empty" id="empty" hidden><p>No quests match your search.</p><button class="btn btn-quiet btn-sm" type="button" id="clear">Clear search and filters</button></div>
+  </div></section>
+
+  <section class="section alt tight" aria-labelledby="how-h"><div class="wrap" style="--c:var(--c-worksheets)">
+    <div class="hub-intro"><div><h2 id="how-h">How a quest works</h2></div></div>
+    <ol class="howto">
+      <li><h3>Type your name and start</h3><span>Choose any of the six lessons. Each lesson is a short set of tasks shown one at a time.</span></li>
+      <li><h3>Win a medal in each lesson</h3><span>Gold for 90% or more, Silver for 75% or more, Bronze for 50% or more.</span></li>
+      <li><h3>Collect all six</h3><span>Earn XP as you go, then print-screen your certificate for your teacher.</span></li>
+    </ol>
+    <p class="fine">Every quest also links to the unit’s PowerPoint lesson slides.</p>
+  </div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><img src="../assets/lis-mark-96.png" alt="" width="46" height="46"><div><b>IGCSE Educational Platform</b><span>English Department · IGCSE Section</span></div></div>
+        <p>Interactive lessons, tests and practice for Cambridge IGCSE™ English as a Second Language (0510 / 0511), prepared by Jibber Ahmed Mohammed — B.Ed, M.A, TKT and TESOL certified.</p>
+      </div>
+      <div><h4>Study</h4><ul>
+        <li><a href="../app/">Study app</a></li>
+        <li><a href="../lessons/">Interactive lessons</a></li>
+        <li><a href="../worksheets/">Live worksheets</a></li>
+        <li><a href="../grammar/">Grammar labs</a></li>
+      </ul></div>
+      <div><h4>Practise</h4><ul>
+        <li><a href="../listening/">Listening tests</a></li>
+        <li><a href="../reading-tests/">Reading tests</a></li>
+        <li><a href="../writing-tasks/">Writing studios</a></li>
+        <li><a href="../speaking/">Speaking</a></li>
+        <li><a href="../geography6/">Geography 6</a></li>
+      </ul></div>
+      <div><h4>Platform</h4><ul>
+        <li><a href=".././#units">Find by unit</a></li>
+        <li><a href=".././#teachers">For teachers</a></li>
+        <li><a href=".././#about">About</a></li>
+        <li><a href="https://abuahmedjibber-maker.github.io/igcse-game/">Learning game</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <p><b>Privacy.</b> No accounts, adverts or tracking scripts. Names, answers, recordings and scores are kept only in the browser on the student’s own device.</p>
+      <p>Cambridge IGCSE™ is a trademark of Cambridge University Press &amp; Assessment. This is an independent teaching resource and is not produced, endorsed or approved by Cambridge. Coursebooks are named only to show which pages each resource matches.</p>
+      <p>© 2026 Jibber Ahmed Mohammed · London International Schools – Sudan</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var list=document.getElementById('list'), bar=document.getElementById('toolbar');
+  if(!list||!bar||!window.URLSearchParams||!''.normalize) return;
+  var q=bar.querySelector('input'), count=bar.querySelector('.count'), btns=[].slice.call(bar.querySelectorAll('.filter'));
+  var items=[].slice.call(list.querySelectorAll('[data-grade]')), groups=[].slice.call(list.querySelectorAll('.group'));
+  var jumps=[].slice.call(document.querySelectorAll('.jump a'));
+  var empty=document.getElementById('empty'), noun=count.getAttribute('data-noun'), total=items.length, grade='all';
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2018\u2019]/g,"'").replace(/[\u2013\u2014]/g,'-');}
+  items.forEach(function(el){var g=el.closest('.group'),h=g&&g.querySelector('.group-head h2,.group-head h3');el._t=norm(el.textContent+' '+(el.getAttribute('data-k')||'')+' '+(h?h.textContent:''));});
+  function apply(save){
+    var raw=norm(q.value).trim(), unit=null, m=raw.match(/\bunit\s*(\d{1,2})\b/);
+    if(m){unit=m[1];raw=raw.replace(m[0],' ');}
+    var terms=raw.split(/\s+/).filter(Boolean), n=0;
+    items.forEach(function(el){
+      var ok=(grade==='all'||el.getAttribute('data-grade')===grade)&&(!unit||el.getAttribute('data-unit')===unit)&&terms.every(function(t){return el._t.indexOf(t)>-1;});
+      el.hidden=!ok; if(ok) n++;
+    });
+    groups.forEach(function(g){g.hidden=!g.querySelector('[data-grade]:not([hidden])');});
+    jumps.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));a.parentNode.hidden=!!(t&&t.hidden);});
+    empty.hidden=n>0;
+    count.textContent=n===total?'Showing all '+total+' '+noun:'Showing '+n+' of '+total+' '+noun;
+    if(save&&history.replaceState){
+      var p=new URLSearchParams(location.search);
+      if(q.value.trim()) p.set('q',q.value.trim()); else p.delete('q');
+      if(grade!=='all') p.set('grade',grade); else p.delete('grade');
+      var s=p.toString(); history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);
+    }
+  }
+  function setGrade(g){grade=g;btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-grade')===g));});}
+  btns.forEach(function(b){b.addEventListener('click',function(){setGrade(b.getAttribute('data-grade'));apply(true);});});
+  q.addEventListener('input',function(){apply(true);});
+  var clr=document.getElementById('clear');
+  if(clr) clr.addEventListener('click',function(){q.value='';setGrade('all');apply(true);q.focus();});
+  var p=new URLSearchParams(location.search);
+  if(p.get('q')) q.value=p.get('q');
+  var g=p.get('grade'); if(g&&btns.some(function(b){return b.getAttribute('data-grade')===g;})) setGrade(g);
+  bar.hidden=false; apply(false);
+})();
+</script>
+</body>
+</html>

@@ -90,8 +90,19 @@ footer b{color:var(--navy);display:block}
 @media (max-width:560px){.who{grid-template-columns:1fr}.mast img{width:46px;height:46px}.rec{grid-template-columns:1fr;justify-items:start}.ans,.opts,.fb{margin-left:0}.split{grid-template-columns:1fr}.hero .r{text-align:left}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.bar,.tabs,#speak,.rec,.tlink,.teach,button{display:none!important}body{background:#fff}.card{border:0}.done .fb{display:block}}
-</style></head><body>
-<header class="top"><div class="wrap mast"><img src="logo.png" alt="London International School – Sudan crest"><div class="mid"><div class="school">London International Schools – Sudan</div><div class="dept">Primary Section · Department of English</div></div><img src="logo.png" alt=""></div></header>
+</style><script src="../../assets/platform.js" defer></script><!-- platform-meta -->
+<meta name="description" content="Grade 6 · Mid-Term Live Listening Test with speaking practice. Each recording can be played twice.">
+<link rel="canonical" href="https://abuahmedjibber-maker.github.io/igcse-platform/listening/g6-midterm/">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IGCSE Educational Platform">
+<meta property="og:title" content="Grade 6 · Mid-Term Live Listening Test">
+<meta property="og:description" content="Grade 6 · Mid-Term Live Listening Test with speaking practice. Each recording can be played twice.">
+<meta property="og:url" content="https://abuahmedjibber-maker.github.io/igcse-platform/listening/g6-midterm/">
+<meta property="og:image" content="https://abuahmedjibber-maker.github.io/igcse-platform/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head><body>
+<header class="top"><div class="wrap mast"><img src="logo.png" alt="London International Schools – Sudan crest"><div class="mid"><div class="school">London International Schools – Sudan</div><div class="dept">Primary Section · Department of English</div></div><img src="logo.png" alt=""></div></header>
 <main class="wrap" id="app">
  <section class="hero"><div><h1 id="h1"></h1><div class="u" id="hu"></div></div><div class="r">Section B · Listening · 3 marks<br>Section F · Speaking practice</div></section>
  <div class="card who"><div><label class="f" for="nm">Student name</label><input class="t" id="nm" autocomplete="name" placeholder="Write your full name"></div><div><label class="f" for="cl">Class</label><input class="t" id="cl" placeholder="e.g. 6A"></div></div>
@@ -103,9 +114,9 @@ footer b{color:var(--navy);display:block}
  </section>
  <section id="speak" class="hidden"></section>
  <footer><div><b>Mr. Jibber Ahmed Mohammed</b>English Language Trainer &amp; Instructor</div><div style="text-align:right">London International Schools – Sudan<br><button class="tlink" id="tOpen">Teacher controls</button></div></footer>
- <div class="teach" id="teach"><span>Teacher PIN</span><input class="t" id="pin" style="width:120px" inputmode="numeric"><button class="btn" id="pinGo">Unlock</button><span id="tmsg" style="font-size:14px;color:var(--muted)"></span></div>
+ <div class="teach" id="teach"><label for="pin">Teacher PIN</label><input class="t" id="pin" style="width:120px" inputmode="numeric"><button class="btn" id="pinGo">Unlock</button><span id="tmsg" style="font-size:14px;color:var(--muted)"></span></div>
 </main>
-<div class="bar" id="bar"><div class="wrap"><span id="cnt">0 of 6 answered</span><div class="row"><button class="btn ghost hidden" id="printB">Print result</button><button class="btn red" id="sub">Submit answers</button></div></div></div>
+<div class="bar" id="bar" role="region" aria-label="Progress and submit"><div class="wrap"><span id="cnt">0 of 6 answered</span><div class="row"><button class="btn ghost hidden" id="printB">Print result</button><button class="btn red" id="sub">Submit answers</button></div></div></div>
 <audio id="au" preload="none"></audio>
 <script>
 const D=JSON.parse(decodeURIComponent(escape(atob("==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".split('').reverse().join('')))));

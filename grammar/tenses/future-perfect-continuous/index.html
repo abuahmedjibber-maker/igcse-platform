@@ -13,8 +13,8 @@
 /* Layout: coursebook-style language focus page — navy header band, sticky score bar, pronoun table, five colour-coded parts, results pop-up with retakes. */
 :root{
   --bg:#f3f6f9; --paper:#ffffff; --ink:#152033; --muted:#5a6678; --line:#d9e0e8;
-  --navy:#1d2a6b; --teal:#0b8a8a; --sun:#f2c230; --good:#1f8a4c; --good-bg:#e6f4ec; --bad:#c23b3b; --bad-bg:#fbeaea;
-  --c-subj:#1d6fd1; --c-padj:#7046c9; --c-ppro:#c2571a; --c-refl:#0b8a8a; --c-mix:#b8336a;
+  --navy:#1d2a6b; --teal:#0a7c7c; --sun:#f2c230; --good:#1d7f46; --good-bg:#e6f4ec; --bad:#c23b3b; --bad-bg:#fbeaea;
+  --c-subj:#1d6fd1; --c-padj:#7046c9; --c-ppro:#b55118; --c-refl:#0a7c7c; --c-mix:#b8336a;
   --chip-ink:#ffffff; --head-ink:#ffffff; --shadow:0 1px 2px rgba(21,32,51,.06),0 6px 18px rgba(21,32,51,.06);
   --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
   --f-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -163,13 +163,15 @@ footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:6px 18px;ju
 .ring{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .ring .big{font-size:60px}
 .mark{font-family:var(--f-display);font-weight:800;font-size:26px}
-.stamp{display:inline-block;font-family:var(--f-display);font-weight:800;padding:4px 12px;border-radius:99px;color:#fff;background:var(--k)}
+.stamp{display:inline-block;font-family:var(--f-display);font-weight:800;padding:4px 12px;border-radius:99px;color:var(--chip-ink);background:var(--k)}
 @media print{.bar,.actions,.modal,.typerow .btn{display:none!important}.q{break-inside:avoid;box-shadow:none}body{background:#fff}}
 
-:root{--c-s1:#1d6fd1;--c-s2:#7046c9;--c-s3:#c2571a;--c-s4:#0b8a8a;--c-s5:#b8336a}
+:root{--c-s1:#1d6fd1;--c-s2:#7046c9;--c-s3:#b55118;--c-s4:#0a7c7c;--c-s5:#b8336a}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-s1:#5b9cf0;--c-s2:#a184ec;--c-s3:#ef8a4f;--c-s4:#2fb3b3;--c-s5:#ec6fa0}}
 :root[data-theme="dark"]{--c-s1:#5b9cf0;--c-s2:#a184ec;--c-s3:#ef8a4f;--c-s4:#2fb3b3;--c-s5:#ec6fa0}
 :root{--accent:#1d6fd1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#5b9cf0}}
+:root[data-theme="dark"]{--accent:#5b9cf0}
 
 /* Lesson additions: uses table, form cards, timeline, signal words, mistakes, navigation */
 .kicker{display:inline-flex;gap:8px;align-items:center;font-family:var(--f-mono);font-size:13px;background:var(--sun);color:var(--navy);padding:3px 10px;border-radius:99px;width:max-content;font-weight:700}
@@ -185,12 +187,12 @@ footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:6px 18px;ju
 .utab td:last-child{font-style:italic}
 .forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
 .fcard{border:1.5px solid var(--k);border-radius:10px;overflow:hidden;background:var(--paper)}
-.fcard h3{background:var(--k);color:#fff;font-size:15px;padding:6px 12px;letter-spacing:.04em;text-transform:uppercase}
+.fcard h3{background:var(--k);color:var(--chip-ink);font-size:15px;padding:6px 12px;letter-spacing:.04em;text-transform:uppercase}
 .fcard .pat{font-family:var(--f-mono);font-size:14px;padding:8px 12px;border-bottom:1px dashed var(--line);color:var(--k)}
 .fcard ul{margin:0;padding:8px 12px 10px 28px;display:grid;gap:3px;font-size:15.5px}
 .ifgrid{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--accent);border-radius:10px;overflow:hidden}
 .ifgrid div{padding:10px 14px}
-.ifgrid .h{background:var(--accent);color:#fff;font-family:var(--f-display);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+.ifgrid .h{background:var(--accent);color:var(--chip-ink);font-family:var(--f-display);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
 .ifgrid .h small{display:block;font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:400;opacity:.9}
 .ifgrid .p{font-family:var(--f-mono);font-size:15px;font-weight:700;color:var(--accent);border-top:1px solid var(--line)}
 .ifgrid .p+.p{border-left:1px solid var(--line)}
@@ -202,7 +204,7 @@ footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:6px 18px;ju
 .order i{font-size:16px}.order small{color:var(--muted)}
 .scale{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:13.5px;text-align:center}
 .scale span{padding:8px 4px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
-.scale span.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.scale span.on{background:var(--accent);border-color:var(--accent);color:var(--chip-ink);font-weight:700}
 .scale span.on::before{content:"● "}
 .tl{width:100%;height:auto;display:block;background:var(--bg);border-radius:8px}
 .tlkey{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--muted)}
@@ -224,7 +226,24 @@ footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:6px 18px;ju
 .same{background:var(--bg);border-radius:8px;padding:10px 14px;display:grid;gap:4px;font-size:15.5px}
 @media (max-width:520px){.ifgrid{grid-template-columns:1fr}.ifgrid .p+.p{border-left:0}.scale{grid-template-columns:repeat(2,1fr)}}
 
+/* Accessibility: text on navy stays white in both themes; navy text is not used on the dark-theme paper */
+.btn[style*="--k:var(--navy)"],.fcard[style*="--k:var(--navy)"] h3{color:#fff}
+.ptable th[style]{color:var(--chip-ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fcard[style*="--k:var(--navy)"] .pat{color:var(--ink)}}
+:root[data-theme="dark"] .fcard[style*="--k:var(--navy)"] .pat{color:var(--ink)}
 </style>
+<script src="../../../assets/platform.js" defer></script>
+<!-- platform-meta -->
+<link rel="canonical" href="https://abuahmedjibber-maker.github.io/igcse-platform/grammar/tenses/future-perfect-continuous/">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IGCSE Educational Platform">
+<meta property="og:title" content="Future Perfect Continuous Lab">
+<meta property="og:description" content="Interactive grammar lesson: Future Perfect Continuous — How long an action will have continued. Language focus, timeline and 50 auto-marked questions.">
+<meta property="og:url" content="https://abuahmedjibber-maker.github.io/igcse-platform/grammar/tenses/future-perfect-continuous/">
+<meta property="og:image" content="https://abuahmedjibber-maker.github.io/igcse-platform/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
@@ -245,7 +264,7 @@ footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;gap:6px 18px;ju
   </div>
 </header>
 
-<div class="bar">
+<div class="bar" role="region" aria-label="Your score">
   <div class="wrap">
     <div class="score" id="totalScore">0 / 50</div>
     <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
