@@ -1,11 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Unit 11 Human Achievements – live worksheets for Grade 9 IGCSE ESL by Mr. Jibber Ahmed Mohammed"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><script src="../../assets/platform.js" data-label="Unit 11 Achievement Quest" defer></script><!-- platform-meta -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Unit 11 Human Achievements – live worksheets for Grade 9 IGCSE ESL by Dr. Jibber Ahmed Mohammed"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><script src="../../assets/platform.js" data-label="Unit 11 Achievement Quest" defer></script><!-- platform-meta -->
 <link rel="canonical" href="https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/g9-unit11/">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="IGCSE Educational Platform">
 <meta property="og:title" content="Unit 11 Achievement Quest">
-<meta property="og:description" content="Unit 11 Human Achievements – live worksheets for Grade 9 IGCSE ESL by Mr. Jibber Ahmed Mohammed">
+<meta property="og:description" content="Unit 11 Human Achievements – live worksheets for Grade 9 IGCSE ESL by Dr. Jibber Ahmed Mohammed">
 <meta property="og:url" content="https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/g9-unit11/">
 <meta property="og:image" content="https://abuahmedjibber-maker.github.io/igcse-platform/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -440,7 +440,7 @@ function home() {
   const app = $('#app'); app.innerHTML = '';
   const total = LESSONS.length, done = LESSONS.filter(l => S.best[l.id]).length;
   const hero = el('section', 'hero');
-  hero.innerHTML = `<div class="eyebrow">Grade 9 · Cambridge IGCSE ESL · Mr. Jibber Ahmed Mohammed</div>
+  hero.innerHTML = `<div class="eyebrow">Grade 9 · Cambridge IGCSE ESL · Dr. Jibber Ahmed Mohammed</div>
     <h1>Human <span>Achievements</span></h1>
     <p>Six live worksheets – one for every lesson of Unit 11. Win a medal in each lesson: <b>Gold 90%+</b>, <b>Silver 75%+</b>, <b>Bronze 50%+</b>. Collect all six and print-screen your certificate for your teacher.</p><a class="btn dl" href="../../lessons/g9-unit11/Unit-11-Human-Achievements-Grade-9-IGCSE-ESL.pptx" download>⬇ Download the lesson slides (PowerPoint)</a>`;
   const nb = el('form', 'namebox');
@@ -719,7 +719,7 @@ function report() {
     ${rows.map(r => `<tr><td>${r.l.num}. ${esc(r.l.title)}</td><td>${r.pct === null ? '–' : medalName[r.m]}</td><td>${r.pct === null ? '–' : r.pct + '%'}</td></tr>`).join('')}
     <tr><th>Average (completed lessons)</th><th>${Math.round(S.xp)} XP</th><th>${avg}%</th></tr></tbody></table></div>
     <div>Check code: <span class="code">${code}</span></div>
-    <p class="instr" style="font-size:14px">Take a screenshot of this certificate and send it to Mr. Jibber Ahmed Mohammed. Date: ${new Date().toLocaleDateString('en-GB')}</p>`;
+    <p class="instr" style="font-size:14px">Take a screenshot of this certificate and send it to Dr. Jibber Ahmed Mohammed. Date: ${new Date().toLocaleDateString('en-GB')}</p>`;
   const a = el('div', 'actions'); a.style.justifyContent = 'center'; a.style.border = '0';
   const b = el('button', 'btn', '← All lessons'); b.onclick = () => { location.hash = 'home'; };
   const r = el('button', 'btn ghost', 'Reset my progress'); let armed = false;
