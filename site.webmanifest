@@ -1,0 +1,15 @@
+{
+  "name": "IGCSE Educational Platform",
+  "short_name": "IGCSE Platform",
+  "description": "Interactive lessons, tests and practice for Cambridge IGCSE English as a Second Language (0510/0511).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#F6F8FB",
+  "theme_color": "#14213D",
+  "lang": "en",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/lis-logo.png", "sizes": "320x320", "type": "image/png" }
+  ]
+}

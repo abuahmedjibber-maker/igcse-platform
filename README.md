@@ -1,23 +1,39 @@
 # IGCSE Educational Platform
 
-A complete learning platform for Cambridge IGCSE English as a Second Language (0510 / 0511).
+Interactive lessons, tests and practice for **Cambridge IGCSE™ English as a Second Language (0510 / 0511)**, prepared for the English Department of London International Schools – Sudan.
 
-Open it here: https://abuahmedjibber-maker.github.io/igcse-platform/
+**Open it here: https://abuahmedjibber-maker.github.io/igcse-platform/**
 
-37 lessons, reading and listening labs, a speaking studio with voice recording, a writing studio with model answers, mock exam papers and a vocabulary bank.
+Designed by Jibber Ahmed Mohammed — B.Ed, M.A, TKT and TESOL certified.
+
+## What is on the platform
+
+| Section | Address | What it holds |
+|---|---|---|
+| Home | `/` | The library of every resource, search, find-by-unit table, notes for teachers |
+| Study app | [`/app/`](https://abuahmedjibber-maker.github.io/igcse-platform/app/) | Course, skill labs, mock exams, vocabulary bank, model answers, progress |
+| Interactive lessons | [`/lessons/`](https://abuahmedjibber-maker.github.io/igcse-platform/lessons/) | 20 coursebook units (Grades 8–9) as classroom lessons, with PowerPoints |
+| Live worksheets | [`/worksheets/`](https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/) | Six interactive worksheets per unit, with medals |
+| Listening tests | [`/listening/`](https://abuahmedjibber-maker.github.io/igcse-platform/listening/) | IGCSE Units 1–20, Cambridge Global English Stages 6–8, mid-terms, speaking practice |
+| Reading tests | [`/reading-tests/`](https://abuahmedjibber-maker.github.io/igcse-platform/reading-tests/) | Self-marking tests on the coursebook texts, Units 1–20 |
+| Writing studios | [`/writing-tasks/`](https://abuahmedjibber-maker.github.io/igcse-platform/writing-tasks/) | One studio per unit with a live checklist |
+| Grammar labs | [`/grammar/`](https://abuahmedjibber-maker.github.io/igcse-platform/grammar/) | The 12 tenses, the conditionals, relative clauses, pronouns |
+| Speaking | [`/speaking/`](https://abuahmedjibber-maker.github.io/igcse-platform/speaking/) | Photo speaking test with timers, recording and model answers |
+| Geography 6 | [`/geography6/`](https://abuahmedjibber-maker.github.io/igcse-platform/geography6/) | Reading tests for Units 1–5 of the Grade 6 Student Book |
+
+Short links: `/t1` … `/t12` (tenses), `/c0` … `/c3` (conditionals), `/t` and `/c` (lesson menus).
 
 Companion game: https://abuahmedjibber-maker.github.io/igcse-game/
 
-Designed by Mr. Jibber Ahmed Mohammed - B.Ed, M.A, TKT and TESOL certified.
+## How the site is put together
 
-## Interactive unit lessons (Grades 8 & 9, Units 1–20)
+- Every page is a self-contained HTML file; there is no build step, server, account or tracking. Students' names, answers and scores stay in their own browser.
+- `assets/site.css` — shared design system for the home page, the section hubs and the 404 page.
+- `assets/platform.js` — the slim navigation bar on every content page (school mark, breadcrumb back to the section, link to all resources). Add it to a new page with
+  `<script src="../../assets/platform.js" defer></script>` before `</head>` (adjust `../` to the page's depth).
+- `tools/build_home.py` — after adding or renaming pages, run `python3 tools/build_home.py` to refresh the home page's counts, unit table and search index, and `sitemap.xml`.
+- `tools/add_meta.py` — run `python3 tools/add_meta.py` to give new pages their description, favicon and link-preview tags.
 
-All 20 coursebook units as interactive lessons: https://abuahmedjibber-maker.github.io/igcse-platform/lessons/
+## Note on Cambridge
 
-Each unit has click-to-reveal answers, a lesson menu, Word Lab (flashcards, meaning match, spelling), an auto-marked Unit Challenge with certificate, a classroom timer, teacher notes, links to the live listening, reading and writing pages, and a downloadable interactive PowerPoint. Live worksheets for every unit are in `worksheets/`.
-
-## Interactive grammar: tenses and conditionals
-
-- The 12 English tenses (one interactive lesson each, 50 auto-marked questions): https://abuahmedjibber-maker.github.io/igcse-platform/grammar/tenses/
-- Conditional sentences, zero to third: https://abuahmedjibber-maker.github.io/igcse-platform/grammar/conditionals/
-- Short links: /t1 … /t12 (tenses), /c0 … /c3 (conditionals), /t and /c (lesson menus)
+Cambridge IGCSE™ is a trademark of Cambridge University Press & Assessment. This platform is an independent teaching resource and is not produced, endorsed or approved by Cambridge.

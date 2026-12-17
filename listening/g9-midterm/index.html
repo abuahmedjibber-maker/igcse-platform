@@ -90,8 +90,19 @@ footer b{color:var(--navy);display:block}
 @media (max-width:560px){.who{grid-template-columns:1fr}.mast img{width:46px;height:46px}.rec{grid-template-columns:1fr;justify-items:start}.ans,.opts,.fb{margin-left:0}.split{grid-template-columns:1fr}.hero .r{text-align:left}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.bar,.tabs,#speak,.rec,.tlink,.teach,button{display:none!important}body{background:#fff}.card{border:0}.done .fb{display:block}}
-</style></head><body>
-<header class="top"><div class="wrap mast"><img src="logo.png" alt="London International School – Sudan crest"><div class="mid"><div class="school">London International Schools – Sudan</div><div class="dept">IGCSE Section · Department of English</div></div><img src="logo.png" alt=""></div></header>
+</style><script src="../../assets/platform.js" defer></script><!-- platform-meta -->
+<meta name="description" content="Grade 9 · Mid-Term Live Listening Test with speaking practice. Each recording can be played twice.">
+<link rel="canonical" href="https://abuahmedjibber-maker.github.io/igcse-platform/listening/g9-midterm/">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IGCSE Educational Platform">
+<meta property="og:title" content="Grade 9 · Mid-Term Live Listening Test">
+<meta property="og:description" content="Grade 9 · Mid-Term Live Listening Test with speaking practice. Each recording can be played twice.">
+<meta property="og:url" content="https://abuahmedjibber-maker.github.io/igcse-platform/listening/g9-midterm/">
+<meta property="og:image" content="https://abuahmedjibber-maker.github.io/igcse-platform/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head><body>
+<header class="top"><div class="wrap mast"><img src="logo.png" alt="London International Schools – Sudan crest"><div class="mid"><div class="school">London International Schools – Sudan</div><div class="dept">IGCSE Section · Department of English</div></div><img src="logo.png" alt=""></div></header>
 <main class="wrap" id="app">
  <section class="hero"><div><h1 id="h1"></h1><div class="u" id="hu"></div></div><div class="r">Section B · Listening · 3 marks<br>Section F · Speaking practice</div></section>
  <div class="card who"><div><label class="f" for="nm">Student name</label><input class="t" id="nm" autocomplete="name" placeholder="Write your full name"></div><div><label class="f" for="cl">Class</label><input class="t" id="cl" placeholder="e.g. 9A"></div></div>
@@ -103,9 +114,9 @@ footer b{color:var(--navy);display:block}
  </section>
  <section id="speak" class="hidden"></section>
  <footer><div><b>Mr. Jibber Ahmed Mohammed</b>English Language Trainer &amp; Instructor</div><div style="text-align:right">London International Schools – Sudan<br><button class="tlink" id="tOpen">Teacher controls</button></div></footer>
- <div class="teach" id="teach"><span>Teacher PIN</span><input class="t" id="pin" style="width:120px" inputmode="numeric"><button class="btn" id="pinGo">Unlock</button><span id="tmsg" style="font-size:14px;color:var(--muted)"></span></div>
+ <div class="teach" id="teach"><label for="pin">Teacher PIN</label><input class="t" id="pin" style="width:120px" inputmode="numeric"><button class="btn" id="pinGo">Unlock</button><span id="tmsg" style="font-size:14px;color:var(--muted)"></span></div>
 </main>
-<div class="bar" id="bar"><div class="wrap"><span id="cnt">0 of 6 answered</span><div class="row"><button class="btn ghost hidden" id="printB">Print result</button><button class="btn red" id="sub">Submit answers</button></div></div></div>
+<div class="bar" id="bar" role="region" aria-label="Progress and submit"><div class="wrap"><span id="cnt">0 of 6 answered</span><div class="row"><button class="btn ghost hidden" id="printB">Print result</button><button class="btn red" id="sub">Submit answers</button></div></div></div>
 <audio id="au" preload="none"></audio>
 <script>
 const D=JSON.parse(decodeURIComponent(escape(atob("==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".split('').reverse().join('')))));

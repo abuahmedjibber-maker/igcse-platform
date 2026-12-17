@@ -1,4 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Unit 8 Work Quest</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><script src="../../assets/platform.js" data-label="Unit 8 Work Quest" defer></script><!-- platform-meta -->
+<meta name="description" content="Six live worksheets for Unit 8 Work Quest — IGCSE English as a Second Language practice. Win a gold, silver or bronze medal in every lesson.">
+<link rel="canonical" href="https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/g8-unit8/">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IGCSE Educational Platform">
+<meta property="og:title" content="Unit 8 Work Quest">
+<meta property="og:description" content="Six live worksheets for Unit 8 Work Quest — IGCSE English as a Second Language practice. Win a gold, silver or bronze medal in every lesson.">
+<meta property="og:url" content="https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/g8-unit8/">
+<meta property="og:image" content="https://abuahmedjibber-maker.github.io/igcse-platform/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head><body><title>Unit 8 Work Quest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;125,800;125,900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
@@ -6,8 +18,9 @@
 /* Layout: a sports "arena" hub (podium of six medals) → one task card at a time, game-style, with a medal ceremony at the end */
 :root{
   --bg:#F2F4F9; --surface:#FFFFFF; --surface2:#F7F8FC; --ink:#141B2E; --muted:#596379; --line:#DCE1EC;
-  --gold:#E8A100; --gold-ink:#9A6400; --coral:#E63946; --blue:#2E7FD6; --purple:#7B2CBF; --teal:#12907E; --navy:#1B2A4E;
-  --ok:#1E9E4A; --ok-bg:#E3F6EA; --bad:#D62828; --bad-bg:#FCE6E6; --hint-bg:#FFF4D9;
+  --gold:#E8A100; --gold-ink:#925F00; --coral:#E42836; --blue:#2878CD; --purple:#7B2CBF; --teal:#118574; --navy:#1B2A4E;
+  --coral-ink:#CF1A28; --blue-ink:#246BB8; --teal-ink:#0F7869; --purple-ink:#7B2CBF;
+  --ok:#177A39; --ok-bg:#E3F6EA; --bad:#D62828; --bad-bg:#FCE6E6; --hint-bg:#FFF4D9;
   --silver:#9AA4B5; --bronze:#C0773A;
   --display:"Archivo","Arial Narrow",Arial,sans-serif; --body:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;
   --r:14px; --shadow:0 1px 2px rgba(20,27,46,.06),0 6px 20px rgba(20,27,46,.07);
@@ -15,11 +28,13 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0C1220; --surface:#161F34; --surface2:#1C2640; --ink:#EAF0FB; --muted:#9AA6BF; --line:#2B3654;
   --gold:#FFB81F; --gold-ink:#FFC94D; --coral:#FF5C68; --blue:#5AA2F0; --purple:#B07CE8; --teal:#2EC4AC; --navy:#8FA6D9;
+  --coral-ink:#FF5C68; --blue-ink:#5AA2F0; --teal-ink:#2EC4AC; --purple-ink:#B380E9; --on-lc:#0C1220;
   --ok:#3DD47A; --ok-bg:#12341F; --bad:#FF6B6B; --bad-bg:#3A1A1E; --hint-bg:#3A2F10; --silver:#B8C1D1; --bronze:#E09257;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0C1220; --surface:#161F34; --surface2:#1C2640; --ink:#EAF0FB; --muted:#9AA6BF; --line:#2B3654;
   --gold:#FFB81F; --gold-ink:#FFC94D; --coral:#FF5C68; --blue:#5AA2F0; --purple:#B07CE8; --teal:#2EC4AC; --navy:#8FA6D9;
+  --coral-ink:#FF5C68; --blue-ink:#5AA2F0; --teal-ink:#2EC4AC; --purple-ink:#B380E9; --on-lc:#0C1220;
   --ok:#3DD47A; --ok-bg:#12341F; --bad:#FF6B6B; --bad-bg:#3A1A1E; --hint-bg:#3A2F10; --silver:#B8C1D1; --bronze:#E09257;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); color-scheme:dark}
 *{box-sizing:border-box}
@@ -28,8 +43,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17p
 h1,h2,h3{font-family:var(--display);font-stretch:125%;line-height:1.1;text-wrap:balance;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.lc-gold{--lc:var(--gold);--lc-ink:var(--gold-ink)} .lc-coral{--lc:var(--coral);--lc-ink:var(--coral)} .lc-blue{--lc:var(--blue);--lc-ink:var(--blue)}
-.lc-purple{--lc:var(--purple);--lc-ink:var(--purple)} .lc-teal{--lc:var(--teal);--lc-ink:var(--teal)} .lc-navy{--lc:var(--navy);--lc-ink:var(--navy)}
+.lc-gold{--lc:var(--gold);--lc-ink:var(--gold-ink);--on-lc:#1B2A4E} .lc-coral{--lc:var(--coral);--lc-ink:var(--coral-ink)} .lc-blue{--lc:var(--blue);--lc-ink:var(--blue-ink)}
+.lc-purple{--lc:var(--purple);--lc-ink:var(--purple-ink)} .lc-teal{--lc:var(--teal);--lc-ink:var(--teal-ink)} .lc-navy{--lc:var(--navy);--lc-ink:var(--navy)}
 
 /* top bar */
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -52,7 +67,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .namebox input{flex:1 1 180px;min-width:0;font:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--surface2);color:var(--ink)}
 .btn{border:0;border-radius:12px;padding:12px 20px;font-weight:700;background:var(--ink);color:var(--bg);display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:transform .12s}
 .btn:active{transform:scale(.97)} .btn[disabled]{opacity:.4;cursor:not-allowed}
-.btn.lc{background:var(--lc);color:#fff} .lc-gold .btn.lc{color:#1B2A4E}
+.btn.lc{background:var(--lc);color:var(--on-lc,#fff)} .lc-gold .btn.lc{color:#1B2A4E}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
 
 /* podium */
@@ -69,9 +84,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:22px}
 .lcard{position:relative;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:18px;display:grid;gap:8px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s;min-width:0}
 .lcard:hover{transform:translateY(-3px);border-color:var(--lc)}
-.lcard .num{width:42px;height:42px;border-radius:12px;background:var(--lc);color:#fff;font-family:var(--display);font-weight:900;font-size:22px;display:grid;place-items:center}
+.lcard .num{width:42px;height:42px;border-radius:12px;background:var(--lc);color:var(--on-lc,#fff);font-family:var(--display);font-weight:900;font-size:22px;display:grid;place-items:center}
 .lc-gold .lcard .num,.lcard.lc-gold .num{color:#1B2A4E}
-.lcard h3{font-size:19px;font-weight:800}
+.lcard h2{font-size:19px;font-weight:800}
 .lcard p{margin:0;color:var(--muted);font-size:15px}
 .lcard .meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
 .meter{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;border:1px solid var(--line)}
@@ -82,14 +97,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 /* lesson view */
 .lhead{display:grid;gap:10px;padding-block:18px 12px}
 .lhead .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.tag{background:var(--lc);color:#fff;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.tag{background:var(--lc);color:var(--on-lc,#fff);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .lc-gold .tag{color:#1B2A4E}
 .lhead h1{font-size:clamp(26px,5vw,38px);font-weight:900}
 .dots{display:flex;gap:6px;flex-wrap:wrap}
 .dots i{width:30px;height:8px;border-radius:99px;background:var(--line)}
 .dots i.done{background:var(--lc)} .dots i.now{background:var(--lc);opacity:.45}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(16px,3vw,26px);display:grid;gap:16px;min-width:0}
-.card h2{font-size:22px;font-weight:800;display:flex;gap:10px;align-items:center}
+.card h2,.finish h1{font-size:22px;font-weight:800;display:flex;gap:10px;align-items:center}
 .card h2 .tn{font-size:13px;font-family:var(--body);font-weight:700;color:var(--lc-ink);border:2px solid var(--lc);border-radius:99px;padding:1px 9px;font-stretch:100%}
 .instr{margin:0;color:var(--muted)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px dashed var(--line);padding-top:14px}
@@ -113,7 +128,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .compact .q{grid-template-columns:minmax(0,1fr) auto;align-items:center}
 @media (max-width:640px){.compact .q{grid-template-columns:1fr}}
 .compact .opt{padding:6px 11px;font-size:15px}
-.qn{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--lc);color:#fff;font-size:13px;font-weight:700;margin-right:8px;padding:0 6px}
+.qn{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--lc);color:var(--on-lc,#fff);font-size:13px;font-weight:700;margin-right:8px;padding:0 6px}
 .lc-gold .qn{color:#1B2A4E}
 
 .sent{line-height:2.3}
@@ -157,7 +172,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 /* finish + report */
 .finish{text-align:center;justify-items:center}
 .finish .medal{width:120px;font-size:34px}
-.finish h2{justify-content:center;font-size:30px}
+.finish h2,.finish h1{justify-content:center;font-size:30px}
 .stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .stat{border:1px solid var(--line);border-radius:12px;padding:10px 16px;background:var(--surface2);min-width:110px}
 .stat b{display:block;font-family:var(--display);font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
@@ -169,7 +184,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .ctable td,.ctable th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
 .ctable td:last-child,.ctable th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.12em;background:var(--surface2);border:1px dashed var(--line);border-radius:8px;padding:6px 12px;display:inline-block}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(120%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;transition:transform .3s;z-index:20;max-width:calc(100% - 32px);text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(calc(100% + 40px + env(safe-area-inset-bottom,0px)));background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;transition:transform .3s;z-index:20;max-width:calc(100% - 32px);text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:30}
 .pop{animation:pop .35s ease}
@@ -184,8 +199,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .passage{border:2px solid var(--lc);border-radius:14px;background:color-mix(in srgb,var(--lc) 6%,var(--surface));padding:4px 16px 8px}
 .passage summary{cursor:pointer;font-weight:700;padding:8px 0;color:var(--lc-ink);font-family:var(--display);font-stretch:112%}
 .passage p{margin:8px 0;line-height:1.65}
-.passage .pl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lc);color:#fff;font-size:12px;margin-right:8px}
-.btn.dl{justify-self:start;text-decoration:none;background:var(--blue);color:#fff}
+.passage .pl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lc);color:var(--on-lc,#fff);font-size:12px;margin-right:8px}
+.btn.dl{justify-self:start;text-decoration:none;background:var(--blue);color:var(--on-lc,#fff)}
 .audiobox{display:grid;gap:10px;border:2px dashed var(--lc);border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--lc) 6%,var(--surface))}
 .arow{display:flex;flex-wrap:wrap;gap:8px}
 .abtn{padding:10px 16px}
@@ -194,7 +209,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .tipbox{background:var(--hint-bg);border-radius:12px;padding:10px 14px;font-size:15px}
 </style>
 
-<div class="bar"><div class="in">
+<div class="bar" role="banner"><div class="in">
   <a class="brand" href="#home" style="color:inherit;text-decoration:none"><span class="dot" aria-hidden="true">★</span><span>GRADE 8 · UNIT 8 QUEST</span></a>
   <span class="chip" id="nameChip" hidden></span>
   <span class="chip xp" title="Experience points">XP <b id="xp">0</b></span>
@@ -302,7 +317,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const norm = s => String(s).toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
-const PAIRCOL = ['#E63946', '#2E7FD6', '#12907E', '#7B2CBF', '#E8A100', '#C0773A', '#D6336C', '#0B7285', '#5F3DC4', '#2B8A3E'];
+const PAIRCOL = ['#E42836', '#2878CD', '#118574', '#7B2CBF', '#9E6D00', '#A76732', '#D6336C', '#0B7285', '#5F3DC4', '#2A873D'];
 
 /* ---------- storage (per-viewer convenience) ---------- */
 const KEY = META.key + '.v1';
@@ -360,7 +375,7 @@ function home() {
   nb.innerHTML = `<label for="nm">Your name</label><input id="nm" autocomplete="name" maxlength="40" placeholder="First and last name" value="${esc(S.name)}"><button class="btn" type="submit">${S.name ? 'Update' : 'Start'}</button>`;
   nb.onsubmit = e => { e.preventDefault(); S.name = $('#nm').value.trim(); save(); renderName(); toast(S.name ? 'Welcome, ' + S.name + '!' : 'Name cleared'); sfx.tap(); };
   hero.append(nb);
-  const pod = el('div', 'podium'); pod.setAttribute('aria-label', `Medals: ${done} of ${total}`);
+  const pod = el('div', 'podium'); pod.setAttribute('role', 'img'); pod.setAttribute('aria-label', `Medals: ${done} of ${total}`);
   const hs = [70, 52, 86, 40, 62, 46];
   LESSONS.forEach((l, i) => {
     const b = S.best[l.id], m = b ? medalOf(b.pct) : '';
@@ -375,7 +390,7 @@ function home() {
     const b = S.best[l.id], m = b ? medalOf(b.pct) : '';
     const c = el('button', 'lcard lc-' + l.col);
     c.innerHTML = `<div class="num">${l.num}</div>${m ? `<div class="medal mini m-${m}" aria-hidden="true"></div>` : ''}
-      <h3>${esc(l.title)}</h3><p>${esc(l.sub)} · ${l.tasks.length} tasks</p>
+      <h2>${esc(l.title)}</h2><p>${esc(l.sub)} · ${l.tasks.length} tasks</p>
       <div class="meter"><i style="width:${b ? b.pct : 0}%"></i></div>
       <div class="meta"><span>${b ? 'Best: ' + b.pct + '%' : 'Not started'}</span><span style="color:var(--lc-ink)">${b ? medalName[m] : 'Play →'}</span></div>`;
     c.onclick = () => { location.hash = l.id; };
@@ -401,7 +416,7 @@ function drawTask() {
   app.innerHTML = ''; app.className = 'wrap lc-' + L.col; scrollTo(0, 0);
   const h = el('header', 'lhead');
   h.innerHTML = `<div class="row"><a href="#home" class="chip" style="color:inherit;text-decoration:none">← All lessons</a><span class="tag">Lesson ${L.num}</span></div>
-    <h1>${esc(L.title)}</h1><div class="dots" aria-label="Task ${ti + 1} of ${L.tasks.length}">${L.tasks.map((t, i) => `<i class="${i < ti ? 'done' : i === ti ? 'now' : ''}"></i>`).join('')}</div>`;
+    <h1>${esc(L.title)}</h1><div class="dots" role="img" aria-label="Task ${ti + 1} of ${L.tasks.length}">${L.tasks.map((t, i) => `<i class="${i < ti ? 'done' : i === ti ? 'now' : ''}"></i>`).join('')}</div>`;
   app.append(h);
   const card = el('section', 'card pop');
   card.innerHTML = `<h2><span class="tn">${ti + 1}/${L.tasks.length}</span>${esc(T.title)}</h2><p class="instr">${esc(T.instr)}</p>`;
@@ -459,7 +474,7 @@ function finishLesson() {
   const c = el('section', 'card finish pop');
   const next = LESSONS[LESSONS.indexOf(L) + 1];
   c.innerHTML = `<span class="tag">Lesson ${L.num} complete</span><div class="medal ${m ? 'm-' + m : ''}">${m ? '★' : L.num}</div>
-    <h2>${m ? medalName[m] + ' medal!' : 'Keep training!'}</h2>
+    <h1>${m ? medalName[m] + ' medal!' : 'Keep training!'}</h1>
     <p class="instr">${m === 'gold' ? 'World-record performance. You are a role model!' : m ? 'Great effort. Play again to upgrade your medal.' : 'Every champion starts somewhere. Review the slides and try again.'}</p>
     <div class="stats"><div class="stat"><b>${pct}%</b><span>score</span></div><div class="stat"><b>${RUN.firstTry}</b><span>right first time</span></div><div class="stat"><b>${Math.round(S.xp)}</b><span>total XP</span></div></div>
     <div class="actions" style="justify-content:center;border:0"></div>`;
@@ -484,13 +499,13 @@ WIDGETS.mcq = WIDGETS.sort = (T, body, card) => {
   if (T.timer) { W.stop = timer(T.timer, card); }
   items.forEach((it, i) => {
     const q = el('div', 'q'); const qt = el('div', 'qt', `<span class="qn">${isSort ? i + 1 : String.fromCharCode(97 + i)}</span>${md(it[0])}`);
-    const o = el('div', 'opts'); const btns = it[1].map((t, k) => { const b = el('button', 'opt', esc(t)); b.type = 'button'; b.onclick = () => { if (W.locked[i]) return; sel[i] = k; btns.forEach(x => x.classList.toggle('sel', x === b)); q.classList.remove('bad'); sfx.tap(); }; o.append(b); return b; });
+    const o = el('div', 'opts'); const btns = it[1].map((t, k) => { const b = el('button', 'opt', esc(t)); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.onclick = () => { if (W.locked[i]) return; sel[i] = k; btns.forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-pressed', x === b); }); q.classList.remove('bad'); sfx.tap(); }; o.append(b); return b; });
     q.append(qt, o); wrap.append(q); rows.push({ q, btns, it });
   });
   body.append(wrap);
   W.ready = () => sel.every((s, i) => s !== null || W.locked[i]);
   W.grade = () => rows.map((r, i) => { if (W.locked[i]) return true; const ok = sel[i] === r.it[2]; r.q.classList.add(ok ? 'ok' : 'bad'); r.q.classList.remove(ok ? 'bad' : 'ok'); if (ok) why(r); return ok; });
-  W.retry = () => rows.forEach((r, i) => { if (!W.locked[i]) { sel[i] = null; r.btns.forEach(b => b.classList.remove('sel')); } });
+  W.retry = () => rows.forEach((r, i) => { if (!W.locked[i]) { sel[i] = null; r.btns.forEach(b => { b.classList.remove('sel'); b.setAttribute('aria-pressed', 'false'); }); } });
   W.reveal = () => rows.forEach((r, i) => { if (!W.locked[i]) { r.btns[r.it[2]].classList.add('right'); if (sel[i] !== null && sel[i] !== r.it[2]) r.btns[sel[i]].classList.add('wrong'); why(r); } });
   W.lockAll = () => rows.forEach(r => r.btns.forEach(b => b.disabled = true));
   function why(r) { if (r.it[3] && !r.q.querySelector('.why')) r.q.append(el('div', 'why', esc(r.it[3]))); }
@@ -537,7 +552,7 @@ WIDGETS.bank = (T, body) => {
   });
   body.append(bank, wrap);
   function setActive(i) { active = i; gaps.forEach((g, k) => g.classList.toggle('active', k === i)); }
-  function sync() { chips.forEach(c => c.b.classList.toggle('used', fill.includes(c.w))); }
+  function sync() { chips.forEach(c => c.b.classList.toggle('used', fill.includes(c.w))); gaps.forEach((g, k) => g.setAttribute('aria-label', 'gap ' + (k + 1) + (fill[k] ? ': ' + fill[k] : ''))); }
   function place(w) {
     if (fill.includes(w)) { toast('Already used – tap its gap to remove it'); return; }
     if (active == null || W.locked[active]) { active = fill.findIndex((f, i) => !f && !W.locked[i]); if (active < 0) return; }
