@@ -11,6 +11,7 @@ Designed by Jibber Ahmed Mohammed — B.Ed, M.A, TKT and TESOL certified.
 | Section | Address | What it holds |
 |---|---|---|
 | Home | `/` | The library of every resource, search, find-by-unit table, notes for teachers |
+| My learning | [`/my-learning/`](https://abuahmedjibber-maker.github.io/igcse-platform/my-learning/) | Every saved result in one place, what to do next, a report for the teacher, backup file |
 | Study app | [`/app/`](https://abuahmedjibber-maker.github.io/igcse-platform/app/) | Course, skill labs, mock exams, vocabulary bank, model answers, progress |
 | Interactive lessons | [`/lessons/`](https://abuahmedjibber-maker.github.io/igcse-platform/lessons/) | 20 coursebook units (Grades 8–9) as classroom lessons, with PowerPoints |
 | Live worksheets | [`/worksheets/`](https://abuahmedjibber-maker.github.io/igcse-platform/worksheets/) | Six interactive worksheets per unit, with medals |
@@ -32,6 +33,8 @@ Companion game: https://abuahmedjibber-maker.github.io/igcse-game/
 - `assets/platform.js` — the slim navigation bar on every content page (school mark, breadcrumb back to the section, link to all resources). Add it to a new page with
   `<script src="../../assets/platform.js" defer></script>` before `</head>` (adjust `../` to the page's depth).
 - `tools/build_home.py` — after adding or renaming pages, run `python3 tools/build_home.py` to refresh the home page's counts, unit table and search index, and `sitemap.xml`.
+  It also writes `assets/catalog.js`, which tells My learning where each page saves its result. Pages marked `noindex` (such as the final papers) are never listed.
+- `assets/progress.js` — reads the results each activity saves. It never changes them.
 - `tools/add_meta.py` — run `python3 tools/add_meta.py` to give new pages their description, favicon and link-preview tags.
 
 ## Note on Cambridge

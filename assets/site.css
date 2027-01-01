@@ -54,13 +54,13 @@ button,input,select{font:inherit;color:inherit}
 .brand b{display:block;font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
 .brand small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);white-space:nowrap}
 .nav{display:flex;align-items:center;gap:2px;margin-left:auto}
-.nav a{font-size:14.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:9px 12px;border-radius:10px;white-space:nowrap}
+.nav a{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;padding:9px 9px;border-radius:10px;white-space:nowrap}
 .nav a:hover{color:var(--ink);background:var(--surface-2)}
 .nav a[aria-current="page"]{color:var(--navy);background:var(--surface-2)}
 .nav .btn{margin-left:8px}
 .nav a.btn-primary,.nav a.btn-primary:hover{color:#fff;background:var(--red)}
 .nav a.btn-primary:hover{background:var(--red-2)}
-@media (max-width:1020px){
+@media (max-width:1180px){
   .hdr{flex-wrap:wrap;gap:6px 14px;padding-top:10px}
   .nav{order:3;width:calc(100% + 2 * var(--gutter));margin:0 calc(-1 * var(--gutter));padding:0 calc(var(--gutter) - 6px) 8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
     -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}

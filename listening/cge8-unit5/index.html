@@ -152,7 +152,7 @@ function mark(){submitted=true;if(playing){au.pause();au.onended()}let s=0,parts
 document.body.classList.add('done');const pct=Math.round(s/Q.length*100);const band=pct>=85?'Excellent':pct>=70?'Very good':pct>=55?'Good':pct>=40?'Satisfactory':'Keep practising';
 $('#res').innerHTML=`<div style="color:var(--muted)">${esc($('#nm').value)}${$('#cl').value?' · '+esc($('#cl').value):''} · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</div><div class="score">${s}<small> / ${Q.length}</small></div><div class="band">${band} · ${pct}%</div><div class="split"><div><b>${parts[0]}/8</b>Short extracts</div><div><b>${parts[1]}/6</b>Sentence completion</div><div><b>${parts[2]}/6</b>Multiple choice</div></div><p style="color:var(--muted);font-size:14px;margin:14px 0 0">Scroll up to see the correct answers. Show this result to your teacher.</p>`;
 $('#res').scrollIntoView({behavior:'smooth',block:'center'});$('#sub').disabled=true;$('#sub').textContent='Submitted';$('#printB').classList.remove('hidden');$('#cnt').textContent=`Score: ${s} / ${Q.length}`;
-try{localStorage.setItem('lis_u'+D.n+'_done',JSON.stringify({s,n:$('#nm').value,t:Date.now()}))}catch(e){}}
+try{const pk='lis-listening-cge8-unit5-v1',pv=JSON.parse(localStorage.getItem(pk)||'null');localStorage.setItem(pk,JSON.stringify({s,m:Q.length,best:Math.max(s,pv&&pv.best||0),n:$('#nm').value,t:Date.now()}))}catch(e){}}
 $('#printB').onclick=()=>window.print();
 // speaking
 const S=$('#speak');let tmr=null;

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My learning · IGCSE Educational Platform</title>
+<meta name="description" content="See your results from every lesson, test, writing studio and grammar lab in one place, and find out what to study next. Everything stays on your own device.">
+<link rel="canonical" href="https://abuahmedjibber-maker.github.io/igcse-platform/my-learning/">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IGCSE Educational Platform">
+<meta property="og:title" content="My learning">
+<meta property="og:url" content="https://abuahmedjibber-maker.github.io/igcse-platform/my-learning/">
+<meta property="og:image" content="https://abuahmedjibber-maker.github.io/igcse-platform/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* My learning: summary in the hero, then "do next", then the unit map, then results */
+.hero.compact .hero-inner{max-width:none}
+.next{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));list-style:none;margin:0;padding:0}
+.next .item{align-items:center}
+.next .why{display:block;margin-bottom:4px;font-size:13px;font-weight:700;color:var(--c)}
+.skills{display:grid;gap:0;margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
+.skills li{display:grid;grid-template-columns:150px 1fr 130px 110px;gap:18px;align-items:center;padding:15px 20px;border-bottom:1px solid var(--line-2)}
+.skills li:last-child{border-bottom:0}
+.skills a{font-weight:800;color:var(--c);text-decoration:none}.skills a:hover{text-decoration:underline}
+.track{height:10px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.track i{display:block;height:100%;min-width:0;border-radius:9px;background:var(--c)}
+.skills span{font-size:14.5px;color:var(--muted);font-variant-numeric:tabular-nums}.skills span b{color:var(--ink)}
+.map td,.map th{text-align:center}.map td:nth-child(-n+2),.map th:nth-child(-n+2){text-align:left}
+.map{min-width:760px}
+.cell{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:34px;padding:4px 9px;border-radius:9px;font-size:13.5px;font-weight:700;
+  text-decoration:none;border:1.5px solid var(--line);color:var(--muted);background:var(--surface);font-variant-numeric:tabular-nums}
+.cell:hover{border-color:var(--navy);color:var(--ink)}
+.cell+.cell{margin-left:4px}
+.cell.started{border-color:var(--gold);background:var(--gold-soft);color:var(--gold-ink)}
+.cell.low{border-color:#E7A9B3;background:var(--red-soft);color:var(--red-2)}
+.cell.good{border-color:#9ED3BA;background:var(--ok-soft);color:#0E5E39}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.key li{display:flex;align-items:center;gap:7px}.key i{width:16px;height:16px;border-radius:5px;border:1.5px solid var(--line);background:var(--surface)}
+.key .started{border-color:var(--gold);background:var(--gold-soft)}.key .low{border-color:#E7A9B3;background:var(--red-soft)}.key .good{border-color:#9ED3BA;background:var(--ok-soft)}
+.res{min-width:560px;table-layout:auto}.res td:last-child,.res th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.res a{color:var(--navy);font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.say{min-height:1.5em;margin:14px 0 0;font-weight:600;color:var(--muted)}
+.say.bad{color:var(--red-2)}
+.blank{max-width:640px}.blank p{color:var(--muted);font-size:17px}
+.blank .tools{margin-top:20px}
+[hidden]{display:none!important}
+@media (max-width:760px){
+  .map,.res{min-width:0}
+  .map tbody tr{display:grid!important;grid-template-columns:repeat(4,1fr);gap:10px 8px;padding:16px}
+  .map tbody td{display:block!important;padding:0!important;border:0!important;text-align:left!important}
+  .map tbody td:nth-child(1){grid-column:1}.map tbody td:nth-child(2){grid-column:2/-1}
+  .map tbody td:nth-child(6){grid-column:1/-1;order:9}
+  .map tbody td::before{content:attr(data-l)!important;display:block;margin:0 0 4px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0;text-transform:none}
+  .map tbody td:nth-child(-n+2)::before{display:none!important}
+  .map .cell{min-width:0;width:100%;min-height:44px;margin:0}.map tbody td:nth-child(6) .cell{width:calc(25% - 6px)}.map tbody td:nth-child(6) .cell+.cell{margin-left:8px}
+  .res tbody tr{display:grid!important;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 16px}
+  .res tbody td{display:block!important;padding:0!important;border:0!important}.res tbody td::before{content:none!important}
+  .res tbody td:nth-child(1){grid-column:1}.res tbody td:nth-child(4){grid-column:2;grid-row:1;font-weight:800}
+  .res tbody td:nth-child(2){display:none!important}.res tbody td:nth-child(3){grid-column:1/-1;color:var(--muted);font-size:14px}
+}
+.map tr:not(:last-child),.res tr:not(:last-child){border-bottom:1px solid var(--line-2)}
+.grade-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+@media (max-width:700px){.skills li{grid-template-columns:1fr auto;gap:8px 14px}.skills .track{grid-column:1/-1;order:3}.skills span:last-child{display:none}}
+@media print{.site-header,.site-footer,.skip,.noprint,.tools,.grade-tabs{display:none!important}.hero{color:#000!important;background:none!important}.hero h1,.hero .lead,.stats b,.stats span{color:#000!important}.stats div{background:none!important}.section{padding:18px 0}.hero .hero-inner{padding:0}.matrix-wrap{overflow:visible}.map,.res{min-width:0;font-size:11px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="../"><img src="../assets/lis-mark-96.png" alt="" width="44" height="44">
+      <span><b>IGCSE Educational Platform</b><small>London International Schools – Sudan</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./" aria-current="page">My learning</a>
+      <a href="../app/">Study app</a>
+      <a href="../lessons/">Lessons</a>
+      <a href="../listening/">Listening</a>
+      <a href="../reading-tests/">Reading</a>
+      <a href="../writing-tasks/">Writing</a>
+      <a href="../grammar/">Grammar</a>
+      <a class="btn btn-primary btn-sm" href="../#library">All resources</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero compact" aria-labelledby="h1">
+  <div class="wrap"><div class="hero-inner">
+    <h1 id="h1">My learning</h1>
+    <p class="lead" id="lead">Your results from every activity on the platform, in one place.</p>
+    <div class="stats" id="stats" aria-label="Your totals" hidden></div>
+  </div></div>
+</section>
+
+<main id="main">
+  <noscript><section class="section"><div class="wrap"><p>This page needs JavaScript to read the results saved on your device.</p></div></section></noscript>
+
+  <section class="section" id="empty" hidden><div class="wrap blank">
+    <h2>Nothing here yet</h2>
+    <p>Finish any lesson, test or worksheet on this device and your result appears here. A reading test is a good first step: it takes about 40 minutes and marks itself.</p>
+    <div class="tools"><a class="btn btn-primary" href="../reading-tests/">Choose a reading test</a><a class="btn btn-quiet" href="../#units">Find my unit</a></div>
+  </div></section>
+
+  <div id="full" hidden>
+  <section class="section" aria-labelledby="nextH"><div class="wrap">
+    <div class="section-head"><div><h2 id="nextH">Do next</h2><p class="sub" id="nextSub">Chosen from your own results.</p></div></div>
+    <ul class="next" id="next"></ul>
+  </div></section>
+
+  <section class="section alt" aria-labelledby="skH"><div class="wrap">
+    <div class="section-head"><div><h2 id="skH">Progress by skill</h2><p class="sub">The bar shows how many activities you have finished. The average uses your latest or best saved score.</p></div></div>
+    <ul class="skills" id="skills"></ul>
+  </div></section>
+  </div>
+
+  <section class="section" aria-labelledby="mapH"><div class="wrap">
+    <div class="section-head"><div><h2 id="mapH">Unit map</h2><p class="sub">Every activity for the 20 coursebook units. Choose any box to open it.</p></div></div>
+    <div class="grade-tabs" role="group" aria-label="Choose a grade">
+      <button class="filter" data-g="8" aria-pressed="true" type="button">Grade 8 · Units 1–10</button>
+      <button class="filter" data-g="9" aria-pressed="false" type="button">Grade 9 · Units 11–20</button>
+    </div>
+    <div class="matrix-wrap" tabindex="0" role="region" aria-labelledby="mapH"><table class="matrix map">
+      <thead><tr><th scope="col" style="width:78px">Unit</th><th scope="col">Topic</th><th scope="col">Lesson</th><th scope="col">Worksheets</th><th scope="col">Listening</th><th scope="col" style="width:30%">Reading</th><th scope="col">Writing</th></tr></thead>
+      <tbody id="map"></tbody></table></div>
+    <ul class="key"><li><i></i>Not started</li><li><i class="started"></i>In progress</li><li><i class="low"></i>Finished, under 60%: try again</li><li><i class="good"></i>Finished, 60% or more</li></ul>
+  </div></section>
+
+  <section class="section alt" id="resSec" aria-labelledby="resH" hidden><div class="wrap">
+    <div class="section-head"><div><h2 id="resH">All my results</h2><p class="sub">Writing scores come from the checklist. Your teacher gives the final mark.</p></div></div>
+    <div class="matrix-wrap" tabindex="0" role="region" aria-labelledby="resH"><table class="matrix res"><thead><tr><th scope="col">Activity</th><th scope="col">Skill</th><th scope="col">Result</th><th scope="col">Score</th></tr></thead><tbody id="res"></tbody></table></div>
+  </div></section>
+
+  <section class="section noprint" aria-labelledby="keepH"><div class="wrap">
+    <div class="section-head"><div><h2 id="keepH">Share or move my results</h2><p class="sub">Results are saved only in this browser. Send a report to your teacher, or save a file and load it on another phone or computer.</p></div></div>
+    <div class="tools">
+      <button class="btn btn-primary" id="copy" type="button">Copy report for my teacher</button>
+      <button class="btn btn-quiet" id="print" type="button">Print or save as PDF</button>
+      <button class="btn btn-quiet" id="save" type="button">Save my results to a file</button>
+      <button class="btn btn-quiet" id="load" type="button">Load results from a file</button>
+      <input type="file" id="file" accept="application/json,.json" hidden aria-label="Results file">
+    </div>
+    <p class="say" id="say" role="status"></p>
+  </div></section>
+</main>
+
+<footer class="site-footer"><div class="wrap"><div class="legal" style="margin-top:0">
+  <p><b>Privacy.</b> No accounts, adverts or tracking. This page only reads what is already saved in your own browser.</p>
+  <p>© 2026 Jibber Ahmed Mohammed · London International Schools – Sudan</p>
+</div></div></footer>
+
+<script src="../assets/catalog.js"></script>
+<script src="../assets/progress.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $=function(i){return document.getElementById(i);}, P=window.LISProgress, UN=window.LIS_UNITS||{};
+  var SK={"lessons":["Lessons","--c-lessons"],"worksheets":["Worksheets","--c-worksheets"],"listening":["Listening","--c-listening"],
+    "reading-tests":["Reading","--c-reading"],"writing-tasks":["Writing","--c-writing"],"grammar":["Grammar","--c-grammar"],
+    "speaking":["Speaking","--c-speaking"],"geography6":["Geography 6","--c-geo"]};
+  var PASS=60, ALL=[], name="", grade="8";
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function avg(a){return a.length?Math.round(a.reduce(function(t,x){return t+x.r.pct;},0)/a.length):null;}
+  function full(x){return x.n&&x.s!=="geography6"&&!/Unit \d/.test(x.t)?"Unit "+x.n+" · "+x.t:x.t;}
+  function low(x){return x.r.state==="done"&&x.r.pct<PASS;}
+
+  function read(){
+    ALL=(window.LIS_CATALOG||[]).filter(function(c){return SK[c.s];}).map(function(c){var x={};for(var k in c)x[k]=c[k];x.r=P.read(c);return x;});
+    name=P.name();
+  }
+
+  /* Do next: finish what is open, repeat the weakest, then the next activity of the current unit, then the quietest skill. */
+  function plan(){
+    var out=[],seen={};
+    function add(x,why){if(x&&!seen[x.u]&&out.length<4){seen[x.u]=1;out.push({x:x,why:why});}}
+    ALL.filter(function(x){return x.r.state==="started";}).slice(0,2).forEach(function(x){add(x,"Finish this · "+x.r.note.charAt(0).toLowerCase()+x.r.note.slice(1));});
+    ALL.filter(low).sort(function(a,b){return a.r.pct-b.r.pct;}).slice(0,1).forEach(function(x){add(x,"Try again · you scored "+x.r.pct+"%");});
+    var act={};ALL.forEach(function(x){if(x.n&&x.g&&/^[89]$/.test(x.g)&&x.r.state!=="new")act[x.n]=(act[x.n]||0)+1;});
+    var us=Object.keys(act).map(Number).sort(function(a,b){return b-a;});
+    for(var i=0;i<us.length&&out.length<3;i++){var u=us[i];
+      add(ALL.filter(function(x){return x.n===u&&/^[89]$/.test(x.g)&&x.r.state==="new";})[0],"Next in Unit "+u);}
+    var quiet=["listening","reading-tests","writing-tasks","grammar","speaking"].map(function(s){var a=ALL.filter(function(x){return x.s===s;});
+      return{s:s,a:a,p:a.filter(function(x){return x.r.state==="done";}).length/a.length};}).sort(function(a,b){return a.p-b.p;})[0];
+    if(quiet){var g=us.length?(us[0]>10?"9":"8"):"8",pool=quiet.a.filter(function(x){return x.r.state==="new";});
+      add(pool.filter(function(x){return x.g===g;})[0]||pool[0],"Your least practised skill");}
+    return out;
+  }
+
+  function cell(x,lab){
+    var a=el("a","cell");a.href="../"+x.u;var r=x.r,t;
+    if(r.state==="done"){a.className+=low(x)?" low":" good";t=r.pct+"%";}
+    else if(r.state==="started"){a.className+=" started";t=x.s==="worksheets"?r.note.charAt(0)+" / 6":"Open";}
+    else t="–";
+    a.textContent=t;a.title=x.t+(r.note?" · "+r.note:"");
+    a.setAttribute("aria-label",lab+", "+x.t+": "+(r.state==="new"?"not started":r.state==="started"?"in progress, "+r.note:r.pct+"%"));
+    return a;
+  }
+  function map(){
+    var b=$("map");b.textContent="";
+    var from=grade==="8"?1:11;
+    for(var u=from;u<from+10;u++){
+      var tr=el("tr");tr.appendChild(el("td","u","Unit "+u));tr.appendChild(el("td","t",UN[u]||""));
+      ["lessons","worksheets","listening","reading-tests","writing-tasks"].forEach(function(s){
+        var td=el("td");td.setAttribute("data-l",SK[s][0]);ALL.filter(function(x){return x.s===s&&x.n===u&&x.g===grade;}).forEach(function(x){td.appendChild(cell(x,SK[s][0]));});
+        if(!td.firstChild)td.textContent="–";tr.appendChild(td);});
+      b.appendChild(tr);
+    }
+  }
+
+  function draw(){
+    read();
+    var used=ALL.filter(function(x){return x.r.state!=="new";}),dn=ALL.filter(function(x){return x.r.state==="done";});
+    $("h1").textContent=name?name+"’s learning":"My learning";
+    $("empty").hidden=!!used.length;$("full").hidden=!used.length;$("resSec").hidden=!used.length;$("stats").hidden=!used.length;
+    ["copy","print","save"].forEach(function(i){$(i).disabled=!used.length;$(i).style.opacity=used.length?"":".5";});
+    var st=$("stats");st.textContent="";
+    [[dn.length,dn.length===1?"activity finished":"activities finished"],[used.length-dn.length,"in progress"],[dn.length?avg(dn)+"%":"–","average score"],[dn.filter(function(x){return x.r.pct>=90;}).length,"scored 90% or more"]].forEach(function(s){
+      var d=el("div");d.appendChild(el("b",null,s[0]));d.appendChild(el("span",null,s[1]));st.appendChild(d);});
+    var nx=$("next");nx.textContent="";
+    plan().forEach(function(p){var li=el("li"),a=el("a","item"),t=el("span");a.href="../"+p.x.u;a.style.setProperty("--c","var("+SK[p.x.s][1]+")");
+      t.appendChild(el("span","why",p.why));t.appendChild(el("b",null,full(p.x)));t.appendChild(el("small",null,SK[p.x.s][0]));a.appendChild(t);
+      var ar=el("span","arrow","→");ar.setAttribute("aria-hidden","true");a.appendChild(ar);li.appendChild(a);nx.appendChild(li);});
+    var sk=$("skills");sk.textContent="";
+    Object.keys(SK).forEach(function(s){
+      var a=ALL.filter(function(x){return x.s===s;}),d=a.filter(function(x){return x.r.state==="done";}),li=el("li"),l=el("a",null,SK[s][0]),tr=el("div","track"),i=el("i");
+      if(!a.length)return;
+      li.style.setProperty("--c","var("+SK[s][1]+")");l.href="../"+s+"/";i.style.width=(d.length/a.length*100)+"%";tr.appendChild(i);tr.setAttribute("aria-hidden","true");
+      var n=el("span");n.appendChild(el("b",null,d.length));n.appendChild(document.createTextNode(" of "+a.length+" finished"));
+      var v=el("span");if(d.length){v.appendChild(el("b",null,avg(d)+"%"));v.appendChild(document.createTextNode(" average"));}else v.textContent="No score yet";
+      [l,tr,n,v].forEach(function(e){li.appendChild(e);});sk.appendChild(li);});
+    map();
+    var rs=$("res");rs.textContent="";
+    used.forEach(function(x){var tr=el("tr"),td=el("td"),a=el("a",null,full(x));a.href="../"+x.u;td.appendChild(a);tr.appendChild(td);
+      tr.appendChild(el("td",null,SK[x.s][0]));tr.appendChild(el("td",null,x.r.state==="done"?(x.r.note||"Finished"):"In progress · "+x.r.note));
+      tr.appendChild(el("td",null,x.r.state==="done"?x.r.pct+"%":"–"));rs.appendChild(tr);});
+  }
+
+  function report(){
+    var dn=ALL.filter(function(x){return x.r.state==="done";}),op=ALL.filter(function(x){return x.r.state==="started";});
+    var L=["IGCSE Educational Platform – progress report","Student: "+(name||"(no name)"),"Date: "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),
+      "Finished: "+dn.length+" · In progress: "+op.length+(dn.length?" · Average: "+avg(dn)+"%":""),""];
+    Object.keys(SK).forEach(function(s){var a=dn.concat(op).filter(function(x){return x.s===s;});if(!a.length)return;L.push(SK[s][0].toUpperCase());
+      a.forEach(function(x){L.push("- "+full(x)+": "+(x.r.state==="done"?x.r.pct+"%"+(x.r.note?" ("+x.r.note+")":""):"in progress ("+x.r.note+")"));});L.push("");});
+    return L.join("\n").trim();
+  }
+  function say(t,bad){$("say").textContent=t;$("say").classList.toggle("bad",!!bad);}
+  function copyOld(t){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}a.remove();return ok;}
+  $("copy").onclick=function(){var t=report(),ok=function(){say("Report copied. Paste it into WhatsApp or an email.");},no=function(){if(copyOld(t))ok();else say("This browser blocked copying. Use Print or save as PDF instead.",true);};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,no);else no();};
+  $("print").onclick=function(){window.print();};
+  $("save").onclick=function(){
+    var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(P.owns(k))d[k]=localStorage.getItem(k);}
+    var b=new Blob([JSON.stringify({type:"lis-progress",version:1,saved:new Date().toISOString(),data:d})],{type:"application/json"}),a=document.createElement("a");
+    a.href=URL.createObjectURL(b);a.download="my-learning-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    say("File saved. On the other device, open this page and choose Load results from a file.");};
+  $("load").onclick=function(){$("file").click();};
+  $("file").onchange=function(){
+    var f=this.files[0],inp=this;if(!f)return;var r=new FileReader();
+    r.onload=function(){inp.value="";var o;try{o=JSON.parse(r.result);}catch(e){}
+      if(!o||o.type!=="lis-progress"||!o.data||typeof o.data!=="object"){say("That is not a results file from this page. Nothing was changed.",true);return;}
+      var ks=Object.keys(o.data).filter(function(k){return P.owns(k)&&typeof o.data[k]==="string";});
+      if(!ks.length){say("The file has no results in it. Nothing was changed.",true);return;}
+      if(!confirm("Load "+ks.length+" saved items? If an activity is saved on this device and in the file, the one in the file replaces it."))return;
+      var bad=0;ks.forEach(function(k){try{localStorage.setItem(k,o.data[k]);}catch(e){bad++;}});
+      draw();say(bad?"Only part of the file could be loaded: this browser has no space left.":"Results loaded.",!!bad);};
+    r.onerror=function(){say("The file could not be read.",true);};
+    r.readAsText(f);};
+  var tabs=document.querySelectorAll(".grade-tabs .filter");
+  function pick(g){grade=g;Array.prototype.forEach.call(tabs,function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-g")===g));});map();}
+  Array.prototype.forEach.call(tabs,function(b){b.onclick=function(){pick(b.getAttribute("data-g"));};});
+  draw();
+  var c9=ALL.filter(function(x){return x.r.state!=="new"&&x.g==="9";}).length,c8=ALL.filter(function(x){return x.r.state!=="new"&&x.g==="8";}).length;
+  if(c9>c8)pick("9");
+  window.addEventListener("pageshow",function(e){if(e.persisted)draw();});
+})();
+</script>
+</body>
+</html>
