@@ -33,8 +33,10 @@
       return ids.length >= 6 ? done(pc(avg, 100), "6 of 6 worksheets") : started(ids.length + " of 6 worksheets · " + avg + "%");
     },
     "listening": function (c) {
-      var r = json(c.k);
-      return r && num(r.best) !== null && num(r.m) ? done(pc(r.best, r.m), r.best + " / " + r.m) : NEW();
+      var r = json(c.k), d = json(c.k + "-draft"), n;
+      if (r && num(r.best) !== null && num(r.m)) return done(pc(r.best, r.m), r.best + " / " + r.m);
+      n = d && Array.isArray(d.a) ? filled(d.a) : 0;
+      return n ? started(n + (n === 1 ? " answer" : " answers") + " saved") : NEW();
     },
     "test": function (c) {
       var s = json(c.k);

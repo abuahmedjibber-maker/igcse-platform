@@ -217,12 +217,18 @@ function modal(title,body,{input=false,ok='OK',cancel=true}={}){return new Promi
 const prev=load();
 if(prev&&prev.name){st=prev;$('#nm').value=st.name;$('#cl').value=st.cls;
   $('#resumeNote').textContent=st.submitted?'You have already submitted – press Start to see your result.':'Your saved answers will be restored.';}
-$('#startBtn').onclick=()=>{
+$('#startBtn').onclick=async()=>{
   const n=$('#nm').value.trim(),c=$('#cl').value.trim();
   if(n.length<3){$('#startErr').textContent='Please write your full name.';return}
   if(!c){$('#startErr').textContent='Please write your class or grade.';return}
-  if(st.name&&st.name!==n){st={name:'',cls:'',ans:{},summary:'',start:0,submitted:false,res:null,cur:0}}
-  st.name=n;st.cls=c;if(!st.start)st.start=Date.now();save();
+  if(st.name&&st.name.toLowerCase().replace(/\s+/g,' ').trim()!==n.toLowerCase().replace(/\s+/g,' ')){
+    $('#mNo').textContent='Keep the work';
+    const fresh=await modal('Is this a new student?','This device has saved work by <b>'+esc(st.name)+'</b>. Keep the work if you only changed how the name is written. Starting again deletes it.',{ok:'Start again'});
+    $('#mNo').textContent='Cancel';
+    if(fresh)st={name:'',cls:'',ans:{},summary:'',start:0,submitted:false,res:null,cur:0};
+  }
+  st.name=n;st.cls=c;if(st.start&&!st.submitted){const q=Date.now()-(st.seen||Date.now());if(!st.seen&&Date.now()-st.start>TIME*1000)st.start=Date.now();else if(q>5000)st.start+=q}  /* the clock stops while the page is closed */
+  if(!st.start)st.start=Date.now();st.seen=Date.now();save();
   $('#startScreen').classList.add('hidden');
   if(st.submitted){showResults();return}
   openTest();
@@ -237,7 +243,9 @@ function startTimer(){
   clearInterval(tick);
   const upd=()=>{
     if(st.submitted){$('#timer').textContent='Submitted';return}
+    st.seen=Date.now();
     const left=TIME-Math.floor((Date.now()-st.start)/1000);
+    if(left%5===0)save();
     if(left<=0){$('#timer').textContent='00:00';clearInterval(tick);toast('Time is up – your answers have been submitted.');submit(true);return}
     const m=Math.floor(left/60),s=left%60;$('#timer').textContent='⏱ '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
     $('#timer').classList.toggle('low',left<300);

@@ -189,7 +189,8 @@ const Q=[
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),KEY="el098-grammar-1",L="ABCD",LIMIT=1800;
 let S=null,tick=0;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const save=()=>{try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}};
+const save=()=>{if(S&&S.set&&S.set.length<Q.length)return; /* practising mistakes never replaces the saved test */
+ try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}};
 const fresh=(name,sid,sec,mode,timed,set)=>({name,sid,sec,mode,timed,set,view:"quiz",i:0,ans:{},flag:{},ord:Object.fromEntries(set.map(q=>[q,shuf([0,1,2,3])])),t0:Date.now(),t1:0});
 const right=q=>S.ans[q]===0,score=()=>S.set.filter(right).length,secs=()=>Math.floor(((S.t1||Date.now())-S.t0)/1000),mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 const gaps=s=>esc(s).replace(/___/g,'<span class="gap" role="img" aria-label="gap"></span>');
