@@ -634,7 +634,7 @@ function body(i){
     h+=subh('Adjective order – two adjectives before a noun (more in Unit 19)')+`<div class="keybox"><span>Usual order: <b>opinion → size → physical quality → shape → colour</b> + noun</span></div>`;
     ORD.forEach((x,k)=>{h+=qk('t3o'+k,qn(k+1,x[0],pick('t3o'+k,x[1],true),'[¼]'))});
     h+=subh('Activity 3 – Complete the word-family table')+`<div class="keybox"><span>The first row is an example. You may not be able to fill all the gaps – a dash (—) means there is no common form.</span></div>`;
-    h+=`<div class="q"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;min-width:0">${WFH.map(x=>`<div style="font-weight:800;color:var(--teal-d);font-size:14px">${x}</div>`).join('')}${WF.map((r,i)=>r.map((c,j)=>Array.isArray(c)?`<div data-q="t3w${i}${j}" style="border:1.5px solid var(--line);border-radius:10px;padding:4px">${inp('t3w'+i+j,'…','padding:7px 8px;font-size:14.5px')}${fbDiv('t3w'+i+j)}</div>`:`<div style="padding:9px 8px;border-radius:10px;background:${c?'var(--teal-l)':'#f3f5f5'};font-weight:700;font-size:14.5px;color:${c?'var(--teal-d)':'var(--mut)'}">${c||'—'}</div>`).join('')).join('')}</div></div>`;
+    h+=`<div class="q" style="overflow-x:auto"><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-width:460px">${WFH.map(x=>`<div style="font-weight:800;color:var(--teal-d);font-size:14px">${x}</div>`).join('')}${WF.map((r,i)=>r.map((c,j)=>Array.isArray(c)?`<div data-q="t3w${i}${j}" style="border:1.5px solid var(--line);border-radius:10px;padding:4px">${inp('t3w'+i+j,'…','padding:7px 8px;font-size:14.5px')}${fbDiv('t3w'+i+j)}</div>`:`<div style="padding:9px 8px;border-radius:10px;background:${c?'var(--teal-l)':'#f3f5f5'};font-weight:700;font-size:14.5px;color:${c?'var(--teal-d)':'var(--mut)'}">${c||'—'}</div>`).join('')).join('')}</div></div>`;
     h+=subh('Activity 4 – Change the nouns to adjectives and complete the sentences')+`<div class="keybox"><span>Box: extinction · accident · slowness · challenge · versatility · location</span></div>`;
     A4.forEach((x,k)=>{h+=qk('t3f'+k,qn(x[0],`<i>${x[1]}</i>`,inp('t3f'+k,'adjective','max-width:260px'),'[⅓]'))});
     h+=subh('Activity 2 – One sentence about each animal, with at least two adjectives');
@@ -747,7 +747,7 @@ function rubBox(RB,p,what){return `<div class="q"><b>Self-assessment</b> <span c
 const qk=(k,inner,extra='')=>`<div class="q" data-q="${k}" ${extra}>${inner}${fbDiv(k)}</div>`;
 const qn=(n,txt,inner,mk='')=>`<div class="qh"><span class="num">${n}</span><span class="qt">${txt}</span>${mk?`<span class="qm">${mk}</span>`:''}</div><div class="body">${inner}</div>`;
 const box = (k,label,inner) => `<div data-q="${k}" style="border:1.5px solid var(--line);border-radius:10px;padding:8px"><label class="f">${label}</label>${inner}${fbDiv(k)}</div>`;
-const gridW = (min,inner) => `<div class="q"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(${min}px,1fr));gap:8px">${inner}</div></div>`;
+const gridW = (min,inner) => `<div class="q"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,${min}px),1fr));gap:8px">${inner}</div></div>`;
 
 function renderTask(i){
   st.cur=i;save();renderTabs();
@@ -759,6 +759,13 @@ function renderTask(i){
   A_.querySelectorAll('[data-pk]').forEach(b=>b.addEventListener('click',()=>{st.a[b.dataset.pk]=b.dataset.pv;save();live(i)}));
   A_.querySelectorAll('[data-tg]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.tg,v=b.dataset.tv;let s=(A(k)||'').split('|').filter(Boolean);s=s.includes(v)?s.filter(x=>x!==v):[...s,v];st.a[k]=s.join('|');save();live(i)}));
   A_.querySelectorAll('[data-c11]').forEach(el=>el.addEventListener('change',()=>{st.a['c11_'+el.dataset.c11]=el.checked;save()}));
+  A_.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea,select').forEach(el=>{  /* every field needs a name for screen readers */
+    if((el.labels&&el.labels.length)||el.hasAttribute('aria-label')||el.hasAttribute('aria-labelledby'))return;
+    const box=el.closest('[data-q]')||el.parentElement,all=[...box.querySelectorAll('input,textarea,select')],c=box.cloneNode(true);
+    c.querySelectorAll('input,textarea,select').forEach(x=>x.remove());
+    const t=c.textContent.replace(/\s+/g,' ').trim().slice(0,100),ph=(el.placeholder||'').replace(/…/g,'').trim();
+    el.setAttribute('aria-label',(t||ph||'Your answer')+(all.length>1?', answer '+(all.indexOf(el)+1):''));
+  });
   A_.querySelectorAll('[data-rub]').forEach(el=>el.addEventListener('change',()=>{st.a[el.dataset.rub]=el.checked;save();live(i)}));
   live(i);
   if($('#prevB'))$('#prevB').onclick=()=>{renderTask(i-1);scrollTo({top:0,behavior:'smooth'})};
@@ -770,11 +777,16 @@ function renderTask(i){
 const prev=load();
 if(prev&&prev.name){st=prev;$('#nm').value=st.name;$('#cl').value=st.cls;
   $('#resumeNote').textContent=st.submitted?'You have already submitted – press Start to see your result.':'Your saved writing will be restored.';}
-$('#startBtn').onclick=()=>{
+$('#startBtn').onclick=async()=>{
   const n=$('#nm').value.trim(),c=$('#cl').value.trim();
   if(n.length<3){$('#startErr').textContent='Please write your full name.';return}
   if(!c){$('#startErr').textContent='Please write your class or grade.';return}
-  if(st.name&&st.name!==n){st={name:'',cls:'',a:{},start:0,submitted:false,res:null,cur:0}}
+  if(st.name&&st.name.toLowerCase().replace(/\s+/g,' ').trim()!==n.toLowerCase().replace(/\s+/g,' ')){
+    $('#mNo').textContent='Keep the work';
+    const fresh=await modal('Is this a new student?','This device has saved work by <b>'+esc(st.name)+'</b>. Keep the work if you only changed how the name is written. Starting again deletes it.',{ok:'Start again'});
+    $('#mNo').textContent='Cancel';
+    if(fresh)st={name:'',cls:'',a:{},start:0,submitted:false,res:null,cur:0};
+  }
   st.name=n;st.cls=c;if(!st.start)st.start=Date.now();save();
   $('#startScreen').classList.add('hidden');
   if(st.submitted){showResults();return}

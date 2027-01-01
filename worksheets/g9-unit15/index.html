@@ -427,8 +427,12 @@ let RUN = null;
 function lesson(id) {
   const L = LESSONS.find(l => l.id === id); if (!L) return home();
   RUN = { L, ti: 0, pts: 0, max: 0, firstTry: 0, items: 0 };
+  const k = S.run;
+  if (k && k.id === id && k.ti > 0 && k.ti < L.tasks.length) { Object.assign(RUN, k, { L }); toast('Welcome back. You are on task ' + (k.ti + 1) + ' of ' + L.tasks.length + '.'); }
   drawTask();
 }
+/* remember the place in a lesson, so a reload does not send the student back to task 1 */
+function keepRun(ti) { S.run = { id: RUN.L.id, ti, pts: RUN.pts, max: RUN.max, firstTry: RUN.firstTry, items: RUN.items }; save(); }
 function drawTask() {
   const { L, ti } = RUN, T = L.tasks[ti], app = $('#app');
   app.innerHTML = ''; app.className = 'wrap lc-' + L.col; scrollTo(0, 0);
@@ -447,7 +451,7 @@ function drawTask() {
   let attempt = 0, got = 0;
   const n = W.count; RUN.max += T.type === 'write' ? W.nchecks : n;
   bCheck.onclick = () => {
-    if (T.type === 'write') { const s = W.score(); got = s; RUN.pts += s; addXP(s * 5); msg.innerHTML = `<span class="fb-ok">${s}/${W.nchecks} checklist points</span>`; bCheck.hidden = true; bNext.hidden = false; s >= W.nchecks - 1 ? sfx.ok() : sfx.bad(); return; }
+    if (T.type === 'write') { const s = W.score(); got = s; RUN.pts += s; addXP(s * 5); keepRun(ti + 1); msg.innerHTML = `<span class="fb-ok">${s}/${W.nchecks} checklist points</span>`; bCheck.hidden = true; bNext.hidden = false; s >= W.nchecks - 1 ? sfx.ok() : sfx.bad(); return; }
     if (!W.ready()) { toast('Answer every question first'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); return; }
     attempt++;
     const res = W.grade(); let ok = 0;
@@ -458,10 +462,11 @@ function drawTask() {
     else if (attempt === 1) { sfx.bad(); msg.innerHTML = `<span class="fb-bad">${wrong} to fix.</span> Try again for half points.`; bCheck.textContent = 'Check again'; W.retry(); }
     else { sfx.bad(); msg.innerHTML = `<span class="fb-bad">${wrong} still wrong</span> – the correct answers are shown in green.`; W.reveal(); finishTask(); }
   };
-  function finishTask() { RUN.pts += got; RUN.items += n; bCheck.hidden = true; bNext.hidden = false; W.lockAll(); bNext.focus(); }
+  function finishTask() { RUN.pts += got; RUN.items += n; keepRun(ti + 1); bCheck.hidden = true; bNext.hidden = false; W.lockAll(); bNext.focus(); }
   bNext.onclick = () => { if (W.stop) W.stop(); sfx.tap(); if (RUN.ti < L.tasks.length - 1) { RUN.ti++; drawTask(); } else finishLesson(); };
 }
 function finishLesson() {
+  S.run = null;
   const { L } = RUN, pct = Math.round(RUN.pts / RUN.max * 100), m = medalOf(pct);
   const prev = S.best[L.id]; if (!prev || pct > prev.pct) S.best[L.id] = { pct, date: new Date().toISOString().slice(0, 10) }; save();
   const app = $('#app'); app.innerHTML = ''; scrollTo(0, 0);

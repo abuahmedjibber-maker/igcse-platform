@@ -93,6 +93,7 @@
     ".lisbar-all{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:8px;" +
     "background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-weight:700;white-space:nowrap}" +
     ".lisbar-all:hover{background:rgba(255,255,255,.18);text-decoration:none!important}" +
+    ".lisbar-me+.lisbar-all{margin-left:-6px}" +
     "@media (max-width:640px){.lisbar-home span,.lisbar-all span{display:none}.lisbar li:first-child:before{margin-left:2px}}" +
     "@media (max-width:400px){.lisbar li:not([aria-current]):not(:first-child){display:none}}" +
     ".lisfab{position:fixed;z-index:9990;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;" +
@@ -106,6 +107,8 @@
     '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>';
   var grid = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">' +
     '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
+
+  var chart = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>';
 
   function mount() {
     if (document.querySelector(".lisbar,.lisfab")) return;
@@ -138,6 +141,7 @@
       }
       html += "</ol>";
     }
+    html += '<a class="lisbar-all lisbar-me" href="' + esc(new URL("my-learning/", root).href) + '" aria-label="My learning">' + chart + "<span>My learning</span></a>";
     html += '<a class="lisbar-all" href="' + esc(root.href) + '#library" aria-label="All resources">' + grid + "<span>All resources</span></a>";
     nav.innerHTML = html;
     document.body.insertBefore(nav, document.body.firstChild);

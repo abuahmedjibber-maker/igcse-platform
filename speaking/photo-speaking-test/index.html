@@ -411,7 +411,7 @@ async function startSpeak(){
   await prepMic();
   chunks = []; finalText = ""; t0 = Date.now();
   if (stream && window.MediaRecorder) {
-    try { rec = new MediaRecorder(stream); rec.ondataavailable = e => e.data.size && chunks.push(e.data); rec.onstop = showAudio; rec.start(); } catch(e){ rec = null; }
+    try { rec = new MediaRecorder(stream); rec.ondataavailable = e => e.data.size && chunks.push(e.data); const i = state.cur; rec.onstop = () => showAudio(i); rec.start(); } catch(e){ rec = null; }
   }
   if (SR) {
     try {
@@ -429,17 +429,18 @@ function stopSpeak(){
   const secs = Math.min(SPEAK, Math.round((Date.now()-t0)/1000));
   if (sr) { try { sr.onend = null; sr.stop(); } catch(e){} }
   if (rec && rec.state !== "inactive") rec.stop();
-  setTimeout(() => analyse(secs), 600);
+  const i = state.cur;  /* the answer belongs to this photo, even if the student moves on */
+  setTimeout(() => analyse(secs, i), 600);
   $("stopBtn").hidden = true; $("startBtn").hidden = false; $("startBtn").textContent = "↻ Try again";
   setPhase("Well done!","Listen to your answer, read the model answer, then give the marks.");
 }
-function showAudio(){
-  const i = state.cur, blob = new Blob(chunks, {type: chunks[0]?.type || "audio/webm"});
+function showAudio(i){
+  const blob = new Blob(chunks, {type: chunks[0]?.type || "audio/webm"});
   if (audioURL[i]) URL.revokeObjectURL(audioURL[i]);
-  audioURL[i] = URL.createObjectURL(blob); $("player").src = audioURL[i]; $("player").hidden = false; $("playBox").hidden = false;
+  audioURL[i] = URL.createObjectURL(blob); if (i !== state.cur) return; $("player").src = audioURL[i]; $("player").hidden = false; $("playBox").hidden = false;
 }
-function analyse(secs){
-  const i = state.cur, p = P(i), text = finalText.trim();
+function analyse(secs, i){
+  const p = P(i), text = finalText.trim();
   p.secs = secs; p.text = text; p.words = text ? text.split(/\s+/).length : 0;
   const low = " " + text.toLowerCase() + " ";
   p.hits = CUES.map(list => list.some(c => low.includes(c)));

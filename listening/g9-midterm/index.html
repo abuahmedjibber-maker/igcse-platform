@@ -148,7 +148,7 @@ function mark(){submitted=true;if(playing){au.pause();au.onended()}let s=0,parts
 document.body.classList.add('done');const pct=Math.round(s/Q.length*100);const mk=v=>(Math.floor(v/2)||(v%2?'':'0'))+(v%2?'½':'');const band=pct>=85?'Excellent':pct>=70?'Very good':pct>=55?'Good':pct>=40?'Satisfactory':'Keep practising';
 $('#res').innerHTML=`<div style="color:var(--muted)">${esc($('#nm').value)}${$('#cl').value?' · '+esc($('#cl').value):''} · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</div><div class="score">${mk(s)}<small> / 3 marks</small></div><div class="band">${s} of ${Q.length} correct · ${band} · ${pct}%</div><div class="split"><div><b>${mk(parts[0])}/1</b>Recording 1 · Unit 11</div><div><b>${mk(parts[1])}/1</b>Recording 2 · Unit 11</div><div><b>${mk(parts[2])}/1</b>Recording 3 · Unit 12</div></div><p style="color:var(--muted);font-size:14px;margin:14px 0 0">Scroll up to see the correct answers. Show this result to your teacher.</p>`;
 $('#res').scrollIntoView({behavior:'smooth',block:'center'});$('#sub').disabled=true;$('#sub').textContent='Submitted';$('#printB').classList.remove('hidden');$('#cnt').textContent=`Score: ${mk(s)} / 3 marks`;
-try{localStorage.setItem('lis_g9_midterm_done',JSON.stringify({s,n:$('#nm').value,t:Date.now()}))}catch(e){}}
+try{const pk='lis-listening-g9-midterm-v1',pv=JSON.parse(localStorage.getItem(pk)||'null');localStorage.setItem(pk,JSON.stringify({s,m:Q.length,best:Math.max(s,pv&&pv.best||0),n:$('#nm').value,t:Date.now()}))}catch(e){}}
 $('#printB').onclick=()=>window.print();
 // speaking
 const S=$('#speak');let tmr=null;
@@ -167,4 +167,5 @@ function tab(sp){$('#tL').setAttribute('aria-selected',!sp);$('#tS').setAttribut
 $('#tL').onclick=()=>tab(false);$('#tS').onclick=()=>tab(true);
 $('#tOpen').onclick=()=>$('#teach').classList.toggle('on');
 $('#pinGo').onclick=()=>{if($('#pin').value==='2026'){teacher=true;Object.keys(plays).forEach(refresh);$('#tmsg').textContent='Teacher mode: unlimited plays. Reload the page to reset for students.'}else $('#tmsg').textContent='That PIN is not correct.'};
-</script></body></html>
+</script>
+<script src="../../assets/listening-save.js" data-key="lis-listening-g9-midterm-v1" data-exam></script></body></html>
