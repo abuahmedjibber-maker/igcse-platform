@@ -6,7 +6,7 @@
     { k: "gram", n: "Grammar", ic: "🔧", unit: 5, more: ["Practise grammar in Quick Drill", "go('drill')"] },
     { k: "vocab", n: "Vocabulary", ic: "💡", unit: 6, more: ["Learn a word set", "go('cards','v1')"] },
     { k: "read", n: "Reading", ic: "📖", unit: 1, more: ["Read a passage", "go('reading','r1')"] },
-    { k: "summ", n: "Notes and summary", ic: "📝", unit: 1, more: ["Read a passage and make notes", "go('reading','r2')"] },
+    { k: "summ", n: "Notes and summary", ic: "📝", unit: 1, lesson: "u2l4", more: ["Read a passage and make notes", "go('reading','r2')"] },
     { k: "w", n: "Writing", ic: "✍️", unit: 2, more: ["Write an email", "go('writing','w1')"] }
   ];
   function read() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
@@ -26,7 +26,7 @@
       '<p class="tiny">This is a short guide for choosing where to start. It is not a Cambridge grade.</p></div>';
     h += '<div class="hd"><h3>Start here</h3></div>' + weak.map(function (x) {
       var u = COURSE[x.s.unit];
-      return '<button class="rowitem" onclick="go(\'lesson\',\'' + u.lessons[0].id + '\')"><div class="ic">' + u.ic + '</div><div class="tx"><b>' + esc(u.t) + "</b><span>" + x.s.n + ": course unit " + (x.s.unit + 1) + '</span></div></button>' +
+      return '<button class="rowitem" onclick="go(\'lesson\',\'' + (x.s.lesson || u.lessons[0].id) + '\')"><div class="ic">' + u.ic + '</div><div class="tx"><b>' + esc(u.t) + "</b><span>" + x.s.n + ": course unit " + (x.s.unit + 1) + '</span></div></button>' +
         '<button class="rowitem" onclick="' + x.s.more[1] + '"><div class="ic">' + x.s.ic + '</div><div class="tx"><b>' + x.s.more[0] + "</b><span>" + x.s.n + " practice</span></div></button>";
     }).join("");
     return h;

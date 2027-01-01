@@ -9,6 +9,8 @@
   var links = (wa ? '<a href="' + h(wa) + '">WhatsApp</a>' : "") + (ml ? ' <a href="' + h(ml) + '">' + h(A.email) + "</a>" : "");
   all("[data-contact]", function (e) { e.innerHTML = links; });
   all("[data-contact-line]", function (e) { if (links) e.innerHTML = "<b>Contact:</b> " + links; else e.remove(); });
+  all("[data-if-contact]", function (e) { if (!links) e.remove(); });
+  if (!links && !A.plans.some(function (p) { return p.checkoutUrl; })) all("[data-if-closed]", function (e) { e.hidden = false; });
   all("[data-plans]", function (e) {
     e.innerHTML = A.plans.map(function (p) {
       var href = p.checkoutUrl || "platform.html#membership";
