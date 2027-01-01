@@ -1,11 +1,11 @@
 /* =====================================================================
-   MR. JIBBER ACADEMY: everything you may want to change is in this file.
+   DR. JIBBER’S ACADEMY: everything you may want to change is in this file.
    Edit it, save it, upload it again. Both pages and the prices update.
    ===================================================================== */
 var ACADEMY = {
-  name: "Mr. Jibber Academy",
-  teacher: "Mr. Jibber Ahmed Mohammed",
-  creds: "B.Ed · M.A · ELL · TEFL & TESOL Certified",
+  name: "Dr. Jibber’s Academy",
+  teacher: "Dr. Jibber Ahmed Mohammed",
+  creds: "PhD, MA, B.Ed. · ESL & TESOL certified",
 
   /* How families reach you. Leave "" to hide. */
   whatsapp: "",              /* digits only with the country code, e.g. "9665XXXXXXXX" */

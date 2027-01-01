@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<title>Learning game · Mr. Jibber Academy</title>
+<title>Learning game · Dr. Jibber’s Academy</title>
 <meta name="description" content="Play, challenge a friend and practise for Cambridge IGCSE English as a Second Language.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -268,7 +268,7 @@ body.proj .big{font-size:96px}
     <div class="logo" role="link" tabindex="0" aria-label="Home" onclick="goHome()" onkeydown="if(event.key==='Enter')goHome()">
       <div class="badge">🏆</div>
       <div>
-        <h1>Mr. Jibber Academy Game</h1>
+        <h1>Dr. Jibber’s Academy Game</h1>
         <small>Cambridge ESL &middot; 0510 / 0511</small>
       </div>
     </div>
@@ -282,7 +282,7 @@ body.proj .big{font-size:96px}
   <section class="screen on" id="s-home">
     <div class="card hero">
       <span class="trophy">🏆</span>
-      <h2>Mr. Jibber Academy Game</h2>
+      <h2>Dr. Jibber’s Academy Game</h2>
       <p>Play. Challenge a friend. Master 0510 &amp; 0511.</p>
       <div id="whoBar" style="margin-top:16px"></div>
     </div>
@@ -320,7 +320,7 @@ body.proj .big{font-size:96px}
 
     <div class="foot">
       Built for Cambridge IGCSE English as a Second Language (0510 &amp; 0511).<br>
-      Designed by <b>Mr. Jibber Ahmed Mohammed</b> · B.Ed · M.A · ELL · TEFL &amp; TESOL Certified<br>
+      Designed by <b>Dr. Jibber Ahmed Mohammed</b> · PhD, MA, B.Ed. · ESL &amp; TESOL certified<br>
       <a href="platform.html" style="color:#9fe9ff">← Back to the study platform</a> · <button type="button" onclick="JA.open()" style="background:none;border:0;color:#9fe9ff;font:inherit;text-decoration:underline;cursor:pointer;padding:6px 0">Membership</button><br>
       Works offline · No account · No data leaves the device
     </div>
@@ -1003,7 +1003,7 @@ BANK.push(
 /* ============================================================
    IGCSE LEARNING VIA GAMIFICATION
    Cambridge IGCSE English as a Second Language 0510 / 0511
-   Designed by Mr. Jibber Ahmed Mohammed
+   Designed by Dr. Jibber Ahmed Mohammed
    Single-file offline app - no server, no accounts, no tracking.
    ============================================================ */
 
@@ -1802,9 +1802,9 @@ function copyTxt(t){
   else prompt("Copy this:",t);
 }
 function copyCode(){copyTxt(CH?CH.code:"");}
-function shareCode(){shareTxt("⚔️ I challenge you on Mr. Jibber Academy Game! My challenge code is: "+(CH?CH.code:"")+" — open the game, tap 'Challenge Code' → 'Accept a code'.");}
+function shareCode(){shareTxt("⚔️ I challenge you on Dr. Jibber’s Academy Game! My challenge code is: "+(CH?CH.code:"")+" — open the game, tap 'Challenge Code' → 'Accept a code'.");}
 function shareTxt(t){
-  if(navigator.share){navigator.share({title:"Mr. Jibber Academy Game",text:t}).catch(function(){});}
+  if(navigator.share){navigator.share({title:"Dr. Jibber’s Academy Game",text:t}).catch(function(){});}
   else copyTxt(t);
 }
 function playChallenge(){
@@ -1895,7 +1895,7 @@ function printSheet(){
     '.p{background:#f3f3f3;border-left:3px solid #888;padding:7px 10px;margin:5px 0;font-size:13px;white-space:pre-wrap}'+
     '.o{margin-left:16px;font-size:14px}.key{margin-top:28px;border-top:1px solid #bbb;padding-top:12px;font-size:12px;color:#333}'+
     '@media print{.no{display:none}}</style></head><body>'+
-    '<h1>Mr. Jibber Academy Game — Practice Worksheet</h1>'+
+    '<h1>Dr. Jibber’s Academy Game — Practice Worksheet</h1>'+
     '<h2>Cambridge English as a Second Language 0510 / 0511 &nbsp;·&nbsp; Name: ____________________  Class: ________  Date: __________</h2>';
   var key=[];
   for(var i=0;i<qs.length;i++){var q=qs[i];
@@ -1907,7 +1907,7 @@ function printSheet(){
     else if(q.type==="match"){for(var j=0;j<q.pairs.length;j++)h+='<div class="o">'+esc(q.pairs[j][0])+' → ______________________</div>';key.push((i+1)+". "+q.pairs.map(function(p){return p[0]+" = "+p[1];}).join("; "));}
     h+='</div>';}
   h+='<div class="key"><b>ANSWER KEY (teacher copy)</b><br>'+key.map(esc).join("<br>")+'</div>'+
-     '<p style="margin-top:20px;font-size:11px;color:#666">Mr. Jibber Academy Game · designed by Mr. Jibber Ahmed Mohammed</p>'+
+     '<p style="margin-top:20px;font-size:11px;color:#666">Dr. Jibber’s Academy Game · designed by Dr. Jibber Ahmed Mohammed</p>'+
      '<button class="no" onclick="window.print()" style="margin-top:16px;padding:10px 18px;font-size:14px">🖨️ Print</button></body></html>';
   var w=window.open("","_blank");
   if(w){w.document.write(h);w.document.close();}

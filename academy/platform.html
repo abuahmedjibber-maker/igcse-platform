@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<title>Mr. Jibber Academy · study platform</title>
+<title>Dr. Jibber’s Academy · study platform</title>
 <meta name="description" content="Course, skill labs and mock exams for Cambridge IGCSE English as a Second Language 0510 / 0511.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -330,7 +330,7 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline:3px s
     <div class="brand" role="button" tabindex="0" onclick="go('home')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('home')}">
       <div class="mk">🎓</div>
       <div>
-        <b>Mr. Jibber Academy</b>
+        <b>Dr. Jibber’s Academy</b>
         <small>IGCSE English as a Second Language</small>
       </div>
     </div>
@@ -356,16 +356,16 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline:3px s
 
     <div style="flex:1"></div>
     <div class="tiny" style="padding:12px 13px;line-height:1.6">
-      Designed by<br><b style="color:var(--dim)">Mr. Jibber Ahmed Mohammed</b><br>B.Ed · M.A · ELL · TEFL &amp; TESOL Certified
+      Designed by<br><b style="color:var(--dim)">Dr. Jibber Ahmed Mohammed</b><br>PhD, MA, B.Ed. · ESL &amp; TESOL certified
     </div>
   </aside>
 
   <!-- ===== main ===== -->
   <main class="main">
-    <h1 class="vh">Study app · Mr. Jibber Academy</h1>
+    <h1 class="vh">Study app · Dr. Jibber’s Academy</h1>
     <div class="top">
       <div class="mk">🎓</div>
-      <b>Mr. Jibber Academy</b>
+      <b>Dr. Jibber’s Academy</b>
       <button class="btn sm gh auto" onclick="JA.open()" aria-label="Membership" style="padding:8px 10px">⭐</button>
       <button class="btn sm gh auto" onclick="toggleTheme()" aria-label="Switch between light and dark mode" style="padding:8px 10px"><span id="thIc2">🌙</span></button>
       <button class="btn sm gh auto" onclick="openHelp()" aria-label="Help" style="padding:8px 10px">❓</button>
@@ -2413,7 +2413,7 @@ sections:[
 /* ============================================================
    IGCSE EDUCATIONAL PLATFORM
    Cambridge IGCSE English as a Second Language 0510 / 0511
-   Designed by Mr. Jibber Ahmed Mohammed
+   Designed by Dr. Jibber Ahmed Mohammed
    Single-file web platform - no server, no accounts, no tracking.
    ============================================================ */
 
@@ -2858,7 +2858,7 @@ RENDER.welcome=function(){
   $("v-welcome").innerHTML=
   '<div class="card" style="text-align:center;padding:26px 18px">'+
     '<div style="font-size:52px">🎓</div>'+
-    '<h2 style="font-size:23px;margin:8px 0 6px">Mr. Jibber Academy</h2>'+
+    '<h2 style="font-size:23px;margin:8px 0 6px">Dr. Jibber’s Academy</h2>'+
     '<p class="sub">Cambridge English as a Second Language · 0510 / 0511<br>Everything you need for the reading, writing, listening and speaking papers.</p>'+
   '</div>'+
   '<div class="card">'+
@@ -2872,7 +2872,7 @@ RENDER.welcome=function(){
     '<div class="wrapf" id="wAv">'+av+'</div>'+
     '<button class="btn pri" style="margin-top:20px" onclick="finishWelcome()">Start learning →</button>'+
   '</div>'+
-  '<p class="tiny" style="text-align:center;margin-top:16px;line-height:1.7">Designed by <b>Mr. Jibber Ahmed Mohammed</b><br>B.Ed · M.A · ELL · TEFL &amp; TESOL Certified</p>';
+  '<p class="tiny" style="text-align:center;margin-top:16px;line-height:1.7">Designed by <b>Dr. Jibber Ahmed Mohammed</b><br>PhD, MA, B.Ed. · ESL &amp; TESOL certified</p>';
   setTimeout(function(){var c=document.querySelector('#wAv .chip');if(c&&!document.querySelector('#wAv .chip.on'))pickOne(c,document.querySelectorAll('#wAv .chip'));},20);
   if(DB.grade)$("wGrade").value=DB.grade;
 };
@@ -2962,7 +2962,7 @@ RENDER.home=function(){
      tile("🏆","Learning Game","Play and compete","openGame()")+
      '</div>';
 
-  h+='<p class="tiny" style="text-align:center;margin-top:26px;line-height:1.7">Mr. Jibber Academy · designed by <b>Mr. Jibber Ahmed Mohammed</b><br>B.Ed · M.A · ELL · TEFL &amp; TESOL Certified</p>';
+  h+='<p class="tiny" style="text-align:center;margin-top:26px;line-height:1.7">Dr. Jibber’s Academy · designed by <b>Dr. Jibber Ahmed Mohammed</b><br>PhD, MA, B.Ed. · ESL &amp; TESOL certified</p>';
   $("v-home").innerHTML=h;
 };
 function greet(){var hr=new Date().getHours();return hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";}
@@ -3238,7 +3238,7 @@ function showCert(){
     '<p>has completed <b>'+overallPct()+'%</b> of the programme of study for<br>'+
     '<b>Cambridge IGCSE English as a Second Language (0510 / 0511)</b><br>'+
     'covering reading, writing, listening and speaking,<br>with '+doneLessons()+' lessons and '+DB.badges.length+' achievements completed.</p>'+
-    '<div class="sig"><div>Mr. Jibber Ahmed Mohammed<br>Teacher of English</div>'+
+    '<div class="sig"><div>Dr. Jibber Ahmed Mohammed<br>Teacher of English</div>'+
     '<div>'+d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear()+'<br>Date of issue</div></div></div>'+
     '<div class="row noprint" style="margin-top:14px"><button class="btn pri" onclick="window.print()">🖨️ Print</button>'+
     '<button class="btn gh" onclick="closeSheet()">Close</button></div>');
@@ -3631,7 +3631,7 @@ function saveWriting(id){
 function downloadWriting(id){
   var W=byId(WRITING,id),t=$("wtxt").value;
   if(!t.trim()){toast("Nothing to download yet");return;}
-  var txt="Mr. Jibber Academy\n"+W.type+" — "+W.t+"\nName: "+DB.name+"   Class: "+DB.grade+"\n"+
+  var txt="Dr. Jibber’s Academy\n"+W.type+" — "+W.t+"\nName: "+DB.name+"   Class: "+DB.grade+"\n"+
     "Word count: "+(t.trim().split(/\s+/).length)+"\n\nTASK\n"+W.brief+"\n\n"+
     W.bullets.map(function(b,i){return (i+1)+". "+b;}).join("\n")+"\n\n--- MY ANSWER ---\n\n"+t+"\n";
   var b=new Blob([txt],{type:"text/plain"});
@@ -3901,7 +3901,7 @@ function examSpeakDone(id){
 function hasAnswers(a){if(isObj(a))for(var k in a)if(isObj(a[k])&&(a[k].text||(Array.isArray(a[k].notes)&&a[k].notes.join("").trim())))return true;return false;}
 function downloadExam(id){
   var e=byId(EXAMS,id),o=DB.exams[id];if(!e||!o)return;
-  var t="Mr. Jibber Academy\n"+e.t+"\nName: "+DB.name+"   Class: "+DB.grade+"\n";
+  var t="Dr. Jibber’s Academy\n"+e.t+"\nName: "+DB.name+"   Class: "+DB.grade+"\n";
   function add(a,title){
     if(!hasAnswers(a))return;
     t+="\n===== "+title+" =====\n";
@@ -4055,7 +4055,7 @@ function printReport(){
    'th,td{border:1px solid #ccc;padding:7px 9px;text-align:left}th{background:#f0f0f0;font-size:12px}'+
    '.box{border:1px solid #ccc;padding:12px;margin-top:18px;min-height:80px}'+
    '@media print{.no{display:none}}</style></head><body>'+
-   '<h1>Mr. Jibber Academy — Progress Report</h1>'+
+   '<h1>Dr. Jibber’s Academy — Progress Report</h1>'+
    '<h2>Cambridge English as a Second Language 0510 / 0511</h2>'+
    '<p><b>Student:</b> '+esc(DB.name)+' &nbsp;·&nbsp; <b>Class:</b> '+esc(DB.cls||DB.grade)+
    ' &nbsp;·&nbsp; <b>Date:</b> '+d.toLocaleDateString()+'</p>'+
@@ -4064,7 +4064,7 @@ function printReport(){
    '<table><tr><th>Area</th><th>Completed</th><th>Progress</th></tr>'+rows+'</table>'+
    (ex?'<h3 style="font-size:14px">Mock examinations</h3><table><tr><th>Paper</th><th>Latest</th><th>Best</th></tr>'+ex+'</table>':'')+
    '<h3 style="font-size:14px;margin-top:20px">Teacher comment</h3><div class="box"></div>'+
-   '<p style="margin-top:22px;font-size:11px;color:#666">Prepared by Mr. Jibber Ahmed Mohammed · B.Ed · M.A · ELL · TEFL &amp; TESOL Certified</p>'+
+   '<p style="margin-top:22px;font-size:11px;color:#666">Prepared by Dr. Jibber Ahmed Mohammed · PhD, MA, B.Ed. · ESL &amp; TESOL certified</p>'+
    '<button class="no" onclick="window.print()" style="margin-top:14px;padding:9px 16px">🖨️ Print</button></body></html>';
   var w=window.open("","_blank");
   if(w){w.document.write(h);w.document.close();}else{dl("IGCSE-Progress-Report.html",h,"text/html");toast("Report downloaded");}
@@ -4101,7 +4101,7 @@ function makeAssignment(){
     "Open: "+location.href.split("#")[0]+"\n\nComplete the following:\n";
   for(var i=0;i<picked.length;i++)lines+="  "+(i+1)+". "+picked[i].text+"\n";
   lines+="\nWhen you have finished, go to My Progress (Me on a phone) → Export CSV and send the file to your teacher.\n\n"+
-    "Mr. Jibber Ahmed Mohammed";
+    "Dr. Jibber Ahmed Mohammed";
   ASTEXT=lines;
   $("asOut").innerHTML='<div class="passage" style="margin-top:14px">'+esc(lines)+'</div>'+
     '<div class="row" style="margin-top:10px"><button class="btn sm pri" onclick="copyTxt(ASTEXT)">📋 Copy</button>'+
@@ -4120,7 +4120,7 @@ function printWorksheet(){
    '.p{background:#f3f3f3;border-left:3px solid #888;padding:7px 10px;margin:5px 0;font-size:13px;white-space:pre-wrap}'+
    '.o{margin-left:16px;font-size:14px}.key{margin-top:26px;border-top:1px solid #bbb;padding-top:12px;font-size:12px}'+
    '@media print{.no{display:none}}</style></head><body>'+
-   '<h1>Mr. Jibber Academy — Practice Worksheet</h1>'+
+   '<h1>Dr. Jibber’s Academy — Practice Worksheet</h1>'+
    '<h2>English as a Second Language 0510 / 0511 &nbsp;·&nbsp; Name: ______________ Class: ________ Date: ________</h2>';
   var key=[];
   for(var i=0;i<pool.length;i++){var q=pool[i];
@@ -4131,7 +4131,7 @@ function printWorksheet(){
     else{h+='<div class="o">Answer: ____________________________</div>';key.push((i+1)+". "+q.ans[0]);}
     h+='</div>';}
   h+='<div class="key"><b>ANSWER KEY (teacher copy)</b><br>'+key.map(esc).join("<br>")+'</div>'+
-   '<p style="margin-top:18px;font-size:11px;color:#666">Mr. Jibber Ahmed Mohammed · B.Ed · M.A · ELL · TEFL &amp; TESOL Certified</p>'+
+   '<p style="margin-top:18px;font-size:11px;color:#666">Dr. Jibber Ahmed Mohammed · PhD, MA, B.Ed. · ESL &amp; TESOL certified</p>'+
    '<button class="no" onclick="window.print()" style="margin-top:14px;padding:9px 16px">🖨️ Print</button></body></html>';
   var w=window.open("","_blank");
   if(w){w.document.write(h);w.document.close();}else{dl("IGCSE-Worksheet.html",h,"text/html");toast("Worksheet downloaded");}

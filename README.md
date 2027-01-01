@@ -4,7 +4,7 @@ Interactive lessons, tests and practice for **Cambridge IGCSE™ English as a Se
 
 **Open it here: https://abuahmedjibber-maker.github.io/igcse-platform/**
 
-Designed by Jibber Ahmed Mohammed — B.Ed, M.A, TKT and TESOL certified.
+Designed by Dr. Jibber Ahmed Mohammed — PhD, MA, B.Ed. · ESL & TESOL certified.
 
 ## What is on the platform
 

@@ -1,6 +1,6 @@
 /* Keeps a copy of each page that has been opened, so the academy works without internet.
    The network always comes first: an update is seen the next time the student is online. */
-var C = "jibber-academy-v1";
+var C = "jibber-academy-v2";
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(C).then(function (c) { return c.addAll(["./", "platform.html", "game.html", "config.js", "codes.js", "manifest.webmanifest", "assets/academy.js", "assets/academy.css", "assets/check.js", "assets/site.js", "assets/site.css", "assets/figtree.woff2", "assets/bricolage.woff2", "assets/icon.svg", "assets/icon-180.png"]); }).then(function () { return self.skipWaiting(); }));
 });
