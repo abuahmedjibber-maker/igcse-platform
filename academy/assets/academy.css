@@ -1,0 +1,18 @@
+.ja-o{position:fixed;inset:0;z-index:200;background:rgba(6,24,24,.62);display:flex;align-items:flex-end;justify-content:center;padding:0;overflow:auto}
+.ja-w{position:relative;background:#fff;color:#12302d;width:100%;max-width:640px;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));font-size:15px;line-height:1.55;text-align:left}
+@media(min-width:680px){.ja-o{align-items:center;padding:20px}.ja-w{border-radius:22px;padding:28px}}
+.ja-w h2{font-size:23px;margin:0 44px 2px 0;color:inherit}.ja-w h3{font-size:16px;margin:20px 0 10px;color:inherit}.ja-w p{margin:0 0 10px}
+.ja-s{color:#4c6663}.ja-n{font-size:13px;color:#4c6663;margin-top:12px!important}
+.ja-x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:#eaf3f1;color:#12302d;font-size:24px;line-height:1;cursor:pointer}
+.ja-t{background:#e6f4f1;border-radius:16px;padding:16px;margin-top:14px}
+.ja-ps{display:grid;gap:10px}@media(min-width:560px){.ja-ps{grid-template-columns:repeat(3,1fr)}}
+.ja-plan{position:relative;border:1.5px solid #cfe0dc;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.ja-plan.pop{border-color:#0f766e}.ja-plan i{font-style:normal;font-size:12px;font-weight:700;color:#0f766e}
+.ja-plan strong{font-size:24px}.ja-plan span{font-size:13px;color:#4c6663;flex:1}
+.ja-b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;margin-top:10px;border-radius:12px;border:1.5px solid #0f766e;background:#fff;color:#0b5f58;font-family:inherit;font-size:15px;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.ja-b.go{background:#0f766e;color:#fff}.ja-b:focus-visible,.ja-x:focus-visible,.ja-w input:focus-visible{outline:3px solid #f2a33a;outline-offset:2px}
+#jaF{margin-top:18px;border-top:1px solid #dbe8e5;padding-top:16px}#jaF label{font-weight:700;display:block;margin-bottom:6px}#jaF div{display:flex;gap:8px}#jaF .ja-b{margin:0}
+#jaF input{flex:1;min-width:0;min-height:44px;border:1.5px solid #9db8b3;border-radius:12px;padding:0 12px;font:600 16px monospace;background:#fff;color:#12302d;text-transform:uppercase}
+#jaF input::placeholder{color:#64807b}#jaM{min-height:1.5em;margin:8px 0 0!important;font-weight:600}
+.ja-k{margin-left:auto;flex:none}.ja-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mode .ja-k{position:absolute;right:12px;top:12px}.ja-l{opacity:.78}
