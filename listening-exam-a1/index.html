@@ -42,7 +42,7 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:15px;text-ali
 <div id="wm" aria-hidden="true"><div>Dr. Jibber Ahmed Mohammed<small>English Language Trainer &amp; Instructor</small></div></div>
 <header><img src="i/logo.png" alt="Qitaf Higher Institute Training" width="78" height="58"><div><b>Everyday English Listening Exam: A1</b><span>Qitaf Higher Institute Training</span></div><div id="clock"></div></header>
 <main id="m"></main>
-<footer>Qitaf Higher Institute Training · Dr. Jibber Ahmed Mohammed, English Language Trainer &amp; Instructor</footer>
+<footer>Qitaf Higher Institute Training · Dr. Jibber Ahmed Mohammed (PhD, MA, B.Ed.), English Language Trainer &amp; Instructor</footer>
 <audio id="au" preload="auto"></audio>
 <noscript><p style="padding:20px">Please turn on JavaScript to take this exam.</p></noscript>
 <script>
@@ -67,7 +67,7 @@ function wire(c,key){const b=$('pl'),t=$('pt'),tr=$('tr'),ct=$('ct');au.src='a/'
 function home(){clock(0);const o=load(),c=o&&!o.d;go(`<div class="hero"><div><div class="k">QITAF HIGHER INSTITUTE TRAINING</div><h1>${esc(D.t)}</h1><p>${esc(D.sub)}</p>
  <label for="nm">Your name</label><input id="nm" autocomplete="name" maxlength="60"><label for="cl">Class or group</label><input id="cl" maxlength="40"><p class="err" id="er" role="alert"></p>
  <div class="ft" style="margin-top:4px">${c?`<button class="btn" id="co">Continue as ${esc(o.n)}</button>`:''}<button class="btn ${c?'s':''}" id="st">${c?'New student: start again':'Start'}</button></div>
- <p style="margin-top:22px"><b>Dr. Jibber Ahmed Mohammed</b><br>English Language Trainer &amp; Instructor</p></div><img src="i/${D.img}.webp" alt=""></div>`,1);
+ <p style="margin-top:22px"><b>Dr. Jibber Ahmed Mohammed</b><br>English Language Trainer &amp; Instructor · PhD, MA, B.Ed. · ESL &amp; TESOL certified</p></div><img src="i/${D.img}.webp" alt=""></div>`,1);
  $('nm').onkeydown=$('cl').onkeydown=e=>{if(e.key=='Enter')$('st').click()};let sure=!c||!Object.keys(o.a||{}).length;$('st').onclick=()=>{const n=$('nm').value.trim();if(!n){$('er').textContent='Please write your name first.';$('nm').focus();return}if(!sure){sure=true;$('er').textContent='This deletes the saved exam of '+o.n+'. Click again to start again.';return}S={n,g:$('cl').value.trim(),a:{},l:{},t:0,i:0,d:0};how()};
  if(c)$('co').onclick=()=>{S=o;clock(1);S.i?quest(S.i):menu()}}
 function how(){go(`<div class="k">READ THIS FIRST</div><h1>How the exam works</h1><ol class="steps"><li><b>1. Listen</b>Click the round blue button. You can listen two times.</li><li><b>2. Choose</b>Read the question. Click one answer: A, B, C or D.</li><li><b>3. Continue</b>Click NEXT. You can go back and change an answer.</li><li><b>4. Send</b>At the end, send your answers to your teacher.</li></ol>

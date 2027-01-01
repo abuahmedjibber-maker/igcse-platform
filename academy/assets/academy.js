@@ -1,4 +1,4 @@
-/* Mr. Jibber Academy: free plan, trial, membership and access codes.
+/* Dr. Jibber’s Academy: free plan, trial, membership and access codes.
    Used by platform.html and game.html. Needs config.js and codes.js.
    This runs in the student's browser, so it keeps honest people honest.
    It is not real protection: see LAUNCH.md, "When to build real accounts". */
